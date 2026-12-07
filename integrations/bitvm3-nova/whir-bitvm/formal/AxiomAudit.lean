@@ -4,6 +4,7 @@ import WhirBitvmFormal.SumcheckInterp
 import WhirBitvmFormal.CanonicalCodec
 import WhirBitvmFormal.StatementBinding
 import WhirBitvmFormal.GateDispute
+import WhirBitvmFormal.TraceBisection
 
 #print axioms WhirBitvmFormal.QuinticMul.pairSym15Mul_eq_schoolbook
 #print axioms WhirBitvmFormal.QuinticMul.pairSym15Mul_mod_eq_schoolbook
@@ -50,3 +51,16 @@ import WhirBitvmFormal.GateDispute
 #print axioms WhirBitvmFormal.GateDispute.nonFreeAlphas_matches_evalOp
 #print axioms WhirBitvmFormal.GateDispute.halfgate_degarble_correct
 #print axioms WhirBitvmFormal.GateDispute.distinct_wire_labels_and_delta_recovery
+
+#print axioms WhirBitvmFormal.TraceBisection.complete_coverage_agrees_with_honest
+#print axioms WhirBitvmFormal.TraceBisection.complete_coverage_terminal_accept
+#print axioms WhirBitvmFormal.TraceBisection.honest_trace_never_slashed
+#print axioms WhirBitvmFormal.TraceBisection.bisection_step_preserves_invariant
+#print axioms WhirBitvmFormal.TraceBisection.bisection_isolates_with_round_bound
+#print axioms WhirBitvmFormal.TraceBisection.bisection_isolates_invalid_step
+#print axioms WhirBitvmFormal.TraceBisection.shz_k1_bisection_at_most_22_rounds
+#print axioms WhirBitvmFormal.TraceBisection.checkpoint_hash_bisection_soundness
+#print axioms WhirBitvmFormal.TraceBisection.malformed_challenger_never_slashes
+#print axioms WhirBitvmFormal.TraceBisection.honest_operator_never_slashed
+#print axioms WhirBitvmFormal.TraceBisection.failure_latches_monotonically
+#print axioms WhirBitvmFormal.TraceBisection.any_failed_check_rejects_terminal

@@ -1,0 +1,69 @@
+{
+  "schema": "whir-trace03/formal-verification/v1",
+  "toolchain": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "build_command": "lake build && lake env lean AxiomAudit.lean",
+  "sorry_count": 0,
+  "custom_axiom_count": 0,
+  "allowed_axioms_only": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "total_modules": 7,
+  "total_audited_theorems": 52,
+  "new_module": {
+    "name": "WhirBitvmFormal.TraceBisection",
+    "file": "formal/WhirBitvmFormal/TraceBisection.lean",
+    "theorems": [
+      {
+        "name": "complete_coverage_agrees_with_honest",
+        "axioms": []
+      },
+      {
+        "name": "complete_coverage_terminal_accept",
+        "axioms": []
+      },
+      {
+        "name": "honest_trace_never_slashed",
+        "axioms": []
+      },
+      {
+        "name": "bisection_step_preserves_invariant",
+        "axioms": ["propext", "Quot.sound"]
+      },
+      {
+        "name": "bisection_isolates_with_round_bound",
+        "axioms": ["propext", "Classical.choice", "Quot.sound"]
+      },
+      {
+        "name": "bisection_isolates_invalid_step",
+        "axioms": ["propext", "Classical.choice", "Quot.sound"]
+      },
+      {
+        "name": "shz_k1_bisection_at_most_22_rounds",
+        "axioms": []
+      },
+      {
+        "name": "checkpoint_hash_bisection_soundness",
+        "axioms": ["propext", "Classical.choice", "Quot.sound"]
+      },
+      {
+        "name": "malformed_challenger_never_slashes",
+        "axioms": ["propext"]
+      },
+      {
+        "name": "honest_operator_never_slashed",
+        "axioms": []
+      },
+      {
+        "name": "failure_latches_monotonically",
+        "axioms": ["propext", "Quot.sound"]
+      },
+      {
+        "name": "any_failed_check_rejects_terminal",
+        "axioms": ["propext", "Quot.sound"]
+      }
+    ]
+  },
+  "passed": true
+}

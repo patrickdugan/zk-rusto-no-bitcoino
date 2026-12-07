@@ -14,5 +14,6 @@ lean_lib WhirBitvmFormal where
     `WhirBitvmFormal.SumcheckInterp,
     `WhirBitvmFormal.CanonicalCodec,
     `WhirBitvmFormal.StatementBinding,
-    `WhirBitvmFormal.GateDispute
+    `WhirBitvmFormal.GateDispute,
+    `WhirBitvmFormal.TraceBisection
   ]

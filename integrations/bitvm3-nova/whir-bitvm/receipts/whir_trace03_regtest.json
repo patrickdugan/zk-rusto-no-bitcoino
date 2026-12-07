@@ -1,0 +1,190 @@
+{
+  "schema": "whir-trace03/bitcoin-regtest-disputes/v1",
+  "source_proof": "fixtures/shz_k1_shard/shard0_spark_proof.bin",
+  "anchored_step_circuit": {
+    "circuit_name": "quintic_arith_and_sumcheck",
+    "isolated_step_index": 578490,
+    "bisection_rounds": 21,
+    "nonfree_gates": 659021,
+    "one_time_ciphertext_bytes": 10544336,
+    "batch_commitment_root_hex": "9c6f1f2f156eb03718ed9bb6ca82e07a2f3611acbf715f7b0ab3d6c4bffaba38",
+    "shard_dispute_binding_hex": "98bb88e11927ccffaee08c1986061f5ecbd504042c412a6d561c6ed2ce8e76e0",
+    "ciphertext_merkle_root_hex": "4b049b153b7c637deb2a72207f95415a59703c80af8f00f0d114b14e2b5df9fa"
+  },
+  "bitcoin_core_version": 310100,
+  "bitcoin_core_subversion": "/Satoshi:31.1.0/",
+  "network": "regtest",
+  "wall_seconds": 14.566,
+  "capabilities": {
+    "native_verification": true,
+    "circuit_verification": true,
+    "garbled_verification": true,
+    "bitcoin_enforcement": true,
+    "honest_settlement_confirmed": true,
+    "false_assertion_bisected_disprove_confirmed": true,
+    "data_withholding_timeout_slash_confirmed": true,
+    "equivocation_slash_confirmed": true,
+    "malformed_challenges_rejected": true,
+    "premature_timelocks_rejected": true,
+    "replay_attacks_rejected": true
+  },
+  "transactions": {
+    "funding_and_batch_trace_anchor": {
+      "name": "funding_and_batch_trace_anchor",
+      "txid": "4af2327b48b0c65a82e69e30ec5773b31955764b5b7893eebc0f9c991173fb94",
+      "blockhash": "085b310666771340373a926678800cb8b74409c0d07e4e7fab3b4487794b9694",
+      "block_height": 106,
+      "confirmations": 1,
+      "size_bytes": 417,
+      "vsize_vbytes": 366,
+      "weight_wu": 1464,
+      "fee_sats": 1200,
+      "feerate_sat_per_vb": 3.279
+    },
+    "bisection_isolation_anchor": {
+      "name": "bisection_isolation_anchor",
+      "txid": "0389d4cebc13122a9682034712148df53bc608c2365f8576cc36ad9cd38dfd7b",
+      "blockhash": "4d8c6ba099bab50c810dffbd30c1726a0fb8098285a9464ebe9fe4ac265f1c4b",
+      "block_height": 107,
+      "confirmations": 1,
+      "size_bytes": 245,
+      "vsize_vbytes": 194,
+      "weight_wu": 776,
+      "fee_sats": 600,
+      "feerate_sat_per_vb": 3.093
+    },
+    "false_assertion_disprove_leaf1": {
+      "name": "false_assertion_disprove_leaf1",
+      "txid": "51d8c4bb1ddcef740574e56fe72a956cd759382796d195ecd3b1fdd3b622e883",
+      "blockhash": "25fb52e99753f7a50c4bc09ac81df315ba131d1e7711a212da4c4f963be5c219",
+      "block_height": 108,
+      "confirmations": 1,
+      "size_bytes": 347,
+      "vsize_vbytes": 158,
+      "weight_wu": 629,
+      "fee_sats": 600,
+      "feerate_sat_per_vb": 3.797,
+      "witness_breakdown": {
+        "sig_bytes": 64,
+        "preimage_items": 1,
+        "preimage_total_bytes": 16,
+        "tapscript_bytes": 69,
+        "control_block_bytes": 97,
+        "witness_total_bytes": 251,
+        "raw_tx_bytes": 347,
+        "fee_sats": 600
+      }
+    },
+    "equivocation_slash_leaf2": {
+      "name": "equivocation_slash_leaf2",
+      "txid": "33248ccb0df105e3bb9d7019d1e1d93525c166b55490ac208ed013e98c9fc64a",
+      "blockhash": "0714bbb85cc36e76f3b4d73b82757280a90b6ae15799b458f40ed371dd31b69e",
+      "block_height": 109,
+      "confirmations": 1,
+      "size_bytes": 399,
+      "vsize_vbytes": 171,
+      "weight_wu": 681,
+      "fee_sats": 650,
+      "feerate_sat_per_vb": 3.801,
+      "witness_breakdown": {
+        "sig_bytes": 64,
+        "preimage_items": 2,
+        "preimage_total_bytes": 32,
+        "tapscript_bytes": 104,
+        "control_block_bytes": 97,
+        "witness_total_bytes": 303,
+        "raw_tx_bytes": 399,
+        "fee_sats": 650
+      }
+    },
+    "data_withholding_timeout_slash": {
+      "name": "data_withholding_timeout_slash",
+      "txid": "dcf88042f72cb381295d044ca00d15e9a972fe8331b69bf87e233c801e84c8cf",
+      "blockhash": "714a2434f5852e6dd90360da46a01457a0fd32e0856182c04452a75b560b8eec",
+      "block_height": 113,
+      "confirmations": 1,
+      "size_bytes": 266,
+      "vsize_vbytes": 137,
+      "weight_wu": 548,
+      "fee_sats": 600,
+      "feerate_sat_per_vb": 4.38,
+      "witness_breakdown": {
+        "sig_bytes": 64,
+        "preimage_items": 0,
+        "preimage_total_bytes": 0,
+        "tapscript_bytes": 37,
+        "control_block_bytes": 65,
+        "witness_total_bytes": 170,
+        "raw_tx_bytes": 266,
+        "fee_sats": 600
+      }
+    },
+    "honest_settlement_claim_leaf0": {
+      "name": "honest_settlement_claim_leaf0",
+      "txid": "3884f28b64d3607765441e9a2ca85d2b9cc4d034ef976c0b1e1bed437076226c",
+      "blockhash": "1141811a441d128ebf338fd79f8083ff4c97d0bbd1dc64590b9ed627673132a7",
+      "block_height": 114,
+      "confirmations": 1,
+      "size_bytes": 318,
+      "vsize_vbytes": 150,
+      "weight_wu": 600,
+      "fee_sats": 600,
+      "feerate_sat_per_vb": 4.0,
+      "witness_breakdown": {
+        "sig_bytes": 64,
+        "preimage_items": 1,
+        "preimage_total_bytes": 16,
+        "tapscript_bytes": 72,
+        "control_block_bytes": 65,
+        "witness_total_bytes": 222,
+        "raw_tx_bytes": 318,
+        "fee_sats": 600
+      }
+    }
+  },
+  "negative_mempool_tests": {
+    "malformed_forged_reject_label_disprove": {
+      "allowed": false,
+      "reject_reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    "malformed_forged_equivocation_label": {
+      "allowed": false,
+      "reject_reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    "malformed_wrong_preimage_honest_claim_post_csv": {
+      "allowed": false,
+      "reject_reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    "premature_honest_claim_before_csv": {
+      "allowed": false,
+      "reject_reason": "non-BIP68-final"
+    },
+    "premature_da_timeout_slash_before_csv": {
+      "allowed": false,
+      "reject_reason": "non-BIP68-final"
+    },
+    "replay_confirmed_disprove_tx": {
+      "allowed": false,
+      "reject_reason": "txn-already-known"
+    },
+    "replay_fresh_double_spend_settled_session": {
+      "allowed": false,
+      "reject_reason": "missing-inputs"
+    }
+  },
+  "transaction_graph_totals": {
+    "num_confirmed_txs": 6,
+    "total_vbytes_all_paths": 1176,
+    "total_weight_wu_all_paths": 4698,
+    "honest_path_vbytes_fund_plus_claim": 516,
+    "dispute_path_vbytes_fund_plus_bisect_plus_disprove": 718,
+    "da_timeout_path_vbytes_fund_plus_timeout": 503,
+    "equivocation_path_vbytes_fund_plus_slash": 537
+  },
+  "remaining_classical_bitcoin_assumptions": [
+    "Taproot BIP-340 Schnorr spend signatures rely on classical secp256k1 ECDLP (broken by Shor's algorithm on a CRQC; PQ L1 custody requires a Bitcoin soft fork such as BIP-360/P2MR + PQ signature opcode).",
+    "Interactive bisection rounds (<= 22 binary or <= 11 4-ary rounds) can execute off-chain with signed round transcripts anchored by a single L1 isolation commitment or on-chain via 22 pre-signed compact Taproot/Winternitz challenge-response txs (~3,500-4,400 vB worst-case if fully unrolled on-chain).",
+    "1-of-N honest watchtower liveness within the CSV challenge window and CPFP/anchor fee-bumping under mainnet mempool congestion.",
+    "External SatsHedgeZero clearing authorization (BIP-340/FROST signatures, nullifier non-membership, L1 UTXO custody) remains external to the verified sha256-transcript-accounting/v2 R1CS."
+  ]
+}

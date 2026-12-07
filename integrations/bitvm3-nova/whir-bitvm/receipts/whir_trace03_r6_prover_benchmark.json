@@ -1,0 +1,159 @@
+{
+  "schema": "whir-trace03/r6-prover-memory-benchmark/v1",
+  "workload": {
+    "scenario": "SatsHedgeZero demo-16 shard-000 (k=1)",
+    "constraints": 443699,
+    "witness_variables": 443699,
+    "nonzero_matrix_entries": 2443194,
+    "security_config": "116-bit classical JohnsonBound + 116-bit Merkle security"
+  },
+  "constraints_enforced": {
+    "cpu_only": true,
+    "rayon_threads": 4,
+    "hard_memory_cap_mib": 6144,
+    "watchdog": "ProcessTreeMemoryEnforcer (50 ms /proc RSS+VmHWM poll, SIGKILL on breach)"
+  },
+  "profiles": [
+    {
+      "profile": "r1_f6_4_p16",
+      "description": "Low-RAM baseline (gc-tuned, starting_log_inv_rate=1, fold=6/4, pow=16)",
+      "security_config": "116-bit classical JohnsonBound + 116-bit Merkle security",
+      "domain_blowup_vs_baseline": 1.0,
+      "monolithic_verifier_nonfree_gates": 18705041802,
+      "monolithic_one_time_ciphertext_gib": 278.727,
+      "cold_setup_and_prove": {
+        "status": "ok",
+        "ok": true,
+        "memory_cap_breached": false,
+        "timed_out": false,
+        "exit_code": 0,
+        "wall_seconds": 49.041,
+        "key_cache_hit": false,
+        "proof_bytes": 1095482,
+        "proof_sha256": "9a728f0261bc1f8c78a369f960d28863e591ec342b4a6b457d1cd454cafd90f5",
+        "vk_bytes": 48864877,
+        "vk_sha256": "2c63be2e270271ccb9383ee405a85de095d2f6d381e964d9c54ab24316703271",
+        "timing_seconds": {
+          "native_verify": 0.066336286,
+          "prove": 30.377420385,
+          "setup": 13.562319055,
+          "synthesis": 0.151800651,
+          "total": 48.94932628
+        },
+        "self_reported_peak_rss_mib": 1620.59,
+        "watchdog_peak_tree_rss_mib": 1620.9,
+        "watchdog_peak_tree_hwm_mib": 1620.9,
+        "watchdog_samples": 922,
+        "phases_observed": [
+          "[phase] r1cs_synthesis profile=r1_f6_4_p16 k=1",
+          "[phase] setup_keys profile=r1_f6_4_p16 tag=shard_k1_gc1 rss_mib=61.2",
+          "[phase] prove profile=r1_f6_4_p16 setup_s=13.56 rss_mib=523.0 peak_rss_mib=595.9",
+          "[phase] native_verify profile=r1_f6_4_p16 prove_s=30.38 peak_rss_mib=1620.6"
+        ]
+      },
+      "warm_cached_key_prove": {
+        "status": "ok",
+        "ok": true,
+        "memory_cap_breached": false,
+        "timed_out": false,
+        "exit_code": 0,
+        "wall_seconds": 44.617,
+        "key_cache_hit": true,
+        "proof_bytes": 1095482,
+        "proof_sha256": "9a728f0261bc1f8c78a369f960d28863e591ec342b4a6b457d1cd454cafd90f5",
+        "vk_bytes": 48864877,
+        "vk_sha256": "2c63be2e270271ccb9383ee405a85de095d2f6d381e964d9c54ab24316703271",
+        "timing_seconds": {
+          "native_verify": 0.055513502,
+          "prove": 29.412154988,
+          "setup": 12.461120237,
+          "synthesis": 0.106515329,
+          "total": 44.502225479
+        },
+        "self_reported_peak_rss_mib": 1630.33,
+        "watchdog_peak_tree_rss_mib": 1630.4,
+        "watchdog_peak_tree_hwm_mib": 1630.4,
+        "watchdog_samples": 849,
+        "phases_observed": [
+          "[phase] r1cs_synthesis profile=r1_f6_4_p16 k=1",
+          "[phase] setup_keys profile=r1_f6_4_p16 tag=shard_k1_gc1 rss_mib=61.3",
+          "[phase] prove profile=r1_f6_4_p16 setup_s=12.46 rss_mib=674.9 peak_rss_mib=1050.7",
+          "[phase] native_verify profile=r1_f6_4_p16 prove_s=29.41 peak_rss_mib=1630.3"
+        ]
+      }
+    },
+    {
+      "profile": "r2_f6_4_p24",
+      "description": "2x rate blowup low-RAM Pareto point (starting_log_inv_rate=2, fold=6/4, pow=24)",
+      "security_config": "116-bit classical JohnsonBound + 116-bit Merkle security",
+      "domain_blowup_vs_baseline": 2.0,
+      "monolithic_verifier_nonfree_gates": 10768404580,
+      "monolithic_one_time_ciphertext_gib": 160.462,
+      "cold_setup_and_prove": {
+        "status": "failed",
+        "ok": false,
+        "failure_kind": "timeout_sigkill",
+        "memory_cap_breached": false,
+        "breach_reason": null,
+        "timed_out": true,
+        "exit_code": -9,
+        "wall_seconds": 360.274,
+        "last_observed_phase": "[phase] prove profile=r2_f6_4_p24 setup_s=21.21 rss_mib=683.7 peak_rss_mib=739.2",
+        "phases_observed": [
+          "[phase] r1cs_synthesis profile=r2_f6_4_p24 k=1",
+          "[phase] setup_keys profile=r2_f6_4_p24 tag=shard_k1_r2_f6_4_p24 rss_mib=62.9",
+          "[phase] prove profile=r2_f6_4_p24 setup_s=21.21 rss_mib=683.7 peak_rss_mib=739.2"
+        ],
+        "watchdog_peak_tree_rss_mib": 1984.8,
+        "watchdog_peak_tree_hwm_mib": 1984.8,
+        "watchdog_samples": 6740,
+        "stderr_tail": [
+          "[phase] r1cs_synthesis profile=r2_f6_4_p24 k=1",
+          "[phase] setup_keys profile=r2_f6_4_p24 tag=shard_k1_r2_f6_4_p24 rss_mib=62.9",
+          "[phase] prove profile=r2_f6_4_p24 setup_s=21.21 rss_mib=683.7 peak_rss_mib=739.2"
+        ]
+      },
+      "warm_cached_key_prove": null
+    },
+    {
+      "profile": "r6_f7_4_p24",
+      "description": "Monolithic-verifier minimum (starting_log_inv_rate=6, fold=7/4, pow=24, 32x domain blowup)",
+      "security_config": "116-bit classical JohnsonBound + 116-bit Merkle security",
+      "domain_blowup_vs_baseline": 32.0,
+      "monolithic_verifier_nonfree_gates": 6298987177,
+      "monolithic_one_time_ciphertext_gib": 93.862,
+      "cold_setup_and_prove": {
+        "status": "failed",
+        "ok": false,
+        "failure_kind": "memory_cap_exceeded_watchdog_sigkill",
+        "memory_cap_breached": true,
+        "breach_reason": "aggregate process-tree RSS (6155 MiB) exceeded total_memory_mib (6144 MiB)",
+        "timed_out": false,
+        "exit_code": -9,
+        "wall_seconds": 318.165,
+        "last_observed_phase": "[phase] prove profile=r6_f7_4_p24 setup_s=292.15 rss_mib=5025.8 peak_rss_mib=5081.5",
+        "phases_observed": [
+          "[phase] r1cs_synthesis profile=r6_f7_4_p24 k=1",
+          "[phase] setup_keys profile=r6_f7_4_p24 tag=shard_k1_r6_f7_4_p24 rss_mib=63.0",
+          "[phase] prove profile=r6_f7_4_p24 setup_s=292.15 rss_mib=5025.8 peak_rss_mib=5081.5"
+        ],
+        "watchdog_peak_tree_rss_mib": 6156.0,
+        "watchdog_peak_tree_hwm_mib": 6156.0,
+        "watchdog_samples": 5974,
+        "stderr_tail": [
+          "[phase] r1cs_synthesis profile=r6_f7_4_p24 k=1",
+          "[phase] setup_keys profile=r6_f7_4_p24 tag=shard_k1_r6_f7_4_p24 rss_mib=63.0",
+          "[phase] prove profile=r6_f7_4_p24 setup_s=292.15 rss_mib=5025.8 peak_rss_mib=5081.5"
+        ]
+      },
+      "warm_cached_key_prove": null
+    }
+  ],
+  "takeaway": "Because WHIR-BITVM-TRACE-03 bisects the deterministic verifier trace down to a single specialized step circuit (<= 35.78 MiB one-time garbled), the prover can remain on the low-RAM r1_f6_4_p16 profile (well inside the 6 GiB CPU memory budget) instead of requiring the 32x-domain-blowup r6_f7_4_p24 profile that monolithically sought 93.86 GiB garbled proofs at the cost of exceeding 6 GiB prover RAM.",
+  "capabilities": {
+    "native_verification": true,
+    "circuit_verification": false,
+    "garbled_verification": false,
+    "bitcoin_enforcement": false
+  }
+}

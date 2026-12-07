@@ -30,6 +30,7 @@ Verified the real **SatsHedgeZero** multilateral clearing ceremony (`shz-nova-bi
 | Control DirectSparse (Dynamic+Digest) | `true` | `true` | `true` | **`true`** | `true` | **52,006,551** (`15.24×` < M14) | [`phase5_bitvm_regtest.json`](receipts/phase5_bitvm_regtest.json) |
 | Synthetic SPARK (4-WHIR + Mem Check) | `true` | `true` | `true` | `false` | `true` | 437,657,324 (`1:1` ct parity) | `tests/spark_verifier_tests.rs` |
 | **SatsHedgeZero 3-Party 3-Trade Clearing** | `true` | **`true`** | `false` | `false` | `true` | **23,320,365,896** (`116`-bit JB) | [`shz_3party_clearing_circuit.json`](receipts/shz_3party_clearing_circuit.json) |
+| **WHIR-BITVM-TRACE-03 (`k=1` SPARK Trace Step)** | **`true`** | **`true`** | **`true`** | **`true`** | **`true`** | **421K–2.345M** (`6.43–35.78 MiB`) | [`whir_trace03_economics_and_pq_audit.json`](receipts/whir_trace03_economics_and_pq_audit.json) |
 | Lightninger PQ-05 (`rows-1-gc` / `2` / `4`) | `true` | **`true`** | `false` | `false` | `true` | 20.19B / 23.32B / 23.32B | [`phase4_pq05_spark.json`](receipts/phase4_pq05_spark.json) |
 
 - **BitVM3 Garbled & Stock Bitcoin Core `/Satoshi:31.1.0/` Regtest**: cut-and-choose (`n=4, f=1`, 3/3 opened instances regarbled), streaming Blake3 + chunked SHA-256 Merkle ciphertext commitment, 279-wire dynamic statement publication, equivocation `Delta` recovery, 4/4 real local gate disputes, and 4 confirmed 3-leaf Taproot regtest transactions (`798 vB` total graph) + 4/4 negative mempool rejections ([`phase5_bitvm_regtest.json`](receipts/phase5_bitvm_regtest.json)).
@@ -113,6 +114,37 @@ Validated `ExactTemplateCountContext` to **0-gate delta** against live `ExecuteM
 | Optimistic L1 footprint / fee (`10 / 100 sat/vB`) | **469 vB** (`4,690 / 46,900` sats) | **469 vB** (`4,690 / 46,900` sats) | 469 vB |
 | Worst-case L1 dispute / fee (`10 / 100 sat/vB`) | **908 vB** (`9,080 / 90,800` sats; edge: `809 vB`) | **852 vB** (`8,520 / 85,200` sats; `-56 vB` delta) | 852 vB |
 
+## WHIR-BITVM-TRACE-03: Interactive Verifier-Trace Bisection (`<= 35.78 MiB` One-Time Garbled)
+
+Replaces monolithic 6.299B–18.705B-gate SPARK verification with a deterministic **116-bit classical `JohnsonBound` SPARK Verifier State Machine** (`src/trace_vm.rs`, `src/sha256_circuit.rs`), an interactive binary bisection protocol (`src/bisection.rs`), hardened 3-way challenger-sound dispute adjudication (`src/shard_dispute.rs`), **6 specialized BitVM3 local transition circuits** (`src/trace_step_circuits.rs`), Lean 4.19 bisection & soundness proofs (`formal/WhirBitvmFormal/TraceBisection.lean`), and live stock Bitcoin Core `/Satoshi:31.1.0/` regtest disputes (`scripts/regtest_trace_dispute.py`) on real SatsHedgeZero `k=1` SPARK proofs (`fixtures/shz_k1_shard/shard0_spark_proof.bin`).
+
+- **Real Pinned SPARK Disputes & Challenger Soundness** (`tests/trace_dispute_tests.rs`): replaces synthetic proof callbacks with real independently pinned `116`-bit SPARK verification (`verify_shard_proof_dispute_pinned_spark`), verified against full upstream `spartan-whir` VK + `5/5` real proof mutations slashed; `6/6` malformed challenger attacks rejected via `DisputeVerdict::ChallengeRejected(...)` without slashing an honest operator; MAC-authenticated DA sessions with replay & deadline enforcement.
+- **100% Native Step Execution Coverage**: `2,308,591 / 2,308,591` transitions of real `shard0_spark_proof.bin` pass `verify_step_native` in `13.92 s` (`0` failures), isolated in `<= 22` binary bisection rounds (`21` measured on real mutated `shard-000` step `578490`).
+
+### 1. All 6 Specialized BitVM3 Step Circuits (Real SHZ `k=1` Witnesses, Live Cut-and-Choose `n=4, f=1` + Traced Eval + Gate Dispute + `Delta` Recovery)
+
+| Step Circuit (`src/trace_step_circuits.rs`) | Trace Steps in `k=1` | Input Bits | Non-Free Gates (`16 B`/nf) | Free Gates | One-Time Garbled | `n=4` CnC Setup | Garble+Eval (`n=4`) | Verified |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| `whir_fold_and_domain_pow` | 71,976 | 5,524 | **421,084** | 1,568,187 | **6.43 MiB** | 25.70 MiB | 1.51 s | Honest/Mal/CnC/Gate/Delta |
+| `quintic_arith_and_sumcheck` | 100,506 | 5,676 | **659,021** | 2,197,304 | **10.06 MiB** | 40.22 MiB | 3.30 s | Honest/Mal/CnC/Gate/Delta |
+| `poseidon2_w16_duplex` | 2,304 | 5,804 | **775,782** | 2,520,173 | **11.84 MiB** | 47.35 MiB | 3.01 s | Honest/Mal/CnC/Gate/Delta |
+| `merkle_opening_compress` | 16,574 | 9,390 | **1,359,673** | 4,962,182 | **20.75 MiB** | 82.99 MiB | 4.40 s | Honest/Mal/CnC/Gate/Delta |
+| `poseidon2_w24_leaf_sponge` | 8,858 | 14,294 | **2,257,347** | 8,382,176 | **34.44 MiB** | 137.78 MiB | 13.36 s | Honest/Mal/CnC/Gate/Delta |
+| **`mem_access_and_transcript`** (worst-case) | 2,108,373 | 15,852 | **2,345,161** | 9,777,182 | **35.78 MiB** | **143.14 MiB** | **6.13 s** | Honest/Mal/CnC/Gate/Delta |
+
+### 2. Monolithic vs Interactive Trace Bisection & `r6_f7_4_p24` Prover Memory Reality (`6 GiB` Hard Cap)
+
+| Architecture (`116`-bit Classical `JohnsonBound`, `k=1` SHZ) | Prover Profile (`6 GiB` Cap, 4 CPU Threads) | Non-Free Gates | One-Time Garbled | `n=40` Setup | Bisection Rounds | L1 Dispute vBytes (`10 / 100 sat/vB`) | `< 1 GiB` Target |
+|---|---|---:|---:|---:|---:|---:|---|
+| Monolithic existing (`r1_f6_4_p16`) | **Fits** (`1,620.9 MiB`, `49.0 s` cold / `44.6 s` warm) | 18,705,041,802 | 278.73 GiB | 11,149 GiB | 0 | 524 vB (`5.2k / 52.4k` sats) | No |
+| Monolithic minimum (`r6_f7_4_p24`, `32×` blowup) | **KILLED @ `6,156.0 MiB` (`318.2 s`)** (`5,081.5 MiB` setup alone) | 6,298,987,177 | 93.86 GiB | 3,754 GiB | 0 | 524 vB (`5.2k / 52.4k` sats) | No |
+| **WHIR-BITVM-TRACE-03 (worst-case step)** | **Fits** (`r1_f6_4_p16`, `1,620.9 MiB`, `44.6 s` warm) | **2,345,161** (**2,686×–7,976×** smaller) | **35.78 MiB** (`119.29 MiB` all 6 kinds) | **1.40 GiB** | **<= 22** binary (`<= 11` 4-ary) | **718 vB** off-chain anchor (`7.2k / 71.8k` sats); `4,594 vB` full 22r on-chain (`45.9k / 459.4k` sats) | **Yes (`28.6×` below)** |
+
+- **Prover Benchmark Receipt** ([`receipts/whir_trace03_r6_prover_benchmark.json`](receipts/whir_trace03_r6_prover_benchmark.json)): `r1_f6_4_p16` completes in `49.0 s` cold / `44.6 s` warm at `1,621–1,630 MiB`; `r2_f6_4_p24` stays at `1,984.8 MiB` HWM but exceeds `360 s` due to `pow_bits = 24` CPU grinding; `r6_f7_4_p24` consumes `5,081.5 MiB` in `292.15 s` just for `setup_keys` and is killed by `ProcessTreeMemoryEnforcer` at `6,156.0 MiB` (`318.17 s`).
+- **Live Stock Bitcoin Core `/Satoshi:31.1.0/` Regtest** ([`receipts/whir_trace03_regtest.json`](receipts/whir_trace03_regtest.json)): **6 confirmed transactions** (`1,176 vB` across all paths — funding+anchor `366 vB`, bisection isolation anchor `194 vB`, real SHZ `k=1` step-`578490` disprove `158 vB`, equivocation slash `171 vB`, data-withholding timeout slash `137 vB`, honest settlement claim `150 vB`) + **7/7 negative mempool rejections** (malformed forged reject/equivocation/claim, premature honest/DA CSV timelocks, exact & fresh double-spend replays).
+- **Lean 4.19 Formal Verification** ([`receipts/whir_trace03_formal.json`](receipts/whir_trace03_formal.json)): `WhirBitvmFormal.TraceBisection` adds **12 new axiom-audited theorems** (total **7 modules, 52/52 theorems, `0 sorry`**, standard axioms only) covering complete coverage, terminal acceptance, bisection invariant & `<= ceil(log2(T))` isolation (`2,308,591 <= 2^22`), checkpoint hash binding, challenger soundness (`malformed_challenger_never_slashes`), and monotonic failure latching.
+- **Post-Quantum Security Audit** ([`receipts/whir_trace03_economics_and_pq_audit.json`](receipts/whir_trace03_economics_and_pq_audit.json)): separates classical vs quantum security across WHIR (`116`-bit classical -> QROM margin needs `>= 160-256`b & wider digests), SHA-256/Blake3 (`128`b Grover preimage / `85`b BHT collision), **128-bit AES-CCR wire labels (`64`b Grover -> upgrading to 256-bit SHA-256/SHAKE256 CCR doubles worst-case one-time data to `71.57 MiB`, STILL `14.3×` below `1 GiB`!)**, statistically PQ cut-and-choose (`n=40..128` production sizing), and classical secp256k1/BIP-340 Bitcoin L1 signatures (broken by Shor -> requires L1 PQ soft fork such as BIP-360/P2MR + PQ signature opcode).
+
 ## Reproducible Commands
 
 ```sh
@@ -148,6 +180,25 @@ RAYON_NUM_THREADS=4 cargo test --manifest-path integrations/bitvm3-nova/whir-bit
 # Live Bitcoin Core regtest dispute anchored to phase5_bitvm_garbled.json
 python3 integrations/bitvm3-nova/whir-bitvm/scripts/regtest_whir_dispute.py --bitcoind /path/to/bitcoind --garbled-receipt integrations/bitvm3-nova/whir-bitvm/receipts/phase5_bitvm_garbled.json --out-receipt integrations/bitvm3-nova/whir-bitvm/receipts/phase5_bitvm_regtest.json
 
-# Lean 4.19 formal proofs & axiom audit
+# Lean 4.19 formal proofs & axiom audit (7 modules, 52 theorems, 0 sorry)
 cd integrations/bitvm3-nova/whir-bitvm/formal && lake build && lake env lean AxiomAudit.lean
+
+# WHIR-BITVM-TRACE-03: real SHZ k=1 pinned SPARK disputes, challenger soundness, 100% native coverage (2.31M steps),
+# 21-round bisection, and full BitVM3 garbled cut-and-choose across all 6 specialized step circuits
+RAYON_NUM_THREADS=4 cargo test --manifest-path integrations/bitvm3-nova/whir-bitvm/Cargo.toml --release --locked --test trace_dispute_tests -- --nocapture
+
+# WHIR-BITVM-TRACE-03: live Bitcoin Core regtest disputes anchored to real SHZ k=1 isolated step 578490
+python3 integrations/bitvm3-nova/whir-bitvm/scripts/regtest_trace_dispute.py \
+  --bitcoind /path/to/bitcoind \
+  --garbled-receipt integrations/bitvm3-nova/whir-bitvm/receipts/whir_trace03_bitvm_garbled.json \
+  --out-receipt integrations/bitvm3-nova/whir-bitvm/receipts/whir_trace03_regtest.json
+
+# WHIR-BITVM-TRACE-03: bounded 6 GiB CPU benchmark of r1_f6_4_p16 vs r2_f6_4_p24 vs r6_f7_4_p24 proving
+python3 integrations/bitvm3-nova/whir-bitvm/scripts/benchmark_r6_prover.py \
+  --prover-bin /path/to/whir_shard_prover \
+  --out-json integrations/bitvm3-nova/whir-bitvm/receipts/whir_trace03_r6_prover_benchmark.json \
+  --memory-mib 6144 --threads 4
+
+# WHIR-BITVM-TRACE-03: rebuild combined economics comparison & post-quantum security audit receipt
+python3 integrations/bitvm3-nova/whir-bitvm/scripts/build_whir_trace03_report.py
 ```

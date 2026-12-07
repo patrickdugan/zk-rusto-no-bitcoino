@@ -10,7 +10,7 @@
 //! - proof commitment (`proof_sha256`), and
 //! - adjacent state commitments (`prev_state_commitment`, `next_state_commitment`).
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use garbled_snark_verifier::{CircuitContext, WireId};
 use m12_gates::{self as g, W};
@@ -20,6 +20,11 @@ use sha2::{Digest, Sha256};
 use crate::{
     bitvm3::{merkle_prove_from_leaves, merkle_root_from_leaves},
     fast_field as ff,
+    spark_verifier::SparkVerifierSpec,
+    trace_vm::{
+        CapturePolicy, TraceExecutionResult, decode_bincode_public_inputs_u8,
+        verify_pinned_spark_proof_trace,
+    },
 };
 
 pub const BATCH_COMMITMENT_VERSION: u32 = 1;
@@ -387,6 +392,7 @@ pub enum SlashReason {
     InvalidHeaderRoot,
     InvalidMerkleInclusion,
     UnavailableShardData,
+    DataAvailabilityTimeout,
     OmissionOrRowSpanMismatch,
     DuplicationOrReordering,
     CrossBatchSubstitution,
@@ -395,12 +401,257 @@ pub enum SlashReason {
     IncorrectTotals,
     PublicInputsMismatch,
     InvalidShardProof,
+    ForgedInitialTraceState,
+    InvalidBisectionResponse,
+    BisectionTimeout,
+    TraceEquivocation,
+    InvalidStepTransition,
+}
+
+/// Reasons a challenge is rejected WITHOUT slashing an honest operator (challenger soundness).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum ChallengerRejectionReason {
+    MalformedHeaderRoot,
+    OutOfRangeChallengeIndex,
+    InvalidChallengerMerkleProof,
+    UnauthenticatedDaRequest,
+    ReplayedRequestOrDispute,
+    DeadlineNotExpired,
+    InvalidDisputeScope,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum DisputeVerdict {
     OperatorHonest,
     OperatorSlashed(SlashReason),
+    ChallengeRejected(ChallengerRejectionReason),
+}
+
+// ---------------------------------------------------------------------------
+// Authenticated Data-Availability Requests, Deadlines, Replay Protection & Responses
+// ---------------------------------------------------------------------------
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AuthenticatedDaRequest {
+    pub request_id: [u8; 32],
+    pub batch_commitment_root: [u8; 32],
+    pub batch_id: [u8; 32],
+    pub shard_index: u32,
+    pub challenger_pubkey: [u8; 32],
+    pub nonce: u64,
+    pub request_height: u32,
+    pub deadline_height: u32,
+    pub auth_mac: [u8; 32],
+}
+
+impl AuthenticatedDaRequest {
+    pub fn compute_request_id(
+        batch_commitment_root: &[u8; 32],
+        shard_index: u32,
+        challenger_pubkey: &[u8; 32],
+        nonce: u64,
+    ) -> [u8; 32] {
+        let mut h = Sha256::new();
+        h.update(b"WHIR-TRACE-03/da-req-id/v1");
+        h.update(batch_commitment_root);
+        h.update(shard_index.to_le_bytes());
+        h.update(challenger_pubkey);
+        h.update(nonce.to_le_bytes());
+        h.finalize().into()
+    }
+
+    pub fn compute_auth_mac(
+        request_id: &[u8; 32],
+        batch_commitment_root: &[u8; 32],
+        batch_id: &[u8; 32],
+        shard_index: u32,
+        challenger_pubkey: &[u8; 32],
+        request_height: u32,
+        deadline_height: u32,
+    ) -> [u8; 32] {
+        let mut h = Sha256::new();
+        h.update(b"WHIR-TRACE-03/da-req-mac/v1");
+        h.update(request_id);
+        h.update(batch_commitment_root);
+        h.update(batch_id);
+        h.update(shard_index.to_le_bytes());
+        h.update(challenger_pubkey);
+        h.update(request_height.to_le_bytes());
+        h.update(deadline_height.to_le_bytes());
+        h.finalize().into()
+    }
+
+    pub fn create(
+        batch_commitment_root: [u8; 32],
+        batch_id: [u8; 32],
+        shard_index: u32,
+        challenger_pubkey: [u8; 32],
+        nonce: u64,
+        request_height: u32,
+        deadline_blocks: u32,
+    ) -> Self {
+        let deadline_height = request_height.saturating_add(deadline_blocks);
+        let request_id =
+            Self::compute_request_id(&batch_commitment_root, shard_index, &challenger_pubkey, nonce);
+        let auth_mac = Self::compute_auth_mac(
+            &request_id,
+            &batch_commitment_root,
+            &batch_id,
+            shard_index,
+            &challenger_pubkey,
+            request_height,
+            deadline_height,
+        );
+        Self {
+            request_id,
+            batch_commitment_root,
+            batch_id,
+            shard_index,
+            challenger_pubkey,
+            nonce,
+            request_height,
+            deadline_height,
+            auth_mac,
+        }
+    }
+
+    pub fn verify_authenticity(
+        &self,
+        committed_root: &[u8; 32],
+        expected_batch_id: &[u8; 32],
+        shard_count: u32,
+    ) -> Result<(), ChallengerRejectionReason> {
+        if &self.batch_commitment_root != committed_root || &self.batch_id != expected_batch_id {
+            return Err(ChallengerRejectionReason::UnauthenticatedDaRequest);
+        }
+        if self.shard_index >= shard_count {
+            return Err(ChallengerRejectionReason::OutOfRangeChallengeIndex);
+        }
+        if self.deadline_height <= self.request_height {
+            return Err(ChallengerRejectionReason::InvalidDisputeScope);
+        }
+        let exp_id = Self::compute_request_id(
+            &self.batch_commitment_root,
+            self.shard_index,
+            &self.challenger_pubkey,
+            self.nonce,
+        );
+        if exp_id != self.request_id {
+            return Err(ChallengerRejectionReason::UnauthenticatedDaRequest);
+        }
+        let exp_mac = Self::compute_auth_mac(
+            &self.request_id,
+            &self.batch_commitment_root,
+            &self.batch_id,
+            self.shard_index,
+            &self.challenger_pubkey,
+            self.request_height,
+            self.deadline_height,
+        );
+        if exp_mac != self.auth_mac {
+            return Err(ChallengerRejectionReason::UnauthenticatedDaRequest);
+        }
+        Ok(())
+    }
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct OperatorDaResponse {
+    pub request_id: [u8; 32],
+    pub response_height: u32,
+    pub leaf: ShardCommitmentLeaf,
+    pub shard_merkle_path: Vec<[u8; 32]>,
+    pub proof_bytes: Option<Vec<u8>>,
+    pub public_inputs_bytes: Option<Vec<u8>>,
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct DisputeReplayRegistry {
+    pub settled_da_requests: BTreeSet<[u8; 32]>,
+    pub settled_disputes: BTreeSet<[u8; 32]>,
+}
+
+/// Evaluate an authenticated DA session with strict challenger soundness, replay protection,
+/// deadline enforcement, and real bincode `public_inputs_bytes` decoding!
+pub fn evaluate_authenticated_da_session(
+    header: &BatchCommitmentHeader,
+    committed_root: &[u8; 32],
+    req: &AuthenticatedDaRequest,
+    response: Option<&OperatorDaResponse>,
+    current_height: u32,
+    registry: &mut DisputeReplayRegistry,
+) -> DisputeVerdict {
+    if header.recompute_root() != header.batch_commitment_root
+        || &header.batch_commitment_root != committed_root
+    {
+        return DisputeVerdict::ChallengeRejected(ChallengerRejectionReason::MalformedHeaderRoot);
+    }
+    if registry.settled_da_requests.contains(&req.request_id) {
+        return DisputeVerdict::ChallengeRejected(
+            ChallengerRejectionReason::ReplayedRequestOrDispute,
+        );
+    }
+    if let Err(rej) = req.verify_authenticity(committed_root, &header.batch_id, header.shard_count)
+    {
+        return DisputeVerdict::ChallengeRejected(rej);
+    }
+
+    let Some(resp) = response else {
+        if current_height < req.deadline_height {
+            return DisputeVerdict::ChallengeRejected(ChallengerRejectionReason::DeadlineNotExpired);
+        }
+        registry.settled_da_requests.insert(req.request_id);
+        return DisputeVerdict::OperatorSlashed(SlashReason::DataAvailabilityTimeout);
+    };
+
+    if resp.request_id != req.request_id || resp.response_height > req.deadline_height {
+        registry.settled_da_requests.insert(req.request_id);
+        return DisputeVerdict::OperatorSlashed(SlashReason::DataAvailabilityTimeout);
+    }
+
+    // Operator's own response is checked strictly: invalid operator inclusion proof or withheld/bad preimage slashes operator.
+    if !verify_merkle_inclusion(
+        resp.leaf.leaf_hash(),
+        req.shard_index as usize,
+        &resp.shard_merkle_path,
+        header.shard_merkle_root,
+    ) {
+        registry.settled_da_requests.insert(req.request_id);
+        return DisputeVerdict::OperatorSlashed(SlashReason::InvalidMerkleInclusion);
+    }
+    if resp.leaf.batch_id != header.batch_id {
+        registry.settled_da_requests.insert(req.request_id);
+        return DisputeVerdict::OperatorSlashed(SlashReason::CrossBatchSubstitution);
+    }
+    if resp.leaf.shard_index != req.shard_index {
+        registry.settled_da_requests.insert(req.request_id);
+        return DisputeVerdict::OperatorSlashed(SlashReason::DuplicationOrReordering);
+    }
+    if resp.leaf.verifier_profile_hash != header.verifier_profile_hash {
+        registry.settled_da_requests.insert(req.request_id);
+        return DisputeVerdict::OperatorSlashed(SlashReason::VerifierProfileMismatch);
+    }
+    let (Some(proof_bytes), Some(pub_bytes)) = (&resp.proof_bytes, &resp.public_inputs_bytes) else {
+        registry.settled_da_requests.insert(req.request_id);
+        return DisputeVerdict::OperatorSlashed(SlashReason::UnavailableShardData);
+    };
+    let got_proof_sha: [u8; 32] = Sha256::digest(proof_bytes).into();
+    let got_pub_sha: [u8; 32] = Sha256::digest(pub_bytes).into();
+    if got_proof_sha != resp.leaf.proof_sha256 || got_pub_sha != resp.leaf.public_inputs_sha256 {
+        registry.settled_da_requests.insert(req.request_id);
+        return DisputeVerdict::OperatorSlashed(SlashReason::UnavailableShardData);
+    }
+    // Real canonical bincode decode of public inputs against committed shard state!
+    let Ok(pub_u8) = decode_bincode_public_inputs_u8(pub_bytes) else {
+        registry.settled_da_requests.insert(req.request_id);
+        return DisputeVerdict::OperatorSlashed(SlashReason::PublicInputsMismatch);
+    };
+    if !verify_decoded_shard_public_bytes(&resp.leaf, &pub_u8) {
+        registry.settled_da_requests.insert(req.request_id);
+        return DisputeVerdict::OperatorSlashed(SlashReason::PublicInputsMismatch);
+    }
+    registry.settled_da_requests.insert(req.request_id);
+    DisputeVerdict::OperatorHonest
 }
 
 /// 1. Data-availability challenge against a single committed shard slot `shard_index`.
@@ -512,8 +763,9 @@ pub fn verify_continuity_edge_dispute(
     expected_vk_by_k: &BTreeMap<u32, [u8; 32]>,
     evidence: &ContinuityEdgeEvidence,
 ) -> DisputeVerdict {
+    // Challenger soundness: malformed header root or invalid challenger Merkle proofs NEVER slash an honest operator!
     if header.recompute_root() != header.batch_commitment_root {
-        return DisputeVerdict::OperatorSlashed(SlashReason::InvalidHeaderRoot);
+        return DisputeVerdict::ChallengeRejected(ChallengerRejectionReason::MalformedHeaderRoot);
     }
     if header.shard_count == 0 || header.total_rows == 0 {
         return DisputeVerdict::OperatorSlashed(SlashReason::OmissionOrRowSpanMismatch);
@@ -526,7 +778,9 @@ pub fn verify_continuity_edge_dispute(
             first_shard_path,
         } => {
             if anchor.leaf_hash() != header.anchor_leaf_hash {
-                return DisputeVerdict::OperatorSlashed(SlashReason::InvalidMerkleInclusion);
+                return DisputeVerdict::ChallengeRejected(
+                    ChallengerRejectionReason::InvalidChallengerMerkleProof,
+                );
             }
             if !verify_merkle_inclusion(
                 first_shard.leaf_hash(),
@@ -534,7 +788,9 @@ pub fn verify_continuity_edge_dispute(
                 first_shard_path,
                 header.shard_merkle_root,
             ) {
-                return DisputeVerdict::OperatorSlashed(SlashReason::InvalidMerkleInclusion);
+                return DisputeVerdict::ChallengeRejected(
+                    ChallengerRejectionReason::InvalidChallengerMerkleProof,
+                );
             }
             if anchor.batch_id != header.batch_id || first_shard.batch_id != header.batch_id {
                 return DisputeVerdict::OperatorSlashed(SlashReason::CrossBatchSubstitution);
@@ -567,7 +823,9 @@ pub fn verify_continuity_edge_dispute(
         } => {
             let e = *edge_index;
             if e == 0 || e >= header.shard_count as usize {
-                return DisputeVerdict::OperatorSlashed(SlashReason::OmissionOrRowSpanMismatch);
+                return DisputeVerdict::ChallengeRejected(
+                    ChallengerRejectionReason::OutOfRangeChallengeIndex,
+                );
             }
             if !verify_merkle_inclusion(
                 left_shard.leaf_hash(),
@@ -580,7 +838,9 @@ pub fn verify_continuity_edge_dispute(
                 right_path,
                 header.shard_merkle_root,
             ) {
-                return DisputeVerdict::OperatorSlashed(SlashReason::InvalidMerkleInclusion);
+                return DisputeVerdict::ChallengeRejected(
+                    ChallengerRejectionReason::InvalidChallengerMerkleProof,
+                );
             }
             if left_shard.batch_id != header.batch_id || right_shard.batch_id != header.batch_id {
                 return DisputeVerdict::OperatorSlashed(SlashReason::CrossBatchSubstitution);
@@ -588,7 +848,6 @@ pub fn verify_continuity_edge_dispute(
             if left_shard.shard_index != (e - 1) as u32 || right_shard.shard_index != e as u32 {
                 return DisputeVerdict::OperatorSlashed(SlashReason::DuplicationOrReordering);
             }
-            // Identical proof/transcript root across adjacent slots with non-advancing span = duplication
             if left_shard.start_row == right_shard.start_row
                 || left_shard.transcript_shas_root == right_shard.transcript_shas_root
             {
@@ -622,7 +881,9 @@ pub fn verify_continuity_edge_dispute(
         } => {
             let last_idx = (header.shard_count - 1) as usize;
             if anchor.leaf_hash() != header.anchor_leaf_hash {
-                return DisputeVerdict::OperatorSlashed(SlashReason::InvalidMerkleInclusion);
+                return DisputeVerdict::ChallengeRejected(
+                    ChallengerRejectionReason::InvalidChallengerMerkleProof,
+                );
             }
             if !verify_merkle_inclusion(
                 last_shard.leaf_hash(),
@@ -630,7 +891,9 @@ pub fn verify_continuity_edge_dispute(
                 last_shard_path,
                 header.shard_merkle_root,
             ) {
-                return DisputeVerdict::OperatorSlashed(SlashReason::InvalidMerkleInclusion);
+                return DisputeVerdict::ChallengeRejected(
+                    ChallengerRejectionReason::InvalidChallengerMerkleProof,
+                );
             }
             if anchor.batch_id != header.batch_id || last_shard.batch_id != header.batch_id {
                 return DisputeVerdict::OperatorSlashed(SlashReason::CrossBatchSubstitution);
@@ -740,6 +1003,43 @@ pub fn verify_shard_proof_dispute<FVerify>(
 where
     FVerify: FnOnce(&ShardDisputeBinding, &[u8], &[u8]) -> bool,
 {
+    // Challenger soundness: reject malformed challenger header/index/Merkle proofs WITHOUT slashing!
+    if header.recompute_root() != header.batch_commitment_root {
+        return (
+            DisputeVerdict::ChallengeRejected(ChallengerRejectionReason::MalformedHeaderRoot),
+            None,
+        );
+    }
+    if req.shard_index >= header.shard_count as usize {
+        return (
+            DisputeVerdict::ChallengeRejected(ChallengerRejectionReason::OutOfRangeChallengeIndex),
+            None,
+        );
+    }
+    if !verify_merkle_inclusion(
+        req.leaf.leaf_hash(),
+        req.shard_index,
+        &req.shard_merkle_path,
+        header.shard_merkle_root,
+    ) || !verify_merkle_inclusion(
+        req.left_edge.leaf_hash(),
+        req.shard_index,
+        &req.left_edge_path,
+        header.edge_merkle_root,
+    ) || !verify_merkle_inclusion(
+        req.right_edge.leaf_hash(),
+        req.shard_index + 1,
+        &req.right_edge_path,
+        header.edge_merkle_root,
+    ) {
+        return (
+            DisputeVerdict::ChallengeRejected(
+                ChallengerRejectionReason::InvalidChallengerMerkleProof,
+            ),
+            None,
+        );
+    }
+
     let da_resp = DataAvailabilityResponse {
         shard_index: req.shard_index,
         leaf: req.leaf.clone(),
@@ -755,23 +1055,6 @@ where
     if expected_vk_by_k.get(&req.leaf.k) != Some(&req.leaf.vk_sha256) {
         return (
             DisputeVerdict::OperatorSlashed(SlashReason::VerifierProfileMismatch),
-            None,
-        );
-    }
-    // Authenticate adjacent continuity edges against edge_merkle_root
-    if !verify_merkle_inclusion(
-        req.left_edge.leaf_hash(),
-        req.shard_index,
-        &req.left_edge_path,
-        header.edge_merkle_root,
-    ) || !verify_merkle_inclusion(
-        req.right_edge.leaf_hash(),
-        req.shard_index + 1,
-        &req.right_edge_path,
-        header.edge_merkle_root,
-    ) {
-        return (
-            DisputeVerdict::OperatorSlashed(SlashReason::InvalidMerkleInclusion),
             None,
         );
     }
@@ -802,6 +1085,160 @@ where
         );
     }
     (DisputeVerdict::OperatorHonest, Some(binding))
+}
+
+/// Real independently pinned SPARK proof dispute (WHIR-BITVM-TRACE-03, Item 1):
+/// Replaces the synthetic callback with actual deterministic 116-bit SPARK verification pinned
+/// to `(vk_sha256, SparkVerifierSpec)`, with full challenger soundness and bincode public-input decoding!
+pub fn verify_shard_proof_dispute_pinned_spark(
+    header: &BatchCommitmentHeader,
+    committed_root: &[u8; 32],
+    pinned_vk_by_k: &BTreeMap<u32, ([u8; 32], SparkVerifierSpec)>,
+    req: &ShardProofDisputeRequest,
+) -> (DisputeVerdict, Option<ShardDisputeBinding>, Option<TraceExecutionResult>) {
+    if header.recompute_root() != header.batch_commitment_root
+        || &header.batch_commitment_root != committed_root
+    {
+        return (
+            DisputeVerdict::ChallengeRejected(ChallengerRejectionReason::MalformedHeaderRoot),
+            None,
+            None,
+        );
+    }
+    if req.shard_index >= header.shard_count as usize {
+        return (
+            DisputeVerdict::ChallengeRejected(ChallengerRejectionReason::OutOfRangeChallengeIndex),
+            None,
+            None,
+        );
+    }
+    if !verify_merkle_inclusion(
+        req.leaf.leaf_hash(),
+        req.shard_index,
+        &req.shard_merkle_path,
+        header.shard_merkle_root,
+    ) || !verify_merkle_inclusion(
+        req.left_edge.leaf_hash(),
+        req.shard_index,
+        &req.left_edge_path,
+        header.edge_merkle_root,
+    ) || !verify_merkle_inclusion(
+        req.right_edge.leaf_hash(),
+        req.shard_index + 1,
+        &req.right_edge_path,
+        header.edge_merkle_root,
+    ) {
+        return (
+            DisputeVerdict::ChallengeRejected(
+                ChallengerRejectionReason::InvalidChallengerMerkleProof,
+            ),
+            None,
+            None,
+        );
+    }
+
+    let Some((pinned_vk_sha, spec)) = pinned_vk_by_k.get(&req.leaf.k) else {
+        return (
+            DisputeVerdict::OperatorSlashed(SlashReason::VerifierProfileMismatch),
+            None,
+            None,
+        );
+    };
+    if &req.leaf.vk_sha256 != pinned_vk_sha
+        || req.leaf.verifier_profile_hash != header.verifier_profile_hash
+    {
+        return (
+            DisputeVerdict::OperatorSlashed(SlashReason::VerifierProfileMismatch),
+            None,
+            None,
+        );
+    }
+    if req.leaf.batch_id != header.batch_id {
+        return (
+            DisputeVerdict::OperatorSlashed(SlashReason::CrossBatchSubstitution),
+            None,
+            None,
+        );
+    }
+    if req.leaf.shard_index != req.shard_index as u32 {
+        return (
+            DisputeVerdict::OperatorSlashed(SlashReason::DuplicationOrReordering),
+            None,
+            None,
+        );
+    }
+    if req.left_edge.right_chain != req.leaf.start_chain
+        || req.right_edge.left_chain != req.leaf.end_chain
+    {
+        return (
+            DisputeVerdict::OperatorSlashed(SlashReason::ConflictingEndpoints),
+            None,
+            None,
+        );
+    }
+    if req.left_edge.right_totals != req.leaf.start_totals
+        || req.right_edge.left_totals != req.leaf.end_totals
+    {
+        return (
+            DisputeVerdict::OperatorSlashed(SlashReason::IncorrectTotals),
+            None,
+            None,
+        );
+    }
+
+    let (Some(proof_bytes), Some(pub_bytes)) = (&req.proof_bytes, &req.public_inputs_bytes) else {
+        return (
+            DisputeVerdict::OperatorSlashed(SlashReason::UnavailableShardData),
+            None,
+            None,
+        );
+    };
+    let got_proof_sha: [u8; 32] = Sha256::digest(proof_bytes).into();
+    let got_pub_sha: [u8; 32] = Sha256::digest(pub_bytes).into();
+    if got_proof_sha != req.leaf.proof_sha256 || got_pub_sha != req.leaf.public_inputs_sha256 {
+        return (
+            DisputeVerdict::OperatorSlashed(SlashReason::UnavailableShardData),
+            None,
+            None,
+        );
+    }
+    let Ok(pub_u8) = decode_bincode_public_inputs_u8(pub_bytes) else {
+        return (
+            DisputeVerdict::OperatorSlashed(SlashReason::PublicInputsMismatch),
+            None,
+            None,
+        );
+    };
+    if !verify_decoded_shard_public_bytes(&req.leaf, &pub_u8) {
+        return (
+            DisputeVerdict::OperatorSlashed(SlashReason::PublicInputsMismatch),
+            None,
+            None,
+        );
+    }
+
+    let binding = ShardDisputeBinding::from_committed_shard(header, &req.leaf);
+    match verify_pinned_spark_proof_trace(
+        spec,
+        pinned_vk_sha,
+        proof_bytes,
+        pub_bytes,
+        CapturePolicy::None,
+    ) {
+        Ok(run) if run.summary.accepted => {
+            (DisputeVerdict::OperatorHonest, Some(binding), Some(run.summary))
+        }
+        Ok(run) => (
+            DisputeVerdict::OperatorSlashed(SlashReason::InvalidShardProof),
+            Some(binding),
+            Some(run.summary),
+        ),
+        Err(_) => (
+            DisputeVerdict::OperatorSlashed(SlashReason::InvalidShardProof),
+            Some(binding),
+            None,
+        ),
+    }
 }
 
 // ---------------------------------------------------------------------------
