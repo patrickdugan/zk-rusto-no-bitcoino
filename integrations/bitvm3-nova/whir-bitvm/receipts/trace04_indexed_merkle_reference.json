@@ -1,0 +1,5 @@
+{
+  "valid_indexed_openings": 2080,
+  "rejected_invalid_openings": 8319,
+  "method": "independent Python reference; not Rust CI"
+}
