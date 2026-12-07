@@ -36,9 +36,56 @@ Verified the real **SatsHedgeZero** multilateral clearing ceremony (`shz-nova-bi
 - **Lean 4.19 Formal Verification**: [`formal/`](formal/) — 6 modules, **40/40 theorems axiom-audited**, `0 sorry`, standard axioms only ([`phase6_formal.json`](receipts/phase6_formal.json)).
 - **RTX 5080 (`sm_120`) GPU WHIR Proving Benchmark**: [`receipts/rtx5080_whir_benchmark.json`](receipts/rtx5080_whir_benchmark.json) — `60×–116×` kernel / `20×–33.5×` fused VRAM commit speedup (`38.5 ms` kernel at `2^25`), `1.6×–3.4×` drop-in `p3_whir::WhirProver` speedup, `33.4×` 20-bit PoW grinding speedup.
 
+## Calibrated, Resource-Bounded Sharded Proving (`scripts/whir_proving_shards.py`)
+
+Adapts `integrations/bitvm2-nova/{proving_shards.py,proving_process.py}` (preflight RAM/VRAM budget admission, Windows Job Object / Linux live RSS watchdog child caps, independent cold verification, and cryptographic state continuity) and `integrations/bitvm3-nova/prover` (`run.json` pinning, content-addressed `memo/`, `progress.jsonl`, crash-safe resume) to transparent Spartan-WHIR SPARK via the MIT `whir_shard_prover` binary in `SatsHedgeZero`.
+
+### Live Calibration Sweep (`receipts/whir_shard_calibration.json`, 4 threads/worker, 6 GiB child cap, 116-bit classical `JohnsonBound`)
+
+| Shard Size `k` | Constraints | Nonzeros | Peak RSS (MiB) | Setup (s) | Prove (s) | Native Verify (ms) | Proof Size | Status (`6 GiB` Cap) |
+|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| Anchor (`276B` journal) | 220,052 | 1,210,700 | **811.3** | 2.09 | 6.09 | 25.4 | 1.02 MB | Fit (`13.2%` cap) |
+| **`k = 1`** (recommended) | 443,699 | 2,443,194 | **1,617.6** | 4.30 | 11.74 | 27.5 | 1.10 MB | **Fit (`parallel=3`, `<= 6 GiB` total)** |
+| **`k = 2`** | 886,406 | 4,882,676 | **3,230.5** | 8.87 | 23.97 | 30.3 | 1.19 MB | **Fit (`parallel=2–3`)** |
+| `k = 3` | 1,329,113 | 7,322,158 | 6,104.2 | 16.34 | 43.07 | 34.2 | 1.39 MB | Rejected (`99.3%` > `92%` safety cap) |
+| `k = 4` | — | — | **6,160.2** | — | — | — | — | **Killed (`memory_limit` watchdog)** |
+
+- **GPU VRAM Calibration**: RTX 5080 Laptop GPU (`15,915 MiB` free VRAM) admits up to **7 concurrent GPU WHIR workers** at `nvars = 25` (`1,412 MiB` peak VRAM/worker inside `12,288 MiB` budget + `1,024 MiB` reserve); `spartan-whir@14d6da42` seals the PCS trait on CPU, so full SPARK shards run CPU-bounded while GPU WHIR kernels accelerate standalone `p3_whir` commitments/openings.
+
+### Verified Calibrated Sharded Proving Runs (Native Multiproof Set + Authenticated Cold Verify + Continuity)
+
+| Batch Scenario | Rows | Total Constraints | Profile (`k`, `parallel`, Total RAM Cap) | Peak Worker RSS | Wall Time | Memo Replay / Cache | Receipt |
+|---|---:|---:|---|---:|---:|---|---|
+| `three-party` (fresh) | 3 | 1,551,149 | `k=1`, `parallel=3`, **`<= 6 GiB` total** | **1,620.7 MiB** | **56.58 s** | `3` fresh, `2` PK cache hits | [`sharded_3party_verified.json`](receipts/sharded_3party_verified.json) |
+| `three-party` (resume) | 3 | 1,551,149 | `k=1`, `parallel=3`, **`<= 6 GiB` total** | **1,620.5 MiB** | **6.79 s** | **`3/3` + anchor replayed**, fresh cold verify | [`sharded_3party_resume_verified.json`](receipts/sharded_3party_resume_verified.json) |
+| `demo-8` | 8 | 3,765,676 | `k=2`, `parallel=2`, `<= 4.5 GiB`/worker | **3,235.8 MiB** | **141.98 s** | `4` fresh, `3` PK cache hits | [`sharded_demo8_verified.json`](receipts/sharded_demo8_verified.json) |
+| **`demo-16`** | **16** | **7,319,236** | `k=1`, `parallel=3`, **`<= 6 GiB` total** | **1,633.4 MiB** | **151.53 s** | `16` fresh, **`16/16` PK cache hits** | [`sharded_demo16_verified.json`](receipts/sharded_demo16_verified.json) |
+
+> [!NOTE]
+> - All equal-`k` shards share the exact same authenticated SPARK verifying key (`vk_sha256 = 2c63be2e...` for `k=1`, `71be3a76...` for `k=2`; anchor `718d6ab0...`).
+> - Capabilities are strictly separated: these receipts establish `native_shards_verified: true` and `continuity_verified: true` (`recursively_merged_snark: false`, `circuit_verification: false`).
+> - Deserialized `spartan-whir` keys require `pk.prepare_for_proving()` and `vk.authenticate()`, adding `~5.3s` per `k=1` cold worker process; keeping a persistent warm worker process across shards is the next throughput optimization (`~29%` speedup).
+
 ## Reproducible Commands
 
 ```sh
+# Sharding coordinator unit tests (planner, fail-closed RAM/VRAM admission, 6 continuity tamper vectors)
+python3 integrations/bitvm3-nova/whir-bitvm/scripts/test_whir_proving_shards.py
+
+# Empirically calibrate k, worker concurrency, RAM, and GPU VRAM on current hardware
+python3 integrations/bitvm3-nova/whir-bitvm/scripts/whir_proving_shards.py calibrate \
+  --prover-bin /path/to/whir_shard_prover \
+  --out integrations/bitvm3-nova/whir-bitvm/receipts/whir_shard_calibration.json \
+  --gpu-bench-receipt integrations/bitvm3-nova/whir-bitvm/receipts/rtx5080_whir_benchmark.json
+
+# Run calibrated, resumable, cold-verified sharded proving within a 6 GiB total RAM cap
+python3 integrations/bitvm3-nova/whir-bitvm/scripts/whir_proving_shards.py prove \
+  --prover-bin /path/to/whir_shard_prover \
+  --run-dir /tmp/whir_demo16 \
+  --scenario demo-16 \
+  --calibration integrations/bitvm3-nova/whir-bitvm/receipts/whir_shard_calibration.json \
+  --memory-mib 2048 --total-memory-mib 6144
+
 # Full non-ignored verification suite (gadgets, control, multiround PoW, synthetic SPARK, SHZ clearing fixture, BitVM3 garbled enforcement)
 RAYON_NUM_THREADS=4 cargo test --manifest-path integrations/bitvm3-nova/whir-bitvm/Cargo.toml --release --locked -j 4 -- --test-threads=2
 

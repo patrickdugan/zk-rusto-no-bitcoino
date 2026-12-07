@@ -1,0 +1,257 @@
+{
+  "anchor_cold_verify": {
+    "decoded_public_state": {
+      "final_totals": [
+        244003990,
+        244000990,
+        3000
+      ],
+      "initial_chain_hex": "2fecb011996b24c63267196ed22b9390096599d38c006376e81aa484c632325e",
+      "journal_sha256_hex": "c5151b7ac37db0c11cf6133b2153e39bc2ee34d0af7cd48c810383741877801c",
+      "total_rows": 3
+    },
+    "kind": "journal_anchor",
+    "peak_rss_bytes": 307359744,
+    "proof_bytes": 1023709,
+    "proof_sha256": "013a1065ddce05d0f798caa0ab5319681dd1154415cbf77d2083b58c3a6b8fb7",
+    "public_inputs_sha256": "6126e39e98569483c77cb516c7a208df5abf8fb8c66f93bb9a478ac200c70253",
+    "schema": "shz-whir-cold-verify/v1",
+    "total_seconds": 2.104380878,
+    "verified": true,
+    "verify_seconds": 0.025435297,
+    "vk_sha256": "718d6ab098baf799f4978e296baff501283592cae2b2a9d9fba936eafa8abdce"
+  },
+  "anchor_key_cache_hit": false,
+  "anchor_peak_rss_mib": 809.9,
+  "anchor_prove_seconds": 5.914,
+  "anchor_replayed": false,
+  "batch_label": "shz-3party-3trade-clearing",
+  "batch_sha256": "8c5dac693363626ae49b54c7e18c247dc421de0d2159d5212eae21509a1af49e",
+  "capabilities": {
+    "bitcoin_enforcement": false,
+    "circuit_verification": false,
+    "continuity_verified": true,
+    "garbled_verification": false,
+    "native_shards_verified": true,
+    "recursively_merged_snark": false
+  },
+  "continuity": {
+    "anchor_vk_sha256": "718d6ab098baf799f4978e296baff501283592cae2b2a9d9fba936eafa8abdce",
+    "continuity_verified": true,
+    "final_chain_hex": "84122bdd0b9e2ea27d6cbb7b6c4f140e714d66ec6cb5cedc91330ecad03d5b02",
+    "final_totals": [
+      244003990,
+      244000990,
+      3000
+    ],
+    "initial_chain_hex": "2fecb011996b24c63267196ed22b9390096599d38c006376e81aa484c632325e",
+    "journal_sha256_hex": "c5151b7ac37db0c11cf6133b2153e39bc2ee34d0af7cd48c810383741877801c",
+    "native_multiproof_set": true,
+    "recursively_merged_snark": false,
+    "schema": "whir-bitvm-shard-continuity/v1",
+    "shard_count": 3,
+    "shard_vk_sha256_by_k": {
+      "1": "2c63be2e270271ccb9383ee405a85de095d2f6d381e964d9c54ab24316703271"
+    },
+    "total_rows": 3
+  },
+  "initial_available_ram_mib": 18869,
+  "initial_total_ram_mib": 19999,
+  "key_cache_hits": 2,
+  "memory_budget": {
+    "child_memory_mib": 2048,
+    "gpu_budget": null,
+    "host_reserve_memory_mib": 2048,
+    "maximum_concurrent_limit_bytes": 6442450944,
+    "observed_available_bytes": 19785990144,
+    "parallel": 3,
+    "total_proving_memory_mib": 6144,
+    "verify_parallel": 3
+  },
+  "observed_peak_worker_rss_mib": 1620.7,
+  "passed": true,
+  "per_shard_summary": [
+    {
+      "end_row": 1,
+      "index": 0,
+      "k": 1,
+      "key_cache_hit": false,
+      "peak_rss_mib": 1620.5,
+      "proof_bytes": 1097978,
+      "prove_seconds": 12.183,
+      "replayed_from_memo": false,
+      "setup_seconds": 4.319,
+      "start_row": 0
+    },
+    {
+      "end_row": 2,
+      "index": 1,
+      "k": 1,
+      "key_cache_hit": true,
+      "peak_rss_mib": 1620.1,
+      "proof_bytes": 1102426,
+      "prove_seconds": 12.966,
+      "replayed_from_memo": false,
+      "setup_seconds": 5.319,
+      "start_row": 1
+    },
+    {
+      "end_row": 3,
+      "index": 2,
+      "k": 1,
+      "key_cache_hit": true,
+      "peak_rss_mib": 1620.0,
+      "proof_bytes": 1099418,
+      "prove_seconds": 13.246,
+      "replayed_from_memo": false,
+      "setup_seconds": 5.293,
+      "start_row": 2
+    }
+  ],
+  "plan": {
+    "gc_tuned": true,
+    "k": 1,
+    "memory_mib": 2048,
+    "parallel": 3,
+    "schema": "whir-bitvm-sharded-plan/v1",
+    "shard_count": 3,
+    "shards": [
+      {
+        "domain_utilization_pct": 84.44,
+        "end_row": 1,
+        "est_constraints": 442707,
+        "index": 0,
+        "k": 1,
+        "padded_domain": 524288,
+        "start_row": 0
+      },
+      {
+        "domain_utilization_pct": 84.44,
+        "end_row": 2,
+        "est_constraints": 442707,
+        "index": 1,
+        "k": 1,
+        "padded_domain": 524288,
+        "start_row": 1
+      },
+      {
+        "domain_utilization_pct": 84.44,
+        "end_row": 3,
+        "est_constraints": 442707,
+        "index": 2,
+        "k": 1,
+        "padded_domain": 524288,
+        "start_row": 2
+      }
+    ],
+    "shared_key_setups_required": 2,
+    "threads": 4,
+    "total_rows": 3,
+    "unique_shard_sizes": [
+      1
+    ],
+    "verify_parallel": 3
+  },
+  "prover_binary_sha256": "3e57e6871c10a2e8a09d9a891df9b5861fc0ff04915668d92526747dbd343374",
+  "resumed_run": false,
+  "run_digest": "f9663d01f2f839ae38c9793c81dbb4b4ac0974ef25d0518400b555b153380aa4",
+  "schema": "whir-bitvm-sharded-proving-verified/v1",
+  "shard_cold_verifies": [
+    {
+      "decoded_public_state": {
+        "end_chain_hex": "877766cf9f0da1da3ac05b6d84760605344174b5c2b39a76bb6fc0684e6af976",
+        "end_totals": [
+          55001330,
+          55000330,
+          1000
+        ],
+        "k": 1,
+        "start_chain_hex": "2fecb011996b24c63267196ed22b9390096599d38c006376e81aa484c632325e",
+        "start_totals": [
+          0,
+          0,
+          0
+        ],
+        "transcript_shas_hex": [
+          "1f31bd3b2b989fadc0bf0937cdc7c9efff20faf3bdb5a3fbba887f1681b56367"
+        ]
+      },
+      "kind": "row_shard",
+      "peak_rss_bytes": 615346176,
+      "proof_bytes": 1097978,
+      "proof_sha256": "e004ad406cb48e58a8377ca47911573eefd8ceeb5d3966c65d397568dcf4b5c1",
+      "public_inputs_sha256": "b85abb78e244846e39a8f672dd513a6ea0c3c154f8eee8d8ea962708772cd3bb",
+      "schema": "shz-whir-cold-verify/v1",
+      "total_seconds": 4.976560001,
+      "verified": true,
+      "verify_seconds": 0.027930492,
+      "vk_sha256": "2c63be2e270271ccb9383ee405a85de095d2f6d381e964d9c54ab24316703271"
+    },
+    {
+      "decoded_public_state": {
+        "end_chain_hex": "33c8b6193ed5639907394f4f062160787f297b75019f3459c5ee7e92531321b7",
+        "end_totals": [
+          154002660,
+          154000660,
+          2000
+        ],
+        "k": 1,
+        "start_chain_hex": "877766cf9f0da1da3ac05b6d84760605344174b5c2b39a76bb6fc0684e6af976",
+        "start_totals": [
+          55001330,
+          55000330,
+          1000
+        ],
+        "transcript_shas_hex": [
+          "5c0c0ac70a77bea3e06d2c19b9fc5f9e1d64acab8735a23517bf117e190bc912"
+        ]
+      },
+      "kind": "row_shard",
+      "peak_rss_bytes": 615387136,
+      "proof_bytes": 1102426,
+      "proof_sha256": "b1315cbb938845f89f7c7280854ffbaf28e2e1bceefa26a041342f23becac429",
+      "public_inputs_sha256": "77941bab45ff2b972bf02181694329b08a6bfe62897cd1055f8205770fe3801c",
+      "schema": "shz-whir-cold-verify/v1",
+      "total_seconds": 4.7953217630000005,
+      "verified": true,
+      "verify_seconds": 0.02890701,
+      "vk_sha256": "2c63be2e270271ccb9383ee405a85de095d2f6d381e964d9c54ab24316703271"
+    },
+    {
+      "decoded_public_state": {
+        "end_chain_hex": "84122bdd0b9e2ea27d6cbb7b6c4f140e714d66ec6cb5cedc91330ecad03d5b02",
+        "end_totals": [
+          244003990,
+          244000990,
+          3000
+        ],
+        "k": 1,
+        "start_chain_hex": "33c8b6193ed5639907394f4f062160787f297b75019f3459c5ee7e92531321b7",
+        "start_totals": [
+          154002660,
+          154000660,
+          2000
+        ],
+        "transcript_shas_hex": [
+          "14a0aa0673180001f8d31c0dfdba20c72c55d6fb3f97abedf0e30d83f07cdb9e"
+        ]
+      },
+      "kind": "row_shard",
+      "peak_rss_bytes": 615268352,
+      "proof_bytes": 1099418,
+      "proof_sha256": "09c20fad9a4883ca9dea2cc1d3a778240e4970ae120d4a24026790c3c5477a3c",
+      "public_inputs_sha256": "35229aa97d0233bfd1746384a25a6d98b6bd44a077b5216eba0a15d4a169fef1",
+      "schema": "shz-whir-cold-verify/v1",
+      "total_seconds": 4.837880962,
+      "verified": true,
+      "verify_seconds": 0.027943076,
+      "vk_sha256": "2c63be2e270271ccb9383ee405a85de095d2f6d381e964d9c54ab24316703271"
+    }
+  ],
+  "shards_proved_fresh": 3,
+  "shards_replayed_from_memo": 0,
+  "total_constraints_proved": 1551149,
+  "total_nonzeros_proved": 8543487,
+  "total_proof_bytes": 4323531,
+  "wall_seconds": 56.576
+}

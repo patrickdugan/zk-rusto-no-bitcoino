@@ -1,0 +1,135 @@
+{
+  "constraints": {
+    "gc_tuned": true,
+    "max_parallel": 3,
+    "memory_mib_per_worker": 6144,
+    "reserve_memory_mib": 2048,
+    "threads_per_worker": 4,
+    "total_memory_mib": 16384
+  },
+  "gpu_calibration": {
+    "gpu_detected": {
+      "available": true,
+      "free_vram_mib": 15915,
+      "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+      "total_vram_mib": 16303,
+      "used_vram_mib": 0,
+      "utilization_pct": 0
+    },
+    "max_concurrent_gpu_whir_workers": 7,
+    "measured_nvars25_peak_vram_mib": 1412.0,
+    "note": "spartan-whir@14d6da42 seals PCS on CPU; GPU WHIR kernels accelerate standalone p3_whir commitments/openings 20-33.5x (fused) / 1.6-3.4x (drop-in).",
+    "reserve_vram_mib": 1024,
+    "vram_budget_mib": 12288
+  },
+  "host_telemetry": {
+    "available_ram_mib": 19203,
+    "cpu_logical_cores": 20,
+    "gpu": {
+      "available": true,
+      "free_vram_mib": 15915,
+      "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+      "total_vram_mib": 16303,
+      "used_vram_mib": 0,
+      "utilization_pct": 0
+    },
+    "total_ram_mib": 19999
+  },
+  "journal_anchor_probe": {
+    "constraints": 220052,
+    "peak_rss_mib": 811.3,
+    "proof_bytes": 1022013,
+    "prove_seconds": 6.09,
+    "setup_seconds": 2.086,
+    "succeeded": true
+  },
+  "recommended_profile": {
+    "gc_tuned": true,
+    "k": 1,
+    "memory_mib": 1942,
+    "parallel": 3,
+    "projected_rows_per_min": 15.33,
+    "threads": 4,
+    "verify_parallel": 3
+  },
+  "recommended_strict_6gib_profile": {
+    "gc_tuned": true,
+    "k": 1,
+    "memory_mib": 1942,
+    "parallel": 1,
+    "projected_rows_per_min": 5.11,
+    "threads": 4,
+    "verify_parallel": 1
+  },
+  "schema": "whir-bitvm-calibration/v1",
+  "shard_sweep": [
+    {
+      "constraints": 443699,
+      "fits_memory_cap": true,
+      "k": 1,
+      "native_verify_seconds": 0.0275,
+      "nonzero_matrix_entries": 2443194,
+      "peak_rss_mib": 1617.6,
+      "proof_bytes": 1098970,
+      "prove_seconds": 11.74,
+      "recommended_child_memory_mib": 1942,
+      "recommended_parallel": 3,
+      "setup_seconds": 4.299,
+      "steady_state_rows_per_min_parallel": 15.33,
+      "steady_state_rows_per_min_single": 5.11,
+      "succeeded": true,
+      "termination_reason": "completed"
+    },
+    {
+      "constraints": 886406,
+      "fits_memory_cap": true,
+      "k": 2,
+      "native_verify_seconds": 0.0303,
+      "nonzero_matrix_entries": 4882676,
+      "peak_rss_mib": 3230.5,
+      "proof_bytes": 1191780,
+      "prove_seconds": 23.971,
+      "recommended_child_memory_mib": 3877,
+      "recommended_parallel": 3,
+      "setup_seconds": 8.872,
+      "steady_state_rows_per_min_parallel": 15.02,
+      "steady_state_rows_per_min_single": 5.01,
+      "succeeded": true,
+      "termination_reason": "completed"
+    },
+    {
+      "constraints": 1329113,
+      "fits_memory_cap": false,
+      "k": 3,
+      "native_verify_seconds": 0.0342,
+      "nonzero_matrix_entries": 7322158,
+      "peak_rss_mib": 6104.2,
+      "proof_bytes": 1393480,
+      "prove_seconds": 43.07,
+      "recommended_child_memory_mib": 6144,
+      "recommended_parallel": 0,
+      "setup_seconds": 16.337,
+      "steady_state_rows_per_min_parallel": 0.0,
+      "steady_state_rows_per_min_single": 4.18,
+      "succeeded": true,
+      "termination_reason": "completed"
+    },
+    {
+      "constraints": null,
+      "fits_memory_cap": false,
+      "k": 4,
+      "native_verify_seconds": 0.0,
+      "nonzero_matrix_entries": null,
+      "peak_rss_mib": 6160.2,
+      "proof_bytes": null,
+      "prove_seconds": 0.0,
+      "recommended_child_memory_mib": 6144,
+      "recommended_parallel": 0,
+      "setup_seconds": 0.0,
+      "steady_state_rows_per_min_parallel": 0.0,
+      "steady_state_rows_per_min_single": 0.0,
+      "succeeded": false,
+      "termination_reason": "memory_limit"
+    }
+  ]
+}
