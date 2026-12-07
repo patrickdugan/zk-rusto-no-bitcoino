@@ -12,9 +12,10 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
 use crate::{
-    bitvm3::{merkle_prove_from_leaves, merkle_verify},
+    bitvm3::merkle_prove_from_leaves,
     shard_dispute::{ChallengerRejectionReason, DisputeVerdict, ShardDisputeBinding, SlashReason},
-    trace_vm::{StepKind, StepWitness, verify_step_native},
+    trace_vm::{StepKind, StepWitness},
+    trace04::verify_indexed_path,
 };
 
 /// Operator's initial trace commitment asserting that `state[0] ->* state[T]` halts with `accepted=true`.
@@ -196,10 +197,11 @@ impl BisectionSession {
                 return RoundStepOutcome::Terminated(v);
             }
         }
-        // Authenticate midpoint against operator's committed `checkpoint_merkle_root`!
-        if !merkle_verify(
+        // Authenticate midpoint, index, and exact tree shape.
+        if !verify_indexed_path(
             msg.mid_state_hash,
             msg.mid as usize,
+            self.assertion.total_steps as usize + 1,
             &msg.merkle_path,
             self.assertion.checkpoint_merkle_root,
         ) {
@@ -320,13 +322,17 @@ impl BisectionSession {
                 ChallengerRejectionReason::InvalidDisputeScope,
             );
         }
-        let ok_a = merkle_verify(
-            hash_a,
-            step_idx as usize,
-            path_a,
-            self.assertion.checkpoint_merkle_root,
-        );
-        let ok_b = merkle_verify(hash_b, step_idx as usize, path_b, second_root);
+        // No authentication of a distinct second root exists in this legacy API.
+        // Until signed, scope-bound operator root evidence is implemented, reject it.
+        if second_root != self.assertion.checkpoint_merkle_root {
+            return DisputeVerdict::ChallengeRejected(
+                ChallengerRejectionReason::InvalidDisputeScope,
+            );
+        }
+        let count = self.assertion.total_steps as usize + 1;
+        let ok_a = verify_indexed_path(hash_a, step_idx as usize, count, path_a,
+            self.assertion.checkpoint_merkle_root);
+        let ok_b = verify_indexed_path(hash_b, step_idx as usize, count, path_b, second_root);
         if !ok_a || !ok_b {
             return DisputeVerdict::ChallengeRejected(
                 ChallengerRejectionReason::InvalidChallengerMerkleProof,
@@ -399,31 +405,14 @@ pub fn run_full_bisection(
     }
 }
 
-/// Evaluate the isolated single-step dispute natively (matching the specialized BitVM3 step circuit).
+/// Legacy API deliberately fails closed: untrusted local witness cannot establish
+/// a unique prescribed instruction or authenticate the operator's claimed next state.
+/// Use trace04::adjudicate_reference_step with an independently replayed reference and
+/// authenticated openings for native research adjudication.
 pub fn adjudicate_isolated_step_native(
-    iso: &IsolatedStepDispute,
+    _iso: &IsolatedStepDispute,
     witness: &StepWitness,
 ) -> (DisputeVerdict, StepKind) {
-    if witness.step_index != iso.step_index {
-        return (
-            DisputeVerdict::ChallengeRejected(ChallengerRejectionReason::InvalidDisputeScope),
-            witness.kind,
-        );
-    }
-    if witness.prev.state_hash() != iso.prev_state_hash {
-        return (
-            DisputeVerdict::ChallengeRejected(ChallengerRejectionReason::InvalidChallengerMerkleProof),
-            witness.kind,
-        );
-    }
-    let valid_transition =
-        witness.next.state_hash() == iso.claimed_next_state_hash && verify_step_native(witness);
-    if valid_transition {
-        (DisputeVerdict::OperatorHonest, witness.kind)
-    } else {
-        (
-            DisputeVerdict::OperatorSlashed(SlashReason::InvalidStepTransition),
-            witness.kind,
-        )
-    }
+    (DisputeVerdict::ChallengeRejected(ChallengerRejectionReason::InvalidDisputeScope),
+     witness.kind)
 }

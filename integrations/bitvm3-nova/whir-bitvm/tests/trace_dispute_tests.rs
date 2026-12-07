@@ -1047,7 +1047,7 @@ fn interactive_bisection_and_all_six_specialized_bitvm3_garbled_step_circuits() 
     let (adj_verdict, adj_kind) = adjudicate_isolated_step_native(&iso, &isolated_witness);
     assert_eq!(
         adj_verdict,
-        DisputeVerdict::OperatorSlashed(SlashReason::InvalidStepTransition)
+        DisputeVerdict::ChallengeRejected(ChallengerRejectionReason::InvalidDisputeScope)
     );
     assert_eq!(adj_kind, StepKind::QuinticArith);
 
@@ -1099,7 +1099,7 @@ fn interactive_bisection_and_all_six_specialized_bitvm3_garbled_step_circuits() 
             ChallengerRejectionReason::InvalidDisputeScope
         ))
     );
-    // (d) Operator equivocation across two conflicting checkpoint roots -> OperatorSlashed(TraceEquivocation)!
+    // (d) Unauthenticated second root is challenger evidence, not operator equivocation.
     let mut a4 = assertion;
     a4.dispute_id = TraceAssertion::compute_dispute_id(&binding, 4);
     let mut sess4 = BisectionSession::start(a4, challenger_run.checkpoint_hashes[0], 340, 6, &mut settled).unwrap();
@@ -1115,7 +1115,7 @@ fn interactive_bisection_and_all_six_specialized_bitvm3_garbled_step_circuits() 
             &path_b,
             root_b,
         ),
-        DisputeVerdict::OperatorSlashed(SlashReason::TraceEquivocation)
+        DisputeVerdict::ChallengeRejected(ChallengerRejectionReason::InvalidDisputeScope)
     );
 
     // 3. Garble, Cut-and-Choose (n=4, f=1), Stream-Evaluate, Local-Gate-Dispute, and Equivocation-Slash

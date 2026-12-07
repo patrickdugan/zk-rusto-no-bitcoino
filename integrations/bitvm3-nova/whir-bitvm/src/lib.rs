@@ -16,3 +16,5 @@ pub mod template_counter;
 pub mod trace_step_circuits;
 pub mod trace_vm;
 pub mod verifier;
+
+pub mod trace04;
