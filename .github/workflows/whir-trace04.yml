@@ -15,4 +15,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: rustup update stable && rustup default stable
+      - name: Resolve missing nested lockfile (diagnostic)
+        run: |
+          manifest=integrations/bitvm3-nova/whir-bitvm/Cargo.toml
+          if [ ! -f "${manifest%/*}/Cargo.lock" ]; then
+            cargo generate-lockfile --manifest-path "$manifest"
+          fi
+          sha256sum "${manifest%/*}/Cargo.lock"
+          sed 's/^/TRACE04_LOCK:/' "${manifest%/*}/Cargo.lock"
+      - name: Retain resolved lockfile
+        uses: actions/upload-artifact@v4
+        with:
+          name: trace04-resolved-lock
+          path: integrations/bitvm3-nova/whir-bitvm/Cargo.lock
+          if-no-files-found: error
       - run: cargo test --manifest-path integrations/bitvm3-nova/whir-bitvm/Cargo.toml --release --locked -j 4 --test trace04_soundness -- --nocapture
