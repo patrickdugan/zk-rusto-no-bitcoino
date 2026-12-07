@@ -1,0 +1,37 @@
+name: BitVM3 Spartan-WHIR verifier
+on:
+  push:
+    branches: ['main', 'feat/whir-bitvm3-*']
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/**'
+      - 'integrations/bitvm3-nova/m12/gates/**'
+      - 'integrations/bitvm3-nova/m14/circuit/**'
+      - '.github/workflows/bitvm3-whir.yml'
+  pull_request:
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/**'
+      - 'integrations/bitvm3-nova/m12/gates/**'
+      - 'integrations/bitvm3-nova/m14/circuit/**'
+      - '.github/workflows/bitvm3-whir.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: bitvm3-whir-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+jobs:
+  whir-bitvm:
+    name: Spartan-WHIR circuit, BitVM3 enforcement & SHZ clearing fixture
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CARGO_BUILD_JOBS: '4'
+      RAYON_NUM_THREADS: '4'
+      RUSTUP_TOOLCHAIN: stable
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update stable toolchain
+        run: rustup update stable && rustup default stable
+      - name: Run WHIR-BitVM3 verifier, BitVM3 garbled enforcement & SHZ 3-trade fixture tests
+        run: |
+          cargo test --manifest-path integrations/bitvm3-nova/whir-bitvm/Cargo.toml --release --locked -j 4 -- --test-threads=2

@@ -1,0 +1,20 @@
+{
+  "proof_bytes": 1896,
+  "proof_sha256": "cdfa3cd3fd51133f16bfad5e8dec69408b439df11c4183e827e2667aa1ffcbda",
+  "proof_words": 474,
+  "public_inputs": [
+    1707646274
+  ],
+  "statement_digest": [
+    802318783,
+    614002874,
+    103888614,
+    735912670,
+    1904716121,
+    962798049,
+    975170634,
+    47400371
+  ],
+  "transcript_events": 215,
+  "vk_id_sha256": "b25690fe0a8b4f677e998ca573f54b4b23851321556eed7cabbf650138ed852c"
+}

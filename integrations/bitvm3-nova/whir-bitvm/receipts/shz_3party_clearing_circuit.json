@@ -1,0 +1,279 @@
+{
+  "alice_cleared_payout_sats": 71500000,
+  "atomic_clearing_txid_hex": "c07337239b5d13ac7c3741d8b812173bfbc019a077043cbbc0a4ae167a39bb68",
+  "audit_embedded": true,
+  "bob_freed_collateral_sats": 90000000,
+  "capabilities": {
+    "bitcoin_enforcement": false,
+    "circuit_verification": true,
+    "garbled_verification": false,
+    "native_verification": true
+  },
+  "carol_freed_collateral_sats": 82500000,
+  "circuit_execute_seconds": 1802.074864072,
+  "constraints": 1548161,
+  "export_sha256": "8fd00fee1b439eaee5206966d8bb4bb788e2aaa46d58342c69c4ee22b2d785a7",
+  "external_checks_not_in_circuit": [
+    "18 BIP-340 / FROST 3-of-5 trade, batch-consent, and oracle signatures (checked natively in shz-nova-bitvm)",
+    "Sparse nullifier tree non-membership and double-spend exclusion",
+    "L1 Bitcoin Taproot funding UTXO custody and settlement broadcast"
+  ],
+  "external_verification_required": true,
+  "framed_proof_words": 375132,
+  "free_gates": 60722914883,
+  "full_vk_sha256": "08f2328842f32282482160f452c1ba31cdc25218c6c68c3624c42fb0addbb4ac",
+  "journal_sha256_hex": "c5151b7ac37db0c11cf6133b2153e39bc2ee34d0af7cd48c810383741877801c",
+  "mutations_rejected": [
+    {
+      "circuit_execute_seconds": 1418.104642003,
+      "circuit_rejected": true,
+      "mutation": "mutated_journal_payout_byte_260",
+      "nonfree_gates": 23320365896
+    }
+  ],
+  "native_relation": "lnmarkets/sha256-transcript-accounting/v2",
+  "nonfree_gates": 23320365896,
+  "nonzero_matrix_entries": 8531764,
+  "proof_bytes": 1392472,
+  "proof_sha256": "413e5307633a5a66c6e4371182830383ca120175135dcd7a5e4bf453d956cfbb",
+  "public_field_elements": 468,
+  "query_completeness_failure_bound": 4.203379866396517e-10,
+  "ratio_vs_m14": 29.42459629251387,
+  "rows": 3,
+  "scenario": "SatsHedgeZero 3-Party 3-Trade Multilateral DLC Clearing & Atomic Taproot Batch Settlement",
+  "schema": "whir-bitvm-01/shz-3party-clearing-circuit/v1",
+  "security": {
+    "configured_classical_bits": 116,
+    "matrix_closing": "Spark",
+    "soundness_assumption": "JohnsonBound",
+    "spark_whir_params": "Some(SparkWhirParams { fixed_value: WhirParams { pow_bits: 16, folding_factor: 7, starting_log_inv_rate: 1, rs_domain_initial_reduction_factor: 7, folding_schedule: Some(ConstantFromSecondRound { first: 7, rest: 4 }), round_log_inv_rates: [] }, fixed_audit: WhirParams { pow_bits: 16, folding_factor: 4, starting_log_inv_rate: 1, rs_domain_initial_reduction_factor: 4, folding_schedule: Some(ConstantFromSecondRound { first: 4, rest: 4 }), round_log_inv_rates: [] }, read: WhirParams { pow_bits: 16, folding_factor: 7, starting_log_inv_rate: 1, rs_domain_initial_reduction_factor: 7, folding_schedule: Some(ConstantFromSecondRound { first: 7, rest: 4 }), round_log_inv_rates: [] } })",
+    "witness_whir_params": "WhirParams { pow_bits: 16, folding_factor: 4, starting_log_inv_rate: 2, rs_domain_initial_reduction_factor: 4, folding_schedule: Some(ConstantFromSecondRound { first: 4, rest: 4 }), round_log_inv_rates: [] }",
+    "zero_knowledge_mode": false
+  },
+  "subsystem_breakdown": [
+    {
+      "free_gates": 26841906,
+      "nonfree_gates": 12074025,
+      "stage": "canonical_parse_and_range_check"
+    },
+    {
+      "free_gates": 72086610,
+      "nonfree_gates": 27478936,
+      "stage": "statement_and_vk_binding"
+    },
+    {
+      "free_gates": 96041422,
+      "nonfree_gates": 36628377,
+      "stage": "transcript_context_and_witness_ood"
+    },
+    {
+      "free_gates": 80843134,
+      "nonfree_gates": 30880053,
+      "stage": "spartan_outer_sumcheck"
+    },
+    {
+      "free_gates": 61137174,
+      "nonfree_gates": 23351356,
+      "stage": "spartan_inner_sumcheck"
+    },
+    {
+      "free_gates": 82667178,
+      "nonfree_gates": 31555614,
+      "stage": "spark_parse_table_commitments"
+    },
+    {
+      "free_gates": 1121046426,
+      "nonfree_gates": 428359518,
+      "stage": "spark_batched_product_ops"
+    },
+    {
+      "free_gates": 1008961584,
+      "nonfree_gates": 385540241,
+      "stage": "spark_batched_product_mem"
+    },
+    {
+      "free_gates": 272726902,
+      "nonfree_gates": 104018446,
+      "stage": "spark_fixed_value_whir_initial_sumcheck"
+    },
+    {
+      "free_gates": 9018705649,
+      "nonfree_gates": 3464456668,
+      "stage": "spark_fixed_value_whir_round_0"
+    },
+    {
+      "free_gates": 5279831387,
+      "nonfree_gates": 2023048624,
+      "stage": "spark_fixed_value_whir_round_1"
+    },
+    {
+      "free_gates": 1253950056,
+      "nonfree_gates": 478729031,
+      "stage": "spark_fixed_value_whir_round_2"
+    },
+    {
+      "free_gates": 718712664,
+      "nonfree_gates": 274186899,
+      "stage": "spark_fixed_value_whir_round_3"
+    },
+    {
+      "free_gates": 11022282,
+      "nonfree_gates": 4201492,
+      "stage": "spark_fixed_value_whir_final_query_sampling"
+    },
+    {
+      "free_gates": 224181738,
+      "nonfree_gates": 85074858,
+      "stage": "spark_fixed_value_whir_final_leaf_hash_and_fold"
+    },
+    {
+      "free_gates": 254065676,
+      "nonfree_gates": 97360458,
+      "stage": "spark_fixed_value_whir_final_merkle_multiproof"
+    },
+    {
+      "free_gates": 947996547,
+      "nonfree_gates": 375713079,
+      "stage": "spark_fixed_value_whir_final_poly_and_weights"
+    },
+    {
+      "free_gates": 49138808,
+      "nonfree_gates": 18762933,
+      "stage": "spark_read_group_0_whir_initial_sumcheck"
+    },
+    {
+      "free_gates": 9018705649,
+      "nonfree_gates": 3464456668,
+      "stage": "spark_read_group_0_whir_round_0"
+    },
+    {
+      "free_gates": 5279831387,
+      "nonfree_gates": 2023048624,
+      "stage": "spark_read_group_0_whir_round_1"
+    },
+    {
+      "free_gates": 1253950056,
+      "nonfree_gates": 478729031,
+      "stage": "spark_read_group_0_whir_round_2"
+    },
+    {
+      "free_gates": 718712664,
+      "nonfree_gates": 274186899,
+      "stage": "spark_read_group_0_whir_round_3"
+    },
+    {
+      "free_gates": 11022282,
+      "nonfree_gates": 4201492,
+      "stage": "spark_read_group_0_whir_final_query_sampling"
+    },
+    {
+      "free_gates": 224181738,
+      "nonfree_gates": 85074858,
+      "stage": "spark_read_group_0_whir_final_leaf_hash_and_fold"
+    },
+    {
+      "free_gates": 254065676,
+      "nonfree_gates": 97360458,
+      "stage": "spark_read_group_0_whir_final_merkle_multiproof"
+    },
+    {
+      "free_gates": 991547473,
+      "nonfree_gates": 392692568,
+      "stage": "spark_read_group_0_whir_final_poly_and_weights"
+    },
+    {
+      "free_gates": 26980051,
+      "nonfree_gates": 10299115,
+      "stage": "spark_read_group_1_whir_initial_sumcheck"
+    },
+    {
+      "free_gates": 8417319541,
+      "nonfree_gates": 3233529709,
+      "stage": "spark_read_group_1_whir_round_0"
+    },
+    {
+      "free_gates": 4679830057,
+      "nonfree_gates": 1793346989,
+      "stage": "spark_read_group_1_whir_round_1"
+    },
+    {
+      "free_gates": 1120496438,
+      "nonfree_gates": 427669104,
+      "stage": "spark_read_group_1_whir_round_2"
+    },
+    {
+      "free_gates": 30577480,
+      "nonfree_gates": 11656165,
+      "stage": "spark_read_group_1_whir_final_query_sampling"
+    },
+    {
+      "free_gates": 315892449,
+      "nonfree_gates": 119878209,
+      "stage": "spark_read_group_1_whir_final_leaf_hash_and_fold"
+    },
+    {
+      "free_gates": 304653466,
+      "nonfree_gates": 116720713,
+      "stage": "spark_read_group_1_whir_final_merkle_multiproof"
+    },
+    {
+      "free_gates": 822201023,
+      "nonfree_gates": 326073043,
+      "stage": "spark_read_group_1_whir_final_poly_and_weights"
+    },
+    {
+      "free_gates": 78420237,
+      "nonfree_gates": 30626557,
+      "stage": "spark_leaf_claims_and_inner_terminal"
+    },
+    {
+      "free_gates": 28742752,
+      "nonfree_gates": 10964868,
+      "stage": "witness_whir_initial_sumcheck"
+    },
+    {
+      "free_gates": 2137683945,
+      "nonfree_gates": 821096122,
+      "stage": "witness_whir_round_0"
+    },
+    {
+      "free_gates": 2445816156,
+      "nonfree_gates": 934712987,
+      "stage": "witness_whir_round_1"
+    },
+    {
+      "free_gates": 963090727,
+      "nonfree_gates": 367680548,
+      "stage": "witness_whir_round_2"
+    },
+    {
+      "free_gates": 30563478,
+      "nonfree_gates": 11651236,
+      "stage": "witness_whir_final_query_sampling"
+    },
+    {
+      "free_gates": 275132133,
+      "nonfree_gates": 104410053,
+      "stage": "witness_whir_final_leaf_hash_and_fold"
+    },
+    {
+      "free_gates": 303377343,
+      "nonfree_gates": 116211118,
+      "stage": "witness_whir_final_merkle_multiproof"
+    },
+    {
+      "free_gates": 410163539,
+      "nonfree_gates": 162666892,
+      "stage": "witness_whir_final_poly_and_weights"
+    },
+    {
+      "free_gates": 0,
+      "nonfree_gates": 1262,
+      "stage": "final_and_aggregation"
+    }
+  ],
+  "total_collateral_sats": 244003990,
+  "total_fee_sats": 3000,
+  "total_payout_sats": 244000990,
+  "witness_variables": 1515371
+}

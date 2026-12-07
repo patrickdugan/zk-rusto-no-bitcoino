@@ -1,0 +1,21 @@
+{
+  "schema": "whir-prep/quintic-reference/v2",
+  "p3_commit": "458ef546a251ab4d9d73c453d24a414334786ca0",
+  "field": "KoalaBear p=2130706433, extension X^5+X^2-1",
+  "circuit_cases": 30,
+  "circuit_passed": 30,
+  "canonical_nonfree_gates": 154,
+  "schoolbook_25_product": {
+    "execute_nonfree_gates": 53944,
+    "garbled_ciphertexts": 53944,
+    "garbled_evaluated": true
+  },
+  "pair_symmetric_15_product": {
+    "execute_nonfree_gates": 36024,
+    "garbled_ciphertexts": 36024,
+    "garbled_evaluated": true
+  },
+  "savings_percent": 33.22,
+  "circuit_executed": true,
+  "garbled_verified": true
+}

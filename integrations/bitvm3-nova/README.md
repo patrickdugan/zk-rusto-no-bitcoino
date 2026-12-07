@@ -20,6 +20,7 @@ fixed Boolean circuit that is garbled and evaluated.
 | [`m18/`](m18/README.md) | A windowed UTXO map (indexed Merkle tree, Poseidon) folded in Nova over mainnet blocks H..T, sealed at T and bound to the M16 tip, for balance proofs; segmented folding proved and verified on mainnet 975,067..975,072 (8 segments, 224,790 steps) |
 | [`prover/`](prover/README.md) | `nb3-prove`: resumable, disk-backed SP1 6.9 proving on one machine (CPU provers) |
 | [`prover-gpu/`](prover-gpu/README.md) | `nb3-prove-gpu`: the same prover on SP1's CUDA provers, sized for GPUs below 24 GB |
+| [`whir-bitvm/`](whir-bitvm/README.md) | Transparent Spartan-WHIR (DirectSparse + SPARK) verifier circuit (`49.68M` Pinned / `52.01M` DynamicInput non-free gates — `15.2×–15.95×` smaller than M14), BitVM3 cut-and-choose & Bitcoin Core v31.1 regtest dispute harness, Lean 4.19 formal proofs (`40/40` theorems), and SatsHedgeZero 3-party 3-trade batch settlement verification |
 
 ## Where it came from
 
@@ -30,11 +31,14 @@ the fork. Paths written `nova-bitvm3/...` in the documents below mean this direc
 were copied from the fork on 2026-11-10 and M18 on 2026-11-11 (fork commit 8e36a29); their
 crates are standalone workspaces and do not depend on the fork.
 
-The circuit crates (the root crate, `m12/gates`, `m14/circuit`, `m14/e2e`) build on the
+The circuit crates (the root crate, `m12/gates`, `m14/circuit`, `m14/e2e`, `whir-bitvm`) build on the
 garbled-circuit framework of `garbled-snark-verifier`. They depend on it by git at that same
 commit hash, which names the exact tree; nothing else in this directory depends on the fork.
+`whir-bitvm/` was ported from `patrickdugan/garbled-snark-verifier` (`research/whir-bitvm-prep`, commit
+`8798bfdf0f127ee98c3dc7c0718c4a48342e124e`) and extended with SatsHedgeZero 3-party 3-trade clearing
+circuit verification.
 
-CI: `.github/workflows/bitvm3-nova*.yml`, ported from the fork with paths rewritten.
+CI: `.github/workflows/bitvm3-nova*.yml` and `.github/workflows/bitvm3-whir.yml`, ported from the fork with paths rewritten.
 
 ## License
 

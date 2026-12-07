@@ -1,0 +1,240 @@
+{
+  "baseline_m14_nonfree_gates": 792546673,
+  "capabilities": {
+    "circuit_verification": true,
+    "garbled_malicious_rejection": true,
+    "garbled_verification": true,
+    "native_verification": true
+  },
+  "control_dynamic_free_gates": 301002545,
+  "control_dynamic_garbled_ciphertexts": 113589358,
+  "control_dynamic_nonfree_gates": 113589358,
+  "control_pinned_free_gates": 288920009,
+  "control_pinned_nonfree_gates": 109025724,
+  "control_query_completeness_failure_bound": 5.012812387406029e-11,
+  "mutations": [
+    {
+      "circuit_rejected": true,
+      "mutation": "changed_public_input_in_proof",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "changed_independent_statement",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "wrong_statement_digest",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "changed_witness_commitment",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "changed_outer_sumcheck",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "changed_outer_claim",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "changed_inner_sumcheck",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "changed_witness_evaluation",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "changed_initial_ood_answer",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "changed_whir_initial_sumcheck",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "changed_whir_final_poly",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "changed_whir_opening_row",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "changed_whir_merkle_sibling",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "wrong_version",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "trailing_word",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "non_canonical_word_eq_p",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "non_canonical_word_bit31",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "nonzero_padded_merkle_sibling",
+      "native_rejected": true
+    }
+  ],
+  "mutations_tested": 18,
+  "phase": "phase2_complete_control_verifier",
+  "ratio_vs_m14_dynamic": 0.14332197947413503,
+  "ratio_vs_m14_pinned": 0.13756378988673137,
+  "subsystem_breakdown_dynamic": [
+    {
+      "free_gates": 49616,
+      "nonfree_gates": 21846,
+      "stage": "canonical_parse_and_range_check"
+    },
+    {
+      "free_gates": 2406081,
+      "nonfree_gates": 908799,
+      "stage": "statement_binding_and_digest"
+    },
+    {
+      "free_gates": 14592009,
+      "nonfree_gates": 5509391,
+      "stage": "transcript_context_and_initial_ood"
+    },
+    {
+      "free_gates": 10469264,
+      "nonfree_gates": 3961901,
+      "stage": "spartan_outer_sumcheck"
+    },
+    {
+      "free_gates": 20563526,
+      "nonfree_gates": 7775522,
+      "stage": "spartan_inner_sumcheck"
+    },
+    {
+      "free_gates": 1753597,
+      "nonfree_gates": 682357,
+      "stage": "direct_sparse_matrix_closing"
+    },
+    {
+      "free_gates": 9989196,
+      "nonfree_gates": 3772948,
+      "stage": "whir_initial_sumcheck"
+    },
+    {
+      "free_gates": 12161478,
+      "nonfree_gates": 4586404,
+      "stage": "whir_final_query_sampling"
+    },
+    {
+      "free_gates": 53988410,
+      "nonfree_gates": 19979848,
+      "stage": "whir_final_leaf_hash_and_fold"
+    },
+    {
+      "free_gates": 168566821,
+      "nonfree_gates": 63934896,
+      "stage": "whir_final_merkle_multiproof"
+    },
+    {
+      "free_gates": 6462547,
+      "nonfree_gates": 2455416,
+      "stage": "whir_final_poly_and_weights"
+    },
+    {
+      "free_gates": 0,
+      "nonfree_gates": 30,
+      "stage": "final_and_aggregation"
+    }
+  ],
+  "subsystem_breakdown_pinned": [
+    {
+      "free_gates": 49616,
+      "nonfree_gates": 21846,
+      "stage": "canonical_parse_and_range_check"
+    },
+    {
+      "free_gates": 105,
+      "nonfree_gates": 30,
+      "stage": "statement_binding_and_digest"
+    },
+    {
+      "free_gates": 4923269,
+      "nonfree_gates": 1860261,
+      "stage": "transcript_context_and_initial_ood"
+    },
+    {
+      "free_gates": 10469264,
+      "nonfree_gates": 3961901,
+      "stage": "spartan_outer_sumcheck"
+    },
+    {
+      "free_gates": 20563526,
+      "nonfree_gates": 7775522,
+      "stage": "spartan_inner_sumcheck"
+    },
+    {
+      "free_gates": 1745777,
+      "nonfree_gates": 676632,
+      "stage": "direct_sparse_matrix_closing"
+    },
+    {
+      "free_gates": 9989196,
+      "nonfree_gates": 3772948,
+      "stage": "whir_initial_sumcheck"
+    },
+    {
+      "free_gates": 12161478,
+      "nonfree_gates": 4586404,
+      "stage": "whir_final_query_sampling"
+    },
+    {
+      "free_gates": 53988410,
+      "nonfree_gates": 19979848,
+      "stage": "whir_final_leaf_hash_and_fold"
+    },
+    {
+      "free_gates": 168566821,
+      "nonfree_gates": 63934896,
+      "stage": "whir_final_merkle_multiproof"
+    },
+    {
+      "free_gates": 6462547,
+      "nonfree_gates": 2455416,
+      "stage": "whir_final_poly_and_weights"
+    },
+    {
+      "free_gates": 0,
+      "nonfree_gates": 20,
+      "stage": "final_and_aggregation"
+    }
+  ],
+  "timing_seconds": {
+    "execute_mode_dynamic": 44.5038981,
+    "garble_and_evaluate_dynamic": 77.5449197,
+    "total_test": 568.7890716
+  }
+}

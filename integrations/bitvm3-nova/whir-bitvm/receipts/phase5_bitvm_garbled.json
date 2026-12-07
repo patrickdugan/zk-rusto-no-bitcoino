@@ -1,0 +1,87 @@
+{
+  "capabilities": {
+    "circuit_verification": true,
+    "cut_and_choose_verified": true,
+    "equivocation_delta_recovery_verified": true,
+    "garbled_verification": true,
+    "local_gate_disputes_verified": true,
+    "statement_publication_verified": true
+  },
+  "ciphertext_blake3_hex": "50bfd7bdb9a23e3a1e086300730e6a7e5326138808688c477e510b8ef42a837e",
+  "ciphertext_merkle_root_hex": "0b9766ae242c870e1bb4ec522bced9bf1acf96de2ca39b0132e1689be569a651",
+  "circuit_name": "spartan-whir-control-dynamic-digest",
+  "cut_and_choose": {
+    "finalized_index": 0,
+    "finalized_instances": 1,
+    "gate_hasher": "AesCcrGateHasher",
+    "label_commit_hasher": "Sha256LabelCommitHasher",
+    "opened_instances_verified": 3,
+    "regarble_seconds": 7.21,
+    "setup_seconds": 7.56,
+    "total_instances": 4
+  },
+  "equivocation_input_commit_0_hex": "b6938d3b05e9c834ae1226d91328b4f675ef32a74613e47b3b2b856c6336a333",
+  "equivocation_input_commit_1_hex": "b4c98524dd3d4c62f1752d8cff1c72fc9daf37d73892ab6588753a5ba4d31c80",
+  "equivocation_input_wire_idx": 0,
+  "equivocation_label0_hex": "7b4df4e67f5deee27e5489bef6eb428c",
+  "equivocation_label1_hex": "72d8c244677fbdfa65113250be88e3b5",
+  "equivocation_recovered_delta_hex": "099536a2182253181b45bbee4863a139",
+  "honest_accept_label_hex": "db02cdfa8005a381d82f94a3a4e496fd",
+  "input_commits_merkle_root_hex": "f8ae4bd10559adb171206d76ff49cb7ffb29d110a3e6ea25d881876717c7ba2a",
+  "local_gate_disputes": [
+    {
+      "ct_merkle_depth": 18,
+      "forged_label_fraud_proven": true,
+      "gate_id": 1,
+      "gate_type_code": 0,
+      "honest_dispute_rejected": true,
+      "nonfree_ct_index": 0,
+      "tampered_ct_merkle_rejected": true
+    },
+    {
+      "ct_merkle_depth": 18,
+      "forged_label_fraud_proven": true,
+      "gate_id": 3606476,
+      "gate_type_code": 0,
+      "honest_dispute_rejected": true,
+      "nonfree_ct_index": 1000000,
+      "tampered_ct_merkle_rejected": true
+    },
+    {
+      "ct_merkle_depth": 18,
+      "forged_label_fraud_proven": true,
+      "gate_id": 90588892,
+      "gate_type_code": 0,
+      "honest_dispute_rejected": true,
+      "nonfree_ct_index": 25000000,
+      "tampered_ct_merkle_rejected": true
+    },
+    {
+      "ct_merkle_depth": 18,
+      "forged_label_fraud_proven": true,
+      "gate_id": 188172592,
+      "gate_type_code": 0,
+      "honest_dispute_rejected": true,
+      "nonfree_ct_index": 52006550,
+      "tampered_ct_merkle_rejected": true
+    }
+  ],
+  "malicious_reject_label_hex": "d297fb589827f099c36a2f4dec8737c4",
+  "mode": "real_spartan_whir_garbled",
+  "nonfree_gates": 52006551,
+  "num_input_wires": 20599,
+  "output_commit_false_hex": "3980f3a3990c3b8a640ef2c295cac2824fde439746dc0b3082a1be7397839b93",
+  "output_commit_true_hex": "00af19c7e1aaa78947c79e29a1a061812bd96f368eafd834ea8f373964ae10dc",
+  "phase": "phase5_bitvm3_garbled_enforcement",
+  "statement_digest_sha256_hex": "294744fac2274b862a9d9783d1d0478868ddc3e80d42886e8688324985ecf8fa",
+  "statement_wire_count": 279,
+  "timing_seconds": {
+    "honest_streaming_eval_and_trace": 8.75,
+    "malicious_streaming_eval": 9.04,
+    "total_wall_seconds": 33.1
+  },
+  "total_gates_executed": 188172593,
+  "trace_checkpoints_root_hex": "8167c089ffd49675db565273dbd03583ea214c4076ee1c293eba35049c105e34",
+  "trace_num_checkpoints": 2870,
+  "vk_id_sha256_hex": "b25690fe0a8b4f677e998ca573f54b4b23851321556eed7cabbf650138ed852c"
+}

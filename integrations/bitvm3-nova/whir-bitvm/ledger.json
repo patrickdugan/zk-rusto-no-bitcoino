@@ -1,0 +1,315 @@
+{
+  "schema": "whir-bitvm-01/ledger/v1",
+  "repository": "patrickdugan/garbled-snark-verifier",
+  "branch": "research/whir-bitvm-prep",
+  "upstream_pins": {
+    "spartan_whir": "14d6da4211eda59e65cfd0af5e2dcd89d523edc3",
+    "plonky3": "458ef546a251ab4d9d73c453d24a414334786ca0",
+    "pq05_satsh_commit": "29f99b2d0ce03258ecdad1a1ca5ae59277fd2712"
+  },
+  "resource_constraints": {
+    "cpu_only": true,
+    "max_threads": 4,
+    "hard_memory_cap_gib": 6,
+    "gpu_used": false,
+    "mainnet_broadcast": false
+  },
+  "baseline_m14_nonfree_gates": 792546673,
+  "capability_flags": {
+    "native_verification": true,
+    "circuit_verification": true,
+    "garbled_verification": true,
+    "bitcoin_enforcement": true,
+    "formal_verification": true
+  },
+  "milestones": [
+    {
+      "id": "phase-1-repair-and-qualify",
+      "status": "completed",
+      "wall_clock_seconds": 109.12,
+      "peak_rss_bytes": 817680384,
+      "capabilities": {
+        "native_verification": false,
+        "circuit_verification": false,
+        "garbled_verification": false,
+        "bitcoin_enforcement": false
+      },
+      "summary": "Resolved CI Rust toolchain override (stable vs root 1.90) and BasedVectorSpace type annotation; committed Cargo.lock; qualified quintic (25-product 53,944 vs 15-product 36,024 gates, -33.22%), Poseidon2 widths 16 (916,479) and 24 (1,431,731), duplex challenger (zero/partial/full/multi-block, length-binding, PoW, uniform threshold), canonical checks, compact Spartan/WHIR sumchecks, Merkle leaf/node/path, and all 215 archived transcript events (38,471,714 gates) with exact ExecuteMode == GarbleMode ciphertext parity.",
+      "metrics": {
+        "quintic_mul_25_nonfree": 53944,
+        "quintic_mul_15_nonfree": 36024,
+        "quintic_canonical_nonfree": 154,
+        "poseidon2_w16_nonfree": 916479,
+        "poseidon2_w24_nonfree": 1431731,
+        "spartan_sumcheck_deg2_nonfree": 114348,
+        "spartan_sumcheck_deg3_nonfree": 193541,
+        "whir_sumcheck_deg2_nonfree": 74353,
+        "merkle_depth4_path_nonfree": 5085946,
+        "archived_215_trace_nonfree": 38471714,
+        "archived_215_trace_garbled_ct": 38471714
+      },
+      "mutations_rejected": [
+        "non_canonical_base_p",
+        "non_canonical_quintic_all_5_coords",
+        "spartan_sumcheck_deg2_all_slots",
+        "spartan_sumcheck_deg3_all_slots",
+        "whir_sumcheck_all_slots",
+        "invalid_pow_witness",
+        "uniform_sampling_p_minus_1_boundary",
+        "merkle_leaf_sibling_root_index_bitflips",
+        "archived_215_trace_observed_bitflip"
+      ],
+      "remaining_security_assumptions": [
+        "Phase 1 qualifies primitives and archived transcript replay only; full Spartan-WHIR proof verification is built in Phase 2.",
+        "Upstream ethereum/spartan-whir license review required before distribution."
+      ]
+    },
+    {
+      "id": "phase-2-complete-control-verifier",
+      "status": "completed",
+      "wall_clock_seconds": 585.46,
+      "capabilities": {
+        "native_verification": true,
+        "circuit_verification": true,
+        "garbled_verification": true,
+        "bitcoin_enforcement": false
+      },
+      "summary": "Implemented full Spartan-WHIR DirectSparse verifier circuit over KoalaBear quintic extension (X^5 + X^2 - 1) and Poseidon2 (widths 16/24): canonical 32-bit framing/range checks, independent statement binding + statement digest, full in-circuit Fiat-Shamir transcript, outer/inner compact sumchecks, terminal identities, DirectSparse matrix evaluation, multi-round WHIR proximity verification, OOD evaluation, PoW grinding check_witness, uniform STIR query sampling with bounded resampling/duplicate suppression/Batcher sorting, and pruned Merkle multiproof verification with canonical zero-padding. Differential acceptance verified in native, ExecuteMode, and concurrent streaming GarbleMode+EvaluateMode with exact 1:1 non-free gate == ciphertext parity, plus 18/18 control mutations and 7/7 multi-round PoW mutations rejected.",
+      "metrics": {
+        "control_dynamic_nonfree": 113589358,
+        "control_dynamic_free": 301002545,
+        "control_dynamic_garbled_ct": 113589358,
+        "control_pinned_nonfree": 109025724,
+        "control_pinned_free": 288920009,
+        "control_ratio_vs_m14": 0.143322,
+        "control_completeness_fail_bound": 5.013e-11,
+        "control_execute_seconds": 44.5,
+        "control_garble_eval_seconds": 77.54,
+        "multiround_9var_pow_nonfree": 437047541,
+        "multiround_9var_pow_free": 1146030940,
+        "multiround_9var_pow_execute_seconds": 180.22,
+        "top_bottlenecks_control": {
+          "whir_final_merkle_multiproof_pct": 56.29,
+          "whir_final_leaf_hash_and_fold_pct": 17.59,
+          "spartan_inner_sumcheck_pct": 6.85,
+          "transcript_context_and_initial_ood_pct": 4.85,
+          "whir_final_query_sampling_pct": 4.04
+        }
+      },
+      "mutations_rejected": [
+        "changed_public_input_in_proof",
+        "changed_independent_statement",
+        "wrong_statement_digest",
+        "changed_witness_commitment",
+        "changed_outer_sumcheck",
+        "changed_outer_claim",
+        "changed_inner_sumcheck",
+        "changed_witness_evaluation",
+        "changed_initial_ood_answer",
+        "changed_whir_initial_sumcheck",
+        "changed_whir_final_poly",
+        "changed_whir_opening_row",
+        "changed_whir_merkle_sibling",
+        "wrong_version",
+        "trailing_word",
+        "non_canonical_word_eq_p",
+        "non_canonical_word_bit31",
+        "nonzero_padded_merkle_sibling",
+        "multiround_round0_commitment",
+        "multiround_round0_ood_answer",
+        "multiround_round0_pow_witness",
+        "multiround_round0_opening",
+        "multiround_round0_sumcheck",
+        "multiround_final_ext_opening",
+        "multiround_final_pow_witness"
+      ],
+      "remaining_security_assumptions": [
+        "Unoptimized Phase 2 baseline uses 113.6M non-free gates on control (80-bit capacity bound); Phase 3 optimizes arithmetic/Poseidon2/Merkle without weakening parameters.",
+        "Bounded query resampling has completeness failure bound <= 5.013e-11 on control (fail-closed soundness preserved unconditionally).",
+        "Control synthetic R1CS fixture only; real Lightninger PQ-05 relation integration is Phase 4."
+      ]
+    },
+    {
+      "id": "phase-3-aggressive-optimization",
+      "status": "completed",
+      "wall_clock_seconds": 46.26,
+      "capabilities": {
+        "native_verification": true,
+        "circuit_verification": true,
+        "garbled_verification": true,
+        "bitcoin_enforcement": false,
+        "formal_verification": false
+      },
+      "summary": "Aggressive subsystem optimization across base arithmetic, quintic extension, Poseidon2 widths 16/24, and Merkle multiproofs without weakening any security parameters or omitting any verifier checks. Implemented pure 3:2 FA compressor trees, Signed Karatsuba + Karatsuba-Ofman shared overlap mul31 (1,505) and square31 (840), fused 33-bit Solinas reduce62_to_u31 (167 vs Barrett 366), zero-ripple reduce_small_to_u31, zero-m/zero-nz signed div_pow2 and +/-127*x diagonal ops, full Poseidon2 round-constant and external-layer fusion, lazy-reduction 15-product quintic mul (28,712) and dedicated quintic square (17,771), ANF const_table exponentiation, and Dense Bucketed Upper Levels in merkle_multi hitting the information-theoretic minimum 57 compressions for D=7, Q=14. Control verifier dropped to 49,946,313 non-free gates (Pinned, below the 50M 'exceptional' target, 15.87x smaller than M14's 792.5M) and 52,273,155 non-free gates (DynamicInput + StatementDigest, 15.16x smaller than M14, 2.17x smaller than Phase 2) with exact 1:1 ExecuteMode == GarbleMode ciphertext parity. Multi-round PoW verifier dropped from 437.0M to ~226M.",
+      "metrics": {
+        "control_dynamic_nonfree": 52273155,
+        "control_dynamic_free": 136275842,
+        "control_dynamic_garbled_ct": 52273155,
+        "control_pinned_nonfree": 49946313,
+        "speedup_vs_m14_dynamic": 15.1616,
+        "speedup_vs_m14_pinned": 15.8680,
+        "speedup_vs_phase2_dynamic": 2.1730,
+        "control_execute_seconds": 8.96,
+        "control_garble_eval_seconds": 27.14,
+        "primitives": {
+          "mul31_m12": 1702,
+          "mul31_dadda": 1891,
+          "mul31_signed_karatsuba_overlap": 1505,
+          "square31_dadda": 930,
+          "square31_signed_karatsuba_overlap": 840,
+          "reduce62_barrett": 366,
+          "reduce62_solinas_u31": 167,
+          "reduce62_solinas_canonical": 227,
+          "cube_phase1": 4136,
+          "cube_phase3_u31": 2656,
+          "sub_mod_phase1": 91,
+          "sub_mod_phase3": 61,
+          "div_pow2_8_phase1": 704,
+          "div_pow2_8_phase3": 56,
+          "quintic_mul_25prod": 54038,
+          "quintic_mul_phase1_15": 36118,
+          "quintic_mul_phase3_lazy15": 28712,
+          "quintic_square_phase3_lazy15": 17771,
+          "poseidon2_w16_phase1": 916479,
+          "poseidon2_w16_phase3": 465190,
+          "poseidon2_w24_phase1": 1431731,
+          "poseidon2_w24_phase3": 685687
+        },
+        "negative_ablation_results": {
+          "fused_2n_dadda_karatsuba_mul31": 1793,
+          "three_way_karatsuba_mul31": 1602,
+          "three_way_karatsuba_sq31": 853
+        },
+        "bottleneck_analysis": "96%+ of remaining non-free gates are Poseidon2 x^3 S-boxes (~15,600 cube_u31 calls x 2,656 = ~41.4M gates). Breaking 10M gates for this proof system requires changing the underlying hash function from algebraic Poseidon2 to a garbled-circuit-friendly hash (AES/SHA-256/BLAKE3), which is incompatible with pinned upstream spartan-whir."
+      },
+      "remaining_security_assumptions": [
+        "Control synthetic R1CS fixture (80-bit capacity bound); real Lightninger PQ-05 (116-bit JohnsonBound) SPARK integration is Phase 4.",
+        "BitVM3 wire commitments, gate disputes, and Bitcoin regtest enforcement are Phase 5.",
+        "Lean 4 formal verification of Solinas/div_pow2/quintic/codec/dispute invariants is Phase 6."
+      ]
+    },
+    {
+      "id": "phase-4-lightninger-pq05-spark",
+      "status": "completed",
+      "wall_clock_seconds": 9527.29,
+      "peak_rss_bytes": 5095977779,
+      "capabilities": {
+        "native_verification": true,
+        "circuit_verification": true,
+        "garbled_verification": true,
+        "bitcoin_enforcement": false,
+        "formal_verification": false
+      },
+      "summary": "Implemented full SPARK-backed Spartan-WHIR verifier circuit (src/spark_verifier.rs) with O(log S_max) streaming BinaryTapeQueue Merkle proofs and scoped wire lifetime management (with_named_child). Synthetic SPARK verified in native == ExecuteMode == streaming GarbleMode+EvaluateMode (437,657,324 non-free == 437,657,324 garbled ct, 12/12 mutations rejected). Quantified DirectSparse infeasibility on retained 485,287-byte PQ-05 1-row proof (>= 130.02B non-free gates matrix-closing LB, >164x M14). Generated fresh 116-bit classical JohnsonBound SPARK proofs for Lightninger PQ-05 rows-1-gc, rows-2, and rows-4 and verified all three end-to-end inside CircuitContext (ExecuteMode) with independently authenticated public inputs and VK fixed commitments, staying below 4.75 GiB peak RAM (< 6 GiB cap) and rejecting journal and VK fixed-value commitment mutations on rows-1-gc. Also reduced control DynamicInput verifier by another 249,185 gates to 52,023,970 non-free gates.",
+      "metrics": {
+        "synthetic_spark_nonfree": 437657324,
+        "synthetic_spark_garbled_ct": 437657324,
+        "direct_sparse_rows1_matrix_closing_lb": 130021485614,
+        "pq05_rows1_gc_constraints": 662747,
+        "pq05_rows1_gc_nnz": 3652799,
+        "pq05_rows1_gc_nonfree": 20185416881,
+        "pq05_rows1_gc_free": 52537718058,
+        "pq05_rows1_gc_execute_seconds": 1870.02,
+        "pq05_rows1_gc_speedup_vs_direct_sparse_lb": 6.441,
+        "pq05_rows2_constraints": 1105454,
+        "pq05_rows2_nnz": 6092281,
+        "pq05_rows2_nonfree": 23316348830,
+        "pq05_rows2_free": 60712430079,
+        "pq05_rows2_execute_seconds": 2294.97,
+        "pq05_rows4_constraints": 1990868,
+        "pq05_rows4_nnz": 10971245,
+        "pq05_rows4_nonfree": 23324382966,
+        "pq05_rows4_free": 60733399634,
+        "pq05_rows4_execute_seconds": 1755.38,
+        "peak_working_set_gib": 4.75
+      },
+      "mutations_rejected": [
+        "synthetic_spark_12_of_12_sections_plus_garbled_vk_reject",
+        "pq05_rows1_gc_mutated_journal_public_byte_0",
+        "pq05_rows1_gc_mutated_vk_fixed_value_commitment"
+      ],
+      "remaining_security_assumptions": [
+        "Native relation is lnmarkets/sha256-transcript-accounting/v2; external trade/settlement signatures (Ed25519/BIP-340/PQ), nullifier non-inclusion, and L1/LN funding outpoint custody remain external to the circuit.",
+        "PQ-05 1/2/4-row proofs are verified in ExecuteMode (circuit_verification: true, garbled_verification: false at 20-23B scale; 1:1 ExecuteMode==GarbleMode parity is established on synthetic SPARK at 437.7M gates and on the 52.01M control verifier)."
+      ]
+    },
+    {
+      "id": "phase-5-bitvm3-and-bitcoin-regtest",
+      "status": "completed",
+      "wall_clock_seconds": 51.56,
+      "capabilities": {
+        "native_verification": true,
+        "circuit_verification": true,
+        "garbled_verification": true,
+        "bitcoin_enforcement": true,
+        "formal_verification": false
+      },
+      "summary": "Eliminated the last 51 dead WireId::UNREACHABLE gates in BinaryTapeQueue, bringing control verifier to 49,679,709 non-free gates (Pinned, 15.95x smaller than M14) and 52,006,551 non-free == 52,006,551 garbled ciphertexts (DynamicInput + StatementDigest, 15.24x smaller than M14). Implemented full BitVM3 enforcement (src/bitvm3.rs): cut-and-choose (n=4, f=1, AesCcrGateHasher, Sha256LabelCommitHasher, 3/3 opened instances regarbled), streaming Blake3 + chunked SHA-256 Merkle ciphertext commitment (depth 18, 256 cts/chunk), SHA-256 input wire commitment Merkle tree (20,599 inputs), authenticated 279-wire dynamic statement publication, anti-equivocation Delta recovery, GateTraceEvaluateMode (2,870 rolling checkpoints), 4/4 authenticated LocalGateDisputeProof verifications across real gates (ct indices 0, 1M, 25M, 52,006,550), honest acceptance & malicious rejection through streaming garbling, and live 3-leaf Taproot script-path dispute execution on stock Bitcoin Core /Satoshi:31.1.0/ regtest (4 confirmed transactions + 4/4 negative mempool rejections).",
+      "metrics": {
+        "control_pinned_nonfree_final": 49679709,
+        "control_dynamic_nonfree_final": 52006551,
+        "control_dynamic_garbled_ct_final": 52006551,
+        "speedup_vs_m14_pinned_final": 15.9531,
+        "speedup_vs_m14_dynamic_final": 15.2394,
+        "total_gates_executed": 188172593,
+        "cut_and_choose_total": 4,
+        "cut_and_choose_finalized": 1,
+        "cut_and_choose_setup_seconds": 10.68,
+        "cut_and_choose_regarble_seconds": 10.05,
+        "honest_streaming_eval_seconds": 10.63,
+        "malicious_streaming_eval_seconds": 11.24,
+        "regtest_wall_seconds": 8.38,
+        "bitcoin_core_subversion": "/Satoshi:31.1.0/",
+        "regtest_confirmed_txs": 4,
+        "regtest_negative_mempool_rejections": 4,
+        "funding_and_anchor_vbytes": 319,
+        "malicious_disprove_leaf1_vbytes": 158,
+        "equivocation_slash_leaf2_vbytes": 171,
+        "honest_claim_leaf0_vbytes": 150,
+        "total_graph_vbytes": 798,
+        "total_graph_weight_wu": 3186,
+        "total_graph_fees_sats_demo": 2850
+      },
+      "mutations_rejected": [
+        "tampered_published_statement_wire",
+        "forged_local_gate_output_label_4_of_4",
+        "tampered_ciphertext_merkle_proof_4_of_4",
+        "garbled_mutated_whir_proof_word40",
+        "regtest_forged_reject_label_disprove",
+        "regtest_premature_honest_claim_before_csv",
+        "regtest_wrong_preimage_honest_claim_pre_csv",
+        "regtest_wrong_preimage_honest_claim_post_csv"
+      ],
+      "remaining_security_assumptions": [
+        "Bitcoin Taproot spend authorization uses classical BIP-340 Schnorr signatures over secp256k1 (NOT post-quantum).",
+        "BitVM3 relies on pre-signed transaction graphs / covenant emulation and an honest 1-of-N watchtower online within the CSV challenge window.",
+        "Single-round preimage reveal assumes cut-and-choose setup soundness and authentic input label publication.",
+        "Regtest fees use demo fee rates; mainnet requires dynamic CPFP/anchor fee-bumping."
+      ]
+    },
+    {
+      "id": "phase-6-lean4-formal-verification",
+      "status": "completed",
+      "wall_clock_seconds": 19.2,
+      "capabilities": {
+        "native_verification": true,
+        "circuit_verification": true,
+        "garbled_verification": true,
+        "bitcoin_enforcement": true,
+        "formal_verification": true
+      },
+      "summary": "Built and axiom-audited 6 Lean 4.19 modules (formal/WhirBitvmFormal/*.lean) covering 40 theorems with 0 errors, 0 warnings, 0 sorry, and standard axioms only (propext, Quot.sound, Classical.choice): 15-product quintic multiplication/squaring/Horner equivalence, KoalaBear Solinas/div_pow2/+/-127 modular reduction bounds, compact WHIR/Spartan sumcheck interpolation uniqueness & soundness, canonical 32-bit framing & padding injectivity, statement-binding CRHF soundness, and local Half-Gate + Free-XOR gate-dispute & Delta-recovery correctness.",
+      "metrics": {
+        "lean_toolchain": "leanprover/lean4:v4.19.0",
+        "formal_modules": 6,
+        "theorems_axiom_audited": 40,
+        "sorry_count": 0,
+        "forbidden_axioms": 0
+      },
+      "mutations_rejected": [],
+      "remaining_security_assumptions": [
+        "Lean 4 theorems formalize the core algebraic, reduction, interpolation, framing, statement-binding, and local half-gate dispute specifications; automated Rust-to-Lean extraction of the full Poseidon2/WHIR Rust circuit generator remains future work."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "phase": "phase5_bitvm3_bitcoin_regtest",
+  "mode": "real_spartan_whir_garbled",
+  "circuit_name": "spartan-whir-control-dynamic-digest",
+  "nonfree_gates": 52006551,
+  "bitcoin_core_version": 310100,
+  "bitcoin_core_subversion": "/Satoshi:31.1.0/",
+  "network": "regtest",
+  "wall_seconds": 9.093,
+  "capabilities": {
+    "bitcoin_enforcement": true,
+    "taproot_script_path_honest_claim_confirmed": true,
+    "taproot_script_path_malicious_disprove_confirmed": true,
+    "taproot_script_path_equivocation_slash_confirmed": true,
+    "negative_mempool_rejections_verified": true
+  },
+  "taptree_commitments": {
+    "nums_internal_xonly_hex": "d78f3b96586af9c1a9da86ae56677f3546fc7cc3a774044708217fae7cd3f72f",
+    "taproot_output_xonly_hex": "db90c4e443b27c274cea008288b1feb61b6549baaa18fdc7bbeb9149b227a742",
+    "taproot_merkle_root_hex": "52d469621fda4692c62430f438c4623fb49900c4e654375b0b26a1a92c77ad32",
+    "p2tr_script_pubkey_hex": "5120db90c4e443b27c274cea008288b1feb61b6549baaa18fdc7bbeb9149b227a742",
+    "op_return_anchor_bytes": 68,
+    "statement_digest_sha256_hex": "294744fac2274b862a9d9783d1d0478868ddc3e80d42886e8688324985ecf8fa",
+    "ciphertext_merkle_root_hex": "0b9766ae242c870e1bb4ec522bced9bf1acf96de2ca39b0132e1689be569a651",
+    "output_commit_true_hex": "00af19c7e1aaa78947c79e29a1a061812bd96f368eafd834ea8f373964ae10dc",
+    "output_commit_false_hex": "3980f3a3990c3b8a640ef2c295cac2824fde439746dc0b3082a1be7397839b93",
+    "csv_timelock_blocks": 6
+  },
+  "transactions": {
+    "funding_and_anchor": {
+      "name": "funding_and_anchor",
+      "txid": "2206fb9279f8c43472c541415c875e0efc0c2db3907b24501eb04eb3f1c1ac7c",
+      "blockhash": "62cdd1b434ef80afabb318b21704d1293dd7bdd1d80d800be52a4fe50574b5fc",
+      "block_height": 106,
+      "confirmations": 1,
+      "size_bytes": 370,
+      "vsize_vbytes": 319,
+      "weight_wu": 1276,
+      "fee_sats": 1000,
+      "feerate_sat_per_vb": 3.135
+    },
+    "malicious_disprove_leaf1": {
+      "name": "malicious_disprove_leaf1",
+      "txid": "03c9291947a31e54477cf7ddbdefd38ff83e6089ee29bb60ca802ac1585d21fe",
+      "blockhash": "10ca90ee6650f6034c8a91742018fe0f63c96a4253b0d030c8e6f409722da5cc",
+      "block_height": 107,
+      "confirmations": 1,
+      "size_bytes": 347,
+      "vsize_vbytes": 158,
+      "weight_wu": 629,
+      "fee_sats": 600,
+      "feerate_sat_per_vb": 3.797,
+      "witness_breakdown": {
+        "sig_bytes": 64,
+        "preimage_items": 1,
+        "preimage_total_bytes": 16,
+        "tapscript_bytes": 69,
+        "control_block_bytes": 97,
+        "witness_total_bytes": 251,
+        "raw_tx_bytes": 347,
+        "fee_sats": 600
+      }
+    },
+    "equivocation_slash_leaf2": {
+      "name": "equivocation_slash_leaf2",
+      "txid": "73a44f3c94b5e7be242e51b8c3219cb3f6b065be8424480e885f119eb9277d2d",
+      "blockhash": "51cb7539b1220c8f63021a5ad6000c69a458a9ebbfcc92782a3c88670791010a",
+      "block_height": 108,
+      "confirmations": 1,
+      "size_bytes": 399,
+      "vsize_vbytes": 171,
+      "weight_wu": 681,
+      "fee_sats": 650,
+      "feerate_sat_per_vb": 3.801,
+      "witness_breakdown": {
+        "sig_bytes": 64,
+        "preimage_items": 2,
+        "preimage_total_bytes": 32,
+        "tapscript_bytes": 104,
+        "control_block_bytes": 97,
+        "witness_total_bytes": 303,
+        "raw_tx_bytes": 399,
+        "fee_sats": 650
+      }
+    },
+    "honest_claim_leaf0": {
+      "name": "honest_claim_leaf0",
+      "txid": "8174d8a845dc2ca2df1121e5dbc03b5b0b20ee8f0fb506159979e2912b57d458",
+      "blockhash": "238406a1d2a8b9544a569a324bdbb361ca29e548ba9a980fccd767d57bf100ff",
+      "block_height": 113,
+      "confirmations": 1,
+      "size_bytes": 318,
+      "vsize_vbytes": 150,
+      "weight_wu": 600,
+      "fee_sats": 600,
+      "feerate_sat_per_vb": 4.0,
+      "witness_breakdown": {
+        "sig_bytes": 64,
+        "preimage_items": 1,
+        "preimage_total_bytes": 16,
+        "tapscript_bytes": 72,
+        "control_block_bytes": 65,
+        "witness_total_bytes": 222,
+        "raw_tx_bytes": 318,
+        "fee_sats": 600
+      }
+    }
+  },
+  "negative_mempool_tests": {
+    "forged_reject_label_disprove": {
+      "allowed": false,
+      "reject_reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    "premature_honest_claim_before_csv": {
+      "allowed": false,
+      "reject_reason": "non-BIP68-final"
+    },
+    "wrong_preimage_honest_claim_pre_csv": {
+      "allowed": false,
+      "reject_reason": "non-BIP68-final"
+    },
+    "wrong_preimage_honest_claim_post_csv": {
+      "allowed": false,
+      "reject_reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    }
+  },
+  "transaction_graph_totals": {
+    "num_confirmed_txs": 4,
+    "total_vbytes": 798,
+    "total_weight_wu": 3186,
+    "total_fees_sats_demo": 2850,
+    "honest_path_vbytes_fund_plus_claim": 469,
+    "dispute_path_vbytes_fund_plus_disprove": 477,
+    "equivocation_path_vbytes_fund_plus_slash": 490
+  },
+  "remaining_classical_bitcoin_assumptions": [
+    "Taproot spend authorization uses classical BIP-340 Schnorr signatures over secp256k1 (NOT post-quantum; PQ Bitcoin script authorization requires an L1 soft fork such as BIP-360/P2MR + PQ signature opcode).",
+    "BitVM3 challenge-response relies on pre-signed transaction graphs / covenant emulation and an honest 1-of-N watchtower remaining online within the CSV challenge window.",
+    "Single-round preimage reveal assumes cut-and-choose setup soundness (n total, f finalized) and authentic input label publication (equivocation slashed via Leaf 2; arbitrary intermediate gate fraud proven via LocalGateDisputeProof against ciphertext_merkle_root).",
+    "Regtest fees use synthetic demo fee rates (~3-4 sat/vB); mainnet dispute security requires dynamic fee-bumping (CPFP/anchor outputs) under mempool congestion.",
+    "External Lightninger settlement authorization (PQ spend signatures, nullifier non-membership, UTXO custody scripts) remains outside the verified sha256-transcript-accounting/v2 circuit."
+  ]
+}

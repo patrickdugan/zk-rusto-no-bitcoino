@@ -1,0 +1,240 @@
+{
+  "baseline_m14_nonfree_gates": 792546673,
+  "capabilities": {
+    "circuit_verification": true,
+    "garbled_malicious_rejection": true,
+    "garbled_verification": true,
+    "native_verification": true
+  },
+  "control_dynamic_free_gates": 136166042,
+  "control_dynamic_garbled_ciphertexts": 52006551,
+  "control_dynamic_nonfree_gates": 52006551,
+  "control_pinned_free_gates": 130076350,
+  "control_pinned_nonfree_gates": 49679709,
+  "control_query_completeness_failure_bound": 5.012812387406029e-11,
+  "mutations": [
+    {
+      "circuit_rejected": true,
+      "mutation": "changed_public_input_in_proof",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "changed_independent_statement",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "wrong_statement_digest",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "changed_witness_commitment",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "changed_outer_sumcheck",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "changed_outer_claim",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "changed_inner_sumcheck",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "changed_witness_evaluation",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "changed_initial_ood_answer",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "changed_whir_initial_sumcheck",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "changed_whir_final_poly",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "changed_whir_opening_row",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "changed_whir_merkle_sibling",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "wrong_version",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "trailing_word",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "non_canonical_word_eq_p",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "non_canonical_word_bit31",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "mutation": "nonzero_padded_merkle_sibling",
+      "native_rejected": true
+    }
+  ],
+  "mutations_tested": 18,
+  "phase": "latest_control_verifier",
+  "ratio_vs_m14_dynamic": 0.06561954364547563,
+  "ratio_vs_m14_pinned": 0.06268363831741175,
+  "subsystem_breakdown_dynamic": [
+    {
+      "free_gates": 49616,
+      "nonfree_gates": 21846,
+      "stage": "canonical_parse_and_range_check"
+    },
+    {
+      "free_gates": 1214842,
+      "nonfree_gates": 464014,
+      "stage": "statement_binding_and_digest"
+    },
+    {
+      "free_gates": 7345628,
+      "nonfree_gates": 2803773,
+      "stage": "transcript_context_and_initial_ood"
+    },
+    {
+      "free_gates": 5484598,
+      "nonfree_gates": 2095203,
+      "stage": "spartan_outer_sumcheck"
+    },
+    {
+      "free_gates": 10616402,
+      "nonfree_gates": 4054196,
+      "stage": "spartan_inner_sumcheck"
+    },
+    {
+      "free_gates": 1410516,
+      "nonfree_gates": 537548,
+      "stage": "direct_sparse_matrix_closing"
+    },
+    {
+      "free_gates": 5105947,
+      "nonfree_gates": 1948814,
+      "stage": "whir_initial_sumcheck"
+    },
+    {
+      "free_gates": 6117100,
+      "nonfree_gates": 2333178,
+      "stage": "whir_final_query_sampling"
+    },
+    {
+      "free_gates": 25387348,
+      "nonfree_gates": 9643424,
+      "stage": "whir_final_leaf_hash_and_fold"
+    },
+    {
+      "free_gates": 69812712,
+      "nonfree_gates": 26720150,
+      "stage": "whir_final_merkle_multiproof"
+    },
+    {
+      "free_gates": 3621333,
+      "nonfree_gates": 1384375,
+      "stage": "whir_final_poly_and_weights"
+    },
+    {
+      "free_gates": 0,
+      "nonfree_gates": 30,
+      "stage": "final_and_aggregation"
+    }
+  ],
+  "subsystem_breakdown_pinned": [
+    {
+      "free_gates": 49616,
+      "nonfree_gates": 21846,
+      "stage": "canonical_parse_and_range_check"
+    },
+    {
+      "free_gates": 105,
+      "nonfree_gates": 30,
+      "stage": "statement_binding_and_digest"
+    },
+    {
+      "free_gates": 2480223,
+      "nonfree_gates": 946555,
+      "stage": "transcript_context_and_initial_ood"
+    },
+    {
+      "free_gates": 5484598,
+      "nonfree_gates": 2095203,
+      "stage": "spartan_outer_sumcheck"
+    },
+    {
+      "free_gates": 10616402,
+      "nonfree_gates": 4054196,
+      "stage": "spartan_inner_sumcheck"
+    },
+    {
+      "free_gates": 1400966,
+      "nonfree_gates": 531918,
+      "stage": "direct_sparse_matrix_closing"
+    },
+    {
+      "free_gates": 5105947,
+      "nonfree_gates": 1948814,
+      "stage": "whir_initial_sumcheck"
+    },
+    {
+      "free_gates": 6117100,
+      "nonfree_gates": 2333178,
+      "stage": "whir_final_query_sampling"
+    },
+    {
+      "free_gates": 25387348,
+      "nonfree_gates": 9643424,
+      "stage": "whir_final_leaf_hash_and_fold"
+    },
+    {
+      "free_gates": 69812712,
+      "nonfree_gates": 26720150,
+      "stage": "whir_final_merkle_multiproof"
+    },
+    {
+      "free_gates": 3621333,
+      "nonfree_gates": 1384375,
+      "stage": "whir_final_poly_and_weights"
+    },
+    {
+      "free_gates": 0,
+      "nonfree_gates": 20,
+      "stage": "final_and_aggregation"
+    }
+  ],
+  "timing_seconds": {
+    "execute_mode_dynamic": 3.498999118,
+    "garble_and_evaluate_dynamic": 8.057101508,
+    "total_test": 48.355080123
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "schema": "whir-bitvm-01/phase6-formal/v1",
+  "phase": "phase6_lean4_formal_verification",
+  "toolchain": "leanprover/lean4:v4.19.0",
+  "capabilities": {
+    "formal_verification": true,
+    "zero_sorry": true,
+    "standard_axioms_only": true
+  },
+  "modules": [
+    {
+      "module": "WhirBitvmFormal.QuinticMul",
+      "file": "formal/WhirBitvmFormal/QuinticMul.lean",
+      "theorems": [
+        "pairSym15Mul_eq_schoolbook",
+        "pairSym15Mul_mod_eq_schoolbook",
+        "pairSym15Sq_eq_schoolbook",
+        "mulByX_eq_schoolbook",
+        "recombineHorner_correct",
+        "lazy_offset_nonneg_and_congruent"
+      ],
+      "claim": "Exact algebraic equivalence of 15-product symmetric quintic multiplication, dedicated squaring, X-shift, Horner recombination, and lazy non-negative offsets over KoalaBear X^5 + X^2 - 1."
+    },
+    {
+      "module": "WhirBitvmFormal.ModularBounds",
+      "file": "formal/WhirBitvmFormal/ModularBounds.lean",
+      "theorems": [
+        "koala_identity",
+        "koala_two31_mod_P",
+        "koala_inv_two24",
+        "koala_neg_inv_two24",
+        "canonicalizeU31_correct",
+        "reduce32LtPPlus2p31_correct",
+        "reduceSmallToU31_correct",
+        "reduce62ToU31_correct",
+        "divPow2U31_correct",
+        "poseidon_diag_127_correct"
+      ],
+      "claim": "Soundness and output range bounds for KoalaBear (P = 2^31 - 2^24 + 1) Solinas 62-bit reduction, zero-ripple small reduction, div_pow2, and Poseidon2 +/-127 diagonal scaling."
+    },
+    {
+      "module": "WhirBitvmFormal.SumcheckInterp",
+      "file": "formal/WhirBitvmFormal/SumcheckInterp.lean",
+      "theorems": [
+        "inv2_correct",
+        "inv6_correct",
+        "whir_compact_unique_and_sound",
+        "whir_compact_endpoints",
+        "spartan_quad_unique_and_sound",
+        "spartan_cubic_unique_and_sound",
+        "spartan_cubic_sum_eq_claim"
+      ],
+      "claim": "Uniqueness, endpoint recovery, and claim-consistency of compact degree-2 WHIR and degree-2/3 Spartan sumcheck interpolation over KoalaBear."
+    },
+    {
+      "module": "WhirBitvmFormal.CanonicalCodec",
+      "file": "formal/WhirBitvmFormal/CanonicalCodec.lean",
+      "theorems": [
+        "decode_encodeBits",
+        "encodeBits_injective",
+        "canonicalWord_rejects_ge_P",
+        "canonicalWord_rejects_msb1",
+        "canonicalWord_bit32_injective",
+        "encodeQuintic_injective",
+        "frameZeroPadded_canonical",
+        "frameZeroPadded_injective",
+        "nonzero_tail_rejected"
+      ],
+      "claim": "Injectivity of 32-bit KoalaBear framing and quintic encoding, strict rejection of non-canonical words >= P or bit 31 = 1, and rejection of non-zero padding tails."
+    },
+    {
+      "module": "WhirBitvmFormal.StatementBinding",
+      "file": "formal/WhirBitvmFormal/StatementBinding.lean",
+      "theorems": [
+        "encodeStatement_injective",
+        "statement_binding_soundness",
+        "no_statement_substitution_under_crhf"
+      ],
+      "claim": "Statement-binding composition soundness and collision-resistance reduction preventing statement substitution under CRHF."
+    },
+    {
+      "module": "WhirBitvmFormal.GateDispute",
+      "file": "formal/WhirBitvmFormal/GateDispute.lean",
+      "theorems": [
+        "honest_never_disputable",
+        "first_disagreement_local_dispute",
+        "nonFreeAlphas_matches_evalOp",
+        "halfgate_degarble_correct",
+        "distinct_wire_labels_and_delta_recovery"
+      ],
+      "claim": "Completeness and soundness of first-disagreement local gate disputes, exact Half-Gate + Free-XOR degarbling correctness across all 8 non-free gate types, and anti-equivocation Delta recovery."
+    }
+  ],
+  "total_modules": 6,
+  "total_theorems_audited": 40,
+  "allowed_axioms_observed": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "forbidden_axioms_observed": [],
+  "reproduce_command": "cd formal && lake build && lake env lean AxiomAudit.lean"
+}

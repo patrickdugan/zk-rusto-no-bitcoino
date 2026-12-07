@@ -1,0 +1,23 @@
+{
+  "schema": "whir-prep/trace-diagnostic/v2",
+  "upstream_spartan_whir": "14d6da4211eda59e65cfd0af5e2dcd89d523edc3",
+  "p3_commit": "458ef546a251ab4d9d73c453d24a414334786ca0",
+  "fixture_path": "fixtures/archived_control_transcript_trace.json",
+  "fixture_sha256": "acfddd1502c74ad951e6b3eb7969f2420ec7685fcf54875f657988263a38b343",
+  "replay": {
+    "matched": 215,
+    "total": 215,
+    "observed_field_elements": 282,
+    "sample_events": 50,
+    "sample_uniform_bits_events": 14,
+    "first_mismatch": null
+  },
+  "native_verified": true,
+  "circuit_executed": true,
+  "garbled_verified": true,
+  "execute_nonfree_gates": 38471714,
+  "garbled_ciphertexts": 38471714,
+  "mutation_bitflip_rejected": true,
+  "note": "Archived trace replay is a transcript diagnostic only; full Spartan-WHIR proof verification is tracked separately.",
+  "proof_verified": false
+}

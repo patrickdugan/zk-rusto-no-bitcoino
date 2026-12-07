@@ -1,0 +1,52 @@
+import WhirBitvmFormal.QuinticMul
+import WhirBitvmFormal.ModularBounds
+import WhirBitvmFormal.SumcheckInterp
+import WhirBitvmFormal.CanonicalCodec
+import WhirBitvmFormal.StatementBinding
+import WhirBitvmFormal.GateDispute
+
+#print axioms WhirBitvmFormal.QuinticMul.pairSym15Mul_eq_schoolbook
+#print axioms WhirBitvmFormal.QuinticMul.pairSym15Mul_mod_eq_schoolbook
+#print axioms WhirBitvmFormal.QuinticMul.pairSym15Sq_eq_schoolbook
+#print axioms WhirBitvmFormal.QuinticMul.mulByX_eq_schoolbook
+#print axioms WhirBitvmFormal.QuinticMul.recombineHorner_correct
+#print axioms WhirBitvmFormal.QuinticMul.lazy_offset_nonneg_and_congruent
+
+#print axioms WhirBitvmFormal.ModularBounds.koala_identity
+#print axioms WhirBitvmFormal.ModularBounds.koala_two31_mod_P
+#print axioms WhirBitvmFormal.ModularBounds.koala_inv_two24
+#print axioms WhirBitvmFormal.ModularBounds.koala_neg_inv_two24
+#print axioms WhirBitvmFormal.ModularBounds.canonicalizeU31_correct
+#print axioms WhirBitvmFormal.ModularBounds.reduce32LtPPlus2p31_correct
+#print axioms WhirBitvmFormal.ModularBounds.reduceSmallToU31_correct
+#print axioms WhirBitvmFormal.ModularBounds.reduce62ToU31_correct
+#print axioms WhirBitvmFormal.ModularBounds.divPow2U31_correct
+#print axioms WhirBitvmFormal.ModularBounds.poseidon_diag_127_correct
+
+#print axioms WhirBitvmFormal.SumcheckInterp.inv2_correct
+#print axioms WhirBitvmFormal.SumcheckInterp.inv6_correct
+#print axioms WhirBitvmFormal.SumcheckInterp.whir_compact_unique_and_sound
+#print axioms WhirBitvmFormal.SumcheckInterp.whir_compact_endpoints
+#print axioms WhirBitvmFormal.SumcheckInterp.spartan_quad_unique_and_sound
+#print axioms WhirBitvmFormal.SumcheckInterp.spartan_cubic_unique_and_sound
+#print axioms WhirBitvmFormal.SumcheckInterp.spartan_cubic_sum_eq_claim
+
+#print axioms WhirBitvmFormal.CanonicalCodec.decode_encodeBits
+#print axioms WhirBitvmFormal.CanonicalCodec.encodeBits_injective
+#print axioms WhirBitvmFormal.CanonicalCodec.canonicalWord_rejects_ge_P
+#print axioms WhirBitvmFormal.CanonicalCodec.canonicalWord_rejects_msb1
+#print axioms WhirBitvmFormal.CanonicalCodec.canonicalWord_bit32_injective
+#print axioms WhirBitvmFormal.CanonicalCodec.encodeQuintic_injective
+#print axioms WhirBitvmFormal.CanonicalCodec.frameZeroPadded_canonical
+#print axioms WhirBitvmFormal.CanonicalCodec.frameZeroPadded_injective
+#print axioms WhirBitvmFormal.CanonicalCodec.nonzero_tail_rejected
+
+#print axioms WhirBitvmFormal.StatementBinding.encodeStatement_injective
+#print axioms WhirBitvmFormal.StatementBinding.statement_binding_soundness
+#print axioms WhirBitvmFormal.StatementBinding.no_statement_substitution_under_crhf
+
+#print axioms WhirBitvmFormal.GateDispute.honest_never_disputable
+#print axioms WhirBitvmFormal.GateDispute.first_disagreement_local_dispute
+#print axioms WhirBitvmFormal.GateDispute.nonFreeAlphas_matches_evalOp
+#print axioms WhirBitvmFormal.GateDispute.halfgate_degarble_correct
+#print axioms WhirBitvmFormal.GateDispute.distinct_wire_labels_and_delta_recovery

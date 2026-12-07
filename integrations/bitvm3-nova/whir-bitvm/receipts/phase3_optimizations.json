@@ -1,0 +1,102 @@
+{
+  "baseline_m14_nonfree_gates": 792546673,
+  "phase": "phase3_aggressive_optimization",
+  "phase2_control_dynamic_nonfree": 113589358,
+  "phase3_control_dynamic_free": 136166042,
+  "phase3_control_dynamic_garbled_ct": 52006551,
+  "phase3_control_dynamic_nonfree": 52006551,
+  "phase3_control_pinned_nonfree": 49679709,
+  "primitives": {
+    "cube_phase1": 4136,
+    "cube_phase3_u31": 2656,
+    "div_pow2_8_phase1": 704,
+    "div_pow2_8_phase3": 56,
+    "mul31_dadda": 1891,
+    "mul31_karatsuba_dadda": 1505,
+    "mul31_m12": 1702,
+    "poseidon2_w16_phase1": 916479,
+    "poseidon2_w16_phase3": 465190,
+    "poseidon2_w24_phase1": 1431731,
+    "poseidon2_w24_phase3": 685687,
+    "quintic_mul_25prod": 54038,
+    "quintic_mul_phase1_15prod": 36118,
+    "quintic_mul_phase3_lazy15": 28712,
+    "quintic_square_phase3_lazy15": 17771,
+    "reduce62_barrett": 366,
+    "reduce62_solinas_canonical": 227,
+    "reduce62_solinas_u31": 167,
+    "square31_dadda": 930,
+    "square31_karatsuba_dadda": 840,
+    "sub_mod_phase1": 91,
+    "sub_mod_phase3": 61
+  },
+  "speedup_vs_m14_dynamic": 15.239362306490966,
+  "speedup_vs_m14_pinned": 15.953126315615094,
+  "speedup_vs_phase2_dynamic": 2.184135571689805,
+  "subsystem_breakdown_dynamic": [
+    {
+      "free_gates": 49616,
+      "nonfree_gates": 21846,
+      "stage": "canonical_parse_and_range_check"
+    },
+    {
+      "free_gates": 1214842,
+      "nonfree_gates": 464014,
+      "stage": "statement_binding_and_digest"
+    },
+    {
+      "free_gates": 7345628,
+      "nonfree_gates": 2803773,
+      "stage": "transcript_context_and_initial_ood"
+    },
+    {
+      "free_gates": 5484598,
+      "nonfree_gates": 2095203,
+      "stage": "spartan_outer_sumcheck"
+    },
+    {
+      "free_gates": 10616402,
+      "nonfree_gates": 4054196,
+      "stage": "spartan_inner_sumcheck"
+    },
+    {
+      "free_gates": 1410516,
+      "nonfree_gates": 537548,
+      "stage": "direct_sparse_matrix_closing"
+    },
+    {
+      "free_gates": 5105947,
+      "nonfree_gates": 1948814,
+      "stage": "whir_initial_sumcheck"
+    },
+    {
+      "free_gates": 6117100,
+      "nonfree_gates": 2333178,
+      "stage": "whir_final_query_sampling"
+    },
+    {
+      "free_gates": 25387348,
+      "nonfree_gates": 9643424,
+      "stage": "whir_final_leaf_hash_and_fold"
+    },
+    {
+      "free_gates": 69812712,
+      "nonfree_gates": 26720150,
+      "stage": "whir_final_merkle_multiproof"
+    },
+    {
+      "free_gates": 3621333,
+      "nonfree_gates": 1384375,
+      "stage": "whir_final_poly_and_weights"
+    },
+    {
+      "free_gates": 0,
+      "nonfree_gates": 30,
+      "stage": "final_and_aggregation"
+    }
+  ],
+  "timing_seconds": {
+    "execute_dynamic": 3.270988785,
+    "garble_and_evaluate_dynamic": 10.332218077
+  }
+}
