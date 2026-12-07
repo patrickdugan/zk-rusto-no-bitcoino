@@ -1,0 +1,77 @@
+{
+  "adversarial_vectors": [
+    {
+      "dispute_type": "ContinuityEdgeDispute(Exit)",
+      "slashed": true,
+      "vector": "omission",
+      "verdict": "OperatorSlashed(OmissionOrRowSpanMismatch)"
+    },
+    {
+      "dispute_type": "ContinuityEdgeDispute(Internal)",
+      "raw_verdict": "OperatorSlashed(DuplicationOrReordering)",
+      "reindexed_verdict": "OperatorSlashed(DuplicationOrReordering)",
+      "slashed": true,
+      "vector": "duplication"
+    },
+    {
+      "dispute_type": "ContinuityEdgeDispute(Internal) + OrderedMerkleIndex",
+      "slashed": true,
+      "vector": "reordering",
+      "verdict": "OperatorSlashed(DuplicationOrReordering)"
+    },
+    {
+      "da_verdict": "OperatorSlashed(CrossBatchSubstitution)",
+      "dispute_type": "ContinuityEdgeDispute + DataAvailabilityChallenge",
+      "edge_verdict": "OperatorSlashed(CrossBatchSubstitution)",
+      "slashed": true,
+      "vector": "cross_batch_substitution"
+    },
+    {
+      "binding_digest_hex": "878758fa9433f61247c7cedef09c1e150eea650d063d3643fd5dcc738cd65623",
+      "dispute_type": "ShardProofDispute(shard_index=7)",
+      "slashed": true,
+      "vector": "invalid_proof",
+      "verdict": "OperatorSlashed(InvalidShardProof)"
+    },
+    {
+      "dispute_type": "ContinuityEdgeDispute(Internal edge=6)",
+      "slashed": true,
+      "vector": "conflicting_endpoints",
+      "verdict": "OperatorSlashed(ConflictingEndpoints)"
+    },
+    {
+      "dispute_type": "ContinuityEdgeDispute(Entry/Internal/Exit)",
+      "entry_verdict": "OperatorSlashed(IncorrectTotals)",
+      "exit_verdict": "OperatorSlashed(IncorrectTotals)",
+      "internal_verdict": "OperatorSlashed(IncorrectTotals)",
+      "slashed": true,
+      "vector": "incorrect_totals"
+    },
+    {
+      "dispute_type": "DataAvailabilityChallenge(shard_index=9)",
+      "missing_proof": "OperatorSlashed(UnavailableShardData)",
+      "missing_public_inputs": "OperatorSlashed(UnavailableShardData)",
+      "slashed": true,
+      "vector": "unavailable_shard_data",
+      "wrong_preimage": "OperatorSlashed(UnavailableShardData)"
+    }
+  ],
+  "all_eight_adversarial_vectors_slashed": true,
+  "continuity_edge_bitvm3_garbled_gadget": {
+    "ciphertext_merkle_root_hex": "d92c6077033bd44a03336764aae7cf73577b878c2d3efbc46eefa6b02bf42a62",
+    "conflicting_endpoint_output_commit_false": true,
+    "cut_and_choose_n4_verified": true,
+    "free_gates": 1984,
+    "honest_edge_output_commit_true": true,
+    "input_bits": 1728,
+    "input_commits_merkle_root_hex": "c5cb4ea180b3dc5beca25d1d4b7756ddea148d1a73af835d4a4a6e6e838487d6",
+    "local_gate_dispute_forged_garbler_slashed": true,
+    "local_gate_dispute_honest_accepted": true,
+    "nonfree_gates": 991,
+    "one_time_ciphertext_bytes": 15856,
+    "total_gates": 2975
+  },
+  "passed": true,
+  "schema": "whir-shard02/selective-disputes/v1",
+  "wall_seconds": 0.015
+}

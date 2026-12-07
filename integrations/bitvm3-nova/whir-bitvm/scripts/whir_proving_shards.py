@@ -28,14 +28,16 @@ import json
 import math
 import os
 from pathlib import Path
+import queue
 import shutil
 import signal
+import struct
 import subprocess
 import sys
 import tempfile
 import threading
 import time
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
 MAX_K = 16
 MAX_SHARDS = 1024
@@ -328,12 +330,12 @@ def plan_whir_shards(
 
 
 # ---------------------------------------------------------------------------
-# Bounded Child Process Runner (Windows Job Object OR Linux RSS Watchdog)
+# Bounded Process-Tree Memory Measurement & Enforcer (Windows Job / Linux /proc)
 # ---------------------------------------------------------------------------
 
 
 def _read_proc_rss_bytes(pid: int) -> Tuple[int, int]:
-    """Read `(VmRSS_bytes, VmHWM_bytes)` for a Linux process."""
+    """Read `(VmRSS_bytes, VmHWM_bytes)` for a single Linux process."""
     rss = hwm = 0
     try:
         with open(f"/proc/{pid}/status", "r", encoding="utf-8") as f:
@@ -345,6 +347,179 @@ def _read_proc_rss_bytes(pid: int) -> Tuple[int, int]:
     except OSError:
         pass
     return rss, hwm
+
+
+def _collect_process_tree_pids(root_pid: int) -> Set[int]:
+    """Return `root_pid`, all descendants, and all members of `root_pid`'s process group on Linux."""
+    if os.name == "nt":
+        return {root_pid}
+    try:
+        root_pgid = os.getpgid(root_pid)
+    except OSError:
+        root_pgid = root_pid
+
+    children_by_ppid: Dict[int, List[int]] = {}
+    pgid_members: Set[int] = set()
+    try:
+        entries = os.listdir("/proc")
+    except OSError:
+        return {root_pid}
+
+    for name in entries:
+        if not name.isdigit():
+            continue
+        pid = int(name)
+        try:
+            with open(f"/proc/{pid}/stat", "r", encoding="utf-8") as f:
+                raw = f.read()
+            rparen = raw.rfind(")")
+            if rparen < 0:
+                continue
+            fields = raw[rparen + 2 :].split()
+            ppid = int(fields[1])
+            pgrp = int(fields[2])
+            children_by_ppid.setdefault(ppid, []).append(pid)
+            if pgrp == root_pgid:
+                pgid_members.add(pid)
+        except (OSError, ValueError, IndexError):
+            continue
+
+    tree: Set[int] = set(pgid_members)
+    stack = [root_pid]
+    while stack:
+        cur = stack.pop()
+        if cur in tree and cur != root_pid:
+            continue
+        tree.add(cur)
+        for ch in children_by_ppid.get(cur, ()):
+            if ch not in tree:
+                stack.append(ch)
+    return tree
+
+
+def _read_process_tree_rss_bytes(root_pid: int) -> Tuple[int, int, int]:
+    """Return `(live_tree_rss_bytes, sum_tree_hwm_bytes, tree_pid_count)` across the entire process tree."""
+    if os.name == "nt":
+        return 0, 0, 1
+    pids = _collect_process_tree_pids(root_pid)
+    total_rss = 0
+    total_hwm = 0
+    for pid in pids:
+        rss, hwm = _read_proc_rss_bytes(pid)
+        total_rss += rss
+        total_hwm += hwm
+    return total_rss, total_hwm, len(pids)
+
+
+def _kill_process_tree(proc: subprocess.Popen[Any]) -> None:
+    """Terminate an entire process group / tree immediately."""
+    try:
+        if os.name != "nt":
+            os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
+        else:
+            proc.kill()
+    except OSError:
+        try:
+            proc.kill()
+        except OSError:
+            pass
+
+
+class ProcessTreeMemoryEnforcer:
+    """Coordinator-wide watchdog enforcing per-worker and aggregate process-tree RSS budgets."""
+
+    def __init__(
+        self,
+        *,
+        total_memory_mib: int,
+        cancel_event: threading.Event,
+        poll_interval_seconds: float = 0.05,
+    ) -> None:
+        self.total_limit_bytes = total_memory_mib * (1 << 20)
+        self.cancel_event = cancel_event
+        self.poll_interval = poll_interval_seconds
+        self._lock = threading.Lock()
+        # pid -> (proc, limit_bytes, label)
+        self._tracked: Dict[int, Tuple[subprocess.Popen[Any], int, str]] = {}
+        self.peak_worker_tree_rss_bytes = 0
+        self.peak_worker_tree_hwm_bytes = 0
+        self.peak_aggregate_tree_rss_bytes = 0
+        self.max_concurrent_tree_pids = 0
+        self.samples = 0
+        self.breach_reason: Optional[str] = None
+        self._stop = threading.Event()
+        self._thread = threading.Thread(target=self._loop, name="whir-proc-tree-mem", daemon=True)
+        self._thread.start()
+
+    def register(self, proc: subprocess.Popen[Any], *, memory_mib: int, label: str) -> None:
+        with self._lock:
+            self._tracked[proc.pid] = (proc, memory_mib * (1 << 20), label)
+
+    def unregister(self, pid: int) -> None:
+        with self._lock:
+            self._tracked.pop(pid, None)
+
+    def _loop(self) -> None:
+        while not self._stop.is_set():
+            with self._lock:
+                snapshot = list(self._tracked.items())
+            if snapshot and os.name != "nt":
+                agg_rss = 0
+                total_pids = 0
+                breached_procs: List[Tuple[subprocess.Popen[Any], str]] = []
+                for pid, (proc, limit_bytes, label) in snapshot:
+                    if proc.poll() is not None:
+                        continue
+                    tree_rss, tree_hwm, n_pids = _read_process_tree_rss_bytes(pid)
+                    agg_rss += tree_rss
+                    total_pids += n_pids
+                    with self._lock:
+                        self.peak_worker_tree_rss_bytes = max(self.peak_worker_tree_rss_bytes, tree_rss)
+                        self.peak_worker_tree_hwm_bytes = max(self.peak_worker_tree_hwm_bytes, tree_hwm)
+                    if tree_rss > limit_bytes or tree_hwm > limit_bytes:
+                        breached_procs.append(
+                            (
+                                proc,
+                                f"worker '{label}' process-tree RSS ({max(tree_rss, tree_hwm) >> 20} MiB) "
+                                f"exceeded cap ({limit_bytes >> 20} MiB)",
+                            )
+                        )
+                with self._lock:
+                    self.samples += 1
+                    self.peak_aggregate_tree_rss_bytes = max(self.peak_aggregate_tree_rss_bytes, agg_rss)
+                    self.max_concurrent_tree_pids = max(self.max_concurrent_tree_pids, total_pids)
+                if agg_rss > self.total_limit_bytes:
+                    msg = (
+                        f"aggregate process-tree RSS ({agg_rss >> 20} MiB) exceeded "
+                        f"total_memory_mib ({self.total_limit_bytes >> 20} MiB)"
+                    )
+                    with self._lock:
+                        self.breach_reason = self.breach_reason or msg
+                    self.cancel_event.set()
+                    for _, (proc, _, _) in snapshot:
+                        _kill_process_tree(proc)
+                elif breached_procs:
+                    with self._lock:
+                        self.breach_reason = self.breach_reason or breached_procs[0][1]
+                    self.cancel_event.set()
+                    for proc, _ in breached_procs:
+                        _kill_process_tree(proc)
+            self._stop.wait(self.poll_interval)
+
+    def stop(self) -> Dict[str, Any]:
+        self._stop.set()
+        self._thread.join(timeout=2.0)
+        with self._lock:
+            return {
+                "enforcer": "linux-proc-tree-aggregate-watchdog" if os.name != "nt" else "windows-job-object",
+                "total_memory_limit_mib": self.total_limit_bytes >> 20,
+                "peak_worker_tree_rss_mib": round(self.peak_worker_tree_rss_bytes / (1 << 20), 1),
+                "peak_worker_tree_hwm_mib": round(self.peak_worker_tree_hwm_bytes / (1 << 20), 1),
+                "peak_aggregate_tree_rss_mib": round(self.peak_aggregate_tree_rss_bytes / (1 << 20), 1),
+                "max_concurrent_tree_pids": self.max_concurrent_tree_pids,
+                "samples": self.samples,
+                "breach_reason": self.breach_reason,
+            }
 
 
 def run_bounded_worker(
@@ -361,8 +536,10 @@ def run_bounded_worker(
     output_limit_bytes: int = 16 << 20,
     allow_gpu: bool = False,
     cancel_event: Optional[threading.Event] = None,
+    enforcer: Optional[ProcessTreeMemoryEnforcer] = None,
+    worker_label: str = "cold-worker",
 ) -> Dict[str, Any]:
-    """Execute one trusted worker under hard RAM, wall-time, thread, and output caps."""
+    """Execute one trusted cold subprocess worker under hard process-tree RAM, wall-time, thread, and output caps."""
     if cancel_event is not None and cancel_event.is_set():
         raise RuntimeError("cancelled before worker launch")
 
@@ -389,7 +566,7 @@ def run_bounded_worker(
             )
             return res.summary()
 
-    # Linux / WSL2 process-group + live RSS watchdog enforcement (with optional GPU pass-through)
+    # Linux / WSL2 complete process-tree + aggregate RSS watchdog enforcement
     env = dict(os.environ)
     env["RAYON_NUM_THREADS"] = str(threads)
     if not allow_gpu:
@@ -400,6 +577,7 @@ def run_bounded_worker(
     stderr_path.parent.mkdir(parents=True, exist_ok=True)
     t0 = time.monotonic()
     peak_rss = 0
+    max_tree_pids = 1
     reason: Optional[str] = None
     exit_code: Optional[int] = None
 
@@ -413,29 +591,26 @@ def run_bounded_worker(
         if os.name != "nt":
             popen_kwargs["start_new_session"] = True
         proc = subprocess.Popen([str(executable), *arguments], **popen_kwargs)
+        if enforcer is not None:
+            enforcer.register(proc, memory_mib=memory_mib, label=worker_label)
         try:
             while True:
                 rc = proc.poll()
                 if os.name != "nt":
-                    rss, hwm = _read_proc_rss_bytes(proc.pid)
-                    peak_rss = max(peak_rss, rss, hwm)
-                    if rss > mem_limit_bytes or hwm > mem_limit_bytes:
+                    tree_rss, tree_hwm, n_pids = _read_process_tree_rss_bytes(proc.pid)
+                    peak_rss = max(peak_rss, tree_rss, tree_hwm)
+                    max_tree_pids = max(max_tree_pids, n_pids)
+                    if tree_rss > mem_limit_bytes or tree_hwm > mem_limit_bytes:
                         reason = "memory_limit"
                 if cancel_event is not None and cancel_event.is_set():
-                    reason = reason or "cancelled"
+                    reason = reason or ("memory_limit" if (enforcer and enforcer.breach_reason) else "cancelled")
                 if time.monotonic() - t0 >= wall_seconds:
                     reason = reason or "timeout"
                 out_size = stdout_path.stat().st_size + stderr_path.stat().st_size
                 if out_size > output_limit_bytes:
                     reason = reason or "output_limit"
                 if reason is not None:
-                    try:
-                        if os.name != "nt":
-                            os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
-                        else:
-                            proc.kill()
-                    except OSError:
-                        pass
+                    _kill_process_tree(proc)
                     proc.wait(timeout=5)
                     exit_code = proc.returncode
                     break
@@ -444,14 +619,10 @@ def run_bounded_worker(
                     break
                 time.sleep(0.05)
         finally:
+            if enforcer is not None:
+                enforcer.unregister(proc.pid)
             if proc.poll() is None:
-                try:
-                    if os.name != "nt":
-                        os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
-                    else:
-                        proc.kill()
-                except OSError:
-                    pass
+                _kill_process_tree(proc)
                 proc.wait(timeout=5)
 
     elapsed = time.monotonic() - t0
@@ -466,8 +637,399 @@ def run_bounded_worker(
         "stderr_bytes": stderr_path.stat().st_size,
         "memory_limit_bytes": mem_limit_bytes,
         "peak_process_working_set_bytes": peak_rss,
+        "max_tree_pids": max_tree_pids,
         "thread_environment_limit": threads,
-        "platform": "linux-pgroup-rss-watchdog" if os.name != "nt" else "windows-subprocess",
+        "platform": "linux-proc-tree-rss-watchdog" if os.name != "nt" else "windows-subprocess",
+    }
+
+
+class WarmWorkerHandle:
+    """One persistent `whir_shard_prover warm-worker` process monitored across its full process tree."""
+
+    def __init__(
+        self,
+        *,
+        executable: Path,
+        role: str,
+        worker_id: str,
+        cwd: Path,
+        stderr_path: Path,
+        memory_mib: int,
+        threads: int,
+        enforcer: ProcessTreeMemoryEnforcer,
+        cancel_event: threading.Event,
+    ) -> None:
+        self.role = role
+        self.worker_id = worker_id
+        self.memory_mib = memory_mib
+        self.enforcer = enforcer
+        self.cancel_event = cancel_event
+        self.tasks_served = 0
+        self.peak_tree_rss_bytes = 0
+        self._lock = threading.Lock()
+        self._closed = False
+
+        env = dict(os.environ)
+        env["RAYON_NUM_THREADS"] = str(threads)
+        env["CUDA_VISIBLE_DEVICES"] = ""
+        stderr_path.parent.mkdir(parents=True, exist_ok=True)
+        self._err_f = stderr_path.open("wb")
+        popen_kwargs: Dict[str, Any] = {
+            "cwd": str(cwd),
+            "env": env,
+            "stdin": subprocess.PIPE,
+            "stdout": subprocess.PIPE,
+            "stderr": self._err_f,
+            "bufsize": 0,
+        }
+        if os.name != "nt":
+            popen_kwargs["start_new_session"] = True
+        self.proc = subprocess.Popen(
+            [str(executable), "warm-worker", "--role", role],
+            **popen_kwargs,
+        )
+        self.enforcer.register(self.proc, memory_mib=memory_mib, label=worker_id)
+
+    def request(self, payload: Dict[str, Any], *, wall_seconds: float) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+        with self._lock:
+            if self._closed or self.proc.poll() is not None:
+                raise RuntimeError(f"warm worker '{self.worker_id}' is not alive")
+            if self.cancel_event.is_set():
+                raise RuntimeError(f"warm worker '{self.worker_id}' cancelled before request")
+            assert self.proc.stdin is not None and self.proc.stdout is not None
+            t0 = time.monotonic()
+            wire = (json.dumps(payload, sort_keys=True) + "\n").encode("utf-8")
+            self.proc.stdin.write(wire)
+            self.proc.stdin.flush()
+
+            result_box: List[Optional[bytes]] = [None]
+            err_box: List[Optional[BaseException]] = [None]
+
+            def _reader() -> None:
+                try:
+                    assert self.proc.stdout is not None
+                    result_box[0] = self.proc.stdout.readline()
+                except BaseException as exc:
+                    err_box[0] = exc
+
+            rt = threading.Thread(target=_reader, daemon=True)
+            rt.start()
+            while rt.is_alive():
+                rt.join(timeout=0.05)
+                if os.name != "nt" and self.proc.poll() is None:
+                    tr, th, _ = _read_process_tree_rss_bytes(self.proc.pid)
+                    self.peak_tree_rss_bytes = max(self.peak_tree_rss_bytes, tr, th)
+                if self.cancel_event.is_set():
+                    _kill_process_tree(self.proc)
+                    rt.join(timeout=1.0)
+                    reason = self.enforcer.breach_reason or "cancelled"
+                    raise RuntimeError(f"warm worker '{self.worker_id}' aborted: {reason}")
+                if time.monotonic() - t0 >= wall_seconds:
+                    _kill_process_tree(self.proc)
+                    rt.join(timeout=1.0)
+                    raise RuntimeError(f"warm worker '{self.worker_id}' timed out after {wall_seconds}s")
+
+            if err_box[0] is not None:
+                raise RuntimeError(f"warm worker '{self.worker_id}' read error: {err_box[0]}")
+            raw = result_box[0]
+            if not raw:
+                rc = self.proc.poll()
+                reason = self.enforcer.breach_reason or f"unexpected_eof(rc={rc})"
+                raise RuntimeError(f"warm worker '{self.worker_id}' exited unexpectedly: {reason}")
+            parsed = json.loads(raw.decode("utf-8"))
+            elapsed = round(time.monotonic() - t0, 3)
+            self.tasks_served += 1
+            peak = max(
+                self.peak_tree_rss_bytes,
+                int(parsed.get("peak_rss_bytes", 0) or 0),
+                int(parsed.get("current_rss_bytes", 0) or 0),
+            )
+            self.peak_tree_rss_bytes = peak
+            meta = {
+                "succeeded": bool(parsed.get("ok", parsed.get("verified", False))),
+                "worker_id": self.worker_id,
+                "role": self.role,
+                "elapsed_seconds": elapsed,
+                "peak_process_working_set_bytes": peak,
+                "memory_limit_bytes": self.memory_mib * (1 << 20),
+                "platform": "warm-worker-proc-tree",
+            }
+            if not meta["succeeded"]:
+                raise RuntimeError(
+                    f"warm worker '{self.worker_id}' failed: {parsed.get('error', 'unknown error')}"
+                )
+            return parsed, meta
+
+    def close(self) -> None:
+        if self._closed:
+            return
+        self._closed = True
+        try:
+            if self.proc.poll() is None and self.proc.stdin is not None:
+                try:
+                    self.proc.stdin.write(b'{"op":"shutdown"}\n')
+                    self.proc.stdin.flush()
+                    self.proc.stdin.close()
+                    self.proc.wait(timeout=3.0)
+                except Exception:
+                    _kill_process_tree(self.proc)
+                    self.proc.wait(timeout=3.0)
+        finally:
+            self.enforcer.unregister(self.proc.pid)
+            try:
+                self._err_f.close()
+            except OSError:
+                pass
+
+
+class WarmWorkerPool:
+    """Bounded pool of persistent warm worker processes (`prover` or isolated `verifier`)."""
+
+    def __init__(
+        self,
+        *,
+        executable: Path,
+        role: str,
+        size: int,
+        cwd: Path,
+        logs_dir: Path,
+        memory_mib: int,
+        threads: int,
+        enforcer: ProcessTreeMemoryEnforcer,
+        cancel_event: threading.Event,
+    ) -> None:
+        self.workers: List[WarmWorkerHandle] = []
+        self._avail: "queue.Queue[WarmWorkerHandle]" = queue.Queue()
+        for i in range(size):
+            wid = f"warm-{role}-{i:02d}"
+            w = WarmWorkerHandle(
+                executable=executable,
+                role=role,
+                worker_id=wid,
+                cwd=cwd,
+                stderr_path=logs_dir / f"{wid}.err",
+                memory_mib=memory_mib,
+                threads=threads,
+                enforcer=enforcer,
+                cancel_event=cancel_event,
+            )
+            self.workers.append(w)
+            self._avail.put(w)
+
+    def submit(self, payload: Dict[str, Any], *, wall_seconds: float) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+        w = self._avail.get()
+        try:
+            return w.request(payload, wall_seconds=wall_seconds)
+        finally:
+            self._avail.put(w)
+
+    def close(self) -> None:
+        for w in self.workers:
+            w.close()
+
+
+# ---------------------------------------------------------------------------
+# Versioned Ordered Commitment (`whir-bitvm-batch-commitment/v1`)
+# ---------------------------------------------------------------------------
+
+BATCH_COMMITMENT_VERSION = 1
+
+
+def _merkle_node(left: bytes, right: bytes) -> bytes:
+    return sha256(b"\x01" + left + right).digest()
+
+
+def merkle_root_from_leaves(leaves: Sequence[bytes]) -> bytes:
+    """Binary SHA-256 Merkle root matching `whir-bitvm/src/bitvm3.rs::merkle_root_from_leaves`."""
+    if not leaves:
+        return sha256(b"WHIR-BITVM3-EMPTY-TREE").digest()
+    level = list(leaves)
+    while len(level) > 1:
+        nxt: List[bytes] = []
+        for i in range(0, len(level), 2):
+            l = level[i]
+            r = level[i + 1] if i + 1 < len(level) else level[i]
+            nxt.append(_merkle_node(l, r))
+        level = nxt
+    return level[0]
+
+
+def merkle_prove_from_leaves(leaves: Sequence[bytes], leaf_idx: int) -> List[bytes]:
+    """Generate binary SHA-256 Merkle inclusion path matching `bitvm3.rs`."""
+    if not 0 <= leaf_idx < len(leaves):
+        raise ValueError("leaf_idx out of range")
+    path: List[bytes] = []
+    level = list(leaves)
+    idx = leaf_idx
+    while len(level) > 1:
+        if idx % 2 == 0:
+            sib = idx + 1 if idx + 1 < len(level) else idx
+        else:
+            sib = idx - 1
+        path.append(level[sib])
+        nxt: List[bytes] = []
+        for i in range(0, len(level), 2):
+            l = level[i]
+            r = level[i + 1] if i + 1 < len(level) else level[i]
+            nxt.append(_merkle_node(l, r))
+        level = nxt
+        idx //= 2
+    return path
+
+
+def verify_merkle_inclusion(leaf: bytes, leaf_idx: int, path: Sequence[bytes], expected_root: bytes) -> bool:
+    cur = leaf
+    idx = leaf_idx
+    for sib in path:
+        if idx % 2 == 0:
+            cur = _merkle_node(cur, sib)
+        else:
+            cur = _merkle_node(sib, cur)
+        idx //= 2
+    return compare_digest(cur, expected_root)
+
+
+def compute_batch_commitment_v1(
+    *,
+    plan: WhirProvingPlan,
+    batch: Dict[str, Any],
+    anchor_cold: Dict[str, Any],
+    shard_colds: Sequence[Dict[str, Any]],
+    security_bits: int = 116,
+) -> Dict[str, Any]:
+    """Compute bit-exact `whir-bitvm-batch-commitment/v1` over anchor, ordered shards, and continuity edges."""
+    if len(shard_colds) != len(plan.shards):
+        raise ValueError("shard_colds length differs from plan.shards")
+
+    journal_sha = bytes.fromhex(batch["journal_sha256_hex"])
+    initial_chain = bytes.fromhex(batch["initial_chain_hex"])
+    final_chain = bytes.fromhex(batch["final_chain_hex"])
+    total_rows = int(batch["rows"])
+    final_totals = [int(x) for x in batch["final_totals"]]
+
+    batch_id = sha256(
+        b"WHIR-SHARD-02/batch-id/v1"
+        + journal_sha
+        + initial_chain
+        + final_chain
+        + struct.pack("<I3Q", total_rows, *final_totals)
+    ).digest()
+
+    anchor_vk = bytes.fromhex(anchor_cold["vk_sha256"])
+    vk_by_k: Dict[int, bytes] = {}
+    for sp, cold in zip(plan.shards, shard_colds, strict=True):
+        vk_b = bytes.fromhex(cold["vk_sha256"])
+        if sp.k in vk_by_k and not compare_digest(vk_by_k[sp.k], vk_b):
+            raise ValueError(f"inconsistent vk_sha256 for k={sp.k}")
+        vk_by_k[sp.k] = vk_b
+    sorted_vks = sorted(vk_by_k.items())
+
+    vp_buf = bytearray(b"WHIR-SHARD-02/verifier-profile/v1")
+    vp_buf += struct.pack("<BI", int(plan.gc_tuned), int(security_bits))
+    vp_buf += anchor_vk
+    vp_buf += struct.pack("<I", len(sorted_vks))
+    for k_val, vk_b in sorted_vks:
+        vp_buf += struct.pack("<I", k_val) + vk_b
+    verifier_profile_hash = sha256(bytes(vp_buf)).digest()
+
+    a_st = anchor_cold["decoded_public_state"]
+    anchor_leaf = sha256(
+        b"WHIR-SHARD-02/anchor-leaf/v1"
+        + batch_id
+        + verifier_profile_hash
+        + anchor_vk
+        + bytes.fromhex(anchor_cold["proof_sha256"])
+        + bytes.fromhex(anchor_cold["public_inputs_sha256"])
+        + bytes.fromhex(a_st["journal_sha256_hex"])
+        + bytes.fromhex(a_st["initial_chain_hex"])
+        + struct.pack("<I3Q", int(a_st["total_rows"]), *[int(x) for x in a_st["final_totals"]])
+    ).digest()
+
+    shard_leaves: List[bytes] = []
+    for sp, cold in zip(plan.shards, shard_colds, strict=True):
+        st = cold["decoded_public_state"]
+        tx_leaves = [
+            sha256(b"\x03" + struct.pack("<I", off) + bytes.fromhex(h)).digest()
+            for off, h in enumerate(st["transcript_shas_hex"])
+        ]
+        tx_root = merkle_root_from_leaves(tx_leaves)
+        leaf = sha256(
+            b"WHIR-SHARD-02/shard-leaf/v1"
+            + batch_id
+            + struct.pack("<IIII", sp.index, sp.start_row, sp.end_row, sp.k)
+            + verifier_profile_hash
+            + bytes.fromhex(cold["vk_sha256"])
+            + bytes.fromhex(cold["proof_sha256"])
+            + bytes.fromhex(cold["public_inputs_sha256"])
+            + bytes.fromhex(st["start_chain_hex"])
+            + bytes.fromhex(st["end_chain_hex"])
+            + struct.pack("<3Q3Q", *[int(x) for x in st["start_totals"]], *[int(x) for x in st["end_totals"]])
+            + tx_root
+        ).digest()
+        shard_leaves.append(leaf)
+
+    # Ordered continuity-edge leaves (0 = entry, 1..S-1 = internal, S = exit)
+    edge_leaves: List[bytes] = []
+    s_count = len(plan.shards)
+    for e_idx in range(s_count + 1):
+        if e_idx == 0:
+            kind = 0
+            l_chain = bytes.fromhex(a_st["initial_chain_hex"])
+            r_chain = bytes.fromhex(shard_colds[0]["decoded_public_state"]["start_chain_hex"])
+            l_tot = [0, 0, 0]
+            r_tot = [int(x) for x in shard_colds[0]["decoded_public_state"]["start_totals"]]
+        elif e_idx < s_count:
+            kind = 1
+            prev_st = shard_colds[e_idx - 1]["decoded_public_state"]
+            cur_st = shard_colds[e_idx]["decoded_public_state"]
+            l_chain = bytes.fromhex(prev_st["end_chain_hex"])
+            r_chain = bytes.fromhex(cur_st["start_chain_hex"])
+            l_tot = [int(x) for x in prev_st["end_totals"]]
+            r_tot = [int(x) for x in cur_st["start_totals"]]
+        else:
+            kind = 2
+            last_st = shard_colds[-1]["decoded_public_state"]
+            l_chain = bytes.fromhex(last_st["end_chain_hex"])
+            r_chain = final_chain
+            l_tot = [int(x) for x in last_st["end_totals"]]
+            r_tot = [int(x) for x in a_st["final_totals"]]
+        e_leaf = sha256(
+            b"WHIR-SHARD-02/edge-leaf/v1"
+            + batch_id
+            + struct.pack("<IB", e_idx, kind)
+            + l_chain
+            + r_chain
+            + struct.pack("<3Q3Q", *l_tot, *r_tot)
+        ).digest()
+        edge_leaves.append(e_leaf)
+
+    shard_merkle_root = merkle_root_from_leaves(shard_leaves)
+    edge_merkle_root = merkle_root_from_leaves(edge_leaves)
+    batch_root = sha256(
+        b"WHIR-SHARD-02/batch-root/v1"
+        + struct.pack("<I", BATCH_COMMITMENT_VERSION)
+        + batch_id
+        + verifier_profile_hash
+        + struct.pack("<III", total_rows, plan.k, s_count)
+        + anchor_leaf
+        + shard_merkle_root
+        + edge_merkle_root
+    ).digest()
+
+    return {
+        "schema": "whir-bitvm-batch-commitment/v1",
+        "version": BATCH_COMMITMENT_VERSION,
+        "security_bits": security_bits,
+        "batch_id_hex": batch_id.hex(),
+        "verifier_profile_hash_hex": verifier_profile_hash.hex(),
+        "anchor_leaf_hex": anchor_leaf.hex(),
+        "shard_merkle_root_hex": shard_merkle_root.hex(),
+        "edge_merkle_root_hex": edge_merkle_root.hex(),
+        "batch_commitment_root_hex": batch_root.hex(),
+        "shard_count": s_count,
+        "edge_count": len(edge_leaves),
+        "shard_leaf_hashes_hex": [x.hex() for x in shard_leaves],
+        "edge_leaf_hashes_hex": [x.hex() for x in edge_leaves],
     }
 
 
@@ -929,7 +1491,12 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
     proc_lock = threading.Lock()
     process_records: List[Dict[str, Any]] = []
     cancel = threading.Event()
+    enforcer = ProcessTreeMemoryEnforcer(
+        total_memory_mib=args.total_memory_mib,
+        cancel_event=cancel,
+    )
     seq = [0]
+    worker_mode = args.worker_mode
 
     def log_progress(entry: Dict[str, Any]) -> None:
         with progress_lock:
@@ -938,7 +1505,7 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
 
     def exec_worker(label: str, argv: List[str]) -> Tuple[Dict[str, Any], Dict[str, Any]]:
         if cancel.is_set():
-            raise RuntimeError("proving cancelled before launch")
+            raise RuntimeError(enforcer.breach_reason or "proving cancelled before launch")
         with proc_lock:
             seq[0] += 1
             tag = f"{label}-{seq[0]:04d}"
@@ -956,20 +1523,25 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
                 wall_seconds=args.wall_seconds,
                 threads=plan.threads,
                 cancel_event=cancel,
+                enforcer=enforcer,
+                worker_label=label,
             )
             with proc_lock:
                 process_records.append({"label": label, **pres})
             if not pres["succeeded"]:
-                raise RuntimeError(f"bounded phase '{label}' failed: {pres['termination_reason']}")
+                raise RuntimeError(
+                    f"bounded phase '{label}' failed: {enforcer.breach_reason or pres['termination_reason']}"
+                )
             parsed = read_json_strict(out_p)
             return parsed, pres
         except BaseException:
             cancel.set()
             raise
 
+    prover_pool: Optional[WarmWorkerPool] = None
+    verifier_pool: Optional[WarmWorkerPool] = None
     try:
-        # 1. Pre-warm key cache once per unique k (sequentially, prevents duplicate concurrent setup)
-        #    and prove journal anchor (memoized!)
+        # 1. Journal anchor (memoized; finishes & releases RAM before shard worker pool launches)
         anchor_dir = run_dir / "anchor"
         anchor_mkey = _memo_key(
             run_digest,
@@ -1001,6 +1573,7 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
                 {
                     "task": "journal_anchor",
                     "status": "proved",
+                    "worker_mode": worker_mode,
                     "memo_key": anchor_mkey,
                     "prove_seconds": anchor_rec["timing_seconds"]["prove"],
                     "peak_rss_mib": round(
@@ -1011,9 +1584,8 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
                 }
             )
 
-        # 2. Prove shards with bounded concurrency & content-addressed disk memoization!
-        #    If parallel > 1 and key cache for k is cold, prove shard 0 first so shards 1..S-1 hit cache!
-        def prove_one_shard(spec: WhirShardSpec) -> Tuple[Dict[str, Any], bool]:
+        # 2. Prove shards with bounded concurrency, persistent warm or cold workers, & disk memoization
+        def shard_memo_info(spec: WhirShardSpec) -> Tuple[Path, str, Path]:
             s_dir = run_dir / f"shard-{spec.index:03d}"
             mkey = _memo_key(
                 run_digest,
@@ -1026,7 +1598,10 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
                     "end_chain": batch["row_boundaries"][spec.end_row - 1]["chain_after_hex"],
                 },
             )
-            mpath = memo_dir / f"{mkey}.json"
+            return s_dir, mkey, memo_dir / f"{mkey}.json"
+
+        def prove_one_shard_cold(spec: WhirShardSpec) -> Tuple[Dict[str, Any], bool]:
+            s_dir, mkey, mpath = shard_memo_info(spec)
             if mpath.is_file() and (s_dir / "spark_proof.bin").is_file():
                 rec = read_json_strict(mpath)
                 log_progress(
@@ -1055,9 +1630,11 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
                 {
                     "task": f"shard-{spec.index:03d}",
                     "status": "proved",
+                    "worker_mode": "cold",
                     "memo_key": mkey,
                     "k": spec.k,
                     "key_cache_hit": rec.get("key_cache_hit", False),
+                    "key_in_memory_hit": False,
                     "prove_seconds": rec["timing_seconds"]["prove"],
                     "peak_rss_mib": round(
                         max(rec.get("peak_rss_bytes", 0), pres.get("peak_process_working_set_bytes", 0)) / (1 << 20),
@@ -1070,71 +1647,203 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
         shard_recs: List[Optional[Dict[str, Any]]] = [None] * len(plan.shards)
         shard_replayed_flags: List[bool] = [False] * len(plan.shards)
         shards_replayed = 0
-        remaining_specs = list(plan.shards)
 
-        # Warm first shard of each unique k if parallel > 1 and its cached PK is missing
-        if plan.parallel > 1:
-            warm_specs: List[WhirShardSpec] = []
-            seen_k: set[int] = set()
+        # Replay any already-memoized shards first (avoids spawning warm workers when fully cached!)
+        fresh_specs: List[WhirShardSpec] = []
+        for sp in plan.shards:
+            s_dir, mkey, mpath = shard_memo_info(sp)
+            if mpath.is_file() and (s_dir / "spark_proof.bin").is_file():
+                shard_recs[sp.index] = read_json_strict(mpath)
+                shard_replayed_flags[sp.index] = True
+                shards_replayed += 1
+                log_progress({"task": f"shard-{sp.index:03d}", "status": "replayed", "memo_key": mkey, "k": sp.k})
+            else:
+                fresh_specs.append(sp)
+
+        # Warm first shard of each unique k if parallel > 1 and its cached PK is missing on disk
+        if fresh_specs and plan.parallel > 1:
+            warm_disk_specs: List[WhirShardSpec] = []
+            seen_k: Set[int] = set()
             rest: List[WhirShardSpec] = []
-            for sp in remaining_specs:
+            for sp in fresh_specs:
                 pk_cache = key_cache_dir / f"shard_k{sp.k}_gc{int(plan.gc_tuned)}.pk.bin"
                 if sp.k not in seen_k and not pk_cache.is_file():
-                    warm_specs.append(sp)
+                    warm_disk_specs.append(sp)
                     seen_k.add(sp.k)
                 else:
                     rest.append(sp)
-            for sp in warm_specs:
-                rec, rep = prove_one_shard(sp)
+            for sp in warm_disk_specs:
+                rec, rep = prove_one_shard_cold(sp)
                 shard_recs[sp.index] = rec
                 shard_replayed_flags[sp.index] = rep
                 shards_replayed += int(rep)
-            remaining_specs = rest
+            fresh_specs = rest
 
-        if remaining_specs:
-            with ThreadPoolExecutor(max_workers=plan.parallel) as pool:
-                for sp, (rec, rep) in zip(remaining_specs, pool.map(prove_one_shard, remaining_specs), strict=True):
-                    shard_recs[sp.index] = rec
-                    shard_replayed_flags[sp.index] = rep
-                    shards_replayed += int(rep)
-
-        # 3. Independent cold verification on anchor + EVERY shard!
-        def cold_verify(kind: str, label: str, art_dir: Path, vk_bin_str: str) -> Dict[str, Any]:
-            rec, _ = exec_worker(
-                f"{label}-cold-verify",
-                [
-                    "cold-verify",
-                    "--kind",
-                    kind,
-                    "--artifact-dir",
-                    str(art_dir),
-                    "--vk-bin",
-                    vk_bin_str,
-                ],
-            )
-            _atomic_write_json(art_dir / "cold_verify.json", rec)
-            return rec
-
-        anchor_cold = cold_verify("journal_anchor", "journal-anchor", anchor_dir, anchor_rec["vk_bin_path"])
-        with ThreadPoolExecutor(max_workers=plan.verify_parallel) as pool:
-            shard_colds = list(
-                pool.map(
-                    lambda pair: cold_verify(
-                        "row_shard",
-                        f"shard-{pair[0].index:03d}",
-                        run_dir / f"shard-{pair[0].index:03d}",
-                        pair[1]["vk_bin_path"],
-                    ),
-                    zip(plan.shards, shard_recs, strict=True),
+        if fresh_specs:
+            if worker_mode == "warm":
+                pool_size = min(plan.parallel, len(fresh_specs))
+                prover_pool = WarmWorkerPool(
+                    executable=prover_bin,
+                    role="prover",
+                    size=pool_size,
+                    cwd=run_dir,
+                    logs_dir=run_dir / "logs",
+                    memory_mib=plan.memory_mib,
+                    threads=plan.threads,
+                    enforcer=enforcer,
+                    cancel_event=cancel,
                 )
+
+                def prove_one_shard_warm(spec: WhirShardSpec) -> Tuple[Dict[str, Any], bool]:
+                    assert prover_pool is not None
+                    s_dir, mkey, mpath = shard_memo_info(spec)
+                    try:
+                        rec, pres = prover_pool.submit(
+                            {
+                                "op": "prove_shard",
+                                "batch": str(batch_path),
+                                "start": spec.start_row,
+                                "end": spec.end_row,
+                                "out_dir": str(s_dir),
+                                "gc_tuned": plan.gc_tuned,
+                                "key_cache": str(key_cache_dir),
+                            },
+                            wall_seconds=args.wall_seconds,
+                        )
+                    except BaseException:
+                        cancel.set()
+                        raise
+                    with proc_lock:
+                        process_records.append({"label": f"shard-{spec.index:03d}-prove-warm", **pres})
+                    _atomic_write_json(mpath, rec)
+                    log_progress(
+                        {
+                            "task": f"shard-{spec.index:03d}",
+                            "status": "proved",
+                            "worker_mode": "warm",
+                            "memo_key": mkey,
+                            "k": spec.k,
+                            "key_cache_hit": rec.get("key_cache_hit", False),
+                            "key_in_memory_hit": rec.get("key_in_memory_hit", False),
+                            "prove_seconds": rec["timing_seconds"]["prove"],
+                            "setup_seconds": rec["timing_seconds"]["setup"],
+                            "peak_rss_mib": round(
+                                max(rec.get("peak_rss_bytes", 0), pres.get("peak_process_working_set_bytes", 0))
+                                / (1 << 20),
+                                1,
+                            ),
+                        }
+                    )
+                    return rec, False
+
+                with ThreadPoolExecutor(max_workers=pool_size) as pool:
+                    for sp, (rec, rep) in zip(fresh_specs, pool.map(prove_one_shard_warm, fresh_specs), strict=True):
+                        shard_recs[sp.index] = rec
+                        shard_replayed_flags[sp.index] = rep
+                # Shut down prover pool BEFORE isolated verification so RAM never overlaps
+                prover_pool.close()
+                prover_pool = None
+            else:
+                with ThreadPoolExecutor(max_workers=plan.parallel) as pool:
+                    for sp, (rec, rep) in zip(fresh_specs, pool.map(prove_one_shard_cold, fresh_specs), strict=True):
+                        shard_recs[sp.index] = rec
+                        shard_replayed_flags[sp.index] = rep
+                        shards_replayed += int(rep)
+
+        # 3. Independent verification on anchor + EVERY shard (strictly isolated from prover process!)
+        if worker_mode == "warm":
+            v_pool_size = min(plan.verify_parallel, max(1, len(plan.shards)))
+            verifier_pool = WarmWorkerPool(
+                executable=prover_bin,
+                role="verifier",
+                size=v_pool_size,
+                cwd=run_dir,
+                logs_dir=run_dir / "logs",
+                memory_mib=plan.memory_mib,
+                threads=plan.threads,
+                enforcer=enforcer,
+                cancel_event=cancel,
             )
 
-        # 4. Strict cryptographic continuity verification across anchor + all shards!
+            def verify_one_warm(kind: str, label: str, art_dir: Path, vk_bin_str: str) -> Dict[str, Any]:
+                assert verifier_pool is not None
+                try:
+                    rec, pres = verifier_pool.submit(
+                        {
+                            "op": "cold_verify",
+                            "kind": kind,
+                            "artifact_dir": str(art_dir),
+                            "vk_bin": vk_bin_str,
+                        },
+                        wall_seconds=args.wall_seconds,
+                    )
+                except BaseException:
+                    cancel.set()
+                    raise
+                with proc_lock:
+                    process_records.append({"label": f"{label}-isolated-verify", **pres})
+                _atomic_write_json(art_dir / "cold_verify.json", rec)
+                return rec
+
+            anchor_cold = verify_one_warm("journal_anchor", "journal-anchor", anchor_dir, anchor_rec["vk_bin_path"])
+            with ThreadPoolExecutor(max_workers=v_pool_size) as pool:
+                shard_colds = list(
+                    pool.map(
+                        lambda pair: verify_one_warm(
+                            "row_shard",
+                            f"shard-{pair[0].index:03d}",
+                            run_dir / f"shard-{pair[0].index:03d}",
+                            pair[1]["vk_bin_path"],
+                        ),
+                        zip(plan.shards, shard_recs, strict=True),
+                    )
+                )
+            verifier_pool.close()
+            verifier_pool = None
+        else:
+            def cold_verify(kind: str, label: str, art_dir: Path, vk_bin_str: str) -> Dict[str, Any]:
+                rec, _ = exec_worker(
+                    f"{label}-cold-verify",
+                    [
+                        "cold-verify",
+                        "--kind",
+                        kind,
+                        "--artifact-dir",
+                        str(art_dir),
+                        "--vk-bin",
+                        vk_bin_str,
+                    ],
+                )
+                _atomic_write_json(art_dir / "cold_verify.json", rec)
+                return rec
+
+            anchor_cold = cold_verify("journal_anchor", "journal-anchor", anchor_dir, anchor_rec["vk_bin_path"])
+            with ThreadPoolExecutor(max_workers=plan.verify_parallel) as pool:
+                shard_colds = list(
+                    pool.map(
+                        lambda pair: cold_verify(
+                            "row_shard",
+                            f"shard-{pair[0].index:03d}",
+                            run_dir / f"shard-{pair[0].index:03d}",
+                            pair[1]["vk_bin_path"],
+                        ),
+                        zip(plan.shards, shard_recs, strict=True),
+                    )
+                )
+
+        # 4. Strict cryptographic continuity + versioned ordered batch commitment!
         continuity = validate_whir_shard_continuity(
             plan=plan,
             batch=batch,
             anchor_cold=anchor_cold,
             shard_colds=shard_colds,
+        )
+        batch_commitment = compute_batch_commitment_v1(
+            plan=plan,
+            batch=batch,
+            anchor_cold=anchor_cold,
+            shard_colds=shard_colds,
+            security_bits=116,
         )
 
         # Confirm prover binary and batch input did not change during execution
@@ -1143,11 +1852,16 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
         if file_sha256(batch_path) != batch_sha:
             raise RuntimeError("batch input file changed during proving run")
 
+        proc_tree_stats = enforcer.stop()
+        if proc_tree_stats.get("breach_reason"):
+            raise RuntimeError(f"process-tree memory breach: {proc_tree_stats['breach_reason']}")
+
         peak_worker_rss_mib = round(
             max(
                 [p.get("peak_process_working_set_bytes") or 0 for p in process_records]
                 + [anchor_rec.get("peak_rss_bytes", 0)]
-                + [r.get("peak_rss_bytes", 0) for r in shard_recs if r],
+                + [r.get("peak_rss_bytes", 0) for r in shard_recs if r]
+                + [int(proc_tree_stats["peak_worker_tree_hwm_mib"] * (1 << 20))],
                 default=0,
             )
             / (1 << 20),
@@ -1162,6 +1876,7 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
                 "k": sp.k,
                 "replayed_from_memo": shard_replayed_flags[sp.index],
                 "key_cache_hit": bool(rec.get("key_cache_hit", False)) if rec else False,
+                "key_in_memory_hit": bool(rec.get("key_in_memory_hit", False)) if rec else False,
                 "setup_seconds": round(rec["timing_seconds"]["setup"], 3) if rec else 0.0,
                 "prove_seconds": round(rec["timing_seconds"]["prove"], 3) if rec else 0.0,
                 "peak_rss_mib": round((rec.get("peak_rss_bytes", 0) if rec else 0) / (1 << 20), 1),
@@ -1173,6 +1888,7 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
         report = {
             "schema": "whir-bitvm-sharded-proving-verified/v1",
             "passed": True,
+            "worker_mode": worker_mode,
             "resumed_run": resumed,
             "batch_label": batch["label"],
             "batch_sha256": batch_sha,
@@ -1180,6 +1896,7 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
             "run_digest": run_digest,
             "plan": plan.summary(),
             "memory_budget": budget,
+            "process_tree_memory": proc_tree_stats,
             "initial_total_ram_mib": total_ram >> 20,
             "initial_available_ram_mib": free_ram >> 20,
             "observed_peak_worker_rss_mib": peak_worker_rss_mib,
@@ -1190,6 +1907,8 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
             "shards_proved_fresh": len(plan.shards) - shards_replayed,
             "shards_replayed_from_memo": shards_replayed,
             "key_cache_hits": sum(1 for s in per_shard_summary if s["key_cache_hit"]),
+            "key_in_memory_hits": sum(1 for s in per_shard_summary if s["key_in_memory_hit"]),
+            "vk_in_memory_hits": sum(1 for c in shard_colds if c.get("vk_in_memory_hit", False)),
             "total_constraints_proved": anchor_rec["constraints"]
             + sum(r["constraints"] for r in shard_recs if r),
             "total_nonzeros_proved": anchor_rec["nonzero_matrix_entries"]
@@ -1198,11 +1917,13 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
             + sum(r["proof_bytes"] for r in shard_recs if r),
             "per_shard_summary": per_shard_summary,
             "continuity": continuity,
+            "batch_commitment": batch_commitment,
             "anchor_cold_verify": anchor_cold,
             "shard_cold_verifies": shard_colds,
             "capabilities": {
                 "native_shards_verified": True,
                 "continuity_verified": True,
+                "ordered_commitment_verified": True,
                 "recursively_merged_snark": False,
                 "circuit_verification": False,
                 "garbled_verification": False,
@@ -1217,14 +1938,19 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
             json.dumps(
                 {
                     "passed": True,
+                    "worker_mode": worker_mode,
                     "batch_label": batch["label"],
                     "rows": plan.total_rows,
                     "k": plan.k,
                     "shards": len(plan.shards),
                     "proved_fresh": len(plan.shards) - shards_replayed,
                     "replayed_from_memo": shards_replayed,
+                    "key_in_memory_hits": report["key_in_memory_hits"],
+                    "vk_in_memory_hits": report["vk_in_memory_hits"],
                     "peak_worker_rss_mib": peak_worker_rss_mib,
+                    "peak_aggregate_tree_rss_mib": proc_tree_stats["peak_aggregate_tree_rss_mib"],
                     "total_constraints_proved": report["total_constraints_proved"],
+                    "batch_commitment_root_hex": batch_commitment["batch_commitment_root_hex"],
                     "wall_seconds": report["wall_seconds"],
                 },
                 indent=2,
@@ -1233,6 +1959,11 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
         return report
     except BaseException as err:
         cancel.set()
+        if prover_pool is not None:
+            prover_pool.close()
+        if verifier_pool is not None:
+            verifier_pool.close()
+        enforcer.stop()
         _atomic_write_json(
             run_dir / "failed.json",
             {
@@ -1244,6 +1975,12 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
             },
         )
         raise
+    finally:
+        if prover_pool is not None:
+            prover_pool.close()
+        if verifier_pool is not None:
+            verifier_pool.close()
+        enforcer.stop()
 
 
 # ---------------------------------------------------------------------------
@@ -1304,6 +2041,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     p_prv.add_argument("--total-memory-mib", type=int, default=16384)
     p_prv.add_argument("--reserve-memory-mib", type=int, default=2048)
     p_prv.add_argument("--gc-tuned", action="store_true", default=True)
+    p_prv.add_argument("--worker-mode", choices=["warm", "cold"], default="warm")
     p_prv.add_argument("--plan-only", action="store_true")
     p_prv.add_argument("--summary-out", default=None)
     p_prv.add_argument("--wall-seconds", type=float, default=900)

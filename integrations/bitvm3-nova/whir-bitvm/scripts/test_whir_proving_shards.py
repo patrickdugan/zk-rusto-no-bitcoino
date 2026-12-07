@@ -2,8 +2,12 @@
 """Unit and adversarial negative-control tests for `whir_proving_shards.py`."""
 
 import copy
+import os
 from pathlib import Path
+import subprocess
 import sys
+import threading
+import time
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -54,6 +58,8 @@ def _synthetic_batch_and_colds(n_rows: int = 8, k: int = 4):
         "verified": True,
         "kind": "journal_anchor",
         "vk_sha256": h("vk-anchor"),
+        "proof_sha256": h("proof-anchor"),
+        "public_inputs_sha256": h("pub-anchor"),
         "decoded_public_state": {
             "journal_sha256_hex": j_sha,
             "initial_chain_hex": init_c,
@@ -69,6 +75,8 @@ def _synthetic_batch_and_colds(n_rows: int = 8, k: int = 4):
                 "verified": True,
                 "kind": "row_shard",
                 "vk_sha256": h(f"vk-shard-k{sp.k}"),
+                "proof_sha256": h(f"proof-shard-{sp.index}"),
+                "public_inputs_sha256": h(f"pub-shard-{sp.index}"),
                 "decoded_public_state": {
                     "k": sp.k,
                     "start_chain_hex": sl[0]["chain_before_hex"],
@@ -205,6 +213,64 @@ class WhirProvingShardsTests(unittest.TestCase):
             wps.validate_whir_shard_continuity(
                 plan=plan, batch=batch, anchor_cold=anchor, shard_colds=bad
             )
+
+    def test_versioned_ordered_commitment_and_merkle_inclusion(self):
+        plan, batch, anchor, shards = _synthetic_batch_and_colds(n_rows=8, k=2)
+        c1 = wps.compute_batch_commitment_v1(
+            plan=plan, batch=batch, anchor_cold=anchor, shard_colds=shards
+        )
+        c2 = wps.compute_batch_commitment_v1(
+            plan=plan, batch=batch, anchor_cold=anchor, shard_colds=shards
+        )
+        self.assertEqual(c1["batch_commitment_root_hex"], c2["batch_commitment_root_hex"])
+        self.assertEqual(c1["shard_count"], 4)
+        self.assertEqual(c1["edge_count"], 5)
+
+        shard_leaves = [bytes.fromhex(h) for h in c1["shard_leaf_hashes_hex"]]
+        shard_root = bytes.fromhex(c1["shard_merkle_root_hex"])
+        for i, leaf in enumerate(shard_leaves):
+            path = wps.merkle_prove_from_leaves(shard_leaves, i)
+            self.assertTrue(wps.verify_merkle_inclusion(leaf, i, path, shard_root))
+            # Reordered index MUST fail Merkle inclusion
+            self.assertFalse(wps.verify_merkle_inclusion(leaf, (i + 1) % len(shard_leaves), path, shard_root))
+
+        # Swapping two shards changes the ordered commitment root
+        swapped = [shards[1], shards[0], shards[2], shards[3]]
+        c_swap = wps.compute_batch_commitment_v1(
+            plan=plan, batch=batch, anchor_cold=anchor, shard_colds=swapped
+        )
+        self.assertNotEqual(c1["batch_commitment_root_hex"], c_swap["batch_commitment_root_hex"])
+
+        # Changing proof_sha256 changes the commitment root
+        bad_proof = copy.deepcopy(shards)
+        bad_proof[2]["proof_sha256"] = "00" * 32
+        c_badp = wps.compute_batch_commitment_v1(
+            plan=plan, batch=batch, anchor_cold=anchor, shard_colds=bad_proof
+        )
+        self.assertNotEqual(c1["batch_commitment_root_hex"], c_badp["batch_commitment_root_hex"])
+
+    @unittest.skipIf(os.name == "nt", "Linux /proc process-tree enforcement test")
+    def test_process_tree_memory_enforcer_catches_descendant_rss(self):
+        cancel = threading.Event()
+        # Tight 48 MiB aggregate tree cap; parent spawns child that touches 80 MiB!
+        enforcer = wps.ProcessTreeMemoryEnforcer(
+            total_memory_mib=48, cancel_event=cancel, poll_interval_seconds=0.02
+        )
+        code = (
+            "import subprocess, sys, time; "
+            "c = subprocess.Popen([sys.executable, '-c', 'b=bytearray(80*1024*1024); b[::4096]=bytes(len(b)//4096); time.sleep(5)']); "
+            "c.wait()"
+        )
+        proc = subprocess.Popen([sys.executable, "-c", code], start_new_session=True)
+        enforcer.register(proc, memory_mib=128, label="tree-parent")
+        try:
+            proc.wait(timeout=8)
+        finally:
+            enforcer.unregister(proc.pid)
+            stats = enforcer.stop()
+        self.assertTrue(cancel.is_set(), "enforcer must trigger on descendant process-tree RSS breach")
+        self.assertIsNotNone(stats["breach_reason"])
+        self.assertGreaterEqual(stats["max_concurrent_tree_pids"], 2)
 
 
 if __name__ == "__main__":

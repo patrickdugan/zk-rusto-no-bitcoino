@@ -64,12 +64,59 @@ Adapts `integrations/bitvm2-nova/{proving_shards.py,proving_process.py}` (prefli
 > [!NOTE]
 > - All equal-`k` shards share the exact same authenticated SPARK verifying key (`vk_sha256 = 2c63be2e...` for `k=1`, `71be3a76...` for `k=2`; anchor `718d6ab0...`).
 > - Capabilities are strictly separated: these receipts establish `native_shards_verified: true` and `continuity_verified: true` (`recursively_merged_snark: false`, `circuit_verification: false`).
-> - Deserialized `spartan-whir` keys require `pk.prepare_for_proving()` and `vk.authenticate()`, adding `~5.3s` per `k=1` cold worker process; keeping a persistent warm worker process across shards is the next throughput optimization (`~29%` speedup).
+> - Deserialized `spartan-whir` keys require `pk.prepare_for_proving()` and `vk.authenticate()`, adding `~5.3s` per `k=1` cold worker process; persistent warm workers (`WHIR-SHARD-02` below) eliminate this per-shard hydration tax.
+
+## WHIR-SHARD-02: Persistent Warm Workers, Ordered Commitments, Selective BitVM3 Disputes & `k=1` Footprint
+
+Extends the sharded architecture with persistent warm prover/verifier workers (`--worker-mode warm`), complete process-tree aggregate memory enforcement (`ProcessTreeMemoryEnforcer`, enforcing `<= 2,048 MiB`/worker tree and `<= 6,144 MiB` aggregate across all process trees), a versioned ordered batch commitment (`whir-bitvm-batch-commitment/v1`), selective BitVM3 disputes over shard proofs and continuity edges (`src/shard_dispute.rs`), and an exact 0-delta template-aware `k=1` SPARK garbled-circuit footprint analysis (`src/template_counter.rs`).
+
+### 1. Fresh 16-, 32-, 64-, and 128-Row Benchmarks (CPU-Only, `k=1, parallel=3, threads=4`, `<= 6 GiB` Aggregate Tree Cap)
+
+| Workload | Mode | Constraints | Fresh / Replay | Warm PK & VK Hits | Peak Worker RSS | Peak Aggregate Tree RSS | Wall Time | Throughput | Receipt |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| `demo-16` | Cold subprocess | 7,319,236 | 16 / 0 | 0 / 0 | 1,633.5 MiB | 4,900.2 MiB | 219.67 s | 4.37 rows/min | [`whir_shard02_demo16_cold.json`](receipts/whir_shard02_demo16_cold.json) |
+| **`demo-16`** | **Warm worker** | 7,319,236 | 16 / 0 | 13 / 13 | 1,633.5 MiB | 4,899.1 MiB | **131.27 s** (`1.67×`) | **7.31 rows/min** | [`whir_shard02_demo16_warm.json`](receipts/whir_shard02_demo16_warm.json) |
+| `demo-16` | Memo resume | 7,319,236 | 0 / 16 | 13 / 13 | 1,633.3 MiB | 1,601.7 MiB | **9.24 s** (`23.8×`) | 103.95 rows/min | [`whir_shard02_demo16_resume.json`](receipts/whir_shard02_demo16_resume.json) |
+| **`demo-32`** | **Warm** / Resume | 14,418,420 | 32 / 0 (0 / 32) | 29 / 29 | 1,636.7 MiB | 4,910.0 MiB | **210.09 s** / **9.84 s** | **9.14 rows/min** | [`demo32_warm`](receipts/whir_shard02_demo32_warm.json) / [`resume`](receipts/whir_shard02_demo32_resume.json) |
+| **`demo-64`** | **Warm** / Resume | 28,616,788 | 64 / 0 (0 / 64) | 61 / 61 | 1,643.2 MiB | 4,927.0 MiB | **379.03 s** / **8.84 s** | **10.13 rows/min** | [`demo64_warm`](receipts/whir_shard02_demo64_warm.json) / [`resume`](receipts/whir_shard02_demo64_resume.json) |
+| **`demo-128`** | **Warm** / Resume | **57,013,524** | 128 / 0 (0 / 128) | 125 / 125 | **1,642.7 MiB** | **4,927.6 MiB** (`< 6 GiB`) | **714.58 s** / **11.00 s** (`65×`) | **10.75 rows/min** | [`demo128_warm`](receipts/whir_shard02_demo128_warm.json) / [`resume`](receipts/whir_shard02_demo128_resume.json) |
+
+- **Determinism**: `demo-16` cold, warm, and memoized resume produce the exact same `whir-bitvm-batch-commitment/v1` Merkle root (`9c6f1f2f156eb03718ed9bb6ca82e07a2f3611acbf715f7b0ab3d6c4bffaba38`). Prover and verifier warm pools are strictly process-isolated (`warm-worker --role prover` exits completely before `warm-worker --role verifier` starts).
+
+### 2. Versioned Ordered Commitment & Selective BitVM3 Disputes (`src/shard_dispute.rs`, `tests/shard_dispute_tests.rs`)
+
+- **Cross-Language Bit-Exact Commitment**: Rust `BatchCommitmentV1` matches all 4 live `16/32/64/128`-row Python receipts bit-for-bit, binding `batch_id`, `verifier_profile_hash`, `anchor_leaf`, ordered `shard_leaves[0..S)`, and ordered `edge_leaves[0..S+1]` (shard index, row span, `vk_sha256`, `proof_sha256`, `public_inputs_sha256`, and adjacent state commitments).
+- **8/8 Adversarial Vectors Slashed** ([`whir_shard02_selective_disputes.json`](receipts/whir_shard02_selective_disputes.json)): `omission`, `duplication`, `reordering`, `cross_batch_substitution`, `invalid_proof`, `conflicting_endpoints`, `incorrect_totals`, and `unavailable_shard_data`.
+- **O(1) Garbled Continuity-Edge Gadget**: `continuity_edge_dispute_circuit` (`1,728` input bits, **`991` non-free gates = `15,856 B` (`15.48 KiB`)**) verified end-to-end through real BitVM3 cut-and-choose (`n=4, f=1`), streaming garbling, honest/conflicting wire evaluations, local half-gate dispute, and anti-equivocation `Delta` recovery — slashing continuity fraud with **zero SNARK execution**.
+
+### 3. Minimum `k=1` SPARK Garbled Footprint & Template vs Instance Separation (`src/template_counter.rs`, `tests/k1_spark_footprint_tests.rs`)
+
+Validated `ExactTemplateCountContext` to **0-gate delta** against live `ExecuteMode` on `verify_pruned_merkle_multiproof` (`97,319,872` non-free) and a full 100-bit SPARK verifier (`293,878,201` non-free / `768,060,203` free), then measured the shared `k=1` VK (`2c63be2e...`) and swept 23 legal `116`-bit classical `JohnsonBound` schedules ([`whir_shard02_k1_footprint.json`](receipts/whir_shard02_k1_footprint.json)):
+
+| Profile (`116`-bit Classical `JohnsonBound`) | Non-Free Gates | One-Time Garbled Instance (`16 B`/nf) | Cut-and-Choose (`n=4`) | Reduction vs Existing `k=1` | Reusable Artifacts (Committed Once) |
+|---|---:|---:|---:|---:|---|
+| Existing `k=1` shared VK (`2c63be2e`, `r1_f6_4_p16`) | 18,705,041,802 | 278.73 GiB | 1,114.91 GiB | 1.00× | `5.6 KiB` compact VK spec; 22 primitive Poseidon2/quintic templates = `405.12 MiB` IR (`83.75%` of gates, `1,604.9×` reuse); 12 Merkle templates = `4,970 MiB` |
+| Existing anchor shared VK (`718d6ab0`) | 17,449,634,905 | 260.02 GiB | 1,040.08 GiB | 1.07× | `5.6 KiB` compact anchor VK spec; 32 reusable named templates (`85.43%` of gates) |
+| Best 2×-rate low-RAM `k=1` (`r2_f6_4_p24`) | 10,768,404,580 | **160.46 GiB** | 641.85 GiB | **1.74×** | `5.6 KiB` spec; 34 named templates = `2,747 MiB` IR (`85.51%` of gates) |
+| **Global min 116-bit `k=1` (`r6_f7_4_p24`)** | **6,298,987,177** | **93.86 GiB** (`7.95×` M14) | **375.45 GiB** | **2.97×** | `5.6 KiB` spec; 34 named templates = `1,457 MiB` IR (`86.50%` of gates) |
+| **Continuity-edge BitVM3 gadget** | **991** | **15.48 KiB** | **61.94 KiB** | **18.9M×** | O(1) standalone Boolean gadget (no SNARK) |
+
+### 4. Selective Shard Disputes vs Recursive Aggregation ([`whir_shard02_economics_comparison.json`](receipts/whir_shard02_economics_comparison.json))
+
+| Metric (`N = 128` rows, `k = 1`, `57.01M` cons) | Selective Shard Disputes | Transparent Binary-Tree WHIR Recursion (Projected) | Groth16 / BN254 Wrapper (M14 Ref) |
+|---|---:|---:|---:|
+| Post-quantum transparent (no EC/pairings/trusted setup) | **Yes** | **Yes** | **No** (blocked) |
+| Proving latency (`parallel=3`, `<= 6 GiB` cap) | **714.6 s** (measured) | ~2,530 s (`3.54×` slower; `>= 2–4×` RAM/node) | OOM (`>30 GiB` RAM) |
+| Off-chain DA publication | 135.3 MiB (`~1.10 MB/row`) | **1.15 MiB** (`117.7×` smaller) | 192 B |
+| Continuity-fraud garbled verifier | **15.48 KiB** (`991` nf, no SNARK) | `>= 93.9–278.7 GiB` (full WHIR proof) | 11.81 GiB |
+| Single-shard garbled verifier (116-bit) | 93.86–278.73 GiB | `>= 93.9–278.7 GiB` | 11.81 GiB (M14) |
+| Optimistic L1 footprint / fee (`10 / 100 sat/vB`) | **469 vB** (`4,690 / 46,900` sats) | **469 vB** (`4,690 / 46,900` sats) | 469 vB |
+| Worst-case L1 dispute / fee (`10 / 100 sat/vB`) | **908 vB** (`9,080 / 90,800` sats; edge: `809 vB`) | **852 vB** (`8,520 / 85,200` sats; `-56 vB` delta) | 852 vB |
 
 ## Reproducible Commands
 
 ```sh
-# Sharding coordinator unit tests (planner, fail-closed RAM/VRAM admission, 6 continuity tamper vectors)
+# Sharding coordinator unit tests (planner, RAM/VRAM admission, process-tree enforcer, ordered commitment, continuity tamper)
 python3 integrations/bitvm3-nova/whir-bitvm/scripts/test_whir_proving_shards.py
 
 # Empirically calibrate k, worker concurrency, RAM, and GPU VRAM on current hardware
@@ -78,15 +125,21 @@ python3 integrations/bitvm3-nova/whir-bitvm/scripts/whir_proving_shards.py calib
   --out integrations/bitvm3-nova/whir-bitvm/receipts/whir_shard_calibration.json \
   --gpu-bench-receipt integrations/bitvm3-nova/whir-bitvm/receipts/rtx5080_whir_benchmark.json
 
-# Run calibrated, resumable, cold-verified sharded proving within a 6 GiB total RAM cap
+# Run calibrated warm-worker sharded proving (16/32/64/128 rows) within a 6 GiB aggregate process-tree RAM cap
 python3 integrations/bitvm3-nova/whir-bitvm/scripts/whir_proving_shards.py prove \
   --prover-bin /path/to/whir_shard_prover \
-  --run-dir /tmp/whir_demo16 \
-  --scenario demo-16 \
-  --calibration integrations/bitvm3-nova/whir-bitvm/receipts/whir_shard_calibration.json \
+  --run-dir /tmp/whir_demo128 \
+  --scenario demo-128 \
+  --worker-mode warm --shard-rows 1 --parallel 3 --verify-parallel 3 \
   --memory-mib 2048 --total-memory-mib 6144
 
-# Full non-ignored verification suite (gadgets, control, multiround PoW, synthetic SPARK, SHZ clearing fixture, BitVM3 garbled enforcement)
+# Selective BitVM3 dispute matrix (8 adversarial vectors + garbled edge gadget) & k=1 SPARK footprint sweep
+RAYON_NUM_THREADS=4 cargo test --manifest-path integrations/bitvm3-nova/whir-bitvm/Cargo.toml --release --locked --test shard_dispute_tests --test k1_spark_footprint_tests
+
+# Rebuild WHIR-SHARD-02 economics comparison receipt
+python3 integrations/bitvm3-nova/whir-bitvm/scripts/build_whir_shard02_report.py
+
+# Full non-ignored verification suite (gadgets, control, multiround PoW, synthetic SPARK, SHZ clearing fixture, BitVM3 garbled enforcement, WHIR-SHARD-02 disputes & k=1 footprint)
 RAYON_NUM_THREADS=4 cargo test --manifest-path integrations/bitvm3-nova/whir-bitvm/Cargo.toml --release --locked -j 4 -- --test-threads=2
 
 # Full 116-bit JohnsonBound in-circuit SPARK verification of SatsHedgeZero 3-party 3-trade batch settlement + payout mutation rejection
