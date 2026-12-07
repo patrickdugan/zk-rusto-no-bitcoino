@@ -1,0 +1,16 @@
+{
+  "schema": "whir-trace04/hosted-regression/v1",
+  "source_commit": "fe6e9abcd69761c7dd93abb0c5ad88213a6846f6",
+  "run_id": 47769289777,
+  "job_id": 146461634328,
+  "lockfile_sha256_reported": "f7ca01d137ac6b46bf9e01b2dd91d66bed0828725be25e2b5c10d760f47e7ef4",
+  "lockfile_package_count": 177,
+  "tests_passed": 4,
+  "tests_failed": 0,
+  "test_seconds": 1.75,
+  "command": "cargo test --manifest-path integrations/bitvm3-nova/whir-bitvm/Cargo.toml --release --locked -j 4 --test trace04_soundness -- --nocapture",
+  "limitations": [
+    "Targeted regression only; full WHIR suite pending.",
+    "Reference replay adjudicator is a development oracle; instruction-authenticated circuit and full Bitcoin dispute graph remain unimplemented."
+  ]
+}
