@@ -1,0 +1,64 @@
+name: PQGC-01B Flock verifier profiling
+on:
+  push:
+    branches: [research/pqgc01b-flock]
+    paths:
+      - 'integrations/flock-gym/**'
+      - '.github/workflows/pqgc01b-flock.yml'
+  pull_request:
+    paths:
+      - 'integrations/flock-gym/**'
+      - '.github/workflows/pqgc01b-flock.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  primitives:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node integrations/flock-gym/gate_probe.mjs > primitive_actual.json
+          diff -u integrations/flock-gym/primitive_receipt.json primitive_actual.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: primitive-receipt
+          path: primitive_actual.json
+  native-hash-profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      RAYON_NUM_THREADS: '4'
+      CARGO_BUILD_JOBS: '4'
+      VHC_RUNS: '22:1,22:2'
+      CUDA_VISIBLE_DEVICES: ''
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: succinctlabs/flock
+          ref: d5050a6baaccec3270c0609dd74c9f8d75dd5f24
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Capture exact native verifier hash-profile logs
+        shell: bash
+        run: |
+          mkdir -p receipts
+          git rev-parse HEAD > receipts/upstream-head.txt
+          rustc -Vv > receipts/toolchain.txt
+          cargo -V >> receipts/toolchain.txt
+          set +e
+          set -o pipefail
+          cargo bench --locked -p flock-prover --bench verifier_hash_count --features hash-count 2>&1 | tee receipts/hash-profile.log
+          rc=${PIPESTATUS[0]}
+          echo "$rc" > receipts/hash-profile.exit
+          exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flock-native-hash-profile
+          path: receipts/
