@@ -2,7 +2,7 @@
 //! The caller supplies trusted context; this test deliberately does not claim
 //! consensus, DA, signature, or funded selection enforcement.
 use std::{collections::BTreeSet,fs,path::PathBuf};
-use garbled_snark_verifier::{WireId,circuit::{CircuitBuilder,CircuitInput,EncodeInput,ExecuteMode}};
+use garbled_snark_verifier::{WireId,circuit::{CircuitBuilder,CircuitInput,CircuitMode,EncodeInput,ExecuteMode,StreamingResult}};
 use serde_json::{Value,json};
 use sha2::{Digest,Sha256};
 use whir_bitvm::{
@@ -102,7 +102,7 @@ fn trace05cf_bound_mem_path(){
         assert!(!t.matches_statement_id(&sid));negative+=1;
     }
     let honest=encode_v2_mem_path_bits(ws).unwrap();
-    let base=CircuitBuilder::run_streaming(Bits(honest.clone()),ExecuteMode::with_capacity(1<<20),
+    let base:StreamingResult<_,_,bool>=CircuitBuilder::run_streaming(Bits(honest.clone()),ExecuteMode::with_capacity(1<<20),
         |c,w|step_circuit_v2_mem_path(&path,true,c,w));
     assert!(base.output_value);
     let good=eval(&s,honest.clone());assert!(good.0);
@@ -116,7 +116,7 @@ fn trace05cf_bound_mem_path(){
         assert!(verify_step_v2_native(&w.prev.state_hash(),&w.next.state_hash(),w));
     }
     let alt_bits=encode_v2_mem_path_bits(&alternative).unwrap();
-    let local=CircuitBuilder::run_streaming(Bits(alt_bits.clone()),ExecuteMode::with_capacity(1<<20),
+    let local:StreamingResult<_,_,bool>=CircuitBuilder::run_streaming(Bits(alt_bits.clone()),ExecuteMode::with_capacity(1<<20),
         |c,w|step_circuit_v2_mem_path(&path,true,c,w));
     assert!(local.output_value,"control must accept alternate local statement");
     assert!(!eval(&s,alt_bits).0);negative+=1;
