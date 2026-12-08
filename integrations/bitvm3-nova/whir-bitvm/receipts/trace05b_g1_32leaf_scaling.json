@@ -1,0 +1,28 @@
+{
+  "schema": "whir-trace05b/g1-32-real-leaf-scaling/v1",
+  "window_start": 1500000,
+  "window_len": 32,
+  "all_32_leaves_real_garbled": true,
+  "synthetic_leaf_count": 0,
+  "distinct_step_kinds": [
+    "mem_access_and_transcript",
+    "whir_fold_and_domain_pow"
+  ],
+  "zero_secret_leakage_in_public_da": true,
+  "secret_corrupt_rel_idx_postmortem": 23,
+  "challenger_discovered_rel_idx": 23,
+  "prep_wall_seconds": 43.529,
+  "prep_peak_rss_mib": 677.4,
+  "open_wall_seconds": 21.81,
+  "open_peak_rss_mib": 31.5,
+  "total_ciphertext_mib_32_leaves": 1522.89,
+  "derive_wall_seconds": 0.453,
+  "derive_peak_rss_mib": 36.0,
+  "total_wall_seconds": 152.769,
+  "presigned_edges_2W": 64,
+  "bisection_rounds": 6,
+  "tx0_bond_txid": "b45430d23fc23c1945e10a96661d2a3b295ed843b660583469340a396eb6ecb5",
+  "slash_txid": "3b50f019600e6040c7050b81ce719af9b03e49614cf65cf79e15458dcb98c3da",
+  "slash_vsize_vbytes": 167,
+  "within_6gib_host_rss_budget": true
+}
