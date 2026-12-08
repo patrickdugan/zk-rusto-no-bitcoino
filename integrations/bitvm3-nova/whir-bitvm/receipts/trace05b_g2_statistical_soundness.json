@@ -1,0 +1,365 @@
+{
+  "schema": "whir-trace05b/g2-statistical-soundness-and-auth-garbling/v1",
+  "exact_integer_combinatorics_verified": true,
+  "formula": "Pr[malicious garbler cheats strict majority b=floor(k/2)+1] = C(k, b) / C(n, b); security_bits = log2(C(n, b)) - log2(C(k, b))",
+  "worst_case_v2_step_circuit": {
+    "kind": "mem_access_and_transcript",
+    "nonfree_gates": 3244810,
+    "single_instance_ciphertext_bytes": 51916960,
+    "single_instance_ciphertext_mib": 49.5119,
+    "pinned_whir_classical_security_bits": 116
+  },
+  "trace05a_prose_reconciliation": {
+    "legacy_trace05a_immutable": true,
+    "correction_note": "Earlier informal prose/estimates in TRACE-05A must NOT be used for cryptographic parameter sizing. Exact integer combinatorics (`math.comb`) confirm that strict majority-of-k cut-and-choose gives ONLY 13.748612 bits at n=40/k=20 and 41.137647 bits at n=128/k=64 \u2014 far below 116-bit or 128-bit soundness! Reaching >=128 bits single-dispute requires n=408/k=204 (128.294447 bits; 9.86 GiB finalized transfer, 19.73 GiB all-n garbling work), and clearing 128 bits after a 2^20 multi-dispute union bound requires n=472/k=236 (148.216181 bits; 11.41 GiB finalized transfer, 22.82 GiB all-n garbling work)."
+  },
+  "majority_of_k_exact_table": [
+    {
+      "n": 4,
+      "k": 1,
+      "opened_n_minus_k": 3,
+      "b_strict_majority": 1,
+      "exact_security_bits_strict_majority": 2.0,
+      "exact_log10_cheat_prob": -0.60206,
+      "b_if_garbler_wins_ties": 1,
+      "exact_security_bits_if_garbler_wins_ties": 2.0,
+      "tie_policy_penalty_bits": 0.0,
+      "clears_116b_whir_single_dispute": false,
+      "clears_128b_single_dispute": false,
+      "clears_128b_after_2pow20_union_bound": false,
+      "union_bound_effective_bits": {
+        "Q_2pow10_effective_bits": -8.0,
+        "Q_2pow16_effective_bits": -14.0,
+        "Q_2pow20_effective_bits": -18.0,
+        "Q_2pow23_effective_bits": -21.0
+      },
+      "finalized_ciphertext_bytes_worst_v2": 51916960,
+      "finalized_ciphertext_gib_worst_v2": 0.0484,
+      "total_garbling_work_equiv_gib_n_instances": 0.1934,
+      "direct_tapscript_b_of_k_est_bytes": 80,
+      "direct_tapscript_witness_est_bytes": 227
+    },
+    {
+      "n": 8,
+      "k": 4,
+      "opened_n_minus_k": 4,
+      "b_strict_majority": 3,
+      "exact_security_bits_strict_majority": 3.807355,
+      "exact_log10_cheat_prob": -1.146128,
+      "b_if_garbler_wins_ties": 2,
+      "exact_security_bits_if_garbler_wins_ties": 2.222392,
+      "tie_policy_penalty_bits": 1.584963,
+      "clears_116b_whir_single_dispute": false,
+      "clears_128b_single_dispute": false,
+      "clears_128b_after_2pow20_union_bound": false,
+      "union_bound_effective_bits": {
+        "Q_2pow10_effective_bits": -6.192645,
+        "Q_2pow16_effective_bits": -12.192645,
+        "Q_2pow20_effective_bits": -16.192645,
+        "Q_2pow23_effective_bits": -19.192645
+      },
+      "finalized_ciphertext_bytes_worst_v2": 207667840,
+      "finalized_ciphertext_gib_worst_v2": 0.1934,
+      "total_garbling_work_equiv_gib_n_instances": 0.3868,
+      "direct_tapscript_b_of_k_est_bytes": 185,
+      "direct_tapscript_witness_est_bytes": 366
+    },
+    {
+      "n": 40,
+      "k": 20,
+      "opened_n_minus_k": 20,
+      "b_strict_majority": 11,
+      "exact_security_bits_strict_majority": 13.748612,
+      "exact_log10_cheat_prob": -4.138745,
+      "b_if_garbler_wins_ties": 10,
+      "exact_security_bits_if_garbler_wins_ties": 12.16365,
+      "tie_policy_penalty_bits": 1.584963,
+      "clears_116b_whir_single_dispute": false,
+      "clears_128b_single_dispute": false,
+      "clears_128b_after_2pow20_union_bound": false,
+      "union_bound_effective_bits": {
+        "Q_2pow10_effective_bits": 3.748612,
+        "Q_2pow16_effective_bits": -2.251388,
+        "Q_2pow20_effective_bits": -6.251388,
+        "Q_2pow23_effective_bits": -9.251388
+      },
+      "finalized_ciphertext_bytes_worst_v2": 1038339200,
+      "finalized_ciphertext_gib_worst_v2": 0.967,
+      "total_garbling_work_equiv_gib_n_instances": 1.9341,
+      "direct_tapscript_b_of_k_est_bytes": 745,
+      "direct_tapscript_witness_est_bytes": 1062
+    },
+    {
+      "n": 128,
+      "k": 64,
+      "opened_n_minus_k": 64,
+      "b_strict_majority": 33,
+      "exact_security_bits_strict_majority": 41.137647,
+      "exact_log10_cheat_prob": -12.383666,
+      "b_if_garbler_wins_ties": 32,
+      "exact_security_bits_if_garbler_wins_ties": 39.552684,
+      "tie_policy_penalty_bits": 1.584963,
+      "clears_116b_whir_single_dispute": false,
+      "clears_128b_single_dispute": false,
+      "clears_128b_after_2pow20_union_bound": false,
+      "union_bound_effective_bits": {
+        "Q_2pow10_effective_bits": 31.137647,
+        "Q_2pow16_effective_bits": 25.137647,
+        "Q_2pow20_effective_bits": 21.137647,
+        "Q_2pow23_effective_bits": 18.137647
+      },
+      "finalized_ciphertext_bytes_worst_v2": 3322685440,
+      "finalized_ciphertext_gib_worst_v2": 3.0945,
+      "total_garbling_work_equiv_gib_n_instances": 6.189,
+      "direct_tapscript_b_of_k_est_bytes": 2285,
+      "direct_tapscript_witness_est_bytes": 2976
+    },
+    {
+      "n": 256,
+      "k": 128,
+      "opened_n_minus_k": 128,
+      "b_strict_majority": 65,
+      "exact_security_bits_strict_majority": 80.980464,
+      "exact_log10_cheat_prob": -24.377549,
+      "b_if_garbler_wins_ties": 64,
+      "exact_security_bits_if_garbler_wins_ties": 79.395501,
+      "tie_policy_penalty_bits": 1.584963,
+      "clears_116b_whir_single_dispute": false,
+      "clears_128b_single_dispute": false,
+      "clears_128b_after_2pow20_union_bound": false,
+      "union_bound_effective_bits": {
+        "Q_2pow10_effective_bits": 70.980464,
+        "Q_2pow16_effective_bits": 64.980464,
+        "Q_2pow20_effective_bits": 60.980464,
+        "Q_2pow23_effective_bits": 57.980464
+      },
+      "finalized_ciphertext_bytes_worst_v2": 6645370880,
+      "finalized_ciphertext_gib_worst_v2": 6.189,
+      "total_garbling_work_equiv_gib_n_instances": 12.378,
+      "direct_tapscript_b_of_k_est_bytes": 4525,
+      "direct_tapscript_witness_est_bytes": 5760
+    },
+    {
+      "n": 372,
+      "k": 186,
+      "opened_n_minus_k": 186,
+      "b_strict_majority": 94,
+      "exact_security_bits_strict_majority": 117.088482,
+      "exact_log10_cheat_prob": -35.247145,
+      "b_if_garbler_wins_ties": 93,
+      "exact_security_bits_if_garbler_wins_ties": 115.50352,
+      "tie_policy_penalty_bits": 1.584963,
+      "clears_116b_whir_single_dispute": true,
+      "clears_128b_single_dispute": false,
+      "clears_128b_after_2pow20_union_bound": false,
+      "union_bound_effective_bits": {
+        "Q_2pow10_effective_bits": 107.088482,
+        "Q_2pow16_effective_bits": 101.088482,
+        "Q_2pow20_effective_bits": 97.088482,
+        "Q_2pow23_effective_bits": 94.088482
+      },
+      "finalized_ciphertext_bytes_worst_v2": 9656554560,
+      "finalized_ciphertext_gib_worst_v2": 8.9934,
+      "total_garbling_work_equiv_gib_n_instances": 17.9867,
+      "direct_tapscript_b_of_k_est_bytes": 6555,
+      "direct_tapscript_witness_est_bytes": 8283
+    },
+    {
+      "n": 408,
+      "k": 204,
+      "opened_n_minus_k": 204,
+      "b_strict_majority": 103,
+      "exact_security_bits_strict_majority": 128.294447,
+      "exact_log10_cheat_prob": -38.620477,
+      "b_if_garbler_wins_ties": 102,
+      "exact_security_bits_if_garbler_wins_ties": 126.709485,
+      "tie_policy_penalty_bits": 1.584963,
+      "clears_116b_whir_single_dispute": true,
+      "clears_128b_single_dispute": true,
+      "clears_128b_after_2pow20_union_bound": false,
+      "union_bound_effective_bits": {
+        "Q_2pow10_effective_bits": 118.294447,
+        "Q_2pow16_effective_bits": 112.294447,
+        "Q_2pow20_effective_bits": 108.294447,
+        "Q_2pow23_effective_bits": 105.294447
+      },
+      "finalized_ciphertext_bytes_worst_v2": 10591059840,
+      "finalized_ciphertext_gib_worst_v2": 9.8637,
+      "total_garbling_work_equiv_gib_n_instances": 19.7274,
+      "direct_tapscript_b_of_k_est_bytes": 7185,
+      "direct_tapscript_witness_est_bytes": 9066
+    },
+    {
+      "n": 440,
+      "k": 220,
+      "opened_n_minus_k": 220,
+      "b_strict_majority": 111,
+      "exact_security_bits_strict_majority": 138.255311,
+      "exact_log10_cheat_prob": -41.618996,
+      "b_if_garbler_wins_ties": 110,
+      "exact_security_bits_if_garbler_wins_ties": 136.670349,
+      "tie_policy_penalty_bits": 1.584963,
+      "clears_116b_whir_single_dispute": true,
+      "clears_128b_single_dispute": true,
+      "clears_128b_after_2pow20_union_bound": false,
+      "union_bound_effective_bits": {
+        "Q_2pow10_effective_bits": 128.255311,
+        "Q_2pow16_effective_bits": 122.255311,
+        "Q_2pow20_effective_bits": 118.255311,
+        "Q_2pow23_effective_bits": 115.255311
+      },
+      "finalized_ciphertext_bytes_worst_v2": 11421731200,
+      "finalized_ciphertext_gib_worst_v2": 10.6373,
+      "total_garbling_work_equiv_gib_n_instances": 21.2746,
+      "direct_tapscript_b_of_k_est_bytes": 7745,
+      "direct_tapscript_witness_est_bytes": 9762
+    },
+    {
+      "n": 472,
+      "k": 236,
+      "opened_n_minus_k": 236,
+      "b_strict_majority": 119,
+      "exact_security_bits_strict_majority": 148.216181,
+      "exact_log10_cheat_prob": -44.617516,
+      "b_if_garbler_wins_ties": 118,
+      "exact_security_bits_if_garbler_wins_ties": 146.631218,
+      "tie_policy_penalty_bits": 1.584963,
+      "clears_116b_whir_single_dispute": true,
+      "clears_128b_single_dispute": true,
+      "clears_128b_after_2pow20_union_bound": true,
+      "union_bound_effective_bits": {
+        "Q_2pow10_effective_bits": 138.216181,
+        "Q_2pow16_effective_bits": 132.216181,
+        "Q_2pow20_effective_bits": 128.216181,
+        "Q_2pow23_effective_bits": 125.216181
+      },
+      "finalized_ciphertext_bytes_worst_v2": 12252402560,
+      "finalized_ciphertext_gib_worst_v2": 11.4109,
+      "total_garbling_work_equiv_gib_n_instances": 22.8219,
+      "direct_tapscript_b_of_k_est_bytes": 8305,
+      "direct_tapscript_witness_est_bytes": 10458
+    }
+  ],
+  "empirical_rust_measurements": {
+    "overall_peak_rss_mib": 580.9,
+    "quintic_arith_n8_k4": {
+      "b_strict_majority": 3,
+      "eval_finalized_seconds": 1.121,
+      "input_bits": 11684,
+      "k": 4,
+      "kind": "quintic_arith_and_sumcheck",
+      "malicious_party_variants": {
+        "dishonest_garbler_opened_circuit_caught": true,
+        "inconsistent_split_inputs_rejected": true,
+        "strict_majority_b3_defeats_1_bad_circuit": true,
+        "two_bad_circuits_tie_caught_under_challenger_wins_ties": true,
+        "two_bad_circuits_tie_fails_strict_majority": true
+      },
+      "n": 8,
+      "peak_rss_mib": 580.9,
+      "regarble_opened_seconds": 0.255,
+      "setup_garble_seconds": 0.518,
+      "single_instance_ct_bytes": 23484800,
+      "single_instance_nonfree_gates": 1467800,
+      "total_finalized_ct_bytes": 93939200,
+      "total_finalized_ct_mib": 89.59,
+      "valid_reject_labels_derived": 4
+    },
+    "schema": "whir-trace05b/g2-empirical-rust-n8-k4/v1",
+    "source_proof_fixture": "fixtures/trace05a_gpu_cpu_parity/shard0_gpu_proof.bin",
+    "within_6gib_host_rss_budget": true,
+    "worst_case_mem_and_transcript_n8_k4": {
+      "b_strict_majority": 3,
+      "eval_finalized_seconds": 2.429,
+      "input_bits": 21956,
+      "k": 4,
+      "kind": "mem_access_and_transcript",
+      "malicious_party_variants": {},
+      "n": 8,
+      "peak_rss_mib": 580.9,
+      "regarble_opened_seconds": 0.553,
+      "setup_garble_seconds": 1.09,
+      "single_instance_ct_bytes": 51916960,
+      "single_instance_nonfree_gates": 3244810,
+      "total_finalized_ct_bytes": 207667840,
+      "total_finalized_ct_mib": 198.05,
+      "valid_reject_labels_derived": 4
+    }
+  },
+  "extrapolated_streaming_costs": {
+    "n408_k204_worst_v2_4threads": {
+      "projected_garbler_setup_seconds": 55.6,
+      "projected_evaluator_regarble_seconds": 28.2,
+      "projected_evaluator_stream_eval_seconds": 123.9,
+      "projected_streaming_peak_rss_mib_bounded": 580.9,
+      "finalized_ciphertext_transfer_gib": 9.8637,
+      "all_n_garbling_work_gib": 19.7274
+    },
+    "n440_k220_worst_v2_4threads": {
+      "projected_garbler_setup_seconds": 60.0,
+      "projected_evaluator_regarble_seconds": 30.4,
+      "projected_evaluator_stream_eval_seconds": 133.6,
+      "projected_streaming_peak_rss_mib_bounded": 580.9,
+      "finalized_ciphertext_transfer_gib": 10.6373,
+      "all_n_garbling_work_gib": 21.2746
+    },
+    "n472_k236_worst_v2_4threads": {
+      "projected_garbler_setup_seconds": 64.3,
+      "projected_evaluator_regarble_seconds": 32.6,
+      "projected_evaluator_stream_eval_seconds": 143.3,
+      "projected_streaming_peak_rss_mib_bounded": 580.9,
+      "finalized_ciphertext_transfer_gib": 11.4109,
+      "all_n_garbling_work_gib": 22.8219
+    }
+  },
+  "protocol_architecture_comparison": {
+    "majority_of_k_cut_and_choose_with_soldering": {
+      "security_model": "Malicious garbler & evaluator (conditional on input-consistency / soldering + unbiased post-commit selection)",
+      "cryptographic_assumptions": "Symmetric only (AES-CCR half-gates, SHA-256, Blake3); transparent, zero pairings",
+      "single_dispute_128b_params": "n=408, k=204 (b=103); 128.294447 bits",
+      "union_2pow20_128b_params": "n=472, k=236 (b=119); 148.216181 bits",
+      "online_ciphertext_volume_worst_v2_gib": {
+        "n408_k204_finalized_only": 9.8637,
+        "n408_k204_all_n_work": 19.7274,
+        "n472_k236_finalized_only": 11.4109,
+        "n472_k236_all_n_work": 22.8219
+      },
+      "streaming_peak_rss_profile": "Bounded O(1) in n & k (~0.5-0.9 GiB measured via sequential streaming)",
+      "input_consistency_requirement": "Mandatory (soldering or committed OT across all k instances; without it a garbler can feed inconsistent inputs)",
+      "public_verifiability_compatibility": "High for setup commitments; terminal Bitcoin witness requires b-of-k hashlock threshold script (~7.5 KiB Tapscript for k=204) OR verified combiner"
+    },
+    "authenticated_garbling_wrk17_class": {
+      "security_model": "Active/malicious 2PC security via information-theoretic MACs (IT-MACs / TinyOT authenticated AND triples)",
+      "cryptographic_assumptions": "OT extension + correlation-robust hash (symmetric + base OT); zero pairings",
+      "online_ciphertext_volume_worst_v2_mib": 49.51,
+      "online_bandwidth_reduction_vs_cnc_k204": 204.0,
+      "preprocessing_cost_notes": "Eliminates the 204x-236x online circuit replication, reducing online garbled data to 1x (49.51 MiB), BUT requires interactive function-independent/dependent preprocessing producing 3.24M authenticated AND triples (~2x-4x interactive communication + multi-round OT between designated Operator and Challenger). Standard 2-party WRK17 is designated-verifier (MAC keys shared between two parties), so public Bitcoin watchtower/multi-challenger adjudication requires N-party BMR/WRK committee setup.",
+      "non_conflation_note": "Dual-execution (which leaks up to 1 bit of garbler private input on abort/equality mismatch) is explicitly NOT equated with maliciously-secure authenticated garbling."
+    },
+    "proof_attested_garbling_snark_over_garbler": {
+      "security_model": "1-circuit honest garbling attested by a transparent ZK/SNARK proof over the garbler's AES-CCR execution",
+      "online_ciphertext_volume_worst_v2_mib": 49.51,
+      "prover_bottleneck": "Proving 3.24M AES-CCR half-gates inside a SNARK requires ~1.6B-6.5B R1CS/AIR constraints (far exceeding our 6 GiB CPU proving budget) unless half-gate hashing is migrated to a SNARK-friendly permutation (e.g. Poseidon2) with separate security analysis."
+    }
+  },
+  "terminal_bitcoin_witness_translation_audit": {
+    "can_single_hashlock_enforce_majority": false,
+    "options": [
+      {
+        "name": "direct_tapscript_b_of_k_hashlocks",
+        "description": "Tapscript checks k OP_SHA256 output-label hashlocks, sums matches via OP_ADD, enforces >= b_strict",
+        "k204_script_est_bytes": 7185,
+        "k204_witness_est_bytes": 9066,
+        "fits_bitcoin_core_standard_tx_400kvb": true,
+        "blocking_prerequisite": "Still requires L1-bound input consistency (soldering / bit-commitments) across all k instances so the garbler cannot supply inconsistent witness bits!"
+      },
+      {
+        "name": "soldered_garbled_combiner_or_snark_aggregator",
+        "description": "Single terminal hashlock unlocked only after an outer verified combiner checks >= b valid reject labels",
+        "blocking_prerequisite": "Outer combiner itself must not re-introduce an unauthenticated garbler trust gap."
+      }
+    ],
+    "statistical_garbling_qualified": false,
+    "reason_false": "Exact combinatorics and streaming n=8/k=4 V2 measurements are verified, but end-to-end n=408/472 soldered input-consistency + L1 b-of-k terminal witness enforcement is NOT yet implemented or formally reduced."
+  }
+}
