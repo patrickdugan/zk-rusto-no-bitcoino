@@ -1,0 +1,6 @@
+{
+  "schema": "pqgc01b-butterfly/v1",
+  "cases": 216,
+  "assertions": 648,
+  "scope": "Exact GHASH F128 scalar and batched-seed tensor expansion in both index orders; gate count for field multiplication only."
+}
