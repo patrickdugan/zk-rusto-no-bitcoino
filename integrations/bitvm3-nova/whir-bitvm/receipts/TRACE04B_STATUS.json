@@ -99,7 +99,28 @@
       "custom_axiom_count": 0,
       "peak_rss_kib": 480556
     },
-    "G5": { "status": "in_progress" }
+    "G5": {
+      "status": "passed",
+      "receipts": [
+        "receipts/trace04b_g5_all6_v2_circuits.json",
+        "receipts/trace04b_g5_footprint_and_pq_audit.json"
+      ],
+      "commands": [
+        "cargo test --release --locked -j 4 --test trace04b_g3_g5_garbled_v2_circuits -- --nocapture",
+        "python3 scripts/trace04b_g5_audit.py"
+      ],
+      "matched_profile": "r1_f6_4_p16 (116-bit classical JohnsonBound)",
+      "worst_case_v2_circuit": "mem_access_and_transcript",
+      "worst_case_v2_nonfree_gates": 3244810,
+      "worst_case_v2_mib_128b": 49.51,
+      "worst_case_v2_mib_256b": 99.02,
+      "under_1_gib_target_128b": true,
+      "under_1_gib_target_256b": true,
+      "reduction_vs_monolithic_6299m": 1941.3,
+      "cut_and_choose_f1_honest_note": "f=1 survival is 1/n (n=4: 25%, n=40: 2.5%, n=128: 0.78%); NOT a cryptographic soundness claim without majority-of-k or authenticated garbling.",
+      "peak_runtime_rss_all_gates_gib": 1.947,
+      "within_6_gib_runtime_cap": true
+    }
   },
   "capability_flags": {
     "native_proof_verified": true,
@@ -115,9 +136,9 @@
     "production_ready": false
   },
   "limitations": [
-    "Stock Bitcoin Script lacks covenants (OP_CAT/OP_CTV/OP_CSFS); pre-funded chained UTXO dispute graph (Tx0->Tx4) is live-verified on Bitcoin Core 31.1 regtest, while arbitrary-step routing across 7.15M steps relies on BitVM 1-of-N presigning committee setup (`full_bitcoin_bisection_enforced: false`).",
-    "Lean 4.19 formally verifies the Trace-VM V2 ISA model (`formal_model_verified: true`, 75 theorems, 0 sorry, 0 custom axioms), while mechanized Rust-to-Lean / circuit / Script translation validation remains unverified (`formal_implementation_refinement: false`).",
-    "G5 quantitative cut-and-choose & PQ security audit and final report are in progress.",
-    "Classical Bitcoin Taproot/BIP-340 and AES-CCR Free-XOR garbling are not post-quantum settled (`pq_security_qualified: false`, `production_ready: false`)."
+    "Stock Bitcoin Script lacks covenants (OP_CAT/OP_CTV/OP_CSFS); pre-funded chained UTXO dispute graph (Tx0->Tx4) is live-verified on Bitcoin Core 31.1 regtest, while arbitrary-step routing across 7.15M steps relies on a BitVM 1-of-N presigning committee (`full_bitcoin_bisection_enforced: false`).",
+    "Lean 4.19 formally verifies the Trace-VM V2 ISA model (`formal_model_verified: true`, 75 theorems, 0 sorry, 0 custom axioms), while mechanized Rust-to-Lean / circuit / Script translation validation remains empirical rather than formally extracted (`formal_implementation_refinement: false`).",
+    "Vanilla cut-and-choose with f=1 evaluated instance has cheating survival 1/n (not a cryptographic security parameter at n=4/40/128); production BitVM deployments require majority-of-k evaluation with input consistency or authenticated garbling.",
+    "Classical Bitcoin Taproot/BIP-340 ECC, classical 116-bit WHIR r1_f6_4_p16, and AES-CCR Free-XOR garbling are not post-quantum settled (`pq_security_qualified: false`, `production_ready: false`)."
   ]
 }

@@ -1,0 +1,354 @@
+{
+  "schema": "whir-trace04b/g5-footprint-cnc-pq-audit/v1",
+  "matched_proof_profile": {
+    "profile": "r1_f6_4_p16",
+    "security_model": "116-bit classical JohnsonBound + 116-bit Merkle security",
+    "vk_sha256": "2c63be2e270271ccb9383ee405a85de095d2f6d381e964d9c54ab24316703271",
+    "program_id_v2": "f1a9174352fcebe64bd0cced6a47f05d075e2c8946b7f435609fc703863985d6",
+    "code_root_v2": "2ac9369ae9defeffdb95e43a0bed9847ffd44bf4bf1740d6ebde557567c7386d",
+    "code_len_v2": 96602,
+    "code_depth_v2": 17,
+    "prior_negative_profiles_preserved_not_rerun": {
+      "r2_f6_4_p24": {
+        "source_receipt": "receipts/whir_trace03_r6_prover_benchmark.json",
+        "status": "failed",
+        "failure_kind": "timeout_sigkill",
+        "wall_seconds": 360.274,
+        "peak_tree_rss_mib": 1984.8
+      },
+      "r6_f7_4_p24": {
+        "source_receipt": "receipts/whir_trace03_r6_prover_benchmark.json",
+        "status": "failed",
+        "failure_kind": "memory_cap_exceeded_watchdog_sigkill",
+        "breach_reason": "aggregate process-tree RSS (6155 MiB) exceeded total_memory_mib (6144 MiB)",
+        "wall_seconds": 318.165,
+        "peak_tree_rss_mib": 6156.0
+      }
+    }
+  },
+  "hardened_v2_footprint_comparison": {
+    "all_6_v2_circuits_source": "receipts/trace04b_g5_all6_v2_circuits.json",
+    "worst_case_v2_circuit_kind": "mem_access_and_transcript",
+    "worst_case_v2_nonfree_gates": 3244810,
+    "worst_case_v2_one_time_ciphertext_bytes_128b": 51916960,
+    "worst_case_v2_one_time_ciphertext_mib_128b": 49.51,
+    "worst_case_v2_one_time_ciphertext_mib_256b_candidate": 99.02,
+    "under_1_gib_target_128b": true,
+    "under_1_gib_target_256b": true,
+    "headroom_factor_below_1_gib_128b": 20.68,
+    "headroom_factor_below_1_gib_256b": 10.34,
+    "delta_vs_legacy_trace03_unauthenticated_worst": {
+      "legacy_nonfree_gates": 2345161,
+      "legacy_mib_128b": 35.78,
+      "hardening_overhead_nonfree_gates": 899649,
+      "hardening_overhead_mib_128b": 13.73,
+      "hardening_ratio": 1.384,
+      "cause": "Depth-17 code ROM authentication + depth-14 memory / depth-16 proof-tape strict index checks + canonical KoalaBear/bounds/checked-ALU/sticky-latch gates."
+    },
+    "reduction_vs_monolithic_verifiers": {
+      "monolithic_r6_min_nonfree_gates": 6298987177,
+      "monolithic_r6_min_gib_128b": 93.862,
+      "reduction_factor_vs_monolithic_r6": 1941.2,
+      "monolithic_r1_matched_nonfree_gates": 18705041802,
+      "monolithic_r1_matched_gib_128b": 278.727,
+      "reduction_factor_vs_monolithic_r1": 5764.6
+    },
+    "per_circuit_summary": [
+      {
+        "ciphertext_merkle_root_hex": "d861bedede570737674bec80979dcbfbe26a0d1930b3d9516bc5af001fc565a0",
+        "cnc_n128_setup_mib_128b": 3090.76,
+        "cnc_n40_setup_mib_128b": 965.86,
+        "cnc_n4_setup_mib_128b": 96.59,
+        "cnc_n4_verified": true,
+        "equivocation_delta_recovered": true,
+        "free_gates": 5893164,
+        "garble_cnc4_and_eval_seconds": 1.81,
+        "honest_accept_verified": true,
+        "input_bits": 11460,
+        "input_commits_merkle_root_hex": "024f841f84534d20a8344067de5180130c020a6b5bd96f99ba2e1166fd15a675",
+        "kind": "poseidon2_w16_duplex",
+        "local_gate_dispute_verified": true,
+        "malicious_reject_verified": true,
+        "nonfree_gates": 1582469,
+        "one_time_ciphertext_bytes_128b_label": 25319504,
+        "one_time_ciphertext_mib_128b_label": 24.15,
+        "one_time_ciphertext_mib_256b_candidate": 48.29,
+        "total_gates": 7475633,
+        "trace_occurrences_in_shz_k1_shard0": 2304
+      },
+      {
+        "ciphertext_merkle_root_hex": "970c221d37127044fe6f613ed921911d141dcb9989f55effaf103cd22443fe7c",
+        "cnc_n128_setup_mib_128b": 6158.58,
+        "cnc_n40_setup_mib_128b": 1924.56,
+        "cnc_n4_setup_mib_128b": 192.46,
+        "cnc_n4_verified": true,
+        "equivocation_delta_recovered": true,
+        "free_gates": 12129881,
+        "garble_cnc4_and_eval_seconds": 3.538,
+        "honest_accept_verified": true,
+        "input_bits": 20900,
+        "input_commits_merkle_root_hex": "3d5b8ce753ceb60cc43e1722bbb502701c63adcd95f75c95918d52e3427f60b8",
+        "kind": "poseidon2_w24_leaf_sponge",
+        "local_gate_dispute_verified": true,
+        "malicious_reject_verified": true,
+        "nonfree_gates": 3153191,
+        "one_time_ciphertext_bytes_128b_label": 50451056,
+        "one_time_ciphertext_mib_128b_label": 48.11,
+        "one_time_ciphertext_mib_256b_candidate": 96.23,
+        "total_gates": 15283073,
+        "trace_occurrences_in_shz_k1_shard0": 8858
+      },
+      {
+        "ciphertext_merkle_root_hex": "d37154a1a20aaf7397344e702b96f8a3a7c433bee566efda785074e1bf0e53d6",
+        "cnc_n128_setup_mib_128b": 2866.8,
+        "cnc_n40_setup_mib_128b": 895.87,
+        "cnc_n4_setup_mib_128b": 89.59,
+        "cnc_n4_verified": true,
+        "equivocation_delta_recovered": true,
+        "free_gates": 5581057,
+        "garble_cnc4_and_eval_seconds": 1.581,
+        "honest_accept_verified": true,
+        "input_bits": 11684,
+        "input_commits_merkle_root_hex": "9767e0de370b676a2cb811fd7480c4a7f1e837883a7bc8c286f923b5ef6fb345",
+        "kind": "quintic_arith_and_sumcheck",
+        "local_gate_dispute_verified": true,
+        "malicious_reject_verified": true,
+        "nonfree_gates": 1467800,
+        "one_time_ciphertext_bytes_128b_label": 23484800,
+        "one_time_ciphertext_mib_128b_label": 22.4,
+        "one_time_ciphertext_mib_256b_candidate": 44.79,
+        "total_gates": 7048857,
+        "trace_occurrences_in_shz_k1_shard0": 156610
+      },
+      {
+        "ciphertext_merkle_root_hex": "9b8678289acf1cff483fdddf41318703cb5e9116f0ff7d2d9a497b9c0dbc0c80",
+        "cnc_n128_setup_mib_128b": 2402.16,
+        "cnc_n40_setup_mib_128b": 750.68,
+        "cnc_n4_setup_mib_128b": 75.07,
+        "cnc_n4_verified": true,
+        "equivocation_delta_recovered": true,
+        "free_gates": 4952063,
+        "garble_cnc4_and_eval_seconds": 1.547,
+        "honest_accept_verified": true,
+        "input_bits": 11684,
+        "input_commits_merkle_root_hex": "6a4d39df8f84ae892975bcf59a374b1cd77d53a0f276b668b1a9a53cbc5b76b6",
+        "kind": "whir_fold_and_domain_pow",
+        "local_gate_dispute_verified": true,
+        "malicious_reject_verified": true,
+        "nonfree_gates": 1229907,
+        "one_time_ciphertext_bytes_128b_label": 19678512,
+        "one_time_ciphertext_mib_128b_label": 18.77,
+        "one_time_ciphertext_mib_256b_candidate": 37.53,
+        "total_gates": 6181970,
+        "trace_occurrences_in_shz_k1_shard0": 71976
+      },
+      {
+        "ciphertext_merkle_root_hex": "5c30f40c825e52fd4edb5be3c0bf1422cf9b39dfdbf082b7b7da22b54f9215ea",
+        "cnc_n128_setup_mib_128b": 4320.72,
+        "cnc_n40_setup_mib_128b": 1350.23,
+        "cnc_n4_setup_mib_128b": 135.02,
+        "cnc_n4_verified": true,
+        "equivocation_delta_recovered": true,
+        "free_gates": 8528257,
+        "garble_cnc4_and_eval_seconds": 2.754,
+        "honest_accept_verified": true,
+        "input_bits": 15524,
+        "input_commits_merkle_root_hex": "ed93879c351509fbe5e24a3c872f7c373da9f026d00d57f57cb50fa6d6bd2f98",
+        "kind": "merkle_opening_compress",
+        "local_gate_dispute_verified": true,
+        "malicious_reject_verified": true,
+        "nonfree_gates": 2212211,
+        "one_time_ciphertext_bytes_128b_label": 35395376,
+        "one_time_ciphertext_mib_128b_label": 33.76,
+        "one_time_ciphertext_mib_256b_candidate": 67.51,
+        "total_gates": 10740468,
+        "trace_occurrences_in_shz_k1_shard0": 16574
+      },
+      {
+        "ciphertext_merkle_root_hex": "096ddca361c7598bd1899708099f206002866898eac66bb49796294df609737f",
+        "cnc_n128_setup_mib_128b": 6337.52,
+        "cnc_n40_setup_mib_128b": 1980.47,
+        "cnc_n4_setup_mib_128b": 198.05,
+        "cnc_n4_verified": true,
+        "equivocation_delta_recovered": true,
+        "free_gates": 13531474,
+        "garble_cnc4_and_eval_seconds": 3.554,
+        "honest_accept_verified": true,
+        "input_bits": 21956,
+        "input_commits_merkle_root_hex": "2f8a7f7c8c1350d613c962ae6eb366dbe86735e7772703f51541e6b090125155",
+        "kind": "mem_access_and_transcript",
+        "local_gate_dispute_verified": true,
+        "malicious_reject_verified": true,
+        "nonfree_gates": 3244810,
+        "one_time_ciphertext_bytes_128b_label": 51916960,
+        "one_time_ciphertext_mib_128b_label": 49.51,
+        "one_time_ciphertext_mib_256b_candidate": 99.02,
+        "total_gates": 16776287,
+        "trace_occurrences_in_shz_k1_shard0": 6896007
+      }
+    ]
+  },
+  "runtime_and_memory_budget_audit": {
+    "cpu_only": true,
+    "threads": 4,
+    "hard_runtime_cap_gib": 6.0,
+    "all_gates_within_6_gib_cap": true,
+    "measurements": {
+      "prover_r1_cold_peak_rss_gib": 1.583,
+      "prover_r1_warm_peak_rss_gib": 1.592,
+      "g1_isa_two_real_shards_peak_rss_gib": 1.947,
+      "g1_shard0_v2_trace_seconds": 25.967,
+      "g1_shard1_v2_trace_seconds": 24.16,
+      "g2_signed_bisection_peak_rss_gib": 1.697,
+      "g2_wall_seconds": 63.798,
+      "g3_g5_all6_v2_garble_cnc4_peak_rss_gib": 1.17,
+      "g3_g5_all6_v2_garble_cnc4_seconds": 27.904,
+      "g3_regtest_bitcoin_core_31_1_peak_rss_gib": 0.059,
+      "g3_regtest_wall_seconds": 16.653,
+      "g4_lean_4_19_build_peak_rss_gib": 0.458,
+      "g4_lean_build_seconds": 5.09
+    }
+  },
+  "cut_and_choose_security_audit": {
+    "implemented_protocol": "garbled_snark_verifier::cut_and_choose::vanilla (f = 1 single evaluated instance selected uniformly from n committed circuits)",
+    "critical_honesty_finding": "With f = 1 evaluated instance, a cheating garbler who corrupts exactly 1 of n circuits passes all n-1 openings and is evaluated with exact probability 1/n. Therefore n=4 (25.0%, 2.0 bits), n=40 (2.5%, 5.32 bits), and n=128 (0.78%, 7.0 bits) are NOT cryptographic soundness claims!",
+    "vanilla_f1_single_and_repeated_analysis": [
+      {
+        "n_instances": 4,
+        "f_evaluated": 1,
+        "single_dispute_cheating_survival_prob": 0.25,
+        "single_dispute_soundness_bits": 2.0,
+        "setup_gib_worst_v2_128b_labels": 0.1934,
+        "setup_gib_worst_v2_256b_labels": 0.3868,
+        "repeated_Q10_at_least_one_cheat_prob": 0.943686,
+        "repeated_Q20_at_least_one_cheat_prob": 0.996829,
+        "repeated_Q100_at_least_one_cheat_prob": 1.0,
+        "is_cryptographic_security_claim": false
+      },
+      {
+        "n_instances": 40,
+        "f_evaluated": 1,
+        "single_dispute_cheating_survival_prob": 0.025,
+        "single_dispute_soundness_bits": 5.322,
+        "setup_gib_worst_v2_128b_labels": 1.9341,
+        "setup_gib_worst_v2_256b_labels": 3.8681,
+        "repeated_Q10_at_least_one_cheat_prob": 0.22367,
+        "repeated_Q20_at_least_one_cheat_prob": 0.397312,
+        "repeated_Q100_at_least_one_cheat_prob": 0.920483,
+        "is_cryptographic_security_claim": false
+      },
+      {
+        "n_instances": 128,
+        "f_evaluated": 1,
+        "single_dispute_cheating_survival_prob": 0.0078125,
+        "single_dispute_soundness_bits": 7.0,
+        "setup_gib_worst_v2_128b_labels": 6.189,
+        "setup_gib_worst_v2_256b_labels": 12.378,
+        "repeated_Q10_at_least_one_cheat_prob": 0.075435,
+        "repeated_Q20_at_least_one_cheat_prob": 0.145179,
+        "repeated_Q100_at_least_one_cheat_prob": 0.543569,
+        "is_cryptographic_security_claim": false
+      },
+      {
+        "n_instances": 1024,
+        "f_evaluated": 1,
+        "single_dispute_cheating_survival_prob": 0.00097656,
+        "single_dispute_soundness_bits": 10.0,
+        "setup_gib_worst_v2_128b_labels": 49.5119,
+        "setup_gib_worst_v2_256b_labels": 99.0237,
+        "repeated_Q10_at_least_one_cheat_prob": 0.009723,
+        "repeated_Q20_at_least_one_cheat_prob": 0.019351,
+        "repeated_Q100_at_least_one_cheat_prob": 0.093083,
+        "is_cryptographic_security_claim": false
+      }
+    ],
+    "adaptive_and_repeated_dispute_warning": "Under repeated or adaptive disputes across Q independent sessions, survival probability grows as 1 - (1 - 1/n)^Q (e.g., 39.7% after Q=20 disputes at n=40; 54.4% after Q=100 disputes at n=128). Production BitVM deployments MUST NOT rely on f=1 vanilla cut-and-choose alone; they require either (a) majority-of-k evaluation with input-consistency proofs (statistical soundness 2^-40+ at n=128, k=64), (b) authenticated garbling / LEGO / dual-execution, or (c) verifiable SNARK-attested garbling plus economic bond >> n * extractable value.",
+    "majority_of_k_statistical_comparison": [
+      {
+        "n_instances": 40,
+        "k_evaluated_majority": 20,
+        "majority_threshold": 11,
+        "cheating_survival_upper_bound": "7.265e-05",
+        "statistical_soundness_bits": 13.75,
+        "setup_gib_worst_v2_128b_labels": 1.9341,
+        "note": "Requires input-consistency proofs across all k evaluated circuits so adversary cannot feed differing inputs to honest vs bad circuits."
+      },
+      {
+        "n_instances": 128,
+        "k_evaluated_majority": 64,
+        "majority_threshold": 33,
+        "cheating_survival_upper_bound": "4.134e-13",
+        "statistical_soundness_bits": 41.14,
+        "setup_gib_worst_v2_128b_labels": 6.189,
+        "note": "Requires input-consistency proofs across all k evaluated circuits so adversary cannot feed differing inputs to honest vs bad circuits."
+      },
+      {
+        "n_instances": 256,
+        "k_evaluated_majority": 128,
+        "majority_threshold": 65,
+        "cheating_survival_upper_bound": "4.192e-25",
+        "statistical_soundness_bits": 80.98,
+        "setup_gib_worst_v2_128b_labels": 12.378,
+        "note": "Requires input-consistency proofs across all k evaluated circuits so adversary cannot feed differing inputs to honest vs bad circuits."
+      }
+    ]
+  },
+  "post_quantum_security_audit": {
+    "pq_security_qualified": false,
+    "production_ready": false,
+    "component_audit": [
+      {
+        "component": "WHIR + Spartan + Poseidon2 Proof System (r1_f6_4_p16)",
+        "classical_bits": 116,
+        "quantum_assessment": "Conjectured hash-based PCS with no pairings/ECC, but pinned r1_f6_4_p16 is calibrated for 116-bit classical JohnsonBound soundness, NOT >=128-bit QROM soundness. Fiat-Shamir in the QROM incurs polynomial/quadratic rewinding loss (Don-Fehr-Majenz-Schaffner / Liu-Zhandry), and Poseidon2 algebraic cryptanalysis remains active research.",
+        "pq_qualified": false
+      },
+      {
+        "component": "BitVM3 Garbled Circuits (AES-128 CCR + Free-XOR + Half-Gates)",
+        "classical_bits": 128,
+        "quantum_assessment": "128-bit wire labels drop to ~64-bit security under Grover search. Expanding wire labels to 256 bits (32 B/nf, measured worst-case 99.02 MiB still < 1 GiB) lifts brute-force Grover cost toward ~128 quantum queries, HOWEVER 256-bit labels alone do NOT prove post-quantum garbling: Free-XOR + Half-Gates requires circular / tweakable correlation robustness (CCR/TCCR) under related-key/related-label offsets (L_0 XOR Delta), which lacks a standard QROM reduction for AES-CCR without replacing the gate hasher with a QROM-proven tweakable hash/PRF.",
+        "pq_qualified": false
+      },
+      {
+        "component": "SHA-256 Commitments (Code ROM, Memory, Proof Tape, Label Commits)",
+        "classical_bits": "128 collision / 256 preimage",
+        "quantum_assessment": "~128-bit quantum preimage resistance (Grover); ~85-bit collision resistance under BHT (requires 2^85 qRAM) or ~102-128-bit under classical-memory CNS algorithms. Not the primary PQ bottleneck compared to Bitcoin ECC and AES-128 labels.",
+        "pq_qualified": false
+      },
+      {
+        "component": "Bitcoin L1 Taproot / BIP-340 Schnorr Signatures & Presigning Committees",
+        "classical_bits": 128,
+        "quantum_assessment": "STRICTLY CLASSICAL: secp256k1 ECDLP is completely broken in polynomial time by Shor's algorithm on a CRQC. Both BIP-340 dispute envelopes (G2) and Taproot UTXO spends / BitVM 1-of-N presigning committees (G3) cannot provide post-quantum settlement until Bitcoin activates a PQ signature soft fork (e.g., SLH-DSA/Winternitz) plus covenant support.",
+        "pq_qualified": false
+      },
+      {
+        "component": "External Oracle / Custody / Presigning Assumptions",
+        "classical_bits": "Trust-minimized 1-of-N liveness/honesty (classical)",
+        "quantum_assessment": "Stock Bitcoin lacks covenants (OP_CAT/OP_CTV/OP_CSFS), so binding arbitrary challenged steps out of 7.15M steps to a pre-funded bond requires a BitVM presigning committee (1-of-N honest signer assumption) operating over classical Schnorr signatures.",
+        "pq_qualified": false
+      }
+    ],
+    "overall_pq_verdict": "NOT post-quantum qualified (`pq_security_qualified: false`). Do NOT claim full PQ settlement."
+  },
+  "bitcoin_l1_economics": {
+    "source_receipt": "receipts/trace04b_g3_regtest_graph.json",
+    "bitcoin_core_subversion": "/Satoshi:31.1.0/",
+    "bisection_rounds_shz_k1_v2": 23,
+    "unilateral_happy_path_vbytes": 370,
+    "honest_challenged_5tx_vbytes": 951,
+    "malicious_disprove_5tx_vbytes": 959,
+    "uncompressed_23round_onchain_fallback_est_vbytes": 4875,
+    "fees_sats_at_10_sat_per_vb": {
+      "unilateral_happy_path": 3700,
+      "chained_5tx_dispute_presigned": 9590,
+      "uncompressed_23round_onchain_fallback_est": 48750
+    },
+    "fees_sats_at_100_sat_per_vb": {
+      "unilateral_happy_path": 37000,
+      "chained_5tx_dispute_presigned": 95900,
+      "uncompressed_23round_onchain_fallback_est": 487500
+    },
+    "note": "Chained 5-tx dispute (959 vB) reflects off-chain BIP-340 signed 23-round bisection anchored into pre-funded Taproot UTXO DAG; if all 23 bisection rounds were instead forced sequentially on-chain (~4,875 vB), L1 fees would be ~48,750 sats at 10 sat/vB (~487,500 sats at 100 sat/vB). Still orders of magnitude cheaper than settling a monolithic circuit."
+  },
+  "passed": true
+}
