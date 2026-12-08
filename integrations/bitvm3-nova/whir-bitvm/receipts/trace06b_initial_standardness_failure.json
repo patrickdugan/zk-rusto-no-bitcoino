@@ -1,0 +1,19 @@
+{
+  "schema": "whir-trace06b/initial-standardness-failure/v1",
+  "tested_commit": "c997db169e1310527d83f57c7d39e84670260a2f",
+  "run_id": 48033242753,
+  "job_id": 147363370078,
+  "artifact_id": 16154879317,
+  "artifact_zip_sha256": "d85f57834d4b647cd5c1fa7338c78323e8a76b0a3ea5e3ffb258caa2f87aac0c",
+  "bitcoin_core_archive_sha256": "b80d9c3e04da78fb6f0569685673418cf686fadba9042d926d13fb87ff503f9e",
+  "manifest_sha256": "3f372beee60fdb818b87457c88af4feda98e0b5447f7e1c0cd5d85f978a9dc98",
+  "manifest_git_blob": "f15de17f3ad4c35730fb816b0dcb91a9f8bbb3b4",
+  "manifest_test": "passed",
+  "real_windows": 8,
+  "manifest_peak_aggregate_rss_mib": 655.8,
+  "regtest_result": "failed on first delivery",
+  "reject_reason": "bad-witness-nonstandard",
+  "original_stack_item_bytes": 128,
+  "standard_stack_item_limit_bytes": 80,
+  "scope": "Original run retained; does not qualify even the bounded delivery graph."
+}
