@@ -53,6 +53,7 @@ fn constant_diagnostic<C:CircuitContext>(path:&CheckedV2MemPath,c:&mut C,wires:&
 }
 
 #[test]
+#[ignore = "explicit public-fixture diagnostic; set TRACE08C_START"]
 fn trace08c_rom_constant_diagnostic(){
     let start:u32=std::env::var("TRACE08C_START").unwrap().parse().unwrap();
     assert!(start==0||start==32);
