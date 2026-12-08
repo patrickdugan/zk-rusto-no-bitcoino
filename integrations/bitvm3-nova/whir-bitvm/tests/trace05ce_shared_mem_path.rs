@@ -16,7 +16,7 @@ use whir_bitvm::{
     bitvm3::{ActiveWireInput,BitLenInput,GateTraceEvaluateMode,StreamingCiphertextCommitter,TracedEvaluatedOutput,label_preimage_be},
     spark_program_v2::{SHZ_K1_PROFILE_ID_V2,SHZ_K1_RELATION_ID_V2,compile_spark_verifier_program_v2},
     trace_vm::{CompactSparkVkJson,ProofTapeTree,StepKind,decode_bincode_public_inputs_u32,frame_poseidon_spark_proof},
-    trace_vm_v2::{CapturePolicyV2,StepWitnessV2,InstructionV2,StepPayloadV2,MTV2_BRANCH,MTV2_HALT,execute_program_v2_with_observer,execute_program_v2,verify_step_v2_native},
+    trace_vm_v2::{CapturePolicyV2,StepWitnessV2,InstructionV2,StepPayloadV2,MTV2_BRANCH,execute_program_v2_with_observer,execute_program_v2,verify_step_v2_native},
     trace_step_circuits_v2::{CheckedV2MemPath,encode_v2_mem_path_bits,step_circuit_v2_mem_path,step_circuit_v2_input_bits},
 };
 const CAP:usize=1<<20;
@@ -90,11 +90,12 @@ fn fresh_garble(desc:&CheckedV2MemPath,shared:bool,bits:Vec<bool>,expect:bool)->
     let started=Instant::now();
     let bit_len=bits.len();
     let cfg=CnCConfig::new(4,1,BitLenInput{num_bits:bit_len});
-    let d=desc.clone();
+    // The library requires a Copy circuit builder. Capture a shared reference
+    // to the immutable checked descriptor, not an owned Vec-backed value.
     let builder=move |ctx:&mut StreamingMode<GarbleMode<AesCcrGateHasher,Blake3AccumulatingHash>>,w:&Vec<WireId>|
-        ->WireId{step_circuit_v2_mem_path(&d,shared,ctx,w)};
+        ->WireId{step_circuit_v2_mem_path(desc,shared,ctx,w)};
     let mut rng=OsRng;
-    let mut garbler=Garbler::<BitLenInput,AesCcrGateHasher>::create(&mut rng,cfg.clone(),CAP,builder.clone());
+    let mut garbler=Garbler::<BitLenInput,AesCcrGateHasher>::create(&mut rng,cfg.clone(),CAP,builder);
     let commit1=garbler.commit_phase_one::<Sha256LabelCommitHasher>();
     let mut evaluator=Evaluator::<BitLenInput,AesCcrGateHasher,Sha256LabelCommitHasher>::create(&mut rng,cfg,commit1.clone());
     let nonce=evaluator.get_nonce();
