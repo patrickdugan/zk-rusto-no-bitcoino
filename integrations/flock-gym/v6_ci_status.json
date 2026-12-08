@@ -1,0 +1,10 @@
+{
+  "schema": "pqgc01b-v6-archived-log/v1",
+  "head": "80544a726af263c8a3def09300ede2e7abcab8ac",
+  "run": 48044154084,
+  "job": 147400996275,
+  "artifact": 16160721455,
+  "github_reported_zip_digest": "sha256:b355bb7d3658bdb655bffb8e7439a6e015fa4ebd04ce9fd3c48def4a74269631",
+  "independent_zip_rehash": false,
+  "conclusion": "success"
+}
