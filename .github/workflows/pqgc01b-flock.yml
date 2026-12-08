@@ -1,4 +1,4 @@
-name: PQGC-01B Flock expression graph transpose
+name: PQGC-01B Flock certified DAG verifier integration
 on:
   push:
     branches: [research/pqgc01b-flock]
@@ -64,6 +64,8 @@ jobs:
           mkdir -p dag
           node integrations/flock-gym/matrix_dag_probe.mjs dag > dag-construction.json
           diff -u integrations/flock-gym/matrix_dag_receipt.json dag-construction.json
+          node integrations/flock-gym/matrix_balanced_probe.mjs dag > balanced-construction.json
+          diff -u integrations/flock-gym/matrix_balanced_receipt.json balanced-construction.json
           (cd dag && sha256sum *.bin > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         if: always()
@@ -91,8 +93,9 @@ jobs:
             novel_v9_reaudit.json
             matrix_xor_actual.json
             dag-construction.json
+            balanced-construction.json
             dag/
-  native-expression-transpose:
+  native-dag-verifier:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -131,23 +134,31 @@ jobs:
           sha256sum flock/Cargo.lock > flock/receipts/lock.sha256
           node sidecar/integrations/flock-gym/matrix_dag_probe.mjs flock/receipts > flock/receipts/dag-construction.json
           diff -u sidecar/integrations/flock-gym/matrix_dag_receipt.json flock/receipts/dag-construction.json
-          cp sidecar/integrations/flock-gym/matrix_dag_native.rs flock/crates/flock-prover/benches/verifier_hash_count.rs
+          node sidecar/integrations/flock-gym/matrix_balanced_probe.mjs flock/receipts > flock/receipts/balanced-construction.json
+          diff -u sidecar/integrations/flock-gym/matrix_balanced_receipt.json flock/receipts/balanced-construction.json
+          python3 sidecar/integrations/flock-gym/instrument.py flock 2>&1 | tee flock/receipts/instrument.log
+          python3 sidecar/integrations/flock-gym/instrument_v3.py flock 2>&1 | tee -a flock/receipts/instrument.log
+          python3 sidecar/integrations/flock-gym/instrument_v4.py flock 2>&1 | tee -a flock/receipts/instrument.log
+          python3 sidecar/integrations/flock-gym/instrument_v7.py flock 2>&1 | tee -a flock/receipts/instrument.log
+          python3 sidecar/integrations/flock-gym/instrument_v8.py flock 2>&1 | tee -a flock/receipts/instrument.log
+          python3 sidecar/integrations/flock-gym/instrument_v9.py flock 2>&1 | tee -a flock/receipts/instrument.log
+          python3 sidecar/integrations/flock-gym/instrument_v12.py flock 2>&1 | tee -a flock/receipts/instrument.log
           git -C flock diff --check
-      - name: Verify all actual matrix rows and transposed columns
+      - name: Certify installed plans and verify identical full native proofs
         working-directory: flock
         shell: bash
         run: |
           set +e
           export PQGC_RECEIPT_DIR="$PWD/receipts"
-          /usr/bin/time -v cargo bench --locked -p flock-prover --bench verifier_hash_count --features hash-count,mul-count 2>&1 | tee receipts/matrix-dag.log
+          /usr/bin/time -v cargo bench --locked -p flock-prover --bench verifier_hash_count --features hash-count,mul-count 2>&1 | tee receipts/hash-profile.log
           rc=${PIPESTATUS[0]}
-          echo "$rc" > receipts/matrix-dag.exit
+          echo "$rc" > receipts/hash-profile.exit
           (cd .. && sha256sum -c flock/receipts/lock.sha256) || exit 1
           exit "$rc"
-      - name: Audit bounded programs and complete support receipts
+      - name: Audit same-proof arithmetic and timing receipts
         working-directory: flock
         run: |
-          python3 ../sidecar/integrations/flock-gym/compare_matrix_dag.py receipts > receipts/dag-comparison.json
+          python3 ../sidecar/integrations/flock-gym/compare_dag_integration.py receipts > receipts/dag-comparison.json
           cat receipts/dag-comparison.json
       - name: Hash all reports after audit
         if: always()
@@ -157,5 +168,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: flock-native-expression-transpose-v11
+          name: flock-native-dag-verifier-v12
           path: flock/receipts/
