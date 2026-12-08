@@ -1,0 +1,590 @@
+{
+  "fixture_caps": [
+    {
+      "fixture": "shard0_cpu",
+      "full_native_steps": 7137082,
+      "window_categories": [
+        "backedge",
+        "fallthrough",
+        "multiple_branches",
+        "repeated_pc",
+        "short_boundary",
+        "taken",
+        "width8"
+      ]
+    },
+    {
+      "fixture": "shard0_gpu",
+      "full_native_steps": 7159616,
+      "window_categories": [
+        "backedge",
+        "fallthrough",
+        "multiple_branches",
+        "repeated_pc",
+        "short_boundary",
+        "taken",
+        "width8"
+      ]
+    },
+    {
+      "fixture": "shard1_cpu",
+      "full_native_steps": 7170963,
+      "window_categories": [
+        "backedge",
+        "fallthrough",
+        "multiple_branches",
+        "repeated_pc",
+        "short_boundary",
+        "taken",
+        "width8"
+      ]
+    },
+    {
+      "fixture": "shard1_gpu",
+      "full_native_steps": 7163444,
+      "window_categories": [
+        "backedge",
+        "fallthrough",
+        "multiple_branches",
+        "repeated_pc",
+        "short_boundary",
+        "taken",
+        "width8"
+      ]
+    }
+  ],
+  "formal_implementation_refinement": false,
+  "fresh_garbling": [
+    {
+      "ciphertext_blake3": "0b73959e1afb9682037dfd7bf84af74df39966da95d4817c99fa279dd5117971",
+      "ciphertext_bytes": 132399392,
+      "ciphertext_merkle_root": "04da17c03c437217d4dd84a0ffae964bfbce01f5aaacee76f42162788ad800fd",
+      "descriptor_id": "c4aece94b85bef77a13ca2b8bd032ca70f86e988f86a9d42d13fb4e4fe07f7c4",
+      "expected_accept": true,
+      "k": 1,
+      "n": 4,
+      "nonfree_gates": 8274962,
+      "seconds": 7.854083137,
+      "shared": true
+    },
+    {
+      "ciphertext_blake3": "6c685196d6c0bd4255930040373d74a033e01b7f86bced51dab3dc9b10f6e2fd",
+      "ciphertext_bytes": 132399392,
+      "ciphertext_merkle_root": "9915b9ca2fbfb34107d908417f4d15b4b6dac50a355575cbca4e5169dc695abe",
+      "descriptor_id": "c4aece94b85bef77a13ca2b8bd032ca70f86e988f86a9d42d13fb4e4fe07f7c4",
+      "expected_accept": false,
+      "k": 1,
+      "n": 4,
+      "nonfree_gates": 8274962,
+      "seconds": 7.860543332,
+      "shared": true
+    }
+  ],
+  "full_macro_schedule_enforcement": false,
+  "negative_checks": 181,
+  "positive_windows": 16,
+  "production_ready": false,
+  "schema": "whir-trace05c/shared-mem-path-local/v1",
+  "scope": "fixed authenticated real path, shared-boundary local circuit vs independent pinned per-step control; samples only; no full-trace gate bound or funded descriptor selection",
+  "statistical_garbling_qualified": false,
+  "wall_seconds": 396.026241949,
+  "windows": [
+    {
+      "boundary_auth_ratio": 1.1642024163581233,
+      "branches": 0,
+      "categories": [
+        "width8"
+      ],
+      "descriptor_id": "d471edaa995dc01619f28433a3b1cd3b26639b04986b533796789acecccc752e",
+      "exit": 8,
+      "fixture": "shard0_cpu",
+      "independent_nonfree": 11983437,
+      "independent_total": 61741922,
+      "internal_backedge": false,
+      "internal_fallthrough": false,
+      "internal_taken": false,
+      "length": 8,
+      "pcs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "repeated_pc": false,
+      "shared_ciphertext_projection_bytes": 164692144,
+      "shared_nonfree": 10293259,
+      "shared_total": 52923903,
+      "start": 0
+    },
+    {
+      "boundary_auth_ratio": 1.1377674118039076,
+      "branches": 1,
+      "categories": [
+        "fallthrough"
+      ],
+      "descriptor_id": "ba026c3a8be5729f517c16d7b9f916f3825834adb110995e885299933a40a6bb",
+      "exit": 32,
+      "fixture": "shard0_cpu",
+      "independent_nonfree": 13958522,
+      "independent_total": 71983745,
+      "internal_backedge": false,
+      "internal_fallthrough": true,
+      "internal_taken": false,
+      "length": 8,
+      "pcs": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "repeated_pc": false,
+      "shared_ciphertext_projection_bytes": 196293504,
+      "shared_nonfree": 12268344,
+      "shared_total": 63165726,
+      "start": 24
+    },
+    {
+      "boundary_auth_ratio": 1.2042518336318038,
+      "branches": 4,
+      "categories": [
+        "backedge",
+        "multiple_branches",
+        "repeated_pc",
+        "taken"
+      ],
+      "descriptor_id": "c4aece94b85bef77a13ca2b8bd032ca70f86e988f86a9d42d13fb4e4fe07f7c4",
+      "exit": 30,
+      "fixture": "shard0_cpu",
+      "independent_nonfree": 9965149,
+      "independent_total": 51378478,
+      "internal_backedge": true,
+      "internal_fallthrough": true,
+      "internal_taken": true,
+      "length": 8,
+      "pcs": [
+        32,
+        28,
+        29,
+        30,
+        31,
+        32,
+        28,
+        29
+      ],
+      "repeated_pc": true,
+      "shared_ciphertext_projection_bytes": 132399536,
+      "shared_nonfree": 8274971,
+      "shared_total": 42560459,
+      "start": 32
+    },
+    {
+      "boundary_auth_ratio": 1.1555236018373187,
+      "branches": 3,
+      "categories": [
+        "short_boundary"
+      ],
+      "descriptor_id": "ba7bbb9d3fe91185ee1b1e2b32f52caf235d0999ffff27c891d201e5e28b15e3",
+      "exit": 4547,
+      "fixture": "shard0_cpu",
+      "independent_nonfree": 8969886,
+      "independent_total": 46256280,
+      "internal_backedge": false,
+      "internal_fallthrough": true,
+      "internal_taken": true,
+      "length": 6,
+      "pcs": [
+        4539,
+        4540,
+        4541,
+        4543,
+        4544,
+        4545
+      ],
+      "repeated_pc": false,
+      "shared_ciphertext_projection_bytes": 124201856,
+      "shared_nonfree": 7762616,
+      "shared_total": 39957695,
+      "start": 1003680
+    },
+    {
+      "boundary_auth_ratio": 1.1642024163581233,
+      "branches": 0,
+      "categories": [
+        "width8"
+      ],
+      "descriptor_id": "d471edaa995dc01619f28433a3b1cd3b26639b04986b533796789acecccc752e",
+      "exit": 8,
+      "fixture": "shard0_gpu",
+      "independent_nonfree": 11983437,
+      "independent_total": 61741922,
+      "internal_backedge": false,
+      "internal_fallthrough": false,
+      "internal_taken": false,
+      "length": 8,
+      "pcs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "repeated_pc": false,
+      "shared_ciphertext_projection_bytes": 164692144,
+      "shared_nonfree": 10293259,
+      "shared_total": 52923903,
+      "start": 0
+    },
+    {
+      "boundary_auth_ratio": 1.1377674118039076,
+      "branches": 1,
+      "categories": [
+        "fallthrough"
+      ],
+      "descriptor_id": "ba026c3a8be5729f517c16d7b9f916f3825834adb110995e885299933a40a6bb",
+      "exit": 32,
+      "fixture": "shard0_gpu",
+      "independent_nonfree": 13958522,
+      "independent_total": 71983745,
+      "internal_backedge": false,
+      "internal_fallthrough": true,
+      "internal_taken": false,
+      "length": 8,
+      "pcs": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "repeated_pc": false,
+      "shared_ciphertext_projection_bytes": 196293504,
+      "shared_nonfree": 12268344,
+      "shared_total": 63165726,
+      "start": 24
+    },
+    {
+      "boundary_auth_ratio": 1.2042518336318038,
+      "branches": 4,
+      "categories": [
+        "backedge",
+        "multiple_branches",
+        "repeated_pc",
+        "taken"
+      ],
+      "descriptor_id": "c4aece94b85bef77a13ca2b8bd032ca70f86e988f86a9d42d13fb4e4fe07f7c4",
+      "exit": 30,
+      "fixture": "shard0_gpu",
+      "independent_nonfree": 9965149,
+      "independent_total": 51378478,
+      "internal_backedge": true,
+      "internal_fallthrough": true,
+      "internal_taken": true,
+      "length": 8,
+      "pcs": [
+        32,
+        28,
+        29,
+        30,
+        31,
+        32,
+        28,
+        29
+      ],
+      "repeated_pc": true,
+      "shared_ciphertext_projection_bytes": 132399536,
+      "shared_nonfree": 8274971,
+      "shared_total": 42560459,
+      "start": 32
+    },
+    {
+      "boundary_auth_ratio": 1.144652975900856,
+      "branches": 3,
+      "categories": [
+        "short_boundary"
+      ],
+      "descriptor_id": "af3d2293a6dc5775bd862df0717a920ae6ab72d8b96a7d19670af8d68a0c441f",
+      "exit": 4587,
+      "fixture": "shard0_gpu",
+      "independent_nonfree": 11463893,
+      "independent_total": 59119541,
+      "internal_backedge": false,
+      "internal_fallthrough": true,
+      "internal_taken": true,
+      "length": 7,
+      "pcs": [
+        4578,
+        4579,
+        4580,
+        4581,
+        4583,
+        4584,
+        4585
+      ],
+      "repeated_pc": false,
+      "shared_ciphertext_projection_bytes": 160242704,
+      "shared_nonfree": 10015169,
+      "shared_total": 51561239,
+      "start": 1003857
+    },
+    {
+      "boundary_auth_ratio": 1.1642024163581233,
+      "branches": 0,
+      "categories": [
+        "width8"
+      ],
+      "descriptor_id": "d471edaa995dc01619f28433a3b1cd3b26639b04986b533796789acecccc752e",
+      "exit": 8,
+      "fixture": "shard1_cpu",
+      "independent_nonfree": 11983437,
+      "independent_total": 61741922,
+      "internal_backedge": false,
+      "internal_fallthrough": false,
+      "internal_taken": false,
+      "length": 8,
+      "pcs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "repeated_pc": false,
+      "shared_ciphertext_projection_bytes": 164692144,
+      "shared_nonfree": 10293259,
+      "shared_total": 52923903,
+      "start": 0
+    },
+    {
+      "boundary_auth_ratio": 1.1377674118039076,
+      "branches": 1,
+      "categories": [
+        "fallthrough"
+      ],
+      "descriptor_id": "ba026c3a8be5729f517c16d7b9f916f3825834adb110995e885299933a40a6bb",
+      "exit": 32,
+      "fixture": "shard1_cpu",
+      "independent_nonfree": 13958522,
+      "independent_total": 71983745,
+      "internal_backedge": false,
+      "internal_fallthrough": true,
+      "internal_taken": false,
+      "length": 8,
+      "pcs": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "repeated_pc": false,
+      "shared_ciphertext_projection_bytes": 196293504,
+      "shared_nonfree": 12268344,
+      "shared_total": 63165726,
+      "start": 24
+    },
+    {
+      "boundary_auth_ratio": 1.2042518336318038,
+      "branches": 4,
+      "categories": [
+        "backedge",
+        "multiple_branches",
+        "repeated_pc",
+        "taken"
+      ],
+      "descriptor_id": "c4aece94b85bef77a13ca2b8bd032ca70f86e988f86a9d42d13fb4e4fe07f7c4",
+      "exit": 30,
+      "fixture": "shard1_cpu",
+      "independent_nonfree": 9965149,
+      "independent_total": 51378478,
+      "internal_backedge": true,
+      "internal_fallthrough": true,
+      "internal_taken": true,
+      "length": 8,
+      "pcs": [
+        32,
+        28,
+        29,
+        30,
+        31,
+        32,
+        28,
+        29
+      ],
+      "repeated_pc": true,
+      "shared_ciphertext_projection_bytes": 132399536,
+      "shared_nonfree": 8274971,
+      "shared_total": 42560459,
+      "start": 32
+    },
+    {
+      "boundary_auth_ratio": 1.0,
+      "branches": 1,
+      "categories": [
+        "short_boundary"
+      ],
+      "descriptor_id": "0341fb6208985bd0f8c169fe825b9f725fa01bbc5894ad3212e4126a234b670c",
+      "exit": 4547,
+      "fixture": "shard1_cpu",
+      "independent_nonfree": 492913,
+      "independent_total": 2546815,
+      "internal_backedge": false,
+      "internal_fallthrough": false,
+      "internal_taken": false,
+      "length": 1,
+      "pcs": [
+        4545
+      ],
+      "repeated_pc": false,
+      "shared_ciphertext_projection_bytes": 7886608,
+      "shared_nonfree": 492913,
+      "shared_total": 2546815,
+      "start": 1003728
+    },
+    {
+      "boundary_auth_ratio": 1.1642024163581233,
+      "branches": 0,
+      "categories": [
+        "width8"
+      ],
+      "descriptor_id": "d471edaa995dc01619f28433a3b1cd3b26639b04986b533796789acecccc752e",
+      "exit": 8,
+      "fixture": "shard1_gpu",
+      "independent_nonfree": 11983437,
+      "independent_total": 61741922,
+      "internal_backedge": false,
+      "internal_fallthrough": false,
+      "internal_taken": false,
+      "length": 8,
+      "pcs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "repeated_pc": false,
+      "shared_ciphertext_projection_bytes": 164692144,
+      "shared_nonfree": 10293259,
+      "shared_total": 52923903,
+      "start": 0
+    },
+    {
+      "boundary_auth_ratio": 1.1377674118039076,
+      "branches": 1,
+      "categories": [
+        "fallthrough"
+      ],
+      "descriptor_id": "ba026c3a8be5729f517c16d7b9f916f3825834adb110995e885299933a40a6bb",
+      "exit": 32,
+      "fixture": "shard1_gpu",
+      "independent_nonfree": 13958522,
+      "independent_total": 71983745,
+      "internal_backedge": false,
+      "internal_fallthrough": true,
+      "internal_taken": false,
+      "length": 8,
+      "pcs": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "repeated_pc": false,
+      "shared_ciphertext_projection_bytes": 196293504,
+      "shared_nonfree": 12268344,
+      "shared_total": 63165726,
+      "start": 24
+    },
+    {
+      "boundary_auth_ratio": 1.2042518336318038,
+      "branches": 4,
+      "categories": [
+        "backedge",
+        "multiple_branches",
+        "repeated_pc",
+        "taken"
+      ],
+      "descriptor_id": "c4aece94b85bef77a13ca2b8bd032ca70f86e988f86a9d42d13fb4e4fe07f7c4",
+      "exit": 30,
+      "fixture": "shard1_gpu",
+      "independent_nonfree": 9965149,
+      "independent_total": 51378478,
+      "internal_backedge": true,
+      "internal_fallthrough": true,
+      "internal_taken": true,
+      "length": 8,
+      "pcs": [
+        32,
+        28,
+        29,
+        30,
+        31,
+        32,
+        28,
+        29
+      ],
+      "repeated_pc": true,
+      "shared_ciphertext_projection_bytes": 132399536,
+      "shared_nonfree": 8274971,
+      "shared_total": 42560459,
+      "start": 32
+    },
+    {
+      "boundary_auth_ratio": 1.144652975900856,
+      "branches": 3,
+      "categories": [
+        "short_boundary"
+      ],
+      "descriptor_id": "1c9fd66fc5eee2d6c50ea33b1ec8533731991484668ccc861a9e80fd1df1b379",
+      "exit": 4547,
+      "fixture": "shard1_gpu",
+      "independent_nonfree": 11463893,
+      "independent_total": 59119035,
+      "internal_backedge": false,
+      "internal_fallthrough": true,
+      "internal_taken": true,
+      "length": 7,
+      "pcs": [
+        4538,
+        4539,
+        4540,
+        4541,
+        4543,
+        4544,
+        4545
+      ],
+      "repeated_pc": false,
+      "shared_ciphertext_projection_bytes": 160242704,
+      "shared_nonfree": 10015169,
+      "shared_total": 51560733,
+      "start": 1003736
+    }
+  ]
+}
