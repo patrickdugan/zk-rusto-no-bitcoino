@@ -23,7 +23,7 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
 use crate::{
-    bitvm3::merkle_root_from_leaves,
+    bitvm3::{merkle_root_from_leaves, CheckpointMerkleFrontier},
     trace_vm::{
         NativeDuplexState, PROOF_TAPE_CHUNKS, PROOF_TAPE_DEPTH, ProofTapeTree, QA_ADD,
         QA_EQ_ASSERT, QA_MUL, QA_MUL_BASE, QA_MUL_X, QA_SPARTAN_CUBIC, QA_SPARTAN_QUAD, QA_SQUARE,
@@ -1639,6 +1639,45 @@ pub struct TraceRunV2 {
     pub captured_witnesses: Vec<StepWitnessV2>,
 }
 
+/// Explicit window-only result. Checkpoint index zero corresponds to
+/// window_start, rather than the initial state. The summary binds the full
+/// executed trace and its transition count.
+pub struct WindowTraceRunV2 {
+    pub summary: TraceExecutionSummaryV2,
+    pub initial_header: VmHeaderV2,
+    pub final_header: VmHeaderV2,
+    pub window_start: u32,
+    pub window_checkpoints: Vec<[u8; 32]>,
+    pub captured_witnesses: Vec<StepWitnessV2>,
+}
+
+/// Full execution with bounded retention of an inclusive checkpoint window.
+/// All transitions still execute and every checkpoint enters the full root.
+pub fn execute_program_v2_window(
+    program: &ProgramImageV2,
+    public_inputs: &[u32],
+    tape: &ProofTapeTree,
+    start: u32,
+    end: u32,
+) -> Result<WindowTraceRunV2, String> {
+    if end <= start || end - start > 4096 || end > program.descriptor.max_steps {
+        return Err("invalid bounded checkpoint window".into());
+    }
+    let run = execute_program_v2_inner(
+        program, public_inputs, tape, CapturePolicyV2::CaptureSteps((start..end).collect()),
+        |_, _, _, _| Ok(()), Some((start, end)),
+    )?;
+    if run.checkpoint_hashes.len() != (end - start + 1) as usize ||
+        run.captured_witnesses.len() != (end - start) as usize {
+        return Err("checkpoint window extends past execution".into());
+    }
+    Ok(WindowTraceRunV2 {
+        summary: run.summary, initial_header: run.initial_header, final_header: run.final_header,
+        window_start: start, window_checkpoints: run.checkpoint_hashes,
+        captured_witnesses: run.captured_witnesses,
+    })
+}
+
 /// Execute ANY pinned `ProgramImageV2` deterministically from `pc = 0` until `MTV2_HALT`
 /// (or `max_steps`). Every state change occurs strictly via authenticated bytecode instructions!
 pub fn execute_program_v2(
@@ -1659,7 +1698,24 @@ pub fn execute_program_v2_with_observer<F>(
     public_inputs: &[u32],
     tape: &ProofTapeTree,
     policy: CapturePolicyV2,
+    observe: F,
+) -> Result<TraceRunV2, String>
+where
+    F: FnMut(&InstructionV2, &VmHeaderV2, &VmRegsV2, &AuthenticatedMemoryV2)
+        -> Result<(), String>,
+{
+    execute_program_v2_inner(program, public_inputs, tape, policy, observe, None)
+}
+
+// The partial-retention TraceRunV2 is private to the shared executor; only
+// the explicit WindowTraceRunV2 wrapper exposes window-indexed checkpoints.
+fn execute_program_v2_inner<F>(
+    program: &ProgramImageV2,
+    public_inputs: &[u32],
+    tape: &ProofTapeTree,
+    policy: CapturePolicyV2,
     mut observe: F,
+    window: Option<(u32, u32)>,
 ) -> Result<TraceRunV2, String>
 where
     F: FnMut(&InstructionV2, &VmHeaderV2, &VmRegsV2, &AuthenticatedMemoryV2)
@@ -1682,8 +1738,10 @@ where
     let mut acc_ok = init_hdr.acc_ok;
     let mut halted = false;
 
-    let mut checkpoint_hashes = Vec::with_capacity(65_536);
-    let mut step_kinds = Vec::with_capacity(65_536);
+    let mut checkpoint_hashes = Vec::with_capacity(
+        window.map_or(65_536, |(a, b)| (b - a + 1) as usize));
+    let mut step_kinds = Vec::with_capacity(if window.is_none() { 65_536 } else { 0 });
+    let mut frontier = window.map(|_| CheckpointMerkleFrontier::default());
     let mut step_counts = [0u64; 6];
     let mut seen_kinds = [false; 6];
     let mut seen_op_sigs: BTreeSet<(u8, u8, u8)> = BTreeSet::new();
@@ -1691,7 +1749,8 @@ where
     let mut native_self_check_failures = 0u64;
 
     let init_hash = init_hdr.state_hash();
-    checkpoint_hashes.push(init_hash);
+    if let Some(f) = frontier.as_mut() { f.push(init_hash); }
+    if window.is_none_or(|(a, _)| a == 0) { checkpoint_hashes.push(init_hash); }
     let mut prev_hdr = init_hdr.clone();
     let mut prev_hash = init_hash;
 
@@ -2156,8 +2215,11 @@ where
             regs_hash,
         };
         let next_hash = next_hdr.state_hash();
-        checkpoint_hashes.push(next_hash);
-        step_kinds.push(kind);
+        if let Some(f) = frontier.as_mut() { f.push(next_hash); }
+        if window.is_none_or(|(a, b)| a <= step_index && step_index <= b) {
+            checkpoint_hashes.push(next_hash);
+        }
+        if window.is_none() { step_kinds.push(kind); }
         step_counts[kind as usize] += 1;
 
         if let Some(p) = payload {
@@ -2218,12 +2280,15 @@ where
         &init_hdr.statement_vk_root,
         &prev_hdr,
     );
-    let checkpoint_merkle_root = merkle_root_from_leaves(&checkpoint_hashes);
+    let checkpoint_merkle_root = match frontier {
+        Some(f) => f.finish(),
+        None => merkle_root_from_leaves(&checkpoint_hashes),
+    };
     let summary = TraceExecutionSummaryV2 {
         accepted,
         halted: prev_hdr.halted,
         acc_ok: prev_hdr.acc_ok,
-        total_steps: step_kinds.len(),
+        total_steps: step_index as usize,
         final_pc: prev_hdr.pc,
         final_proof_cursor: prev_hdr.proof_cursor,
         expected_proof_len: program.descriptor.expected_framed_proof_words,
