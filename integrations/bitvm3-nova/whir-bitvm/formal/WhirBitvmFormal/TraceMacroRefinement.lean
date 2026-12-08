@@ -346,8 +346,10 @@ theorem writes_disjoint_commute (mem : Ram Value) (x y : Nat) (a b : Value)
   · have hy : i ≠ y := by
       intro h
       exact hne (hx.symm.trans h)
-    simp [writeCell, hx, hy]
-  · by_cases hy : i = y <;> simp [writeCell, hx, hy]
+    simp [writeCell, hx, hy, hne]
+  · by_cases hy : i = y
+    · simp [writeCell, hx, hy, Ne.symm hne]
+    · simp [writeCell, hx, hy]
 
 theorem ram_run_append [DecidableEq Value] (limit : Nat) (xs : List (RamOp Value)) :
     ∀ (mem : Ram Value) (ys : List (RamOp Value)),
