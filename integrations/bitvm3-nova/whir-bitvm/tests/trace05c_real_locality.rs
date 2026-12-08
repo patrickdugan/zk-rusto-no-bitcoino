@@ -261,7 +261,7 @@ struct Profile {
 impl Profile {
     fn new(code: &[InstructionV2], width: usize) -> Self {
         let plan = static_plan(code, width);
-        let static_groups = plan.iter().enumerate().filter(|(i,p)| **i == p.start as usize).count();
+        let static_groups = plan.iter().enumerate().filter(|(i,p)| *i == p.start as usize).count();
         Self { plan, group: Group::default(),
             metrics: Metrics { width, static_groups, ..Metrics::default() } }
     }
@@ -365,7 +365,7 @@ impl Profile {
     fn finish(self, steps: u64) -> Metrics {
         assert_eq!(self.group.pos,0,"incomplete macro at terminal");
         assert_eq!(self.metrics.microsteps,steps);
-        assert_eq!(self.metrics.length_histogram.iter().map(|(k,n)| *k as u64 * n).sum::<u64>(),steps);
+        assert_eq!(self.metrics.length_histogram.iter().map(|(k,n)| *k as u64 * *n).sum::<u64>(),steps);
         self.metrics
     }
 }
