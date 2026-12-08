@@ -1,0 +1,81 @@
+name: WHIR TRACE-05C-G Composition Cost Ledger CI
+on:
+  push:
+    branches: ['research/whir-trace05c-exact-cost-ledger']
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/**'
+      - '.github/workflows/whir-trace05cg-cost-ledger.yml'
+  pull_request:
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/tests/trace05cg_exact_cost_ledger.rs'
+      - '.github/workflows/whir-trace05cg-cost-ledger.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: whir-trace05cg-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  composition-ledger:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      CARGO_BUILD_JOBS: '4'
+      RAYON_NUM_THREADS: '4'
+      CUDA_VISIBLE_DEVICES: ''
+      RUSTUP_TOOLCHAIN: stable
+    defaults:
+      run:
+        shell: bash
+        working-directory: integrations/bitvm3-nova/whir-bitvm
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Locked CPU build
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/trace05cg"
+          mkdir -p "$OUT"
+          rustc --version | tee "$OUT/rust-version.txt"
+          sha256sum Cargo.lock | tee "$OUT/lockfile-sha256.txt"
+          cargo test --release --locked -j 4 --test trace05cg_exact_cost_ledger --no-run 2>&1 | tee "$OUT/build.log"
+      - name: Replay all fixtures and check composed gate ledger under RSS guard
+        run: |
+          set -euo pipefail
+          export OUT="$RUNNER_TEMP/trace05cg"
+          export TRACE05CG_OUT="$OUT/receipt.json"
+          python3 - <<'PY'
+          import json, os, subprocess, sys, threading
+          from pathlib import Path
+          sys.path.insert(0, str(Path("scripts").resolve()))
+          from whir_proving_shards import ProcessTreeMemoryEnforcer
+          out = Path(os.environ["OUT"])
+          cancel = threading.Event()
+          guard = ProcessTreeMemoryEnforcer(total_memory_mib=6144, cancel_event=cancel)
+          try:
+              proc = subprocess.Popen(
+                  ["cargo", "test", "--release", "--locked", "-j", "4",
+                   "--test", "trace05cg_exact_cost_ledger", "--", "--nocapture", "--test-threads=1"],
+                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                  start_new_session=True, bufsize=1)
+              guard.register(proc, memory_mib=6144, label="trace05cg-ledger")
+              with (out / "replay.log").open("w", encoding="utf-8") as log:
+                  for line in proc.stdout:
+                      log.write(line)
+                      log.flush()
+                      print(line, end="", flush=True)
+              code = proc.wait()
+          finally:
+              telemetry = guard.stop()
+              (out / "rss-watchdog.json").write_text(json.dumps(telemetry, indent=2, sort_keys=True) + "\n")
+              print("TRACE05CG_WATCHDOG", json.dumps(telemetry, sort_keys=True))
+          if code or cancel.is_set() or telemetry["breach_reason"] or telemetry["samples"] == 0:
+              raise SystemExit(1)
+          PY
+          test -s "$OUT/receipt.json"
+          sha256sum "$OUT/receipt.json" "$OUT/rss-watchdog.json" | tee "$OUT/sha256.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: trace05cg-${{ github.sha }}
+          path: ${{ runner.temp }}/trace05cg
+          if-no-files-found: warn
