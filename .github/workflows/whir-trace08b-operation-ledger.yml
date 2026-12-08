@@ -1,0 +1,82 @@
+name: WHIR TRACE-08B Operation Ledger CI
+on:
+  push:
+    branches: ['research/whir-trace08b-operation-ledger']
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/tests/trace08b_operation_ledger.rs'
+      - '.github/workflows/whir-trace08b-operation-ledger.yml'
+  pull_request:
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/tests/trace08b_operation_ledger.rs'
+      - '.github/workflows/whir-trace08b-operation-ledger.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: trace08b-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  operation-ledger:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CARGO_BUILD_JOBS: '4'
+      RAYON_NUM_THREADS: '4'
+      CUDA_VISIBLE_DEVICES: ''
+      RUSTUP_TOOLCHAIN: stable
+    defaults:
+      run:
+        shell: bash
+        working-directory: integrations/bitvm3-nova/whir-bitvm
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Pinned local and complete macro cost measurements
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/trace08b"
+          mkdir -p "$OUT"
+          rustc --version | tee "$OUT/rust-version.txt"
+          sha256sum Cargo.lock | tee "$OUT/lockfile-sha256.txt"
+          cargo test --release --locked -j4 --test trace08b_operation_ledger --no-run 2>&1 | tee "$OUT/build.log"
+          for start in 0 32; do
+            TRACE08B_START="$start" cargo test --release --locked -j4 --test trace08b_operation_ledger -- --nocapture --test-threads=1 2>&1 | tee "$OUT/window-$start.log"
+          done
+          export OUT
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          out=Path(os.environ["OUT"])
+          cases=[]
+          for start,baseline,verdict in ((0,10293259,True),(32,8274971,False)):
+              matches=[json.loads(s.split("TRACE08B_RECEIPT ",1)[1]) for s in (out/f"window-{start}.log").read_text().splitlines() if "TRACE08B_RECEIPT " in s]
+              assert len(matches)==1
+              r=matches[0]
+              assert r["schema"]=="whir-trace08b/operation-ledger/v1"
+              assert r["case_id"]==f"shard0_cpu-{start}" and r["reference_steps"]==7137082
+              assert len(r["local"])==8 and len(r["arms"])==2
+              assert [s["step"] for s in r["local"]]==list(range(start,start+8))
+              for s in r["local"]:
+                  assert s["verdict"] and s["nonfree"]>0 and s["estimated_bytes"]==16*s["nonfree"]
+                  assert s["family"]==("specialized" if s["opcode"] in (11,13,14) else "generic_fallback")
+              for i,a in enumerate(r["arms"]):
+                  assert a["shared"]==bool(i) and a["honest_verdict"] and not a["negative_verdict"]
+                  assert a["registered_verdict"]==verdict and a["gate_invariance"]
+                  assert a["estimated_bytes"]==16*a["nonfree"]
+              assert r["arms"][1]["nonfree"]==baseline
+              assert r["local_sum"]==sum(s["nonfree"] for s in r["local"])
+              assert r["shared_savings"]==r["arms"][0]["nonfree"]-baseline
+              assert r["repeated_minus_local_sum"]==r["arms"][0]["nonfree"]-r["local_sum"]
+              assert r["prior_shared_savings_projection"]==7*241454
+              assert r["deviation_from_prior_projection"]==r["shared_savings"]-7*241454
+              assert not any(r[k] for k in ("actual_ciphertext_measured","verifier_changed","security_promoted"))
+              cases.append(r)
+          (out/"receipt.json").write_text(json.dumps({"cases":cases,"local_parity":16,"macro_modes":4},indent=2,sort_keys=True)+"\n")
+          print("TRACE08B_AUDIT",json.dumps({"local_parity":16,"macro_modes":4,"cases":2}))
+          PY
+          sha256sum "$OUT/receipt.json" | tee "$OUT/sha256.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: trace08b-${{ github.sha }}
+          path: ${{ runner.temp }}/trace08b
+          if-no-files-found: warn

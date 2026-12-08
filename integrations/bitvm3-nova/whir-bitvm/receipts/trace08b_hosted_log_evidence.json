@@ -1,0 +1,266 @@
+{
+  "source": "GitHub Actions job log extracted JSON; not original ZIP bytes",
+  "source_commit": "3499a018e00073ea31d9c49b8477641cd7f88ff9",
+  "tested_merge": "a2d79a409e95589c272c0df21830d6ba4631f3f9",
+  "matched_blobs": [
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/src/trace_step_circuits_v2.rs",
+      "sha": "1ecf405a11a544b476fc3190b5c36a64afcc8061",
+      "match": true
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/src/trace_vm_v2.rs",
+      "sha": "90495387ad5b014d8756f023aed3c2bfdb7b89ce",
+      "match": true
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/tests/trace08b_operation_ledger.rs",
+      "sha": "9bcacad1f58444178e711132b1959f1b87d61d8d",
+      "match": true
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/Cargo.lock",
+      "sha": "e81ffc73771ac1757f4c3595414c570707b1f343",
+      "match": true
+    },
+    {
+      "path": ".github/workflows/whir-trace08b-operation-ledger.yml",
+      "sha": "0c360c90fd1dad47a51f85ef11d2ff77acc814e0",
+      "match": true
+    }
+  ],
+  "run_id": 48066799489,
+  "job_id": 147478823846,
+  "artifact": {
+    "id": 16169054475,
+    "github_reported_sha256": "1c37ba6f337d2894e5b19d0c45e8110564c026fc0c0ccd4dca104915ad9d8106",
+    "receipt_sha256": "436ee12ef4cb5fc2a453392138ac06e2f9712517d27d4eefe01e6d207790e2f6"
+  },
+  "cases": [
+    {
+      "actual_ciphertext_measured": false,
+      "arms": [
+        {
+          "estimated_bytes": 191734992,
+          "gate_invariance": true,
+          "honest_verdict": true,
+          "negative_verdict": false,
+          "nonfree": 11983437,
+          "registered_verdict": true,
+          "shared": false
+        },
+        {
+          "estimated_bytes": 164692144,
+          "gate_invariance": true,
+          "honest_verdict": true,
+          "negative_verdict": false,
+          "nonfree": 10293259,
+          "registered_verdict": true,
+          "shared": true
+        }
+      ],
+      "case_id": "shard0_cpu-0",
+      "descriptor_id": "d471edaa995dc01619f28433a3b1cd3b26639b04986b533796789acecccc752e",
+      "deviation_from_prior_projection": 0,
+      "local": [
+        {
+          "estimated_bytes": 7973856,
+          "family": "specialized",
+          "nonfree": 498366,
+          "opcode": 11,
+          "pc": 0,
+          "step": 0,
+          "verdict": true
+        },
+        {
+          "estimated_bytes": 39830080,
+          "family": "generic_fallback",
+          "nonfree": 2489380,
+          "opcode": 10,
+          "pc": 1,
+          "step": 1,
+          "verdict": true
+        },
+        {
+          "estimated_bytes": 7973856,
+          "family": "specialized",
+          "nonfree": 498366,
+          "opcode": 11,
+          "pc": 2,
+          "step": 2,
+          "verdict": true
+        },
+        {
+          "estimated_bytes": 39830080,
+          "family": "generic_fallback",
+          "nonfree": 2489380,
+          "opcode": 10,
+          "pc": 3,
+          "step": 3,
+          "verdict": true
+        },
+        {
+          "estimated_bytes": 7973856,
+          "family": "specialized",
+          "nonfree": 498366,
+          "opcode": 11,
+          "pc": 4,
+          "step": 4,
+          "verdict": true
+        },
+        {
+          "estimated_bytes": 39830080,
+          "family": "generic_fallback",
+          "nonfree": 2489380,
+          "opcode": 10,
+          "pc": 5,
+          "step": 5,
+          "verdict": true
+        },
+        {
+          "estimated_bytes": 7973856,
+          "family": "specialized",
+          "nonfree": 498366,
+          "opcode": 11,
+          "pc": 6,
+          "step": 6,
+          "verdict": true
+        },
+        {
+          "estimated_bytes": 39830080,
+          "family": "generic_fallback",
+          "nonfree": 2489380,
+          "opcode": 10,
+          "pc": 7,
+          "step": 7,
+          "verdict": true
+        }
+      ],
+      "local_sum": 11950984,
+      "operator_witness_sha256": "8edcd3f70b194394deb75ab89980b9917a54c6ee57bdc19036f4939cf34f91c8",
+      "prior_shared_savings_projection": 1690178,
+      "reference_steps": 7137082,
+      "repeated_minus_local_sum": 32453,
+      "schema": "whir-trace08b/operation-ledger/v1",
+      "seconds": 11.631727523,
+      "security_promoted": false,
+      "shared_savings": 1690178,
+      "verifier_changed": false
+    },
+    {
+      "actual_ciphertext_measured": false,
+      "arms": [
+        {
+          "estimated_bytes": 159442384,
+          "gate_invariance": true,
+          "honest_verdict": true,
+          "negative_verdict": false,
+          "nonfree": 9965149,
+          "registered_verdict": false,
+          "shared": false
+        },
+        {
+          "estimated_bytes": 132399536,
+          "gate_invariance": true,
+          "honest_verdict": true,
+          "negative_verdict": false,
+          "nonfree": 8274971,
+          "registered_verdict": false,
+          "shared": true
+        }
+      ],
+      "case_id": "shard0_cpu-32",
+      "descriptor_id": "c4aece94b85bef77a13ca2b8bd032ca70f86e988f86a9d42d13fb4e4fe07f7c4",
+      "deviation_from_prior_projection": 0,
+      "local": [
+        {
+          "estimated_bytes": 7885584,
+          "family": "specialized",
+          "nonfree": 492849,
+          "opcode": 14,
+          "pc": 32,
+          "step": 32,
+          "verdict": true
+        },
+        {
+          "estimated_bytes": 7885584,
+          "family": "specialized",
+          "nonfree": 492849,
+          "opcode": 14,
+          "pc": 28,
+          "step": 33,
+          "verdict": true
+        },
+        {
+          "estimated_bytes": 39830080,
+          "family": "generic_fallback",
+          "nonfree": 2489380,
+          "opcode": 0,
+          "pc": 29,
+          "step": 34,
+          "verdict": true
+        },
+        {
+          "estimated_bytes": 39830080,
+          "family": "generic_fallback",
+          "nonfree": 2489380,
+          "opcode": 8,
+          "pc": 30,
+          "step": 35,
+          "verdict": true
+        },
+        {
+          "estimated_bytes": 7890560,
+          "family": "specialized",
+          "nonfree": 493160,
+          "opcode": 13,
+          "pc": 31,
+          "step": 36,
+          "verdict": true
+        },
+        {
+          "estimated_bytes": 7885584,
+          "family": "specialized",
+          "nonfree": 492849,
+          "opcode": 14,
+          "pc": 32,
+          "step": 37,
+          "verdict": true
+        },
+        {
+          "estimated_bytes": 7885584,
+          "family": "specialized",
+          "nonfree": 492849,
+          "opcode": 14,
+          "pc": 28,
+          "step": 38,
+          "verdict": true
+        },
+        {
+          "estimated_bytes": 39830080,
+          "family": "generic_fallback",
+          "nonfree": 2489380,
+          "opcode": 0,
+          "pc": 29,
+          "step": 39,
+          "verdict": true
+        }
+      ],
+      "local_sum": 9932696,
+      "operator_witness_sha256": "103897d2ed239f09a26c8a9dee12ab0fa06285b37b8914b1f7c75e9d06b00a1f",
+      "prior_shared_savings_projection": 1690178,
+      "reference_steps": 7137082,
+      "repeated_minus_local_sum": 32453,
+      "schema": "whir-trace08b/operation-ledger/v1",
+      "seconds": 10.46651661,
+      "security_promoted": false,
+      "shared_savings": 1690178,
+      "verifier_changed": false
+    }
+  ],
+  "audit": {
+    "local_parity": 16,
+    "macro_modes": 4,
+    "cases": 2
+  }
+}
