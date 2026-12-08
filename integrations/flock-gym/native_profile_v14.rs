@@ -229,6 +229,14 @@ fn run(profile: LigeritoProfile, name: &str, chain: bool, blocks: &[Compression]
     bad_open.pcs_open.inner.split_mut().ligerito.initial_proof.opened_rows[0][0]+=F128::ONE;
     let mut correct=challenger(chain,DOMAIN);
     assert!(setup.verify(&decoded.commitment,&bad_open,&mut correct).is_err(),"changed authenticated L0 word");
+    let mut bad_dual=decoded.proof.clone();
+    bad_dual.pcs_open.frobenius.values[0][0]+=F128::ONE;
+    let mut correct=challenger(chain,DOMAIN);
+    assert!(setup.verify(&decoded.commitment,&bad_dual,&mut correct).is_err(),"changed Frobenius dual value");
+    let mut bad_anchor=decoded.proof.clone();
+    bad_anchor.pcs_open.frobenius.anchor.rounds[0].0+=F128::ONE;
+    let mut correct=challenger(chain,DOMAIN);
+    assert!(setup.verify(&decoded.commitment,&bad_anchor,&mut correct).is_err(),"changed Frobenius anchor round");
     let mut trailing = bytes.clone();
     trailing.push(0);
     assert!(R1csProofBundleLigerito::from_bytes(&trailing).is_err());
@@ -311,6 +319,8 @@ fn run(profile: LigeritoProfile, name: &str, chain: bool, blocks: &[Compression]
         format!("\"matrix_pair_support_groups\":{}", matrix_pairs),
         format!("\"modified_lincheck_vector_rejected\":{}", true),
         format!("\"modified_l0_word_rejected\":{}", true),
+        format!("\"modified_dual_value_rejected\":{}", true),
+        format!("\"modified_anchor_round_rejected\":{}", true),
         format!("\"conditional_subfield_table_bytes_16\":{}", ((known_nonlinear_products+mul.invs)*837+hash_ands)*16),
         format!("\"pcs_precoeff_native_muls\":{}", c0-m),
         format!("\"pcs_coefficient_native_muls\":{}", c1-c0),
