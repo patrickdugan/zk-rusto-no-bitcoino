@@ -1647,6 +1647,24 @@ pub fn execute_program_v2(
     tape: &ProofTapeTree,
     policy: CapturePolicyV2,
 ) -> Result<TraceRunV2, String> {
+    execute_program_v2_with_observer(program, public_inputs, tape, policy, |_, _, _, _| Ok(()))
+}
+
+/// Research instrumentation: observe the authenticated instruction and immutable
+/// pre-state before each native microstep. The callback cannot change VM state.
+/// The normal executor delegates to this with a no-op observer; all transition,
+/// commitment, acceptance and capture logic below is shared.
+pub fn execute_program_v2_with_observer<F>(
+    program: &ProgramImageV2,
+    public_inputs: &[u32],
+    tape: &ProofTapeTree,
+    policy: CapturePolicyV2,
+    mut observe: F,
+) -> Result<TraceRunV2, String>
+where
+    F: FnMut(&InstructionV2, &VmHeaderV2, &VmRegsV2, &AuthenticatedMemoryV2)
+        -> Result<(), String>,
+{
     let proof_len = tape.total_words as u32;
     let raw_word_len = tape.raw_word_len;
     let (init_hdr, mut mem) =
@@ -1692,6 +1710,7 @@ pub fn execute_program_v2(
                 ));
             }
         };
+        observe(&inst, &prev_hdr, &regs, &mem)?;
         let op_sig = instruction_op_signature_v2(&inst);
         let want = match &policy {
             CapturePolicyV2::None => false,
