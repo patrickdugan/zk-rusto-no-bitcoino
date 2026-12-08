@@ -212,6 +212,7 @@ fn run(profile: LigeritoProfile, name: &str, chain: bool, blocks: &[Compression]
         format!("\"verify_us\":{}", verify_us),
         format!("\"median_verify_us\":{}", median_verify_us),
         format!("\"timing_repetitions\":{}", 7),
+        format!("\"sorted_verify_us\":{:?}", times),
         format!("\"merkle_leaf_calls\":{}", leaf_calls),
         format!("\"merkle_leaf_compressions\":{}", leaf_compr),
         format!("\"merkle_pair_calls\":{}", pairs),
