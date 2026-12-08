@@ -1,0 +1,9 @@
+# TRACE-08A: unchanged authentication gadget cost inventory
+
+Parent: e392333a5611a2ab7b779dd9fc5eea1344d34a81 (verified TRACE-07E). Status: REGISTERED; unexecuted. Read AGENTS.md. CPU only, synthetic public diagnostic data, no transactions. No production or cryptographic security qualification.
+
+The two real eight-step macros retain 164,691,888 and 132,399,392 ciphertext bytes (TRACE-07E). Inspect the existing hash gadgets without modifying the verifier relation, instruction specialization, input ABI, hash function, or proof parameters.
+
+For header (298 message bytes), register state (165), transcript state (150), and leaf24 (117), measure isolated non-free gate count for the existing hash plus a variable 256-bit digest equality. Use two deterministic public patterns per gadget and an incorrect digest negative for each pattern. Require native SHA-256 parity and rejection, and identical gate counts across all input values and expected digests. Record padded SHA-256 block count, isolated non-free gate count, and the 16-byte-per-non-free-gate estimate (not actual garbled ciphertext). The existing 8-step path shares previous-state authentication; nine header, nine register and nine transcript hash calls correspond to 99 compression blocks. Compute a transparent standalone-cost projection for those 27 checks, keeping it separate from measured macro totals. No claim of exact additive marginal cost, because circuit construction and constant folding may change costs in context. Leaf24 is a diagnostic comparison only and is excluded from this fixed-call projection.
+
+Report the comparison and any failures. A later optimization proposal must preserve the original digest and statement relation and pass independent correctness and gate-count tests. No new hash, reduced security level, omitted authentication, or settlement changes in this tranche.
