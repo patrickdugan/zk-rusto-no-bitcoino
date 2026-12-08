@@ -1,0 +1,38 @@
+name: WHIR TRACE-05C RAM Frontier Reference CI
+on:
+  push:
+    branches:
+      - 'research/whir-trace05c-*'
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/scripts/trace05c_ram_frontier.py'
+      - '.github/workflows/whir-trace05c-ram-frontier.yml'
+  pull_request:
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/scripts/trace05c_ram_frontier.py'
+      - '.github/workflows/whir-trace05c-ram-frontier.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ram-frontier-reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+      - name: Replay reference and check deterministic receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          python --version
+          mkdir -p "$RUNNER_TEMP/trace05c-ram"
+          python integrations/bitvm3-nova/whir-bitvm/scripts/trace05c_ram_frontier.py --out "$RUNNER_TEMP/trace05c-ram/receipt.json"
+          echo "37d1738806aec34345f05d32f1f5782caf3c9506f05f2cae9d725461d98e44d0  $RUNNER_TEMP/trace05c-ram/receipt.json" | sha256sum -c -
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: trace05c-ram-frontier-${{ github.sha }}
+          path: ${{ runner.temp }}/trace05c-ram
+          if-no-files-found: warn
