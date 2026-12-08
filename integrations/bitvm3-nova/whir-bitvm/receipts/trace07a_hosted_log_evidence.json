@@ -1,0 +1,380 @@
+{
+  "source": "GitHub Actions job log extracted JSON; not original artifact bytes",
+  "source_commit": "8f42797d71f444d0ab7615304447678e01f1f7d7",
+  "tested_merge": "86831f533ecfa3a65c564054e524ce433ad84b7d",
+  "matched_blobs": [
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/scripts/trace07a_ciphertext_cost.py",
+      "sha": "600dd554dda4714ebfb1fc2d3ff93b735598876d",
+      "match": true
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/scripts/regtest_trace06e_funded_seed.py",
+      "sha": "05c9cf1aaadf82d580dc8aaa4716904c86bfd1be",
+      "match": true
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/tests/trace06e_funded_seed_roles.rs",
+      "sha": "b195ab5fbe3af8fdf65f898e030799e2f900283c",
+      "match": true
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/Cargo.lock",
+      "sha": "e81ffc73771ac1757f4c3595414c570707b1f343",
+      "match": true
+    },
+    {
+      "path": ".github/workflows/whir-trace07a-ciphertext-cost.yml",
+      "sha": "fb6fdca15c9ff5cd5b56855da8bebb59244f9611",
+      "match": true
+    }
+  ],
+  "run_id": 48055467508,
+  "job_id": 147439778691,
+  "artifact": {
+    "id": 16165229747,
+    "github_reported_sha256": "36f0b4f14890b34e29f26370db300daa5eb10a7a24d7d1a300505e5888dd8eb6",
+    "receipt_sha256": "0a3d984e63dfe4e2e5912283aa4ba8bf223d7160e130894c9c3351911f89604b",
+    "watchdog_sha256": "edb49d52f8c8a2a6f1e43ff8a3218f88ba186698cc35f873267564684f660b10",
+    "controls_sha256": "0f315b49673b07f442d0eaf705628a0d17ec751b50d9239a3d8ec67087cb0a93"
+  },
+  "prior_failure": {
+    "run_id": 48055289955,
+    "artifact_id": 16164742218,
+    "github_reported_sha256": "c78f6b739d891f95bf3d69014dc99f505ffa1f0a22546053571cdb6d3e6b8ca7",
+    "reason": "zlib middle-byte mutation decoded to identical bytes"
+  },
+  "receipt": {
+    "cases": [
+      {
+        "case_id": "shard0_cpu-0",
+        "codecs": [
+          {
+            "codec": "zlib1",
+            "decode_seconds": 0.22793101700000307,
+            "encode_seconds": 3.5249994620000393,
+            "encoded_bytes": 164741969,
+            "evaluation": {
+              "actual_output_commitment_match": true,
+              "case_id": "shard0_cpu-0",
+              "ciphertext_bytes": 164691888,
+              "negative_public_checks": 8,
+              "offer_sha256": "7a60429b294e578489de4fc0a5a59b5d5048d64e6bf19da9599f8fea40caab1d",
+              "output_label_sha256": "8c8e4bf101ed9ef8efe121ed9532948d760029da4de72b37eb4847537f294e1c",
+              "private_path_supplied": false,
+              "same_uid_isolation_only": true,
+              "seconds": 3.775667918,
+              "separate_process": true,
+              "verdict_valid": true
+            },
+            "restored_bytes": 164691888,
+            "saved_fraction": -0.0003040890514292016,
+            "sha256": "ec135c60e03cd865119d7c87ffbc1eb4c42d6cff7a8730e2d3bdf309853ffe25"
+          },
+          {
+            "codec": "lzma0",
+            "decode_seconds": 0.1986080240000092,
+            "encode_seconds": 24.74859631199996,
+            "encoded_bytes": 164700124,
+            "evaluation": {
+              "actual_output_commitment_match": true,
+              "case_id": "shard0_cpu-0",
+              "ciphertext_bytes": 164691888,
+              "negative_public_checks": 8,
+              "offer_sha256": "7a60429b294e578489de4fc0a5a59b5d5048d64e6bf19da9599f8fea40caab1d",
+              "output_label_sha256": "8c8e4bf101ed9ef8efe121ed9532948d760029da4de72b37eb4847537f294e1c",
+              "private_path_supplied": false,
+              "same_uid_isolation_only": true,
+              "seconds": 3.770961867,
+              "separate_process": true,
+              "verdict_valid": true
+            },
+            "restored_bytes": 164691888,
+            "saved_fraction": -0.00005000853472525435,
+            "sha256": "ec135c60e03cd865119d7c87ffbc1eb4c42d6cff7a8730e2d3bdf309853ffe25"
+          }
+        ],
+        "copy_seconds": 0.04906643399999666,
+        "idealized_audit_costs": [
+          {
+            "ciphertext_bytes_if_all_transferred": 329383776,
+            "objects": 2,
+            "one_bad_miss_probability_denominator": 2,
+            "one_bad_miss_probability_numerator": 1,
+            "opened": 1
+          },
+          {
+            "ciphertext_bytes_if_all_transferred": 1317535104,
+            "objects": 8,
+            "one_bad_miss_probability_denominator": 8,
+            "one_bad_miss_probability_numerator": 1,
+            "opened": 7
+          },
+          {
+            "ciphertext_bytes_if_all_transferred": 5270140416,
+            "objects": 32,
+            "one_bad_miss_probability_denominator": 32,
+            "one_bad_miss_probability_numerator": 1,
+            "opened": 31
+          },
+          {
+            "ciphertext_bytes_if_all_transferred": 21080561664,
+            "objects": 128,
+            "one_bad_miss_probability_denominator": 128,
+            "one_bad_miss_probability_numerator": 1,
+            "opened": 127
+          }
+        ],
+        "raw_bytes": 164691888,
+        "raw_sha256": "ec135c60e03cd865119d7c87ffbc1eb4c42d6cff7a8730e2d3bdf309853ffe25"
+      },
+      {
+        "case_id": "shard0_cpu-32",
+        "codecs": [
+          {
+            "codec": "zlib1",
+            "decode_seconds": 0.18296215100002655,
+            "encode_seconds": 2.803881835000027,
+            "encoded_bytes": 132439653,
+            "evaluation": {
+              "actual_output_commitment_match": true,
+              "case_id": "shard0_cpu-32",
+              "ciphertext_bytes": 132399392,
+              "negative_public_checks": 8,
+              "offer_sha256": "ec107e981f6b083f002c6fa914ebc12bdc6dcab025b3fd11bf4258b16ca7a801",
+              "output_label_sha256": "e2cb66d2aeddbd8a9171b9bfc98eb388f551ee98dc3d052fdf30755d185d1b09",
+              "private_path_supplied": false,
+              "same_uid_isolation_only": true,
+              "seconds": 3.205407774,
+              "separate_process": true,
+              "verdict_valid": false
+            },
+            "restored_bytes": 132399392,
+            "saved_fraction": -0.0003040874991329101,
+            "sha256": "07fa4fb050df73cc19d0a9426bcda3caca522369e4c6f10c0bb69545ccca4fe3"
+          },
+          {
+            "codec": "lzma0",
+            "decode_seconds": 0.15825781900002767,
+            "encode_seconds": 19.740939283999978,
+            "encoded_bytes": 132406028,
+            "evaluation": {
+              "actual_output_commitment_match": true,
+              "case_id": "shard0_cpu-32",
+              "ciphertext_bytes": 132399392,
+              "negative_public_checks": 8,
+              "offer_sha256": "ec107e981f6b083f002c6fa914ebc12bdc6dcab025b3fd11bf4258b16ca7a801",
+              "output_label_sha256": "e2cb66d2aeddbd8a9171b9bfc98eb388f551ee98dc3d052fdf30755d185d1b09",
+              "private_path_supplied": false,
+              "same_uid_isolation_only": true,
+              "seconds": 3.134907224,
+              "separate_process": true,
+              "verdict_valid": false
+            },
+            "restored_bytes": 132399392,
+            "saved_fraction": -0.00005012107608459715,
+            "sha256": "07fa4fb050df73cc19d0a9426bcda3caca522369e4c6f10c0bb69545ccca4fe3"
+          }
+        ],
+        "copy_seconds": 0.04203845900002534,
+        "idealized_audit_costs": [
+          {
+            "ciphertext_bytes_if_all_transferred": 264798784,
+            "objects": 2,
+            "one_bad_miss_probability_denominator": 2,
+            "one_bad_miss_probability_numerator": 1,
+            "opened": 1
+          },
+          {
+            "ciphertext_bytes_if_all_transferred": 1059195136,
+            "objects": 8,
+            "one_bad_miss_probability_denominator": 8,
+            "one_bad_miss_probability_numerator": 1,
+            "opened": 7
+          },
+          {
+            "ciphertext_bytes_if_all_transferred": 4236780544,
+            "objects": 32,
+            "one_bad_miss_probability_denominator": 32,
+            "one_bad_miss_probability_numerator": 1,
+            "opened": 31
+          },
+          {
+            "ciphertext_bytes_if_all_transferred": 16947122176,
+            "objects": 128,
+            "one_bad_miss_probability_denominator": 128,
+            "one_bad_miss_probability_numerator": 1,
+            "opened": 127
+          }
+        ],
+        "raw_bytes": 132399392,
+        "raw_sha256": "07fa4fb050df73cc19d0a9426bcda3caca522369e4c6f10c0bb69545ccca4fe3"
+      }
+    ],
+    "codec_gate_passed": false,
+    "controls": [
+      {
+        "case": "repeated",
+        "codec": "zlib1",
+        "decode_seconds": 0.002339287999973294,
+        "encode_seconds": 0.0017625539999812645,
+        "encoded_bytes": 5627,
+        "middle_flip_status": "accepted_identical_decoded_bytes",
+        "raw_bytes": 1048576,
+        "rejected": [
+          "truncated",
+          "corrupt",
+          "trailing"
+        ],
+        "restored_bytes": 1048576,
+        "sha256": "394fc01d0a462bedb00ef81ecee594584970f56aab56010182ff35ad24322a29"
+      },
+      {
+        "case": "repeated",
+        "codec": "lzma0",
+        "decode_seconds": 0.0030846370000290335,
+        "encode_seconds": 0.00800683699998217,
+        "encoded_bytes": 292,
+        "middle_flip_status": "rejected",
+        "raw_bytes": 1048576,
+        "rejected": [
+          "truncated",
+          "corrupt",
+          "trailing"
+        ],
+        "restored_bytes": 1048576,
+        "sha256": "394fc01d0a462bedb00ef81ecee594584970f56aab56010182ff35ad24322a29"
+      },
+      {
+        "case": "pseudorandom",
+        "codec": "zlib1",
+        "decode_seconds": 0.002926781999974537,
+        "encode_seconds": 0.02474757499999214,
+        "encoded_bytes": 1048902,
+        "middle_flip_status": "rejected",
+        "raw_bytes": 1048576,
+        "rejected": [
+          "truncated",
+          "corrupt",
+          "trailing"
+        ],
+        "restored_bytes": 1048576,
+        "sha256": "da40150f40c638e79fa8d9750e3e979cf4091e9209d2ccb1825eed56b2febb69"
+      },
+      {
+        "case": "pseudorandom",
+        "codec": "lzma0",
+        "decode_seconds": 0.00226160400001163,
+        "encode_seconds": 0.15958685099997183,
+        "encoded_bytes": 1048688,
+        "middle_flip_status": "rejected",
+        "raw_bytes": 1048576,
+        "rejected": [
+          "truncated",
+          "corrupt",
+          "trailing"
+        ],
+        "restored_bytes": 1048576,
+        "sha256": "da40150f40c638e79fa8d9750e3e979cf4091e9209d2ccb1825eed56b2febb69"
+      }
+    ],
+    "controls_only": false,
+    "malicious_garbler_qualified": false,
+    "production_ready": false,
+    "schema": "whir-trace07a/ciphertext-cost/v1",
+    "seconds": 111.01884686,
+    "trustless_funded_verdict_binding": false
+  },
+  "controls": {
+    "cases": [],
+    "codec_gate_passed": false,
+    "controls": [
+      {
+        "case": "repeated",
+        "codec": "zlib1",
+        "decode_seconds": 0.0018813270000066495,
+        "encode_seconds": 0.0016351090000057411,
+        "encoded_bytes": 5627,
+        "middle_flip_status": "accepted_identical_decoded_bytes",
+        "raw_bytes": 1048576,
+        "rejected": [
+          "truncated",
+          "corrupt",
+          "trailing"
+        ],
+        "restored_bytes": 1048576,
+        "sha256": "394fc01d0a462bedb00ef81ecee594584970f56aab56010182ff35ad24322a29"
+      },
+      {
+        "case": "repeated",
+        "codec": "lzma0",
+        "decode_seconds": 0.0028797329999861176,
+        "encode_seconds": 0.007984813000007307,
+        "encoded_bytes": 292,
+        "middle_flip_status": "rejected",
+        "raw_bytes": 1048576,
+        "rejected": [
+          "truncated",
+          "corrupt",
+          "trailing"
+        ],
+        "restored_bytes": 1048576,
+        "sha256": "394fc01d0a462bedb00ef81ecee594584970f56aab56010182ff35ad24322a29"
+      },
+      {
+        "case": "pseudorandom",
+        "codec": "zlib1",
+        "decode_seconds": 0.0025361840000073244,
+        "encode_seconds": 0.023318053999986432,
+        "encoded_bytes": 1048902,
+        "middle_flip_status": "rejected",
+        "raw_bytes": 1048576,
+        "rejected": [
+          "truncated",
+          "corrupt",
+          "trailing"
+        ],
+        "restored_bytes": 1048576,
+        "sha256": "da40150f40c638e79fa8d9750e3e979cf4091e9209d2ccb1825eed56b2febb69"
+      },
+      {
+        "case": "pseudorandom",
+        "codec": "lzma0",
+        "decode_seconds": 0.002122916000018904,
+        "encode_seconds": 0.15221674199997892,
+        "encoded_bytes": 1048688,
+        "middle_flip_status": "rejected",
+        "raw_bytes": 1048576,
+        "rejected": [
+          "truncated",
+          "corrupt",
+          "trailing"
+        ],
+        "restored_bytes": 1048576,
+        "sha256": "da40150f40c638e79fa8d9750e3e979cf4091e9209d2ccb1825eed56b2febb69"
+      }
+    ],
+    "controls_only": true,
+    "malicious_garbler_qualified": false,
+    "production_ready": false,
+    "schema": "whir-trace07a/ciphertext-cost/v1",
+    "seconds": 0.25561212499999897,
+    "trustless_funded_verdict_binding": false
+  },
+  "watchdog": {
+    "breach_reason": null,
+    "enforcer": "linux-proc-tree-aggregate-watchdog",
+    "max_concurrent_tree_pids": 3,
+    "peak_aggregate_tree_rss_mib": 651.1,
+    "peak_worker_tree_hwm_mib": 656.8,
+    "peak_worker_tree_rss_mib": 651.1,
+    "samples": 2038,
+    "total_memory_limit_mib": 6144
+  },
+  "audit": {
+    "real_cases": 2,
+    "restored_evaluations": 4,
+    "negative_codec_controls": 12,
+    "codec_gate_passed": false
+  }
+}
