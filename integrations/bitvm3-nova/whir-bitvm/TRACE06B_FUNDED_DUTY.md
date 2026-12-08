@@ -22,6 +22,23 @@ Core 31.1 downloaded from its official release endpoint; archive verified agains
 
 [Lean PR #55](https://github.com/patrickdugan/zk-rusto-no-bitcoino/pull/55) and [verified source](https://github.com/patrickdugan/zk-rusto-no-bitcoino/commit/12e3c1311a1601d74dc902f8c1ef9f15988770bc): 60 audited macro and settlement declarations, seven negative audit canaries. The new eight theorems establish abstract exact-two signer safety with at most one corrupt signer and honest truth agreement, required gate/party authorization, CSV maturity and the competing delivery/timeout branches. They assume signature verification and do not prove Bitcoin/Rust refinement.
 
+## Final passing regtest receipt
+
+All eight attested sessions completed: four honest reclaims and four awards on the invalid-claim branch, each using four confirmed transactions totaling 852 vB (including funding). The two committed-chunk withholding sessions, one with a valid reference transition and one invalid, each used three confirmed transactions totaling 574 vB. The unchallenged operator reclaim used two transactions totaling 404 vB. The synthetic precommitted-token control's terminal spend used 183 vB. All 116 hostile spends were rejected. Each of the eight malicious-quorum wrong-branch counterexamples was accepted by testmempoolaccept and deliberately not broadcast. All three exact-two signer pairs worked; zero, one or all three signatures failed this exact-two script. Restart and reorg replay succeeded for the first withholding session, with a distinct replacement block. These are separate results under the explicitly trusted attester model.
+
+The corrected source a8893f88c1d66a7f445d2b377d91865a2893fd03 passed the locked CPU manifest test (31.67 s), private regtest (54.02 s), and root Rust CI. Peak aggregate replay RSS 653.7 MiB (manifest) and 89.4 MiB (regtest), no 6 GiB watchdog breach. Build outside watchdog.
+
+Original passing [artifact](https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48034570409/artifacts/16155123550), 25,086-byte ZIP, SHA-256 b25d5bed7f2a921e11bebd13e586610c26639e9a0a8496735c52dd99ddf0013e, independently downloaded and hashed.
+
+| Archived exact file | SHA-256 |
+|---|---|
+| receipts/trace06b_terminal_manifest.json | 3f372beee60fdb818b87457c88af4feda98e0b5447f7e1c0cd5d85f978a9dc98 |
+| receipts/trace06b_regtest.json | f80ddd00ea7ed135aa2528a7f4546e28325ce3306a25a6192e3e74bfba8fd92a |
+| receipts/trace06b_manifest_rss.json | bcbcd402ec035ecd49721064c64b963b9b80e85cbf813cbaa51e3c754cff8ed0 |
+| receipts/trace06b_regtest_rss.json | 825a1bba4edc18d4051514088dc7f53c35c70e312da565a407ac2e32a3705bbe |
+
+All remote receipt Git blobs match the corresponding original artifact members. The two failed-run provenance files preserve the initial relay rejection and reorg harness failure. The test uses generated regtest keys and deliberately does not retain private keys or any garbling seeds.
+
 ## Input-delivery resource ledger
 
 A 21,956-byte witness requires at least 275 ordinary 80-byte stack items in this packing model. With 16-byte active labels for all 175,648 input bits, one instance requires 2,810,368 bytes; 204 require 573,315,072 B (546.756 MiB), 236 require 663,246,848 B (632.521 MiB). No compression credit and no claim this is a lower bound for every protocol. The 128-byte duty is intentionally insufficient to compel those labels.
