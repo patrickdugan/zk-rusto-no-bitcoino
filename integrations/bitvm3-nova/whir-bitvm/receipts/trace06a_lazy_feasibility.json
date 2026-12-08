@@ -1,0 +1,186 @@
+{
+  "architectures": {
+    "claimant_selected_witness": {
+      "assumptions": {
+        "active_security": true,
+        "available_without_operator": true,
+        "committed_operator_input": false,
+        "funded_verdict_binding": true,
+        "inactive_labels_hidden": true,
+        "independent_scope": true
+      },
+      "implemented_secure_protocol": false,
+      "missing_necessary_conditions": [
+        "committed_operator_input"
+      ],
+      "passes_necessary_conditions_only": false
+    },
+    "fixture_smoke_cut_and_choose": {
+      "assumptions": {
+        "active_security": false,
+        "available_without_operator": true,
+        "committed_operator_input": true,
+        "funded_verdict_binding": true,
+        "inactive_labels_hidden": true,
+        "independent_scope": true
+      },
+      "implemented_secure_protocol": false,
+      "missing_necessary_conditions": [
+        "active_security"
+      ],
+      "passes_necessary_conditions_only": false
+    },
+    "fresh_unbound_output_hash": {
+      "assumptions": {
+        "active_security": true,
+        "available_without_operator": true,
+        "committed_operator_input": true,
+        "funded_verdict_binding": false,
+        "inactive_labels_hidden": true,
+        "independent_scope": true
+      },
+      "implemented_secure_protocol": false,
+      "missing_necessary_conditions": [
+        "funded_verdict_binding"
+      ],
+      "passes_necessary_conditions_only": false
+    },
+    "ideal_authenticated_terminal_release": {
+      "assumptions": {
+        "active_security": true,
+        "available_without_operator": true,
+        "committed_operator_input": true,
+        "funded_verdict_binding": true,
+        "inactive_labels_hidden": true,
+        "independent_scope": true
+      },
+      "implemented_secure_protocol": false,
+      "missing_necessary_conditions": [],
+      "passes_necessary_conditions_only": true
+    },
+    "operator_only_late_release": {
+      "assumptions": {
+        "active_security": true,
+        "available_without_operator": false,
+        "committed_operator_input": true,
+        "funded_verdict_binding": true,
+        "inactive_labels_hidden": true,
+        "independent_scope": true
+      },
+      "implemented_secure_protocol": false,
+      "missing_necessary_conditions": [
+        "available_without_operator"
+      ],
+      "passes_necessary_conditions_only": false
+    },
+    "publish_finalized_garbling_seed": {
+      "assumptions": {
+        "active_security": true,
+        "available_without_operator": true,
+        "committed_operator_input": true,
+        "funded_verdict_binding": true,
+        "inactive_labels_hidden": false,
+        "independent_scope": true
+      },
+      "implemented_secure_protocol": false,
+      "missing_necessary_conditions": [
+        "inactive_labels_hidden"
+      ],
+      "passes_necessary_conditions_only": false
+    }
+  },
+  "conditional_budget": {
+    "average_one_instance_full_trace_ciphertext_bytes": 97489251421680,
+    "average_one_instance_full_trace_ciphertext_tib": 88.66595764782687,
+    "modeled_peak_one_instance_bound_leaf_bytes": 292125232,
+    "modeled_peak_one_instance_bound_leaf_mib": 278.5923309326172,
+    "rows": [
+      {
+        "average_all_trace_all_n_ciphertext_work_equiv_pib": 0.3463513970618237,
+        "conditional_strict_bits": 2.0,
+        "conditional_strict_bits_after_2pow20_union": -18.0,
+        "conditional_tie_favors_garbler_bits": 2.0,
+        "k": 1,
+        "n": 4,
+        "strict_majority": 1,
+        "strict_meets_128_after_2pow20": false,
+        "strict_meets_128_single": false,
+        "terminal_all_n_ciphertext_work_equiv_gib": 1.0882512927055359,
+        "terminal_k_finalized_ciphertext_gib": 0.27206282317638397
+      },
+      {
+        "average_all_trace_all_n_ciphertext_work_equiv_pib": 3.463513970618237,
+        "conditional_strict_bits": 13.748612176736982,
+        "conditional_strict_bits_after_2pow20_union": -6.251387823263018,
+        "conditional_tie_favors_garbler_bits": 12.163649676015824,
+        "k": 20,
+        "n": 40,
+        "strict_majority": 11,
+        "strict_meets_128_after_2pow20": false,
+        "strict_meets_128_single": false,
+        "terminal_all_n_ciphertext_work_equiv_gib": 10.882512927055359,
+        "terminal_k_finalized_ciphertext_gib": 5.441256463527679
+      },
+      {
+        "average_all_trace_all_n_ciphertext_work_equiv_pib": 11.083244705978359,
+        "conditional_strict_bits": 41.137646501076276,
+        "conditional_strict_bits_after_2pow20_union": 21.13764650107627,
+        "conditional_tie_favors_garbler_bits": 39.552684000355114,
+        "k": 64,
+        "n": 128,
+        "strict_majority": 33,
+        "strict_meets_128_after_2pow20": false,
+        "strict_meets_128_single": false,
+        "terminal_all_n_ciphertext_work_equiv_gib": 34.82404136657715,
+        "terminal_k_finalized_ciphertext_gib": 17.412020683288574
+      },
+      {
+        "average_all_trace_all_n_ciphertext_work_equiv_pib": 35.32784250030602,
+        "conditional_strict_bits": 128.29444713997137,
+        "conditional_strict_bits_after_2pow20_union": 108.29444713997137,
+        "conditional_tie_favors_garbler_bits": 126.7094846392502,
+        "k": 204,
+        "n": 408,
+        "strict_majority": 103,
+        "strict_meets_128_after_2pow20": false,
+        "strict_meets_128_single": true,
+        "terminal_all_n_ciphertext_work_equiv_gib": 111.00163185596466,
+        "terminal_k_finalized_ciphertext_gib": 55.50081592798233
+      },
+      {
+        "average_all_trace_all_n_ciphertext_work_equiv_pib": 40.8694648532952,
+        "conditional_strict_bits": 148.2161805148352,
+        "conditional_strict_bits_after_2pow20_union": 128.2161805148352,
+        "conditional_tie_favors_garbler_bits": 146.63121801411404,
+        "k": 236,
+        "n": 472,
+        "strict_majority": 119,
+        "strict_meets_128_after_2pow20": true,
+        "strict_meets_128_single": true,
+        "terminal_all_n_ciphertext_work_equiv_gib": 128.41365253925323,
+        "terminal_k_finalized_ciphertext_gib": 64.20682626962662
+      }
+    ],
+    "scope": "G measured-template projection plus F overhead. Work-equivalent ciphertext volume, not resident memory or a required stored volume. Cut-and-choose assumes fixed corrupt set, unbiased post-commit choice, consistent authenticated inputs, correct opening and strict-majority enforcement; no active-security or PQ claim."
+  },
+  "full_bitcoin_macro_enforced": false,
+  "label_acquisition_qualified": false,
+  "policy": {
+    "admissible_truth_worlds": 112,
+    "assumption": "An authenticated in-scope verdict is sound; duty/deadline/nonresponse flags are independently authenticated.",
+    "award_counts": {
+      "pending": 14,
+      "reclaim": 8,
+      "reject_challenge": 32,
+      "slash_invalid_transition": 8,
+      "slash_withholding_duty": 2
+    },
+    "finite_uniform_seed_lists": 780,
+    "minimum_sum_of_error_rates": "1",
+    "observations": 64,
+    "same_observation_in_scope_pairs": 16
+  },
+  "production_ready": false,
+  "schema": "whir-trace06a/lazy-feasibility/v1",
+  "statistical_garbling_qualified": false
+}
