@@ -60,8 +60,31 @@
       "isolated_fraud_step": 500000,
       "peak_rss_kib": 1779384
     },
-    "G3": { "status": "in_progress" },
-    "G4": { "status": "pending" },
+    "G3": {
+      "status": "passed_with_documented_covenant_boundary",
+      "pre_funded_chained_utxo_graph_verified": true,
+      "receipts": [
+        "receipts/trace04b_g3_v2_garbled_anchor.json",
+        "receipts/trace04b_g3_regtest_graph.json",
+        "receipts/trace04b_g5_all6_v2_circuits.json"
+      ],
+      "commands": [
+        "cargo test --release --locked -j 4 --test trace04b_g3_g5_garbled_v2_circuits -- --nocapture",
+        "python3 scripts/regtest_trace04b_dispute.py --bitcoind bitcoind --anchor-receipt receipts/trace04b_g3_v2_garbled_anchor.json --out-receipt receipts/trace04b_g3_regtest_graph.json"
+      ],
+      "bitcoin_core_subversion": "/Satoshi:31.1.0/",
+      "vectors_verified": 10,
+      "negative_consensus_checks_verified": 14,
+      "unilateral_happy_path_vbytes": 370,
+      "chained_5tx_dispute_vbytes": 959,
+      "all6_v2_worst_case_nonfree_gates": 3244810,
+      "all6_v2_worst_case_mib_128b": 49.51,
+      "all6_v2_worst_case_mib_256b": 99.02,
+      "garble_peak_rss_kib": 1226976,
+      "regtest_peak_rss_kib": 62356,
+      "covenant_boundary": "Stock Bitcoin lacks OP_CAT/OP_CTV/OP_CSFS; dynamic step routing from the pre-funded bond across 7.15M steps requires a standard BitVM2/BitVM3 1-of-N presigning committee, so full_bitcoin_bisection_enforced remains honestly false."
+    },
+    "G4": { "status": "in_progress" },
     "G5": { "status": "pending" }
   },
   "capability_flags": {
@@ -78,7 +101,8 @@
     "production_ready": false
   },
   "limitations": [
-    "G2 authenticated dispute envelopes, G3 pre-funded regtest graph, G4 Lean V2 refinement, and G5 full 6-circuit footprint & PQ audit are in progress.",
-    "Classical Bitcoin Taproot/BIP-340 and AES-CCR Free-XOR garbling are not post-quantum settled."
+    "Stock Bitcoin Script lacks covenants (OP_CAT/OP_CTV/OP_CSFS); pre-funded chained UTXO dispute graph (Tx0->Tx4) is live-verified on Bitcoin Core 31.1 regtest, while arbitrary-step routing across 7.15M steps relies on BitVM 1-of-N presigning committee setup (`full_bitcoin_bisection_enforced: false`).",
+    "G4 Lean 4.19 V2 formal refinement and G5 quantitative cut-and-choose / PQ security audit are in progress.",
+    "Classical Bitcoin Taproot/BIP-340 and AES-CCR Free-XOR garbling are not post-quantum settled (`pq_security_qualified: false`, `production_ready: false`)."
   ]
 }
