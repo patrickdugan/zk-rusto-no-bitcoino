@@ -1,0 +1,67 @@
+name: WHIR TRACE-06A Lazy Feasibility CI
+on:
+  push:
+    branches: ['research/whir-trace06a-lazy-feasibility']
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/scripts/trace06a_lazy_feasibility.py'
+      - 'integrations/bitvm3-nova/whir-bitvm/receipts/trace06a_lazy_feasibility.json'
+      - 'integrations/bitvm3-nova/whir-bitvm/receipts/trace05cg_composition_ledger_compact.json'
+      - '.github/workflows/whir-trace06a-lazy-feasibility.yml'
+  pull_request:
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/scripts/trace06a_lazy_feasibility.py'
+      - 'integrations/bitvm3-nova/whir-bitvm/receipts/trace06a_lazy_feasibility.json'
+      - '.github/workflows/whir-trace06a-lazy-feasibility.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: whir-trace06a-lazy-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  finite-reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+        working-directory: integrations/bitvm3-nova/whir-bitvm
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Recompute policy and conditional budget
+        run: |
+          set -euo pipefail
+          python3 --version
+          python3 scripts/trace06a_lazy_feasibility.py receipts/trace05cg_composition_ledger_compact.json --out "$RUNNER_TEMP/trace06a.json"
+          python3 - "$RUNNER_TEMP/trace06a.json" <<'PY'
+          import json, math, sys
+          from pathlib import Path
+          expected = json.loads(Path("receipts/trace06a_lazy_feasibility.json").read_text())
+          actual = json.loads(Path(sys.argv[1]).read_text())
+          def compare(a, b):
+              if isinstance(a, dict):
+                  assert type(b) is dict and set(a) == set(b)
+                  for key in a:
+                      compare(a[key], b[key])
+              elif isinstance(a, list):
+                  assert type(b) is list and len(a) == len(b)
+                  for x, y in zip(a, b):
+                      compare(x, y)
+              elif type(a) is float:
+                  assert type(b) in (float, int) and math.isclose(a, b, rel_tol=1e-12, abs_tol=1e-12)
+              else:
+                  assert type(a) is type(b) and a == b
+          compare(expected, actual)
+          assert actual["policy"]["observations"] == 64
+          assert actual["policy"]["admissible_truth_worlds"] == 112
+          assert actual["policy"]["finite_uniform_seed_lists"] == 780
+          assert actual["policy"]["minimum_sum_of_error_rates"] == "1"
+          assert not any(actual[k] for k in ("production_ready", "label_acquisition_qualified", "statistical_garbling_qualified", "full_bitcoin_macro_enforced"))
+          print("TRACE06A finite reference and budget replay passed")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: trace06a-lazy-${{ github.sha }}
+          path: ${{ runner.temp }}/trace06a.json
+          if-no-files-found: warn
