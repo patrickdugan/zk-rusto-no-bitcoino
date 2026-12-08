@@ -2742,3 +2742,7 @@ mod trace08c_rom_constant_diagnostic;
 #[cfg(test)]
 #[path = "trace08d_set_constant_local.rs"]
 mod trace08d_set_constant_local;
+
+#[cfg(test)]
+#[path = "trace08e_set_constant_macro.rs"]
+mod trace08e_set_constant_macro;
