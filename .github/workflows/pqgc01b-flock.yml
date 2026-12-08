@@ -1,4 +1,4 @@
-name: PQGC-01B Flock cached matrix and lane factorization
+name: PQGC-01B Flock novel basis specialization
 on:
   push:
     branches: [research/pqgc01b-flock]
@@ -52,6 +52,10 @@ jobs:
           python3 integrations/flock-gym/compare_lane.py --archive > matrix_v7_reaudit.json
           node integrations/flock-gym/pcs_lane_probe.mjs > pcs_lane_actual.json
           diff -u integrations/flock-gym/pcs_lane_receipt.json pcs_lane_actual.json
+          node integrations/flock-gym/novel_basis_probe.mjs > novel_basis_actual.json
+          diff -u integrations/flock-gym/novel_basis_receipt.json novel_basis_actual.json
+          node integrations/flock-gym/novel_residual_probe.mjs > novel_residual_actual.json
+          diff -u integrations/flock-gym/novel_residual_receipt.json novel_residual_actual.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -73,7 +77,9 @@ jobs:
             garbling_v6_comparison.json
             matrix_v7_reaudit.json
             pcs_lane_actual.json
-  native-lane-profile:
+            novel_basis_actual.json
+            novel_residual_actual.json
+  native-novel-profile:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -108,6 +114,7 @@ jobs:
           python3 sidecar/integrations/flock-gym/instrument_v4.py flock 2>&1 | tee -a flock/receipts/instrument.log
           python3 sidecar/integrations/flock-gym/instrument_v7.py flock 2>&1 | tee -a flock/receipts/instrument.log
           python3 sidecar/integrations/flock-gym/instrument_v8.py flock 2>&1 | tee -a flock/receipts/instrument.log
+          python3 sidecar/integrations/flock-gym/instrument_v9.py flock 2>&1 | tee -a flock/receipts/instrument.log
           git -C flock diff --check
           git -C flock diff > flock/receipts/instrument.diff
       - name: Matched CPU proof generation and native verification
@@ -121,11 +128,11 @@ jobs:
           rc=${PIPESTATUS[0]}
           echo "$rc" > receipts/hash-profile.exit
           exit "$rc"
-      - name: Audit exact native files against logged lane profiles
+      - name: Audit exact native files against logged novel profiles
         working-directory: flock
         run: |
-          python3 ../sidecar/integrations/flock-gym/compare_lane.py receipts > receipts/lane-comparison.json
-          cat receipts/lane-comparison.json
+          python3 ../sidecar/integrations/flock-gym/compare_novel.py receipts > receipts/novel-comparison.json
+          cat receipts/novel-comparison.json
       - name: Hash all reports after audit
         if: always()
         working-directory: flock
@@ -134,5 +141,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: flock-native-lane-v8
+          name: flock-native-novel-v9
           path: flock/receipts/
