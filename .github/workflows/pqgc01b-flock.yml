@@ -1,4 +1,4 @@
-name: PQGC-01B Flock static row tensor scheduling
+name: PQGC-01B Flock factored Frobenius assist
 on:
   push:
     branches: [research/pqgc01b-flock]
@@ -68,6 +68,8 @@ jobs:
           diff -u integrations/flock-gym/matrix_balanced_receipt.json balanced-construction.json
           node integrations/flock-gym/tensor_dp_probe.mjs > tensor_actual.json
           diff -u integrations/flock-gym/tensor_dp_receipt.json tensor_actual.json
+          node integrations/flock-gym/frobenius_probe.mjs > frobenius_actual.json
+          diff -u integrations/flock-gym/frobenius_receipt.json frobenius_actual.json
           (cd dag && sha256sum *.bin > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         if: always()
@@ -97,8 +99,9 @@ jobs:
             dag-construction.json
             balanced-construction.json
             tensor_actual.json
+            frobenius_actual.json
             dag/
-  native-tensor-verifier:
+  native-assist-verifier:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -147,6 +150,7 @@ jobs:
           python3 sidecar/integrations/flock-gym/instrument_v9.py flock 2>&1 | tee -a flock/receipts/instrument.log
           python3 sidecar/integrations/flock-gym/instrument_v12.py flock 2>&1 | tee -a flock/receipts/instrument.log
           python3 sidecar/integrations/flock-gym/instrument_v13.py flock 2>&1 | tee -a flock/receipts/instrument.log
+          python3 sidecar/integrations/flock-gym/instrument_v14.py flock 2>&1 | tee -a flock/receipts/instrument.log
           git -C flock diff --check
       - name: Certify installed plans and verify identical full native proofs
         working-directory: flock
@@ -159,11 +163,11 @@ jobs:
           echo "$rc" > receipts/hash-profile.exit
           (cd .. && sha256sum -c flock/receipts/lock.sha256) || exit 1
           exit "$rc"
-      - name: Audit exact row tensor savings and unchanged verifier stages
+      - name: Audit exact Frobenius assist savings and unchanged verifier stages
         working-directory: flock
         run: |
-          python3 ../sidecar/integrations/flock-gym/compare_tensor.py receipts > receipts/tensor-comparison.json
-          cat receipts/tensor-comparison.json
+          python3 ../sidecar/integrations/flock-gym/compare_assist.py receipts > receipts/assist-comparison.json
+          cat receipts/assist-comparison.json
       - name: Hash all reports after audit
         if: always()
         working-directory: flock
@@ -172,5 +176,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: flock-native-tensor-verifier-v13
+          name: flock-native-assist-verifier-v14
           path: flock/receipts/
