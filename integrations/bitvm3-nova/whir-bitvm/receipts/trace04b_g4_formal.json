@@ -1,0 +1,53 @@
+{
+  "schema": "whir-trace04b/g4-formal-refinement/v1",
+  "toolchain": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "build_command": "lake build && lake env lean AxiomAudit.lean",
+  "build_wall_seconds": 5.09,
+  "build_peak_rss_kib": 480556,
+  "sorry_count": 0,
+  "custom_axiom_count": 0,
+  "allowed_axioms_only": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "prior_theorems_preserved": 52,
+  "new_v2_theorems_added": 23,
+  "total_modules": 8,
+  "total_audited_theorems": 75,
+  "new_module": {
+    "name": "WhirBitvmFormal.TraceV2Refinement",
+    "file": "formal/WhirBitvmFormal/TraceV2Refinement.lean",
+    "theorems": [
+      { "name": "merkleFold_injective", "axioms": ["propext", "Classical.choice", "Quot.sound"] },
+      { "name": "verifyIndexedMerkle_unique", "axioms": ["propext", "Classical.choice", "Quot.sound"] },
+      { "name": "verifyIndexedMerkle_rejects_alias", "axioms": [] },
+      { "name": "code_rom_fetch_unique", "axioms": ["propext", "Classical.choice", "Quot.sound"] },
+      { "name": "program_descriptor_encoding_injective", "axioms": ["propext", "Classical.choice", "Quot.sound"] },
+      { "name": "program_id_prevents_substitution", "axioms": ["propext", "Classical.choice", "Quot.sound"] },
+      { "name": "noncanonical_koala_rejected", "axioms": ["propext"] },
+      { "name": "checkedAdd32_no_wraparound", "axioms": ["propext"] },
+      { "name": "checkedAdd32_rejects_overflow", "axioms": ["propext"] },
+      { "name": "transcript_len_gt8_rejected", "axioms": ["propext", "Quot.sound"] },
+      { "name": "mem_addr_alias_rejected", "axioms": ["propext"] },
+      { "name": "validStepV2_unique", "axioms": ["propext", "Classical.choice", "Quot.sound"] },
+      { "name": "unprescribed_early_halt_impossible", "axioms": ["propext", "Classical.choice", "Quot.sound"] },
+      { "name": "unprescribed_opcode_impossible", "axioms": ["propext", "Classical.choice", "Quot.sound"] },
+      { "name": "sticky_reject_v2", "axioms": [] },
+      { "name": "trailing_proof_bytes_reject_terminal", "axioms": [] },
+      { "name": "rejected_latch_rejects_terminal", "axioms": [] },
+      { "name": "shz_k1_v2_shard0_bisection_le_23", "axioms": [] },
+      { "name": "shz_k1_v2_shard1_bisection_le_23", "axioms": [] },
+      { "name": "v2_bisection_isolates_unwitnessable_step", "axioms": ["propext", "Classical.choice", "Quot.sound"] },
+      { "name": "unauthenticated_challenger_never_slashes", "axioms": ["propext"] },
+      { "name": "reorg_invalidated_anchor_never_slashes", "axioms": ["propext"] },
+      { "name": "equivocation_requires_both_signed_roots", "axioms": ["propext"] }
+    ]
+  },
+  "honest_refinement_boundary": {
+    "formal_model_verified": true,
+    "formal_implementation_refinement": false,
+    "explanation": "All 75 Lean 4.19 theorems (52 prior + 23 Trace-VM V2 theorems) compile cleanly with zero sorry and zero custom axioms, proving local step uniqueness, non-aliasing indexed Merkle authentication, unprescribed early-halt/opcode impossibility, sticky rejection, exact terminal acceptance, bisection composition (<=23 rounds for shard0/shard1), and authenticated/reorg-aware dispute preconditions in the Lean V2 ISA model. Mechanized extraction / translation validation from Lean to the Rust code (`trace_vm_v2.rs`), Boolean circuits (`trace_step_circuits_v2.rs`), and Bitcoin Script (`regtest_trace04b_dispute.py`) is NOT formally proven; Rust/circuit correspondence is empirically verified on 152 real SHZ steps (76+76 distinct op signatures) and 19 adversarial regression families."
+  },
+  "passed": true
+}

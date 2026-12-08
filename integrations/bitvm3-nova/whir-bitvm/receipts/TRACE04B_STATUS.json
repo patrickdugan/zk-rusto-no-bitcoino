@@ -84,8 +84,22 @@
       "regtest_peak_rss_kib": 62356,
       "covenant_boundary": "Stock Bitcoin lacks OP_CAT/OP_CTV/OP_CSFS; dynamic step routing from the pre-funded bond across 7.15M steps requires a standard BitVM2/BitVM3 1-of-N presigning committee, so full_bitcoin_bisection_enforced remains honestly false."
     },
-    "G4": { "status": "in_progress" },
-    "G5": { "status": "pending" }
+    "G4": {
+      "status": "passed_model_verified_impl_refinement_explicitly_unclaimed",
+      "receipt": "receipts/trace04b_g4_formal.json",
+      "commands": [
+        "cd formal && lake build && lake env lean AxiomAudit.lean"
+      ],
+      "toolchain": "Lean 4.19.0",
+      "total_modules": 8,
+      "prior_theorems_preserved": 52,
+      "new_v2_theorems_added": 23,
+      "total_audited_theorems": 75,
+      "sorry_count": 0,
+      "custom_axiom_count": 0,
+      "peak_rss_kib": 480556
+    },
+    "G5": { "status": "in_progress" }
   },
   "capability_flags": {
     "native_proof_verified": true,
@@ -95,14 +109,15 @@
     "authenticated_dispute": true,
     "full_bitcoin_bisection_enforced": false,
     "garbled_transition_verified": true,
-    "formal_model_verified": false,
+    "formal_model_verified": true,
     "formal_implementation_refinement": false,
     "pq_security_qualified": false,
     "production_ready": false
   },
   "limitations": [
     "Stock Bitcoin Script lacks covenants (OP_CAT/OP_CTV/OP_CSFS); pre-funded chained UTXO dispute graph (Tx0->Tx4) is live-verified on Bitcoin Core 31.1 regtest, while arbitrary-step routing across 7.15M steps relies on BitVM 1-of-N presigning committee setup (`full_bitcoin_bisection_enforced: false`).",
-    "G4 Lean 4.19 V2 formal refinement and G5 quantitative cut-and-choose / PQ security audit are in progress.",
+    "Lean 4.19 formally verifies the Trace-VM V2 ISA model (`formal_model_verified: true`, 75 theorems, 0 sorry, 0 custom axioms), while mechanized Rust-to-Lean / circuit / Script translation validation remains unverified (`formal_implementation_refinement: false`).",
+    "G5 quantitative cut-and-choose & PQ security audit and final report are in progress.",
     "Classical Bitcoin Taproot/BIP-340 and AES-CCR Free-XOR garbling are not post-quantum settled (`pq_security_qualified: false`, `production_ready: false`)."
   ]
 }
