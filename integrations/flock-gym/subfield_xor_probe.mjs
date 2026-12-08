@@ -1,15 +1,16 @@
 import { probe } from "./subfield_probe.mjs";
-export function compileLinear(rows,n,width){
+export function compileLinear(rows,n,width,capture=false){
  const expr=Array.from({length:n},(_,i)=>1n<<BigInt(i));
  const depth=Array(n).fill(0);
  const tables=Array.from({length:Math.ceil(n/width)},()=>new Map());
  let gates=0, maxDepth=0;
- function xor(a,b){if(a===-1)return b;if(b===-1)return a;if(a===b)return -1;const k=expr.length;expr.push(expr[a]^expr[b]);depth.push(1+Math.max(depth[a],depth[b]));gates++;return k;}
+ const gate_pairs=[];
+ function xor(a,b){if(a===-1)return b;if(b===-1)return a;if(a===b)return -1;const k=expr.length;expr.push(expr[a]^expr[b]);depth.push(1+Math.max(depth[a],depth[b]));gates++;if(capture)gate_pairs.push([a,b]);return k;}
  function local(k,m){if(!m)return -1;const t=tables[k];if(t.has(m))return t.get(m);const bit=m&-m,i=Math.log2(bit);let q;if(bit===m){q=k*width+i;if(q>=n)throw Error("bit out of range");}else q=xor(k*width+i,local(k,m^bit));t.set(m,q);return q;}
  const blockMask=(1n<<BigInt(width))-1n;
  const outputs=rows.map(row=>{let wires=[];for(let k=0;k<tables.length;k++){const m=Number((row>>BigInt(k*width))&blockMask);if(m)wires.push(local(k,m));}while(wires.length>1){const next=[];for(let i=0;i<wires.length;i+=2)next.push(i+1<wires.length?xor(wires[i],wires[i+1]):wires[i]);wires=next;}return wires.length?wires[0]:-1;});
  for(let i=0;i<rows.length;i++){const q=outputs[i];if((q===-1?0n:expr[q])!==rows[i])throw Error("linear symbolic parity");if(q>=0)maxDepth=Math.max(maxDepth,depth[q]);}
- return {width,xor_gates:gates,depth:maxDepth,symbolic_outputs:rows.length};
+ return {width,xor_gates:gates,depth:maxDepth,symbolic_outputs:rows.length,...(capture?{gate_pairs,outputs}: {})};
 }
 function xorProbe(terms){
  const inputRows=terms.map(t=>t.m);
