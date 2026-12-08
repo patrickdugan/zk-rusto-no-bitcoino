@@ -1,4 +1,4 @@
-name: PQGC-01B Flock linear arithmetic profiling
+name: PQGC-01B Flock subfield circuit profiling
 on:
   push:
     branches: [research/pqgc01b-flock]
@@ -28,6 +28,17 @@ jobs:
         run: |
           node integrations/flock-gym/butterfly_probe.mjs > butterfly_actual.json
           diff -u integrations/flock-gym/butterfly_receipt.json butterfly_actual.json
+      - name: Replay subfield bilinear and XOR synthesis certificates
+        run: |
+          node integrations/flock-gym/subfield_probe.mjs > subfield_actual.json
+          diff -u integrations/flock-gym/subfield_receipt.json subfield_actual.json
+          node integrations/flock-gym/subfield_xor_probe.mjs > subfield_xor_actual.json
+          diff -u integrations/flock-gym/subfield_xor_receipt.json subfield_xor_actual.json
+          node integrations/flock-gym/subfield_staged_probe.mjs > subfield_staged_actual.json
+          diff -u integrations/flock-gym/subfield_staged_receipt.json subfield_staged_actual.json
+          node integrations/flock-gym/subfield_bristol_probe.mjs gf128_subfield.bristol > subfield_bristol_actual.json
+          diff -u integrations/flock-gym/subfield_bristol_receipt.json subfield_bristol_actual.json
+          sha256sum gf128_subfield.bristol > gf128_subfield.bristol.sha256
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -36,6 +47,12 @@ jobs:
             primitive_actual.json
             interpolation_actual.json
             butterfly_actual.json
+            subfield_actual.json
+            subfield_xor_actual.json
+            subfield_staged_actual.json
+            subfield_bristol_actual.json
+            gf128_subfield.bristol
+            gf128_subfield.bristol.sha256
   native-hash-profile:
     runs-on: ubuntu-latest
     timeout-minutes: 30
