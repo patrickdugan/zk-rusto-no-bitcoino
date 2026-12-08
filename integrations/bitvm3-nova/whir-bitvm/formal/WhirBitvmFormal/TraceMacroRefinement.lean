@@ -776,4 +776,95 @@ theorem lazy_same_observation_randomized_bound {Obs Seed : Type}
 
 end LazySettlement
 
+
+section ThresholdDuty
+
+/-- Abstract signer slots. Each true signature flag assumes verification
+against the intended public key, exact transaction, outpoint and leaf. -/
+structure ThreeSigners where
+  a : Bool
+  b : Bool
+  c : Bool
+  deriving DecidableEq, Repr
+
+def signerCount (s : ThreeSigners) : Nat :=
+  (if s.a then 1 else 0) + (if s.b then 1 else 0) + (if s.c then 1 else 0)
+
+def exactTwo (s : ThreeSigners) : Prop := signerCount s = 2
+
+def coveredBy (s t : ThreeSigners) : Prop :=
+  (s.a = true → t.a = true) ∧ (s.b = true → t.b = true) ∧
+    (s.c = true → t.c = true)
+
+theorem signer_count_monotone (s t : ThreeSigners) (h : coveredBy s t) :
+    signerCount s ≤ signerCount t := by
+  revert h
+  cases s with
+  | mk a b c =>
+    cases t with
+    | mk d e f =>
+      cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> cases f <;> decide
+
+/-- Honest attesters are assumed to agree with an independently verified
+truth and to sign no incorrect verdict. Under that assumption every
+signature on an incorrect verdict belongs to a corrupt attester. -/
+theorem incorrect_verdict_requires_two_corrupt (signed corrupt : ThreeSigners)
+    (hquorum : exactTwo signed) (hwrong : coveredBy signed corrupt) :
+    2 ≤ signerCount corrupt := by
+  have h := signer_count_monotone signed corrupt hwrong
+  unfold exactTwo at hquorum
+  omega
+
+theorem one_corrupt_cannot_authorize_wrong_verdict (signed corrupt : ThreeSigners)
+    (hc : signerCount corrupt ≤ 1) (hwrong : coveredBy signed corrupt) :
+    ¬ exactTwo signed := by
+  intro h
+  have htwo := incorrect_verdict_requires_two_corrupt signed corrupt h hwrong
+  omega
+
+/-- This models the exact two-signature script (unused slot is empty).
+The gate and party flags assume valid transaction-bound signatures. -/
+def AttestedAward (gate party : Bool) (signed : ThreeSigners) : Prop :=
+  gate = true ∧ party = true ∧ exactTwo signed
+
+theorem attested_award_requires_fixed_edge (gate party : Bool)
+    (signed : ThreeSigners) (h : AttestedAward gate party signed) :
+    gate = true := h.1
+
+theorem attested_award_rejects_unavailable_quorum (gate party : Bool)
+    (signed : ThreeSigners) (hsmall : signerCount signed < 2) :
+    ¬ AttestedAward gate party signed := by
+  intro h
+  have hq := h.2.2
+  unfold exactTwo at hq
+  omega
+
+/-- The response branch lacks an upper time bound. The timeout branch
+requires a lower relative-age bound. Both share an unspent parent. -/
+def DeliveryEnabled (unspent exactOpening fixedEdge operatorSig : Bool) : Prop :=
+  unspent = true ∧ exactOpening = true ∧ fixedEdge = true ∧ operatorSig = true
+
+def DutyTimeoutEnabled (unspent fixedEdge challengerSig : Bool) (age delay : Nat) : Prop :=
+  unspent = true ∧ fixedEdge = true ∧ challengerSig = true ∧ delay ≤ age
+
+theorem duty_timeout_requires_maturity (u g c : Bool) (age delay : Nat)
+    (h : DutyTimeoutEnabled u g c age delay) :
+    delay ≤ age := h.2.2.2
+
+theorem duty_late_response_race (age delay : Nat) (hm : delay ≤ age) :
+    DeliveryEnabled true true true true ∧
+      DutyTimeoutEnabled true true true age delay := by
+  exact ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨rfl, rfl, rfl, hm⟩⟩
+
+theorem spent_duty_disables_both (opening gate op ch : Bool) (age delay : Nat) :
+    ¬ DeliveryEnabled false opening gate op ∧
+      ¬ DutyTimeoutEnabled false gate ch age delay := by
+  constructor
+  · intro h
+    cases h.1
+  · intro h
+    cases h.1
+
+end ThresholdDuty
+
 end WhirBitvmFormal.TraceMacroRefinement
