@@ -197,7 +197,7 @@ fn prepare(path:&CheckedV2MemPath,bits:&[bool],case:&Value,public:&Path,private:
         "ciphertext_sha256":hex(&ct.sha256),"ciphertext_blake3":hex(&ct.commitment.blake3_hash),
         "ciphertext_merkle_root":hex(&ct.commitment.sha256_merkle_root),
         "output_commit_true":hex(&a),"output_commit_false":hex(&b),
-        "gate_hasher_salt":hex(&salt.to_be_bytes()),
+        "gate_hasher_salt":hex(&salt.to_bytes()),
         "true_constant":hex(&tc.to_bytes()),"false_constant":hex(&fc.to_bytes())});
     fs::write(public.join("input.bin"),&packed).unwrap();
     write_json(&public.join("offer.json"),&offer);
@@ -270,7 +270,7 @@ fn evaluate_public(path:&CheckedV2MemPath,bits:&[bool],case:&Value,public:&Path)
     let mut changed=raw.clone();changed[0]^=1;
     assert_ne!(hex(&hash(&[&changed])),expected);negatives+=1;
     let active=release(&pin,&pin.context,bits,&seed).unwrap();
-    let salt=u128::from_be_bytes(fixed(&offer["gate_hasher_salt"]));
+    let salt=S::from_bytes(fixed(&offer["gate_hasher_salt"]));
     let tc=S::from_bytes(fixed(&offer["true_constant"]));let fc=S::from_bytes(fixed(&offer["false_constant"]));
     let ct_len=ct.len();let (tx,rx)=channel::bounded::<S>(16384);
     // The exact verified in-memory byte sequence is consumed once; no
