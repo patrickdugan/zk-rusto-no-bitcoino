@@ -1,4 +1,4 @@
-name: PQGC-01B Flock actual BLAKE3 fragment garbling
+name: PQGC-01B Flock actual CRT24 and BLAKE3 garbling
 on:
   push:
     branches: [research/pqgc01b-flock]
@@ -75,6 +75,21 @@ jobs:
           diff -u integrations/flock-gym/matrix_rank_receipt.json rank-construction.json
           (cd rank && sha256sum *.bin > SHA256SUMS)
           (cd dag && sha256sum *.bin > SHA256SUMS)
+      - name: Certify and compile mixed-degree CRT byte multiplier
+        run: |
+          node integrations/flock-gym/byte_crt24.mjs > byte_crt24_actual.json
+          diff -u integrations/flock-gym/byte_crt24_receipt.json byte_crt24_actual.json
+          node integrations/flock-gym/subfield_crt24_probe.mjs > subfield_crt24_actual.json
+          diff -u integrations/flock-gym/subfield_crt24_receipt.json subfield_crt24_actual.json
+          mkdir -p crt24-netlists
+          cp gf128_subfield.bristol crt24-netlists/
+          node integrations/flock-gym/subfield_crt24_bristol.mjs crt24-netlists/gf128_crt24.bristol > crt24-netlists/crt24-construction.json
+          diff -u integrations/flock-gym/subfield_crt24_bristol_receipt.json crt24-netlists/crt24-construction.json
+          (cd crt24-netlists && sha256sum *.bristol > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crt24-netlists
+          path: crt24-netlists/
       - name: Generate and independently evaluate actual BLAKE3 fragments
         run: |
           mkdir -p b3-netlists
@@ -115,9 +130,12 @@ jobs:
             tensor_actual.json
             frobenius_actual.json
             rank-construction.json
+            byte_crt24_actual.json
+            subfield_crt24_actual.json
+            crt24-netlists/
             rank/
             dag/
-  bitvm3-b3-garbling:
+  bitvm3-fragment-garbling:
     needs: primitives
     runs-on: ubuntu-latest
     timeout-minutes: 35
@@ -140,6 +158,10 @@ jobs:
         with:
           name: b3-netlists
           path: netlists
+      - uses: actions/download-artifact@v4
+        with:
+          name: crt24-netlists
+          path: crt24-netlists
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: 1.100.1
@@ -151,6 +173,7 @@ jobs:
           git -C trace05b rev-parse HEAD > receipts/trace05b-head.txt
           test "$(cat receipts/trace05b-head.txt)" = 795666a6ab0912b876aad3ef35b7f9dc187574dc
           (cd netlists && sha256sum -c SHA256SUMS)
+          (cd crt24-netlists && sha256sum -c SHA256SUMS)
           rustc -Vv > receipts/toolchain.txt
           cargo -V >> receipts/toolchain.txt
           lscpu > receipts/cpu.txt
@@ -158,12 +181,13 @@ jobs:
           grep -F 'af374b4a5bb5a805ecaea749c61ff446986e8f10' "$pkg/Cargo.toml" "$pkg/Cargo.lock" > receipts/garbler-pin.txt
           sha256sum "$pkg/Cargo.lock" > receipts/lock.sha256
           cp sidecar/integrations/flock-gym/pqgc01b_b3_garble.rs "$pkg/src/bin/pqgc01b_b3_garble.rs"
+          cp sidecar/integrations/flock-gym/pqgc01b_crt24_garble.rs "$pkg/src/bin/pqgc01b_crt24_garble.rs"
       - name: Build against original locked TRACE-05B dependency graph
         shell: bash
         run: |
           export CARGO_TARGET_DIR="$PWD/target-garbler"
           set +e
-          /usr/bin/time -v cargo build --release --locked --manifest-path trace05b/integrations/bitvm3-nova/whir-bitvm/Cargo.toml --bin pqgc01b_b3_garble 2>&1 | tee receipts/build.log
+          /usr/bin/time -v cargo build --release --locked --manifest-path trace05b/integrations/bitvm3-nova/whir-bitvm/Cargo.toml --bin pqgc01b_b3_garble --bin pqgc01b_crt24_garble 2>&1 | tee receipts/build.log
           rc=${PIPESTATUS[0]}
           echo "$rc" > receipts/build.exit
           sha256sum -c receipts/lock.sha256 || exit 1
@@ -198,3 +222,33 @@ jobs:
           path: |
             receipts/
             !receipts/**/*.ct
+      - name: Measure both GF128 multiplier circuits on matched inputs
+        shell: bash
+        run: |
+          set +e
+          failed=0
+          for arm in subfield crt24; do
+            mkdir -p "crt24-receipts/$arm"
+            /usr/bin/time -v target-garbler/release/pqgc01b_crt24_garble "$arm" "crt24-netlists/gf128_$arm.bristol" "crt24-receipts/$arm" 2>&1 | tee "crt24-receipts/$arm/run.log"
+            rc=${PIPESTATUS[0]}
+            echo "$rc" > "crt24-receipts/$arm/run.exit"
+            if [ "$rc" -ne 0 ]; then failed=1; fi
+            rm -f "crt24-receipts/$arm/"temporary*.ct
+          done
+          exit "$failed"
+      - name: Audit actual multiplier ciphertexts and matched label checks
+        run: |
+          python3 sidecar/integrations/flock-gym/compare_crt24_garbling.py crt24-receipts crt24-netlists > crt24-receipts/comparison.json
+          cat crt24-receipts/comparison.json
+      - name: Hash multiplier reports
+        if: always()
+        working-directory: crt24-receipts
+        run: |
+          (find . -type f ! -name '*.ct' ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pqgc01b-crt24-garbling-v17
+          path: |
+            crt24-receipts/
+            !crt24-receipts/**/*.ct
