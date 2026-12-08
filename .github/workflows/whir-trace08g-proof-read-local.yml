@@ -1,0 +1,78 @@
+name: WHIR TRACE-08G Proof Read Local CI
+on:
+  push:
+    branches: ['research/whir-trace08g-proof-read-local']
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/src/trace08g_proof_read_local.rs'
+      - 'integrations/bitvm3-nova/whir-bitvm/src/trace_step_circuits_v2.rs'
+      - '.github/workflows/whir-trace08g-proof-read-local.yml'
+  pull_request:
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/src/trace08g_proof_read_local.rs'
+      - '.github/workflows/whir-trace08g-proof-read-local.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: trace08g-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  proof-read-local:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CARGO_BUILD_JOBS: '4'
+      RAYON_NUM_THREADS: '4'
+      CUDA_VISIBLE_DEVICES: ''
+      RUSTUP_TOOLCHAIN: stable
+    defaults:
+      run:
+        shell: bash
+        working-directory: integrations/bitvm3-nova/whir-bitvm
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Locked local proof-read comparison and receipt audit
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/trace08g"
+          mkdir -p "$OUT"
+          rustc --version | tee "$OUT/rust-version.txt"
+          sha256sum Cargo.lock | tee "$OUT/lockfile-sha256.txt"
+          cargo test --release --locked -j4 --lib trace08g_proof_read_local -- --ignored --nocapture --test-threads=1 2>&1 | tee "$OUT/replay.log"
+          export OUT
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          out=Path(os.environ["OUT"])
+          matches=[json.loads(s.split("TRACE08G_RECEIPT ",1)[1]) for s in (out/"replay.log").read_text().splitlines() if "TRACE08G_RECEIPT " in s]
+          assert len(matches)==1
+          r=matches[0]
+          assert r["schema"]=="whir-trace08g/proof-read-local/v1"
+          assert r["reference_steps"]==7137082
+          assert [x["step"] for x in r["rows"]]==[34,39]
+          positives={"honest","sticky_false","at_end","beyond_end","maximum_cursor","unused_opening_at_end","committed_noncanonical"}|{f"offset_{i}" for i in range(8)}
+          negatives={"u0","u1","q","r","transcript","memory_root","leaf24","proof_cursor","pc","step_index","latch","halted","flags","code_path","proof_chunk","proof_path","proof_root","end_proof_cursor","end_latch","end_u0","noncanonical_latch","noncanonical_u0"}
+          assert len(positives)==15 and len(negatives)==22
+          for row in r["rows"]:
+              assert row["opcode"]==0 and row["pc"]==29
+              assert row["baseline_nonfree"]==2489380 and row["candidate_nonfree"]>0
+              assert row["estimated_baseline_bytes"]==16*row["baseline_nonfree"]
+              assert row["estimated_candidate_bytes"]==16*row["candidate_nonfree"]
+              assert row["gate_passed"]==(5*row["candidate_nonfree"]<=3*row["baseline_nonfree"])
+              assert len(row["controls"])==37
+              assert {x["variant"] for x in row["controls"]}==positives|negatives
+              for x in row["controls"]:
+                  assert x["expected"]==(x["variant"] in positives)
+                  assert x["native"]==x["baseline"]==x["candidate"]==x["expected"]
+          assert r["advancement_gate_passed"]==all(x["gate_passed"] for x in r["rows"])
+          assert not any(r[k] for k in ("actual_ciphertext_measured","production_relation_changed","security_promoted","synthetic_states_prove_reachability"))
+          (out/"receipt.json").write_text(json.dumps(r,indent=2,sort_keys=True)+"\n")
+          print("TRACE08G_AUDIT",json.dumps({"pins":2,"positive_local_cases":30,"negative_local_cases":44,"advancement_gate_passed":r["advancement_gate_passed"]}))
+          PY
+          sha256sum "$OUT/receipt.json" | tee "$OUT/sha256.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: trace08g-${{ github.sha }}
+          path: ${{ runner.temp }}/trace08g
+          if-no-files-found: warn
