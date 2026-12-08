@@ -1,0 +1,905 @@
+{
+  "schema": "whir-trace05a/g2-bounded-prefunded-regtest-graph/v1",
+  "bitcoin_core_version": 310100,
+  "bitcoin_core_subversion": "/Satoshi:31.1.0/",
+  "network": "regtest",
+  "wall_seconds": 106.011,
+  "program_binding": {
+    "program_id_hex": "f1a9174352fcebe64bd0cced6a47f05d075e2c8946b7f435609fc703863985d6",
+    "code_root_hex": "2ac9369ae9defeffdb95e43a0bed9847ffd44bf4bf1740d6ebde557567c7386d",
+    "vk_sha256_hex": "2c63be2e270271ccb9383ee405a85de095d2f6d381e964d9c54ab24316703271",
+    "profile_id": "r1_f6_4_p16-116b-johnson/v1",
+    "source_proof_backend": "gpu",
+    "source_proof_sha256": "fdd95793089b347879854818652e829f5b31d960c468eb62d68854397c6a1a36",
+    "committed_root_hex": "d20ae874239521b95011f2f98281e4e7cd8d72bb03dee6154f633e35bbe8424d",
+    "window_start_step": 1006760
+  },
+  "presigning_assumptions": {
+    "model": "BitVM2/BitVM3 1-of-N presigning committee (simulated via synthetic ephemeral key deleted BEFORE Tx0_Bond broadcast)",
+    "post_funding_operator_signatures_required_for_challenge": 0,
+    "post_funding_committee_signatures_required_for_challenge": 0,
+    "arbitrary_post_funding_leaf_selection": true,
+    "stock_bitcoin_covenants_assumed": false
+  },
+  "bounded_windows": {
+    "W8": {
+      "setup_metrics": {
+        "window_steps_W": 8,
+        "bisection_depth_d": 3,
+        "admissible_leaves_enumerated": 8,
+        "all_routes_cryptographically_verified": 8,
+        "presigned_transactions": 16,
+        "presignatures_per_committee_member": 16,
+        "avg_presigned_tx_bytes": 400.69,
+        "total_presigned_graph_tx_bytes": 6411,
+        "total_leaf_script_bytes": 2520,
+        "total_setup_bundle_bytes": 8931,
+        "setup_wall_seconds": 1.8417
+      },
+      "challenged_rel_idx": 5,
+      "challenged_step_index": 1006765,
+      "challenged_step_kind": "mem_access_and_transcript",
+      "post_funding_operator_signatures": 0,
+      "post_funding_committee_signatures": 0,
+      "onchain_path_txs": 6,
+      "onchain_path_vbytes": 1200,
+      "chained_txs": [
+        {
+          "name": "tx0_prefund_bond",
+          "txid": "bf7fd7e8c41f4e08d567d151946d60346f6d674444ba5cad2fee835cc9056fc7",
+          "blockhash": "360fca38e53803589c69ccc36b5df4768015e35c90a836db10b8f592cb2825bd",
+          "block_height": 131,
+          "confirmations": 1,
+          "size_bytes": 284,
+          "vsize_vbytes": 233,
+          "weight_wu": 932,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 3.433
+        },
+        {
+          "name": "tx1_kickoff",
+          "txid": "cf3097bd294c4ffa1d289ae7160150870c3fffb6f4e08b803be5853acaa6d5c3",
+          "blockhash": "66702de29f5b39cc69dc7580364f05d97e649887dc545cb5554481607807391e",
+          "block_height": 132,
+          "confirmations": 1,
+          "size_bytes": 405,
+          "vsize_vbytes": 204,
+          "weight_wu": 816,
+          "fee_sats": 600,
+          "feerate_sat_per_vb": 2.941,
+          "witness_breakdown": {
+            "witness_items": 4,
+            "witness_bytes": 261,
+            "script_bytes": 68,
+            "control_block_bytes": 65
+          }
+        },
+        {
+          "name": "tx_bisect_r1_R",
+          "txid": "bb524fce0e32bd8171c37a081ab249008a0b8b258910996bb9e1e9bd94438637",
+          "blockhash": "5b9c86a456730a7e4277563ec507608327ca584bc7a847e60b44fde226793f99",
+          "block_height": 133,
+          "confirmations": 1,
+          "size_bytes": 439,
+          "vsize_vbytes": 213,
+          "weight_wu": 850,
+          "fee_sats": 600,
+          "feerate_sat_per_vb": 2.817,
+          "witness_breakdown": {
+            "witness_items": 4,
+            "witness_bytes": 295,
+            "script_bytes": 70,
+            "control_block_bytes": 97
+          }
+        },
+        {
+          "name": "tx_bisect_r2_L",
+          "txid": "6272b1cb50dd15e8c809a025db77b413edc4c82d2058c39aa06ecdfa62690e04",
+          "blockhash": "5c21a440370b501c4362ee17d2b1af19c904010549fb2123dcfd47a582672cf8",
+          "block_height": 134,
+          "confirmations": 1,
+          "size_bytes": 407,
+          "vsize_vbytes": 205,
+          "weight_wu": 818,
+          "fee_sats": 600,
+          "feerate_sat_per_vb": 2.927,
+          "witness_breakdown": {
+            "witness_items": 4,
+            "witness_bytes": 263,
+            "script_bytes": 70,
+            "control_block_bytes": 65
+          }
+        },
+        {
+          "name": "tx_bisect_r3_R",
+          "txid": "55418b55857908db98e327dc6e876d49f7aabe66010036fd2651c35196f17b5c",
+          "blockhash": "2f822919582e6e99caa2f65ff72d55d5d72e55636f8cf91f2c7fecd6717b4b28",
+          "block_height": 135,
+          "confirmations": 1,
+          "size_bytes": 396,
+          "vsize_vbytes": 170,
+          "weight_wu": 678,
+          "fee_sats": 600,
+          "feerate_sat_per_vb": 3.529,
+          "witness_breakdown": {
+            "witness_items": 4,
+            "witness_bytes": 295,
+            "script_bytes": 70,
+            "control_block_bytes": 97
+          }
+        },
+        {
+          "name": "tx_terminal_disprove_slash",
+          "txid": "448f1189e72c3aaf6ca4519eb224a3447f5bf8752cbcabb443dd6b2c01a3b71f",
+          "blockhash": "013175b3f8ff3a09fe7929f177737dc532ca609a2d57490997e449feb7ade8ff",
+          "block_height": 136,
+          "confirmations": 1,
+          "size_bytes": 415,
+          "vsize_vbytes": 175,
+          "weight_wu": 697,
+          "fee_sats": 600,
+          "feerate_sat_per_vb": 3.429,
+          "witness_breakdown": {
+            "witness_items": 5,
+            "witness_bytes": 313,
+            "script_bytes": 104,
+            "control_block_bytes": 97
+          }
+        }
+      ]
+    },
+    "W32": {
+      "setup_metrics": {
+        "window_steps_W": 32,
+        "bisection_depth_d": 5,
+        "admissible_leaves_enumerated": 32,
+        "all_routes_cryptographically_verified": 32,
+        "presigned_transactions": 64,
+        "presignatures_per_committee_member": 64,
+        "avg_presigned_tx_bytes": 401.3,
+        "total_presigned_graph_tx_bytes": 25683,
+        "total_leaf_script_bytes": 10080,
+        "total_setup_bundle_bytes": 35763,
+        "setup_wall_seconds": 6.9862
+      },
+      "malicious_disprove": {
+        "challenged_rel_idx": 19,
+        "challenged_step_index": 1006779,
+        "challenged_step_kind": "mem_access_and_transcript",
+        "post_funding_operator_signatures": 0,
+        "onchain_path_txs": 8,
+        "onchain_path_vbytes": 1618,
+        "chained_txs": [
+          {
+            "name": "tx0_prefund_bond",
+            "txid": "6748406f2afe90582dfc751ddd1ed28edf44873ac29d6c3e1b5e9a63872082cc",
+            "blockhash": "21a62aa403e1f112a4d2fbbc42a799a48b3a73556254e94e9ec9715adffe3eb2",
+            "block_height": 137,
+            "confirmations": 1,
+            "size_bytes": 284,
+            "vsize_vbytes": 233,
+            "weight_wu": 932,
+            "fee_sats": 800,
+            "feerate_sat_per_vb": 3.433
+          },
+          {
+            "name": "tx1_kickoff",
+            "txid": "5323ca8feb06bd5ce247b3b27634e9de5d981a1f294efa4ec7827b55f6d4aeb6",
+            "blockhash": "0722971a5456bede3507f63de875cce27e86808db93c3cd4f476959570f79c48",
+            "block_height": 140,
+            "confirmations": 1,
+            "size_bytes": 405,
+            "vsize_vbytes": 204,
+            "weight_wu": 816,
+            "fee_sats": 600,
+            "feerate_sat_per_vb": 2.941,
+            "witness_breakdown": {
+              "witness_items": 4,
+              "witness_bytes": 261,
+              "script_bytes": 68,
+              "control_block_bytes": 65
+            }
+          },
+          {
+            "name": "tx_bisect_r1_R",
+            "txid": "814a89f3cdbf241d3596383a1d3e82b322e985eeb013b3fa48c1e4ac7ea035a2",
+            "blockhash": "56b1079d25471805ad304b287a6c0fee3abc667f2b99a494e2d53bb50272eae5",
+            "block_height": 141,
+            "confirmations": 1,
+            "size_bytes": 439,
+            "vsize_vbytes": 213,
+            "weight_wu": 850,
+            "fee_sats": 600,
+            "feerate_sat_per_vb": 2.817,
+            "witness_breakdown": {
+              "witness_items": 4,
+              "witness_bytes": 295,
+              "script_bytes": 70,
+              "control_block_bytes": 97
+            }
+          },
+          {
+            "name": "tx_bisect_r2_L",
+            "txid": "60f661ad0b6c48e51c1abe25ad9e3d913f6f6e367064430e7b88555f7f4e80e5",
+            "blockhash": "7b458cd56980f79f10055b0490968c36d0411b3072892342c8a021648abe69f5",
+            "block_height": 142,
+            "confirmations": 1,
+            "size_bytes": 407,
+            "vsize_vbytes": 205,
+            "weight_wu": 818,
+            "fee_sats": 600,
+            "feerate_sat_per_vb": 2.927,
+            "witness_breakdown": {
+              "witness_items": 4,
+              "witness_bytes": 263,
+              "script_bytes": 70,
+              "control_block_bytes": 65
+            }
+          },
+          {
+            "name": "tx_bisect_r3_L",
+            "txid": "7c0564bfdf6a19d6183312eaaafeddf07e0cca46e66f9510c110f3754af11789",
+            "blockhash": "6c8f395cb01e547e79f13194bd40c16a2de1c3054bfdf1b23b026a17c7610bf3",
+            "block_height": 143,
+            "confirmations": 1,
+            "size_bytes": 407,
+            "vsize_vbytes": 205,
+            "weight_wu": 818,
+            "fee_sats": 600,
+            "feerate_sat_per_vb": 2.927,
+            "witness_breakdown": {
+              "witness_items": 4,
+              "witness_bytes": 263,
+              "script_bytes": 70,
+              "control_block_bytes": 65
+            }
+          },
+          {
+            "name": "tx_bisect_r4_R",
+            "txid": "9040274e3f964e6a00209f5755bb6f3a5be4760d64ff4ad261acf20959a7722c",
+            "blockhash": "5ae2f07552257fe4217b78efb9ac6a7402d08c93f387f7f96082901932ee5d44",
+            "block_height": 144,
+            "confirmations": 1,
+            "size_bytes": 439,
+            "vsize_vbytes": 213,
+            "weight_wu": 850,
+            "fee_sats": 600,
+            "feerate_sat_per_vb": 2.817,
+            "witness_breakdown": {
+              "witness_items": 4,
+              "witness_bytes": 295,
+              "script_bytes": 70,
+              "control_block_bytes": 97
+            }
+          },
+          {
+            "name": "tx_bisect_r5_R",
+            "txid": "37c29f516a8fc5bd2f41d3a9ab63c84dfb5d3be649a36c84208758400253869a",
+            "blockhash": "11a824fdff112bcf58f9daed950f5cb32f0ea917870563dc4753775cb0601cca",
+            "block_height": 145,
+            "confirmations": 1,
+            "size_bytes": 396,
+            "vsize_vbytes": 170,
+            "weight_wu": 678,
+            "fee_sats": 600,
+            "feerate_sat_per_vb": 3.529,
+            "witness_breakdown": {
+              "witness_items": 4,
+              "witness_bytes": 295,
+              "script_bytes": 70,
+              "control_block_bytes": 97
+            }
+          },
+          {
+            "name": "tx_terminal_disprove_slash",
+            "txid": "1a7cd22502eea101cffeb0966420d47b15bd0f6af75288646f3bf03483523d8e",
+            "blockhash": "728ca2c54fb78bdb4fd90d13dc4469d96efac408d435df53009361ff027f2bea",
+            "block_height": 146,
+            "confirmations": 1,
+            "size_bytes": 415,
+            "vsize_vbytes": 175,
+            "weight_wu": 697,
+            "fee_sats": 600,
+            "feerate_sat_per_vb": 3.429,
+            "witness_breakdown": {
+              "witness_items": 5,
+              "witness_bytes": 313,
+              "script_bytes": 104,
+              "control_block_bytes": 97
+            }
+          }
+        ]
+      },
+      "honest_challenged_defended": {
+        "challenged_rel_idx": 11,
+        "challenged_step_index": 1006771,
+        "challenged_step_kind": "mem_access_and_transcript",
+        "onchain_path_txs": 8,
+        "onchain_path_vbytes": 1618,
+        "chained_txs": [
+          {
+            "name": "tx0_prefund_bond",
+            "txid": "9f18ca2df9385261c8cfde86cac51d7a95645ae3484771b41fe677bdf6f9682f",
+            "blockhash": "7e32464f3ad072658c141767d3344bb5298a1b4c49168e571e0fb5a27279d312",
+            "block_height": 138,
+            "confirmations": 1,
+            "size_bytes": 284,
+            "vsize_vbytes": 233,
+            "weight_wu": 932,
+            "fee_sats": 800,
+            "feerate_sat_per_vb": 3.433
+          },
+          {
+            "name": "tx1_kickoff",
+            "txid": "367b769db9a470aad7836a9cde9b107181d4a3c6f0f529592f8c3ccd31483e05",
+            "blockhash": "4907fea28f25708d6db4f4ca8bf18f8510396c543fe81ebe3bd04f8de55a61c9",
+            "block_height": 147,
+            "confirmations": 1,
+            "size_bytes": 405,
+            "vsize_vbytes": 204,
+            "weight_wu": 816,
+            "fee_sats": 600,
+            "feerate_sat_per_vb": 2.941,
+            "witness_breakdown": {
+              "witness_items": 4,
+              "witness_bytes": 261,
+              "script_bytes": 68,
+              "control_block_bytes": 65
+            }
+          },
+          {
+            "name": "tx_bisect_r1_L",
+            "txid": "9bd0829efc66f298db4f4949c09e80fa15e4a12d9b4efffcfae6bfa2fb7ef4c5",
+            "blockhash": "1bb57291bb1465c0c39b0ee93905eb72180686c1429a644594a06789a625303e",
+            "block_height": 148,
+            "confirmations": 1,
+            "size_bytes": 439,
+            "vsize_vbytes": 213,
+            "weight_wu": 850,
+            "fee_sats": 600,
+            "feerate_sat_per_vb": 2.817,
+            "witness_breakdown": {
+              "witness_items": 4,
+              "witness_bytes": 295,
+              "script_bytes": 70,
+              "control_block_bytes": 97
+            }
+          },
+          {
+            "name": "tx_bisect_r2_R",
+            "txid": "7990fa59ba064d31dcb8a198f2b911bc9da3de6d34e34d7d3b35dfa986f6a9c8",
+            "blockhash": "5ae247907215e1e42dd7a797c1f9ef614f5d6e2f01bd754d4ef60c9ab4192367",
+            "block_height": 149,
+            "confirmations": 1,
+            "size_bytes": 439,
+            "vsize_vbytes": 213,
+            "weight_wu": 850,
+            "fee_sats": 600,
+            "feerate_sat_per_vb": 2.817,
+            "witness_breakdown": {
+              "witness_items": 4,
+              "witness_bytes": 295,
+              "script_bytes": 70,
+              "control_block_bytes": 97
+            }
+          },
+          {
+            "name": "tx_bisect_r3_L",
+            "txid": "e41851127b382ee012facd470969ff0a9bdded3958898b1ba0efe8dee2c509a4",
+            "blockhash": "62aaf8620635ae669e4b64230d06fd208857916e42c5806c15a3174b304fab65",
+            "block_height": 150,
+            "confirmations": 1,
+            "size_bytes": 407,
+            "vsize_vbytes": 205,
+            "weight_wu": 818,
+            "fee_sats": 600,
+            "feerate_sat_per_vb": 2.927,
+            "witness_breakdown": {
+              "witness_items": 4,
+              "witness_bytes": 263,
+              "script_bytes": 70,
+              "control_block_bytes": 65
+            }
+          },
+          {
+            "name": "tx_bisect_r4_R",
+            "txid": "2bb36a8e3b8f2a3addf8fffaec2cfbbd8ec597e49be9abd8b1d7f999c9ba925f",
+            "blockhash": "02be7cd985906cb464a78e633f1f996ce767349d54173fc25adaeb4370791c16",
+            "block_height": 151,
+            "confirmations": 1,
+            "size_bytes": 439,
+            "vsize_vbytes": 213,
+            "weight_wu": 850,
+            "fee_sats": 600,
+            "feerate_sat_per_vb": 2.817,
+            "witness_breakdown": {
+              "witness_items": 4,
+              "witness_bytes": 295,
+              "script_bytes": 70,
+              "control_block_bytes": 97
+            }
+          },
+          {
+            "name": "tx_bisect_r5_R",
+            "txid": "aeb16e290fba72c90f0d789486cef02b2e2325be71d4c5ceee063d7c82bed6d9",
+            "blockhash": "61371cc8bc3893db0e87690108d306ce608b0054238cde97939017c5acd4b21c",
+            "block_height": 152,
+            "confirmations": 1,
+            "size_bytes": 396,
+            "vsize_vbytes": 170,
+            "weight_wu": 678,
+            "fee_sats": 600,
+            "feerate_sat_per_vb": 3.529,
+            "witness_breakdown": {
+              "witness_items": 4,
+              "witness_bytes": 295,
+              "script_bytes": 70,
+              "control_block_bytes": 97
+            }
+          },
+          {
+            "name": "tx_terminal_honest_accept",
+            "txid": "f69b21b17909866dd12456f251e6e0666526da434437cd2b82839dc8961bddfb",
+            "blockhash": "3f9ed579d1f639df9f719f9b852ec51bdf73e45e0e909a686a1a2e041a6153c3",
+            "block_height": 157,
+            "confirmations": 1,
+            "size_bytes": 386,
+            "vsize_vbytes": 167,
+            "weight_wu": 668,
+            "fee_sats": 600,
+            "feerate_sat_per_vb": 3.593,
+            "witness_breakdown": {
+              "witness_items": 5,
+              "witness_bytes": 284,
+              "script_bytes": 107,
+              "control_block_bytes": 65
+            }
+          }
+        ]
+      }
+    },
+    "W128": {
+      "setup_metrics": {
+        "window_steps_W": 128,
+        "bisection_depth_d": 7,
+        "admissible_leaves_enumerated": 128,
+        "all_routes_cryptographically_verified": 128,
+        "presigned_transactions": 256,
+        "presignatures_per_committee_member": 256,
+        "avg_presigned_tx_bytes": 401.45,
+        "total_presigned_graph_tx_bytes": 102771,
+        "total_leaf_script_bytes": 40320,
+        "total_setup_bundle_bytes": 143091,
+        "setup_wall_seconds": 27.604
+      },
+      "challenged_rel_idx": 91,
+      "challenged_step_index": 1006851,
+      "challenged_step_kind": "poseidon2_w16_duplex",
+      "post_funding_operator_signatures": 0,
+      "post_funding_committee_signatures": 0,
+      "mid_dispute_bitcoind_restart": {
+        "restarted_after_round": 3,
+        "height_before_restart": 162,
+        "height_after_restart": 162,
+        "resumed_and_settled_unilaterally": true
+      },
+      "onchain_path_txs": 10,
+      "onchain_path_vbytes": 2044,
+      "chained_txs": [
+        {
+          "name": "tx0_prefund_bond",
+          "txid": "7db3106a3fb9b768f90d596120c848b49d13f394c624e5c0fe4986aa19791d62",
+          "blockhash": "6321f8cb7339f7654490131dc0127a3e50d49b3b23ca9ba6174f817e0df7a100",
+          "block_height": 158,
+          "confirmations": 1,
+          "size_bytes": 284,
+          "vsize_vbytes": 233,
+          "weight_wu": 932,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 3.433
+        },
+        {
+          "name": "tx1_kickoff",
+          "txid": "54240e57d7feffe40743c1bb80216dfd74a118b567aaa0a49a937b48f795ba89",
+          "blockhash": "370c21867c75dc6c36c5d990259d0e5da138ae3e83a6022f6650538c4c3d4d3d",
+          "block_height": 159,
+          "confirmations": 1,
+          "size_bytes": 405,
+          "vsize_vbytes": 204,
+          "weight_wu": 816,
+          "fee_sats": 600,
+          "feerate_sat_per_vb": 2.941,
+          "witness_breakdown": {
+            "witness_items": 4,
+            "witness_bytes": 261,
+            "script_bytes": 68,
+            "control_block_bytes": 65
+          }
+        },
+        {
+          "name": "tx_bisect_r1_R",
+          "txid": "39a6f78e67f724f44469274ec73432de25ea030b253cbafa027882dd38e823d9",
+          "blockhash": "1c56616d3598e26ddf7431f54c967e967ad45766e869a5ddf1f40852837e794e",
+          "block_height": 160,
+          "confirmations": 1,
+          "size_bytes": 439,
+          "vsize_vbytes": 213,
+          "weight_wu": 850,
+          "fee_sats": 600,
+          "feerate_sat_per_vb": 2.817,
+          "witness_breakdown": {
+            "witness_items": 4,
+            "witness_bytes": 295,
+            "script_bytes": 70,
+            "control_block_bytes": 97
+          }
+        },
+        {
+          "name": "tx_bisect_r2_L",
+          "txid": "d224d8b22c77058eddee1f50987076c6a69443cec77c2ff78191baf24e8b103e",
+          "blockhash": "5e3f5aa06ebed2565fca99ebe4b496fddfa56bf2f0c722341eaf5de2d2741a8d",
+          "block_height": 161,
+          "confirmations": 1,
+          "size_bytes": 407,
+          "vsize_vbytes": 205,
+          "weight_wu": 818,
+          "fee_sats": 600,
+          "feerate_sat_per_vb": 2.927,
+          "witness_breakdown": {
+            "witness_items": 4,
+            "witness_bytes": 263,
+            "script_bytes": 70,
+            "control_block_bytes": 65
+          }
+        },
+        {
+          "name": "tx_bisect_r3_R",
+          "txid": "8e3b209c96b6f75b964980a0ea03a0b092ca608771d0dec3708e2d02edb9c8ae",
+          "blockhash": "5d56c1c4da81dbc90b9d363b10edd8c846ceee97e321e698a9e382a08cd418ce",
+          "block_height": 162,
+          "confirmations": 1,
+          "size_bytes": 439,
+          "vsize_vbytes": 213,
+          "weight_wu": 850,
+          "fee_sats": 600,
+          "feerate_sat_per_vb": 2.817,
+          "witness_breakdown": {
+            "witness_items": 4,
+            "witness_bytes": 295,
+            "script_bytes": 70,
+            "control_block_bytes": 97
+          }
+        },
+        {
+          "name": "tx_bisect_r4_R",
+          "txid": "5ba8c016a7dee01e60465c9fe342c3cac5e56bae8007f4e0fe81ee0bcb8c569c",
+          "blockhash": "785189cbef097110ed4333e573a99d13566e999ff6ffe34ef98edcc2af8bbc54",
+          "block_height": 163,
+          "confirmations": 1,
+          "size_bytes": 439,
+          "vsize_vbytes": 213,
+          "weight_wu": 850,
+          "fee_sats": 600,
+          "feerate_sat_per_vb": 2.817,
+          "witness_breakdown": {
+            "witness_items": 4,
+            "witness_bytes": 295,
+            "script_bytes": 70,
+            "control_block_bytes": 97
+          }
+        },
+        {
+          "name": "tx_bisect_r5_L",
+          "txid": "9662d26bb0bd5b7f118f8fd9b5c63b1c7bb6bc932ec3415b2556cbace13698ca",
+          "blockhash": "52597dcf56918930763c6a49140b668f35b681d3d57702aff2a913a459d5ca34",
+          "block_height": 164,
+          "confirmations": 1,
+          "size_bytes": 407,
+          "vsize_vbytes": 205,
+          "weight_wu": 818,
+          "fee_sats": 600,
+          "feerate_sat_per_vb": 2.927,
+          "witness_breakdown": {
+            "witness_items": 4,
+            "witness_bytes": 263,
+            "script_bytes": 70,
+            "control_block_bytes": 65
+          }
+        },
+        {
+          "name": "tx_bisect_r6_R",
+          "txid": "14de6fd58ca0c923897b2b14db9fbe5e4af953a7a1a5c2ebb13aaa5295c3a966",
+          "blockhash": "151acd6295730be2ab97b17fc49952fe90c3ed9902a3b782de0557b269b68686",
+          "block_height": 165,
+          "confirmations": 1,
+          "size_bytes": 439,
+          "vsize_vbytes": 213,
+          "weight_wu": 850,
+          "fee_sats": 600,
+          "feerate_sat_per_vb": 2.817,
+          "witness_breakdown": {
+            "witness_items": 4,
+            "witness_bytes": 295,
+            "script_bytes": 70,
+            "control_block_bytes": 97
+          }
+        },
+        {
+          "name": "tx_bisect_r7_R",
+          "txid": "5c7fc70ba65f38070995f807b10c3d0871e7f7eb3b1906c9a0efdbe282c2c56a",
+          "blockhash": "7fbb4a5a0de2e1e0d15f0dce08630b46e0966308ded61acec4958818f9f7e7a3",
+          "block_height": 166,
+          "confirmations": 1,
+          "size_bytes": 396,
+          "vsize_vbytes": 170,
+          "weight_wu": 678,
+          "fee_sats": 600,
+          "feerate_sat_per_vb": 3.529,
+          "witness_breakdown": {
+            "witness_items": 4,
+            "witness_bytes": 295,
+            "script_bytes": 70,
+            "control_block_bytes": 97
+          }
+        },
+        {
+          "name": "tx_terminal_disprove_slash",
+          "txid": "330be24cc254507943f3eae8d89770c4b28100498c7867394fea4d7b8ba697d3",
+          "blockhash": "38a203967ba6b4b62cdd0efe1395a5f4d07761e6326b6b8d681d6df319377f76",
+          "block_height": 167,
+          "confirmations": 1,
+          "size_bytes": 415,
+          "vsize_vbytes": 175,
+          "weight_wu": 697,
+          "fee_sats": 600,
+          "feerate_sat_per_vb": 3.429,
+          "witness_breakdown": {
+            "witness_items": 5,
+            "witness_bytes": 313,
+            "script_bytes": 104,
+            "control_block_bytes": 97
+          }
+        }
+      ]
+    }
+  },
+  "liveness_timeout_restart_reorg_cpfp": {
+    "honest_no_dispute_unilateral": {
+      "total_vbytes": 370,
+      "chained_txs": [
+        {
+          "name": "tx0_prefund_bond",
+          "txid": "912e8d77b4dc6cf56917919627e63545a2b693a932acb0821cc3ba83f631c997",
+          "blockhash": "70564113ed00c853bc0989a450d27d655385c9613cc57dcc56712fdab318d159",
+          "block_height": 168,
+          "confirmations": 1,
+          "size_bytes": 284,
+          "vsize_vbytes": 233,
+          "weight_wu": 932,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 3.433
+        },
+        {
+          "name": "tx1_unilateral_claim",
+          "txid": "0c67a394321a40e6dc6d90c5b15c06a04de3bdb1cad0bf34d7740f1fa8b4c05c",
+          "blockhash": "1ae673f7dddeb2786cbeb70a7bccca76128b85164d26b89ca43db9e6f8d10875",
+          "block_height": 185,
+          "confirmations": 1,
+          "size_bytes": 266,
+          "vsize_vbytes": 137,
+          "weight_wu": 548,
+          "fee_sats": 600,
+          "feerate_sat_per_vb": 4.38,
+          "witness_breakdown": {
+            "witness_items": 3,
+            "witness_bytes": 166,
+            "script_bytes": 37,
+            "control_block_bytes": 65
+          }
+        }
+      ]
+    },
+    "challenger_mid_bisection_timeout": {
+      "recovery_tx": {
+        "name": "tx2_challenger_timeout_recovery",
+        "txid": "f6bc882c037f2e1d0d51d5446a35f03898d21d55e97adbbab4d4ed68f98dd370",
+        "blockhash": "6070486407a2f9d41c1dc5df620c04da74a0935f5eb6f18e6e6757c96b32b17f",
+        "block_height": 192,
+        "confirmations": 1,
+        "size_bytes": 298,
+        "vsize_vbytes": 145,
+        "weight_wu": 580,
+        "fee_sats": 600,
+        "feerate_sat_per_vb": 4.138,
+        "witness_breakdown": {
+          "witness_items": 3,
+          "witness_bytes": 198,
+          "script_bytes": 37,
+          "control_block_bytes": 97
+        }
+      }
+    },
+    "operator_da_refusal_timeout_slash": {
+      "da_challenge_tx": {
+        "name": "tx2_da_challenge",
+        "txid": "f3e99ff09e8f5f8421d19763917525be16666e9206c220a284a83f26b41e5c26",
+        "blockhash": "4e10fee6b2a65d86009ba891b20e70d9a57797c138500becba7cc9e8b417b7ca",
+        "block_height": 195,
+        "confirmations": 6,
+        "size_bytes": 396,
+        "vsize_vbytes": 170,
+        "weight_wu": 678,
+        "fee_sats": 600,
+        "feerate_sat_per_vb": 3.529,
+        "witness_breakdown": {
+          "witness_items": 4,
+          "witness_bytes": 295,
+          "script_bytes": 70,
+          "control_block_bytes": 97
+        }
+      },
+      "da_timeout_slash_tx": {
+        "name": "tx3_da_refusal_timeout_slash",
+        "txid": "066e472d1ca69c34a1123199107a4b2757c86c8ce53cd132cabbae488b6cf4c7",
+        "blockhash": "5ee5c539f2980be7539c074bfe687d8d2f7cb09fb04ace1e16b96db146ca5924",
+        "block_height": 200,
+        "confirmations": 1,
+        "size_bytes": 266,
+        "vsize_vbytes": 137,
+        "weight_wu": 548,
+        "fee_sats": 600,
+        "feerate_sat_per_vb": 4.38,
+        "witness_breakdown": {
+          "witness_items": 3,
+          "witness_bytes": 166,
+          "script_bytes": 37,
+          "control_block_bytes": 65
+        }
+      }
+    },
+    "live_reorg_handling": {
+      "orphaned_blockhash": "3bc9a0995ad4d73b65540794c38c02e805286ffde6115c12fa1b0f1b6ea5b35f",
+      "orphaned_height": 202,
+      "reconfirmed_blockhash": "1fd8b763e528713e7ffcb4b6a6029eda5361643cf0f6d4eb220afe119aa73ea7",
+      "reconfirmed_tx": {
+        "name": "tx1_reorg_reconfirmed",
+        "txid": "867f991c6f4cc68d2688236660a85d56e6e5af7344b62b32e7a84883a7a063e7",
+        "blockhash": "1fd8b763e528713e7ffcb4b6a6029eda5361643cf0f6d4eb220afe119aa73ea7",
+        "block_height": 202,
+        "confirmations": 2,
+        "size_bytes": 405,
+        "vsize_vbytes": 204,
+        "weight_wu": 816,
+        "fee_sats": 600,
+        "feerate_sat_per_vb": 2.941,
+        "witness_breakdown": {
+          "witness_items": 4,
+          "witness_bytes": 261,
+          "script_bytes": 68,
+          "control_block_bytes": 65
+        }
+      }
+    },
+    "cpfp_package_recovery": {
+      "package_msg": "success",
+      "parent_0fee_confirmed": {
+        "name": "tx_bisect_0fee_parent",
+        "txid": "9b94bc4f3fafb9973eb43470ab2a611405f603faa428ae27b806b3f9577d1245",
+        "blockhash": "60f6245b2428d1a80c3c1ffc339b43230c22eddfdc7c70cdae0bb2c01d6a13ac",
+        "block_height": 206,
+        "confirmations": 1,
+        "size_bytes": 439,
+        "vsize_vbytes": 213,
+        "weight_wu": 850,
+        "fee_sats": 0,
+        "feerate_sat_per_vb": 0.0,
+        "witness_breakdown": {
+          "witness_items": 4,
+          "witness_bytes": 295,
+          "script_bytes": 70,
+          "control_block_bytes": 97
+        }
+      },
+      "child_cpfp_confirmed": {
+        "name": "tx_cpfp_bump_child",
+        "txid": "e8e48ff752dbdb0f52ca423657b10a2f2465175525481e6186c8975cebcbc25e",
+        "blockhash": "60f6245b2428d1a80c3c1ffc339b43230c22eddfdc7c70cdae0bb2c01d6a13ac",
+        "block_height": 206,
+        "confirmations": 1,
+        "size_bytes": 263,
+        "vsize_vbytes": 137,
+        "weight_wu": 545,
+        "fee_sats": 5000,
+        "feerate_sat_per_vb": 36.496,
+        "witness_breakdown": {
+          "witness_items": 3,
+          "witness_bytes": 163,
+          "script_bytes": 34,
+          "control_block_bytes": 65
+        }
+      }
+    }
+  },
+  "negative_consensus_checks": {
+    "wrong_step_index_rejected": {
+      "allowed": false,
+      "reject_reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    "wrong_sibling_commit_rejected": {
+      "allowed": false,
+      "reject_reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    "wrong_committed_root_rejected": {
+      "allowed": false,
+      "reject_reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    "wrong_program_id_rejected": {
+      "allowed": false,
+      "reject_reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    "wrong_profile_id_rejected": {
+      "allowed": false,
+      "reject_reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    "wrong_garbled_reject_label_rejected": {
+      "allowed": false,
+      "reject_reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    "premature_honest_accept_before_csv_rejected": {
+      "allowed": false,
+      "reject_reason": "non-BIP68-final"
+    },
+    "unauthorized_post_funding_leaf_rejected": {
+      "allowed": false,
+      "reject_reason": "mempool-script-verify-flag-failed (Witness program hash mismatch)"
+    },
+    "stale_session_replay_rejected": {
+      "allowed": false,
+      "reject_reason": "mempool-script-verify-flag-failed (Witness program hash mismatch)"
+    },
+    "same_key_cross_outpoint_substitution_rejected": {
+      "allowed": false,
+      "reject_reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    "premature_unilateral_claim_rejected": {
+      "allowed": false,
+      "reject_reason": "non-BIP68-final"
+    },
+    "premature_challenger_timeout_rejected": {
+      "allowed": false,
+      "reject_reason": "non-BIP68-final"
+    },
+    "premature_da_refusal_timeout_rejected": {
+      "allowed": false,
+      "reject_reason": "non-BIP68-final"
+    },
+    "zero_fee_bisect_edge_standalone_rejected": {
+      "allowed": false,
+      "reject_reason": "min relay fee not met"
+    }
+  },
+  "full_trace_scaling_barrier": {
+    "full_shz_k1_trace_steps": 7152329,
+    "covering_power_of_two_W": 8388608,
+    "bisection_depth_d": 23,
+    "onchain_challenged_path_txs_logarithmic": 26,
+    "onchain_challenged_path_vbytes_est": 5506,
+    "onchain_fee_sats_at_10_sat_vb": 55060,
+    "onchain_fee_sats_at_100_sat_vb": 550600,
+    "presigned_tree_transactions_linear_2W": 16777216,
+    "presignatures_per_committee_member": 16777216,
+    "measured_avg_presigned_tx_bytes_from_W128": 401.45,
+    "extrapolated_setup_storage_1signer_gib_per_shard": 8.734,
+    "extrapolated_setup_storage_10committee_gib_per_shard": 18.734,
+    "exceeds_6_gib_host_budget_single_shard": true,
+    "flat_1round_fanout_leaves_alternative": {
+      "leaves": 8388608,
+      "presigned_leaf_entry_txs": 8388608,
+      "control_block_bytes_per_spend": 769,
+      "extrapolated_setup_storage_1signer_gib": 5.597,
+      "still_linear_in_W": true
+    },
+    "scaling_conclusion": "LOGARITHMIC DEPTH DOES NOT IMPLY LOGARITHMIC SETUP SIZE ON STOCK BITCOIN WITHOUT COVENANTS. Because every child transaction's BIP-341 sighash commits to its parent's path-dependent txid, a full 2^23-step pre-signed tree requires 16,777,216 presigned transactions (~8.734 GiB for 1 signer, ~18.734 GiB for a 10-member committee per single shard proof), exceeding the 6 GiB host cap. Accordingly, `bounded_prefunded_dispute_graph_verified` is true for W in {8, 32, 128} while `full_bitcoin_bisection_enforced` MUST remain false until covenant opcodes (OP_CAT/OP_CTV/OP_CSFS) or compact verifier folding shrinks trace length."
+  },
+  "passed": true
+}
