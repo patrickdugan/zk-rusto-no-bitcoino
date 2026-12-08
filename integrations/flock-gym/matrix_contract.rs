@@ -41,7 +41,7 @@ pub fn pqgc_sparse_weights(seed: &[F128], point: &[F128], live: &[bool]) -> Vec<
     }
     v
 }
-fn pqgc_supports(ptr:&[u32], rows:&[u32]) -> (Vec<Option<usize>>,Vec<&[u32]>) {
+fn pqgc_supports<'a>(ptr:&[u32], rows:&'a [u32]) -> (Vec<Option<usize>>,Vec<&'a [u32]>) {
     use std::collections::HashMap;
     let mut dict:HashMap<&[u32],usize>=HashMap::new();
     let mut ids=Vec::with_capacity(ptr.len()-1);
