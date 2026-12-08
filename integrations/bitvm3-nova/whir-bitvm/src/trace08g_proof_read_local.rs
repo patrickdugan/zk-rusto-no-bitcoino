@@ -4,7 +4,7 @@ use super::trace08d_set_constant_local::{variant as prior_variant, NEGATIVES as 
 use crate::{
     spark_program_v2::{compile_spark_verifier_program_v2,verify_pinned_spark_proof_v2_window,SHZ_K1_PROFILE_ID_V2,SHZ_K1_RELATION_ID_V2},
     trace_vm::{CompactSparkVkJson,hash_proof_chunk,sha256_merkle_node_native},
-    trace_vm_v2::{verify_step_v2_native,hash_tr_v2},
+    trace_vm_v2::verify_step_v2_native,
 };
 use serde_json::{json,Value};
 use sha2::{Digest,Sha256};
