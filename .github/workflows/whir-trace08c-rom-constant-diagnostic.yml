@@ -1,0 +1,85 @@
+name: WHIR TRACE-08C ROM Constant Diagnostic CI
+on:
+  push:
+    branches: ['research/whir-trace08c-rom-constant-diagnostic']
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/src/trace08c_rom_constant_diagnostic.rs'
+      - 'integrations/bitvm3-nova/whir-bitvm/src/trace_step_circuits_v2.rs'
+      - '.github/workflows/whir-trace08c-rom-constant-diagnostic.yml'
+  pull_request:
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/src/trace08c_rom_constant_diagnostic.rs'
+      - '.github/workflows/whir-trace08c-rom-constant-diagnostic.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: trace08c-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  rom-constant-diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CARGO_BUILD_JOBS: '4'
+      RAYON_NUM_THREADS: '4'
+      CUDA_VISIBLE_DEVICES: ''
+      RUSTUP_TOOLCHAIN: stable
+    defaults:
+      run:
+        shell: bash
+        working-directory: integrations/bitvm3-nova/whir-bitvm
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Locked public fixture diagnostic and receipt audit
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/trace08c"
+          mkdir -p "$OUT"
+          rustc --version | tee "$OUT/rust-version.txt"
+          sha256sum Cargo.lock | tee "$OUT/lockfile-sha256.txt"
+          cargo test --release --locked -j4 --lib trace08c_rom_constant_diagnostic --no-run 2>&1 | tee "$OUT/build.log"
+          for start in 0 32; do
+            TRACE08C_START="$start" cargo test --release --locked -j4 --lib trace08c_rom_constant_diagnostic -- --ignored --nocapture --test-threads=1 2>&1 | tee "$OUT/window-$start.log"
+          done
+          export OUT
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          out=Path(os.environ["OUT"])
+          cases=[]
+          names={"instruction_kind","instruction_opcode","instruction_flags","instruction_aux",
+                 "instruction_imm0","instruction_imm1","instruction_next_pc","instruction_branch_pc",
+                 "code_path","interior_boundary","terminal_endpoint"}
+          for start,baseline,verdict,expected_generic in ((0,10293259,True,[1,3,5,7]),(32,8274971,False,[2,3,7])):
+              matches=[json.loads(s.split("TRACE08C_RECEIPT ",1)[1]) for s in (out/f"window-{start}.log").read_text().splitlines() if "TRACE08C_RECEIPT " in s]
+              assert len(matches)==1
+              r=matches[0]
+              assert r["schema"]=="whir-trace08c/rom-constant-diagnostic/v1"
+              assert r["case_id"]==f"shard0_cpu-{start}" and r["reference_steps"]==7137082
+              assert r["generic_steps"]==expected_generic and len(r["arms"])==2
+              a,b=r["arms"]
+              assert a["candidate"] is False and b["candidate"] is True
+              assert a["nonfree"]==baseline
+              for arm in (a,b):
+                  assert arm["nonfree"]>0 and arm["estimated_bytes"]==16*arm["nonfree"]
+                  assert arm["honest_verdict"] and arm["registered_verdict"]==verdict
+                  assert len(arm["negative_controls"])==len(names)
+                  assert {x["mutation"] for x in arm["negative_controls"]}==names
+                  assert all(x["rejected"] and x["gate_invariance"] for x in arm["negative_controls"])
+              assert r["saved_nonfree"]==a["nonfree"]-b["nonfree"]
+              assert abs(r["saving_fraction"]-r["saved_nonfree"]/a["nonfree"])<1e-12
+              assert r["case_gate_passed"]==(b["nonfree"]*10<=a["nonfree"]*9)
+              assert not any(r[k] for k in ("actual_ciphertext_measured","production_relation_changed","security_promoted"))
+              cases.append(r)
+          summary={"cases":cases,"mutation_rejections":44,"advancement_gate_passed":all(r["case_gate_passed"] for r in cases)}
+          (out/"receipt.json").write_text(json.dumps(summary,indent=2,sort_keys=True)+"\n")
+          print("TRACE08C_AUDIT",json.dumps({"cases":2,"mutation_rejections":44,"advancement_gate_passed":summary["advancement_gate_passed"]}))
+          PY
+          sha256sum "$OUT/receipt.json" | tee "$OUT/sha256.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: trace08c-${{ github.sha }}
+          path: ${{ runner.temp }}/trace08c
+          if-no-files-found: warn

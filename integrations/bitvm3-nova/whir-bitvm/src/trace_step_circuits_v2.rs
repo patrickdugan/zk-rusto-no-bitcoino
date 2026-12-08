@@ -2734,3 +2734,7 @@ fn trace08a_authentication_cost_inventory() {
         "exact_marginal_attribution":false,"verifier_changed":false,"security_promoted":false
     }));
 }
+
+#[cfg(test)]
+#[path = "trace08c_rom_constant_diagnostic.rs"]
+mod trace08c_rom_constant_diagnostic;
