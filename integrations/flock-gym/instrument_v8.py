@@ -16,7 +16,8 @@ s=once(s,"            b_rows,\n            const_pin: None,","""            b_ro
             const_pin: None,""")
 start=s.index("fn pqgc_supports<'a>(")
 end=s.index("impl CscCircuit {",start)
-s=s[:start]+"""struct PqgcSupportPlan {
+s=s[:start]+"""#[derive(Clone)]
+struct PqgcSupportPlan {
     ai: Vec<Option<usize>>,
     ag: Vec<(usize,usize)>,
     bi: Vec<Option<usize>>,
