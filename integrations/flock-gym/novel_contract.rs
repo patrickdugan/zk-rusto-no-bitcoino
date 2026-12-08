@@ -87,7 +87,7 @@ pub(super) fn induced_basis_at_residual(
         let mut out=vec![F256::ZERO;1usize<<residual_log];
         for (weight,prefix,suffix) in &per_query{
             let mut terms=Vec::with_capacity(out.len());
-            terms.push(*prefix**weight);
+            terms.push(*prefix * *weight);
             for &w in suffix{
                 let n=terms.len();
                 for i in 0..n{terms.push(terms[i]*w);}
