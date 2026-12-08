@@ -2746,3 +2746,7 @@ mod trace08d_set_constant_local;
 #[cfg(test)]
 #[path = "trace08e_set_constant_macro.rs"]
 mod trace08e_set_constant_macro;
+
+#[cfg(test)]
+#[path = "trace08g_proof_read_local.rs"]
+mod trace08g_proof_read_local;
