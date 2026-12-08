@@ -1,0 +1,720 @@
+{
+  "schema": "whir-trace05c/composition-ledger-compact/v1",
+  "tested_commit": "f26d2a6a7ac7c781339285f8c04cb718925c4d03",
+  "hosted_run": 48027778329,
+  "hosted_job": 147344699314,
+  "artifact_id": 16152253000,
+  "artifact_zip_sha256": "c5526f11bf0645cf700ea9367ba15f284095a9e6937efc99acd80557db6d580e",
+  "full_receipt_sha256": "a47b4de2575b4bd436cd5d642e83085ce0d8b72594d56e600e7dc1333f2ce99e",
+  "full_receipt_bytes": 486317,
+  "full_receipt_git_blob": "b01a0a1261da54728dc9d5b912cbc8ce391beb3d",
+  "watchdog_sha256": "fb2a356ad61d519e993688135b779f2935dab25d64ef5a23674beeefb5c7d483",
+  "full_receipt_storage": "Original hosted artifact; compact log-derived summary committed here",
+  "ledger": {
+    "aggregate_baseline_nonfree": 91121447247585,
+    "aggregate_control_nonfree": 30059020477416,
+    "aggregate_gate_ratio": 3.7390456367612517,
+    "aggregate_leaf_ratio": 5.646493639114432,
+    "aggregate_leaves": 5070599,
+    "aggregate_pinned_nonfree": 29949747166938,
+    "aggregate_shared_nonfree": 24370242061692,
+    "aggregate_steps": 28631105,
+    "boundary_eq_nonfree": 4625,
+    "distinct_real_pcs": 76,
+    "distinct_real_signatures": 76,
+    "formal_implementation_refinement": false,
+    "full_macro_schedule_enforcement": false,
+    "full_trace_garbling_executed": false,
+    "generic_counts": {
+      "0": 1582469,
+      "1": 3153192,
+      "2": 1467800,
+      "3": 1229907,
+      "4": 2212211,
+      "5": 3244813
+    },
+    "pinned_memory_counts": {
+      "0": 2489380,
+      "1": 2489380,
+      "2": 2489380,
+      "3": 2489380,
+      "4": 2489380,
+      "5": 2489380,
+      "6": 2489380,
+      "7": 2489380,
+      "8": 2489380,
+      "9": 2489380,
+      "10": 2489380,
+      "11": 498366,
+      "12": 2489380,
+      "13": 493160,
+      "14": 492849
+    },
+    "production_ready": false,
+    "schema": "whir-trace05c/compositional-cost-ledger/v1",
+    "scope": "all executed paths accounted for using measured invariant opcode-family template counts, analytic linkage and verified sampled composition; not actual full-trace garbling or exhaustive all-PC circuit generation",
+    "shared_boundary_delta": 241454,
+    "static_memory_descriptors": {
+      "0": 1425,
+      "1": 932,
+      "2": 10475,
+      "3": 3928,
+      "4": 7463,
+      "5": 2011,
+      "6": 82,
+      "7": 149,
+      "8": 50,
+      "9": 1,
+      "10": 1153,
+      "11": 26969,
+      "12": 15,
+      "13": 3142,
+      "14": 20767
+    },
+    "wall_seconds": 378.482400586,
+    "width": 8
+  },
+  "fixture_runs": [
+    {
+      "aggregate_gate_ratio": 3.735924040390472,
+      "baseline_generic_nonfree": 22713148504276,
+      "branches": 1754415,
+      "distinct_opcode_shapes": 530,
+      "independent_path_nonfree": 7497465480381,
+      "label": "shard0_cpu",
+      "leaf_ratio": 5.641364472063829,
+      "leaves": 1265134,
+      "leaves_above_1gib": 0,
+      "length_histogram": {
+        "1": 72315,
+        "2": 46250,
+        "3": 27197,
+        "4": 28705,
+        "5": 46021,
+        "6": 6745,
+        "7": 1853,
+        "8": 779466
+      },
+      "max_projected_leaf_ciphertext_bytes": 292117040,
+      "memory_leaves": 1008552,
+      "memory_steps": 6880500,
+      "nonmemory_steps": 256582,
+      "pinned_local_nonfree": 7470231429657,
+      "sampled_exact_composition_checks": [
+        {
+          "branches": 0,
+          "composition_count_match": true,
+          "length": 8,
+          "measured_control": 11983437,
+          "measured_shared": 10293259,
+          "pcs": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "recorded_control": true,
+          "start": 0
+        },
+        {
+          "branches": 1,
+          "composition_count_match": true,
+          "length": 8,
+          "measured_control": 13958522,
+          "measured_shared": 12268344,
+          "pcs": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "recorded_control": true,
+          "start": 24
+        },
+        {
+          "branches": 4,
+          "composition_count_match": true,
+          "length": 8,
+          "measured_control": 9965149,
+          "measured_shared": 8274971,
+          "pcs": [
+            32,
+            28,
+            29,
+            30,
+            31,
+            32,
+            28,
+            29
+          ],
+          "recorded_control": true,
+          "start": 32
+        },
+        {
+          "branches": 3,
+          "composition_count_match": true,
+          "length": 6,
+          "measured_control": 8969886,
+          "measured_shared": 7762616,
+          "pcs": [
+            4539,
+            4540,
+            4541,
+            4543,
+            4544,
+            4545
+          ],
+          "recorded_control": true,
+          "start": 1003680
+        },
+        {
+          "branches": 0,
+          "composition_count_match": true,
+          "length": 2,
+          "measured_control": 2987231,
+          "measured_shared": 2745777,
+          "pcs": [
+            53009,
+            53010
+          ],
+          "recorded_control": false,
+          "start": 1784271
+        },
+        {
+          "branches": 2,
+          "composition_count_match": true,
+          "length": 8,
+          "measured_control": 5978537,
+          "measured_shared": 4288359,
+          "pcs": [
+            65167,
+            65168,
+            65169,
+            65216,
+            65217,
+            65218,
+            65221,
+            65222
+          ],
+          "recorded_control": false,
+          "start": 3568544
+        },
+        {
+          "branches": 2,
+          "composition_count_match": true,
+          "length": 8,
+          "measured_control": 9976183,
+          "measured_shared": 8286005,
+          "pcs": [
+            82298,
+            82299,
+            82300,
+            82301,
+            82292,
+            82293,
+            82294,
+            82295
+          ],
+          "recorded_control": false,
+          "start": 5352811
+        }
+      ],
+      "shared_boundary_savings": 1417805332392,
+      "shared_path_nonfree": 6079660147989,
+      "steps": 7137082,
+      "width_envelope_ciphertext_bytes": 292117040
+    },
+    {
+      "aggregate_gate_ratio": 3.740277731609045,
+      "baseline_generic_nonfree": 22786417880310,
+      "branches": 1768016,
+      "distinct_opcode_shapes": 531,
+      "independent_path_nonfree": 7514775963057,
+      "label": "shard0_gpu",
+      "leaf_ratio": 5.647288958721309,
+      "leaves": 1267797,
+      "leaves_above_1gib": 0,
+      "length_histogram": {
+        "1": 72361,
+        "2": 46270,
+        "3": 27150,
+        "4": 28759,
+        "5": 45816,
+        "6": 6746,
+        "7": 1835,
+        "8": 782424
+      },
+      "max_projected_leaf_ciphertext_bytes": 292117040,
+      "memory_leaves": 1011361,
+      "memory_steps": 6903180,
+      "nonmemory_steps": 256436,
+      "pinned_local_nonfree": 7487449789440,
+      "sampled_exact_composition_checks": [
+        {
+          "branches": 0,
+          "composition_count_match": true,
+          "length": 8,
+          "measured_control": 11983437,
+          "measured_shared": 10293259,
+          "pcs": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "recorded_control": true,
+          "start": 0
+        },
+        {
+          "branches": 1,
+          "composition_count_match": true,
+          "length": 8,
+          "measured_control": 13958522,
+          "measured_shared": 12268344,
+          "pcs": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "recorded_control": true,
+          "start": 24
+        },
+        {
+          "branches": 4,
+          "composition_count_match": true,
+          "length": 8,
+          "measured_control": 9965149,
+          "measured_shared": 8274971,
+          "pcs": [
+            32,
+            28,
+            29,
+            30,
+            31,
+            32,
+            28,
+            29
+          ],
+          "recorded_control": true,
+          "start": 32
+        },
+        {
+          "branches": 3,
+          "composition_count_match": true,
+          "length": 7,
+          "measured_control": 11463893,
+          "measured_shared": 10015169,
+          "pcs": [
+            4578,
+            4579,
+            4580,
+            4581,
+            4583,
+            4584,
+            4585
+          ],
+          "recorded_control": true,
+          "start": 1003857
+        },
+        {
+          "branches": 0,
+          "composition_count_match": true,
+          "length": 8,
+          "measured_control": 9976805,
+          "measured_shared": 8286627,
+          "pcs": [
+            52985,
+            52986,
+            52987,
+            52988,
+            52989,
+            52990,
+            52991,
+            52992
+          ],
+          "recorded_control": false,
+          "start": 1789911
+        },
+        {
+          "branches": 0,
+          "composition_count_match": true,
+          "length": 8,
+          "measured_control": 7996203,
+          "measured_shared": 6306025,
+          "pcs": [
+            65268,
+            65269,
+            65270,
+            65271,
+            65272,
+            65273,
+            65274,
+            65275
+          ],
+          "recorded_control": false,
+          "start": 3579814
+        },
+        {
+          "branches": 0,
+          "composition_count_match": true,
+          "length": 3,
+          "measured_control": 5486444,
+          "measured_shared": 5003536,
+          "pcs": [
+            82280,
+            82281,
+            82282
+          ],
+          "recorded_control": false,
+          "start": 5369719
+        }
+      ],
+      "shared_boundary_savings": 1422603264826,
+      "shared_path_nonfree": 6092172698231,
+      "steps": 7159616,
+      "width_envelope_ciphertext_bytes": 292117040
+    },
+    {
+      "aggregate_gate_ratio": 3.740291507124844,
+      "baseline_generic_nonfree": 22823132077759,
+      "branches": 1769532,
+      "distinct_opcode_shapes": 510,
+      "independent_path_nonfree": 7526935881458,
+      "label": "shard1_cpu",
+      "leaf_ratio": 5.649350096861132,
+      "leaves": 1269343,
+      "leaves_above_1gib": 0,
+      "length_histogram": {
+        "1": 72354,
+        "2": 46279,
+        "3": 27168,
+        "4": 28729,
+        "5": 45929,
+        "6": 6741,
+        "7": 1838,
+        "8": 783767
+      },
+      "max_projected_leaf_ciphertext_bytes": 292117040,
+      "memory_leaves": 1012805,
+      "memory_steps": 6914425,
+      "nonmemory_steps": 256538,
+      "pinned_local_nonfree": 7499564266198,
+      "sampled_exact_composition_checks": [
+        {
+          "branches": 0,
+          "composition_count_match": true,
+          "length": 8,
+          "measured_control": 11983437,
+          "measured_shared": 10293259,
+          "pcs": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "recorded_control": true,
+          "start": 0
+        },
+        {
+          "branches": 1,
+          "composition_count_match": true,
+          "length": 8,
+          "measured_control": 13958522,
+          "measured_shared": 12268344,
+          "pcs": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "recorded_control": true,
+          "start": 24
+        },
+        {
+          "branches": 4,
+          "composition_count_match": true,
+          "length": 8,
+          "measured_control": 9965149,
+          "measured_shared": 8274971,
+          "pcs": [
+            32,
+            28,
+            29,
+            30,
+            31,
+            32,
+            28,
+            29
+          ],
+          "recorded_control": true,
+          "start": 32
+        },
+        {
+          "branches": 1,
+          "composition_count_match": true,
+          "length": 1,
+          "measured_control": 492913,
+          "measured_shared": 492913,
+          "pcs": [
+            4545
+          ],
+          "recorded_control": true,
+          "start": 1003728
+        },
+        {
+          "branches": 0,
+          "composition_count_match": true,
+          "length": 8,
+          "measured_control": 9987217,
+          "measured_shared": 8297039,
+          "pcs": [
+            52913,
+            52914,
+            52915,
+            52916,
+            52917,
+            52918,
+            52919,
+            52920
+          ],
+          "recorded_control": false,
+          "start": 1792747
+        },
+        {
+          "branches": 2,
+          "composition_count_match": true,
+          "length": 8,
+          "measured_control": 5978537,
+          "measured_shared": 4288359,
+          "pcs": [
+            65167,
+            65168,
+            65169,
+            65170,
+            65171,
+            65172,
+            65173,
+            65174
+          ],
+          "recorded_control": false,
+          "start": 3585484
+        },
+        {
+          "branches": 1,
+          "composition_count_match": true,
+          "length": 8,
+          "measured_control": 7980274,
+          "measured_shared": 6290096,
+          "pcs": [
+            82157,
+            82158,
+            82159,
+            82160,
+            82161,
+            82162,
+            82163,
+            82164
+          ],
+          "recorded_control": false,
+          "start": 5378222
+        }
+      ],
+      "shared_boundary_savings": 1424969755480,
+      "shared_path_nonfree": 6101966125978,
+      "steps": 7170963,
+      "width_envelope_ciphertext_bytes": 292117040
+    },
+    {
+      "aggregate_gate_ratio": 3.739680408815606,
+      "baseline_generic_nonfree": 22798748785240,
+      "branches": 1766637,
+      "distinct_opcode_shapes": 529,
+      "independent_path_nonfree": 7519843152520,
+      "label": "shard1_gpu",
+      "leaf_ratio": 5.647956162655471,
+      "leaves": 1268325,
+      "leaves_above_1gib": 0,
+      "length_histogram": {
+        "1": 72329,
+        "2": 46180,
+        "3": 27178,
+        "4": 28699,
+        "5": 46020,
+        "6": 6747,
+        "7": 1865,
+        "8": 782783
+      },
+      "max_projected_leaf_ciphertext_bytes": 292117040,
+      "memory_leaves": 1011801,
+      "memory_steps": 6906920,
+      "nonmemory_steps": 256524,
+      "pinned_local_nonfree": 7492501681643,
+      "sampled_exact_composition_checks": [
+        {
+          "branches": 0,
+          "composition_count_match": true,
+          "length": 8,
+          "measured_control": 11983437,
+          "measured_shared": 10293259,
+          "pcs": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "recorded_control": true,
+          "start": 0
+        },
+        {
+          "branches": 1,
+          "composition_count_match": true,
+          "length": 8,
+          "measured_control": 13958522,
+          "measured_shared": 12268344,
+          "pcs": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "recorded_control": true,
+          "start": 24
+        },
+        {
+          "branches": 4,
+          "composition_count_match": true,
+          "length": 8,
+          "measured_control": 9965149,
+          "measured_shared": 8274971,
+          "pcs": [
+            32,
+            28,
+            29,
+            30,
+            31,
+            32,
+            28,
+            29
+          ],
+          "recorded_control": true,
+          "start": 32
+        },
+        {
+          "branches": 3,
+          "composition_count_match": true,
+          "length": 7,
+          "measured_control": 11463893,
+          "measured_shared": 10015169,
+          "pcs": [
+            4538,
+            4539,
+            4540,
+            4541,
+            4543,
+            4544,
+            4545
+          ],
+          "recorded_control": true,
+          "start": 1003736
+        },
+        {
+          "branches": 2,
+          "composition_count_match": true,
+          "length": 8,
+          "measured_control": 5978537,
+          "measured_shared": 4288359,
+          "pcs": [
+            52919,
+            52920,
+            52921,
+            52922,
+            52923,
+            52924,
+            52925,
+            52926
+          ],
+          "recorded_control": false,
+          "start": 1790863
+        },
+        {
+          "branches": 0,
+          "composition_count_match": true,
+          "length": 8,
+          "measured_control": 9987217,
+          "measured_shared": 8297039,
+          "pcs": [
+            65159,
+            65160,
+            65161,
+            65162,
+            65163,
+            65164,
+            65165,
+            65166
+          ],
+          "recorded_control": false,
+          "start": 3581725
+        },
+        {
+          "branches": 0,
+          "composition_count_match": true,
+          "length": 1,
+          "measured_control": 498430,
+          "measured_shared": 498430,
+          "pcs": [
+            82296
+          ],
+          "recorded_control": false,
+          "start": 5372588
+        }
+      ],
+      "shared_boundary_savings": 1423400063026,
+      "shared_path_nonfree": 6096443089494,
+      "steps": 7163444,
+      "width_envelope_ciphertext_bytes": 292117040
+    }
+  ],
+  "watchdog": {
+    "breach_reason": null,
+    "enforcer": "linux-proc-tree-aggregate-watchdog",
+    "max_concurrent_tree_pids": 2,
+    "peak_aggregate_tree_rss_mib": 723.3,
+    "peak_worker_tree_hwm_mib": 726.1,
+    "peak_worker_tree_rss_mib": 723.3,
+    "samples": 7014,
+    "total_memory_limit_mib": 6144
+  }
+}

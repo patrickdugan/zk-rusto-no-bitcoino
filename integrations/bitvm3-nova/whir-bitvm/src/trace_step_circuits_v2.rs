@@ -1902,6 +1902,20 @@ impl PinnedV2RomInstruction {
         Ok(pin)
     }
 
+    /// Research cost-ledger factory for every authenticated memory opcode.
+    /// The independent program identity and exact ROM opening remain required.
+    pub fn checked_memory(
+        program: &crate::trace_vm_v2::ProgramImageV2,
+        expected_program_id: [u8; 32],
+        pc: u32,
+    ) -> Result<Self, String> {
+        let pin = Self::checked_any(program, expected_program_id, pc)?;
+        if pin.inst.kind != StepKind::MemAndTranscript as u8 {
+            return Err("not a memory/transcript instruction".into());
+        }
+        Ok(pin)
+    }
+
     // Used by the linked macro constructor to authenticate the generic
     // fallback instructions and the short-path exit instruction.
     fn checked_any(
@@ -2030,6 +2044,21 @@ pub fn step_circuit_v2_mem_pinned_rom<C: CircuitContext>(
     wires: &Vec<WireId>,
 ) -> WireId {
     step_circuit_v2_mem_specialized_impl(pinned.opcode(), Some(pinned), c, wires, true)
+}
+
+/// Fully authenticated single-step reference for the exact pinned local
+/// circuit chosen by the macro. No omitted previous-boundary authentication
+/// is exposed through this public interface.
+pub fn step_circuit_v2_mem_pinned_local<C: CircuitContext>(
+    pinned: &PinnedV2RomInstruction, c: &mut C, wires: &Vec<WireId>
+) -> WireId {
+    assert_eq!(pinned.inst.kind, StepKind::MemAndTranscript as u8);
+    let op=pinned.opcode();
+    if matches!(op, MTV2_REG_ROUTE | MTV2_R_ALU | MTV2_BRANCH) {
+        step_circuit_v2_mem_specialized_impl(op,Some(pinned),c,wires,true)
+    } else {
+        step_circuit_v2_mem_and_transcript_linked(c,wires,Some(pinned),true)
+    }
 }
 
 /// Experimental fixed-family memory/transcript specialization (TRACE-05C-B).
