@@ -319,6 +319,7 @@ def run(binary, manifest):
                               "malicious_quorum_wrong_award_mempool_allowed": True,
                               "transactions": txs, "total_vbytes": sum(t["vsize_vbytes"] for t in txs),
                               "presignatures": 6, "post_funding_quorum_signatures": 2})
+                print("TRACE06B_CASE", json.dumps(cases[-1], sort_keys=True), flush=True)
 
             # Same valid and invalid real scopes, withholding arms with
             # no attestation and no operator response after activation.
@@ -343,13 +344,21 @@ def run(binary, manifest):
                     # The disconnected spend can return to mempool.
                     if txs[-1]["txid"] not in chain.rpc.call("getrawmempool"):
                         chain.rpc.call("sendrawtransaction", [raw.hex()])
-                    chain.mine()
-                    require(chain.rpc.call("getrawtransaction", [txs[-1]["txid"], True])["confirmations"] >= 1,
+                    # Vary the coinbase destination so the replacement block
+                    # cannot reproduce the explicitly invalidated block.
+                    replacement_miner = chain.wallet.call("getnewaddress", ["reorg-replacement", "bech32m"])
+                    replacement = chain.wallet.call("generatetoaddress", [1, replacement_miner])[0]
+                    require(replacement != block, "distinct replacement block")
+                    reconfirmed = chain.rpc.call("getrawtransaction", [txs[-1]["txid"], True])
+                    require(reconfirmed["confirmations"] >= 1 and reconfirmed["blockhash"] == replacement,
                             "timeout replay after reorg")
+                    txs[-1]["original_invalidated_blockhash"] = block
+                    txs[-1]["replacement_blockhash"] = replacement
                 timeouts.append({"case_id": row["case_id"], "reference_valid": row["reference_verdict_valid"],
                                  "award": "withholding_duty_only", "late_delivery_race": True,
                                  "restart_reorg_replay": i == 0, "transactions": txs,
                                  "total_vbytes": sum(t["vsize_vbytes"] for t in txs)})
+                print("TRACE06B_TIMEOUT", json.dumps(timeouts[-1], sort_keys=True), flush=True)
 
             # No challenge: operator's original CSV path can reclaim without
             # an attester; challenge activation and reclaim race after maturity.
@@ -386,6 +395,7 @@ def main():
     manifest = json.loads(a.manifest.read_text())
     result = run(a.bitcoind, manifest)
     a.out.write_text(json.dumps(result, sort_keys=True, indent=2)+"\n")
+    print("TRACE06B_RECEIPT", json.dumps(result, sort_keys=True), flush=True)
     print("TRACE06B_REGTEST", json.dumps({
         "bitcoin_core": result["bitcoin_core"],
         "real_reference_windows": result["real_reference_windows"],
