@@ -1,0 +1,91 @@
+{
+  "source": "GitHub Actions job log extracted JSON; not original ZIP bytes",
+  "source_commit": "e47b7e4db54abae09f8340b1ada0d6e0d7d1e549",
+  "tested_merge": "d5c06d2c9c30eb892e36cc344d0bab2b01b2524b",
+  "matched_blobs": [
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/src/trace_step_circuits_v2.rs",
+      "sha": "1ecf405a11a544b476fc3190b5c36a64afcc8061",
+      "match": true
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/src/sha256_circuit.rs",
+      "sha": "fbfe7198a226e341873ea98b3bb5d066c643cb42",
+      "match": true
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/Cargo.lock",
+      "sha": "e81ffc73771ac1757f4c3595414c570707b1f343",
+      "match": true
+    },
+    {
+      "path": ".github/workflows/whir-trace08a-authentication-cost.yml",
+      "sha": "09e890c4af1d4e015e6ade3c6cd6b86c1f85e74c",
+      "match": true
+    }
+  ],
+  "run_id": 48065308281,
+  "job_id": 147473709249,
+  "artifact": {
+    "id": 16169417066,
+    "github_reported_sha256": "11fcd1d8ec5b1e5e2b2b001a2c1272f2ac1e4a1f22b0f7e5428996b76c26e686",
+    "receipt_sha256": "05a69dcf2ef4377cd93388be9e248bc8e2aa91e844ac9814da2ebce087e1cea8"
+  },
+  "receipt": {
+    "exact_marginal_attribution": false,
+    "gadgets": [
+      {
+        "estimated_ciphertext_bytes": 1772864,
+        "gadget": "header",
+        "message_bytes": 298,
+        "native_parity": 2,
+        "nonfree_gate_count": 110804,
+        "sha256_blocks": 5,
+        "wrong_digest_rejected": 2
+      },
+      {
+        "estimated_ciphertext_bytes": 1048080,
+        "gadget": "registers",
+        "message_bytes": 165,
+        "native_parity": 2,
+        "nonfree_gate_count": 65505,
+        "sha256_blocks": 3,
+        "wrong_digest_rejected": 2
+      },
+      {
+        "estimated_ciphertext_bytes": 1042272,
+        "gadget": "transcript",
+        "message_bytes": 150,
+        "native_parity": 2,
+        "nonfree_gate_count": 65142,
+        "sha256_blocks": 3,
+        "wrong_digest_rejected": 2
+      },
+      {
+        "estimated_ciphertext_bytes": 694560,
+        "gadget": "leaf24",
+        "message_bytes": 117,
+        "native_parity": 2,
+        "nonfree_gate_count": 43410,
+        "sha256_blocks": 2,
+        "wrong_digest_rejected": 2
+      }
+    ],
+    "measured_macro_ciphertext_bytes": [
+      164691888,
+      132399392
+    ],
+    "schema": "whir-trace08a/authentication-cost/v1",
+    "security_promoted": false,
+    "sha256_blocks": 99,
+    "shared_macro_authentication_calls": 27,
+    "standalone_projected_ciphertext_bytes": 34768944,
+    "standalone_projected_nonfree": 2173059,
+    "verifier_changed": false
+  },
+  "audit": {
+    "gadgets": 4,
+    "native_parity": 8,
+    "negative_controls": 8
+  }
+}
