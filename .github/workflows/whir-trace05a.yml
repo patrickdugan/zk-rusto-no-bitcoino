@@ -1,0 +1,52 @@
+name: WHIR TRACE-05A V2 Verifier & Parity CI
+on:
+  push:
+    branches:
+      - 'research/whir-trace05a-*'
+      - 'feat/whir-bitvm3-*'
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/**'
+      - '.github/workflows/whir-trace05a.yml'
+  pull_request:
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/**'
+      - '.github/workflows/whir-trace05a.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: whir-trace05a-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+jobs:
+  whir-v2-locked:
+    name: TRACE-04B/05A Locked V2 Verifier, Adversarial & Coordinator Suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      CARGO_BUILD_JOBS: '4'
+      RAYON_NUM_THREADS: '4'
+      CUDA_VISIBLE_DEVICES: ''
+      RUSTUP_TOOLCHAIN: stable
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update stable toolchain
+        run: rustup update stable && rustup default stable
+      - name: Verify committed lockfile & zero unsafe in root crate
+        run: |
+          test -f integrations/bitvm3-nova/whir-bitvm/Cargo.lock
+          sha256sum integrations/bitvm3-nova/whir-bitvm/Cargo.lock
+          ! grep -rn '\bunsafe\b' src/
+          cargo test
+      - name: Run Python coordinator & indexed Merkle reference suites
+        run: |
+          python3 integrations/bitvm3-nova/whir-bitvm/scripts/trace04_indexed_merkle_reference.py
+          python3 integrations/bitvm3-nova/whir-bitvm/scripts/test_whir_proving_shards.py
+      - name: Run locked WHIR V2 verifier, soundness, signed dispute & garbling tests
+        run: |
+          cd integrations/bitvm3-nova/whir-bitvm
+          cargo test --release --locked -j 4 --lib
+          cargo test --release --locked -j 4 --test trace04_soundness -- --nocapture
+          cargo test --release --locked -j 4 --test trace04b_g1_isa_and_parity -- --nocapture
+          cargo test --release --locked -j 4 --test trace04b_g2_auth_dispute -- --nocapture
+          cargo test --release --locked -j 4 --test trace04b_g3_g5_garbled_v2_circuits -- --nocapture
+          cargo test --release --locked -j 4 --test trace05a_g1_g2_v2_parity -- --nocapture

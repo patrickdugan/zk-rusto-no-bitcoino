@@ -1,0 +1,89 @@
+{
+  "schema": "whir-trace05a/g0-paired-baseline/v1",
+  "paired_starting_pins": {
+    "zk_rusto_no_bitcoino_feat": "5e2589bd234093efca1cb8c86b6abaf9dc1420f8",
+    "zk_rusto_no_bitcoino_handoff": "3fce60dab88a187081604b84f17a3f629de7cfcb",
+    "coordinator_pr38_ported": "33a1a642f287d5636334a25218f84f8ecd550d44",
+    "satshedgezero_feat": "223c434622678b6ec1304358915826d801e97a48"
+  },
+  "pr38_reconciliation": {
+    "files_ported": [
+      "integrations/bitvm3-nova/whir-bitvm/README.md",
+      "integrations/bitvm3-nova/whir-bitvm/WHIR_GPU01.md",
+      "integrations/bitvm3-nova/whir-bitvm/receipts/WHIR_GPU01_STATUS.json",
+      "integrations/bitvm3-nova/whir-bitvm/receipts/whir_gpu01_kernels.json",
+      "integrations/bitvm3-nova/whir-bitvm/receipts/whir_gpu01_pcs_boundary_and_failures.json",
+      "integrations/bitvm3-nova/whir-bitvm/receipts/whir_gpu01_settlement_1_8_32_128.json",
+      "integrations/bitvm3-nova/whir-bitvm/scripts/run_whir_gpu01_benchmark.py",
+      "integrations/bitvm3-nova/whir-bitvm/scripts/whir_proving_shards.py"
+    ],
+    "merge_conflicts": 0,
+    "historical_gpu01_receipts_preserved_immutable": true,
+    "legacy_trace04b_receipts_preserved_immutable": true,
+    "lockfile_untouched_locked_builds_green": true,
+    "hosted_v2_ci_workflow_added": ".github/workflows/whir-trace05a.yml",
+    "coordinator_absolute_vram_cap_guard_added": true
+  },
+  "zk_rusto_no_bitcoino_baseline_rerun": {
+    "root_crate_cargo_test": "19/19 passed (zero unsafe in src/)",
+    "trace04_indexed_merkle_reference_py": "2080 valid / 8319 rejected",
+    "test_whir_proving_shards_py": "5/5 passed (0.117s)",
+    "whir_bitvm_lib_locked": "4/4 passed (1.46s)",
+    "trace04_soundness_locked": "4/4 passed (1.38s)",
+    "trace04b_g1_isa_and_parity_locked": {
+      "passed": true,
+      "tests": "2/2 passed",
+      "wall_seconds": 123.25,
+      "peak_rss_kib": 2041612,
+      "shard0_steps": 7152329,
+      "shard1_steps": 7177597,
+      "distinct_op_sigs_circuit_verified": 152
+    },
+    "trace04b_g2_auth_dispute_locked": {
+      "passed": true,
+      "tests": "1/1 passed",
+      "wall_seconds": 66.27,
+      "peak_rss_kib": 1779176
+    },
+    "trace04b_g3_g5_garbled_v2_circuits_locked": {
+      "passed": true,
+      "tests": "1/1 passed",
+      "wall_seconds": 29.51,
+      "peak_rss_kib": 1227092,
+      "worst_case_nonfree_gates": 3244810,
+      "worst_case_mib_128b": 49.51
+    },
+    "regtest_trace04b_dispute_py": {
+      "passed": true,
+      "bitcoin_core_subversion": "/Satoshi:31.1.0/",
+      "wall_seconds": 17.85,
+      "vectors_passed": 10,
+      "negative_consensus_checks": 14
+    },
+    "lean_4_19_formal": {
+      "passed": true,
+      "total_audited_theorems": 75,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    }
+  },
+  "satshedgezero_baseline_and_hardening": {
+    "pure_cpu_binary_locked": true,
+    "pure_cpu_ldd_zero_cuda_deps": true,
+    "pure_cpu_verifier_refuses_backend_gpu": true,
+    "pure_cpu_lib_tests": "4/4 passed (0.11s) incl. key_cache_version_profile_and_vk_binding_fails_closed",
+    "key_cache_v2_binding_hardening": "Added shz-whir-keycache/v2 sidecar metadata binding schema version, cache_tag, R1CS shape dimensions, SpartanSnarkConfig, and VK SHA-256; fails closed on missing/mismatched cache metadata.",
+    "cuda_vram_cap_pool_eviction_bugfix": "Fixed whir_gpu_set_vram_cap + ScratchPool::ensure in research/whir_gpu_bench/cuda/whir_gpu.cu so lowering the VRAM cap evicts oversized cached buffers instead of bypassing vram_cap_bytes via cached capacity reuse.",
+    "gpu_admission_preflight": {
+      "gpu_name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+      "total_vram_mib": 16303,
+      "pre_run_used_vram_mib": 4744,
+      "pre_run_free_vram_mib": 11172,
+      "vram_cap_mib": 12288,
+      "admitted": true
+    },
+    "whir_gpu_bench_lib_locked": "1/1 passed (0.76s)",
+    "whir_batch_settlement_gpu_lib_locked": "6/6 passed incl. gpu_proves_real_shz_anchor_and_k1_shard_verified_by_cpu_cold_verifier AND gpu_vram_cap_overflow_fails_closed_without_cpu_fallback"
+  },
+  "passed": true
+}

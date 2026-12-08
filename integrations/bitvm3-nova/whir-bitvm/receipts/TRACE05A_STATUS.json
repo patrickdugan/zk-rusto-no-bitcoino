@@ -1,0 +1,95 @@
+{
+  "schema": "whir-trace05a/status/v1",
+  "experiment": "WHIR-TRACE-05A (NEON)",
+  "branch": "research/whir-trace05a-neon",
+  "handoff_pin": "3fce60dab88a187081604b84f17a3f629de7cfcb",
+  "paired_starting_pins": {
+    "zk_rusto_no_bitcoino_feat": "5e2589bd234093efca1cb8c86b6abaf9dc1420f8",
+    "satshedgezero_feat": "223c434622678b6ec1304358915826d801e97a48",
+    "coordinator_pr38_ported": "33a1a642f287d5636334a25218f84f8ecd550d44"
+  },
+  "pinned_parameters": {
+    "code_len_v2": 96602,
+    "code_root_v2": "2ac9369ae9defeffdb95e43a0bed9847ffd44bf4bf1740d6ebde557567c7386d",
+    "profile_id": "r1_f6_4_p16-116b-johnson/v1",
+    "program_id_v2": "f1a9174352fcebe64bd0cced6a47f05d075e2c8946b7f435609fc703863985d6",
+    "vk_sha256": "2c63be2e270271ccb9383ee405a85de095d2f6d381e964d9c54ab24316703271"
+  },
+  "resource_caps": {
+    "cpu_threads": 4,
+    "max_aggregate_host_rss_gib": 6.0,
+    "max_vram_gib": 12.0,
+    "observed_max_host_rss_mib": 5207.9,
+    "observed_max_vram_used_mib": 6199,
+    "paid_cloud_used": false
+  },
+  "gates": {
+    "G0_paired_baseline_and_pr38_reconciliation": {
+      "status": "passed",
+      "receipt": "receipts/trace05a_g0_baseline.json",
+      "pr38_files_ported": 8,
+      "shz_cpu_verifier_zero_cuda_deps": true,
+      "shz_cache_version_profile_binding_verified": true,
+      "shz_vram_cap_64mib_fail_closed": true
+    },
+    "G1_cross_repo_cpu_gpu_statement_and_v2_parity": {
+      "status": "passed",
+      "receipts": [
+        "receipts/trace05a_g1_coordinator_batches.json",
+        "receipts/trace05a_g1_v2_execution_parity.json"
+      ],
+      "paired_shards_cpu_and_gpu_verified": 2,
+      "gpu_proofs_v2_circuit_sigs_verified": 152,
+      "mutation_families_rejected": 12,
+      "coordinator_batches_verified": [
+        "rows1",
+        "rows8",
+        "rows32"
+      ],
+      "optional_128_row_preserved": "receipts/whir_gpu01_settlement_1_8_32_128.json"
+    },
+    "G2_prefunded_bounded_arbitrary_step_regtest_graphs": {
+      "status": "passed_bounded_windows_full_trace_barrier_proven",
+      "spec": "TRACE05A_BOUNDED_GRAPH_SPEC.md",
+      "receipts": [
+        "receipts/trace05a_g2_real_window_anchor.json",
+        "receipts/trace05a_g2_bounded_regtest_graph.json"
+      ],
+      "bitcoin_core_subversion": "/Satoshi:31.1.0/",
+      "windows_enumerated_and_live_verified": [
+        8,
+        32,
+        128
+      ],
+      "total_admissible_routes_verified": 168,
+      "total_presignatures_verified": 336,
+      "post_funding_operator_or_committee_sigs_for_challenge": 0,
+      "negative_consensus_checks_passed": 14,
+      "mid_dispute_bitcoind_restart_verified": true,
+      "live_reorg_and_cpfp_package_verified": true,
+      "full_2p23_presigned_txs_barrier": 16777216,
+      "full_2p23_setup_1signer_gib_per_shard": 8.734
+    },
+    "G3_security_limits_and_receipts": {
+      "status": "passed",
+      "receipt": "receipts/trace05a_g3_security_limits_and_manifest.json",
+      "lean_model_theorems_preserved": 75,
+      "manifest_entries": 22
+    }
+  },
+  "capability_flags": {
+    "native_cpu_gpu_statement_parity": true,
+    "v2_trace_execution_on_gpu_proofs": true,
+    "v2_circuit_parity_on_gpu_proofs": true,
+    "bounded_prefunded_dispute_graph_verified": true,
+    "full_trace_routing_verified": false,
+    "full_bitcoin_bisection_enforced": false,
+    "statistical_garbling_qualified": false,
+    "formal_model_verified": true,
+    "formal_implementation_refinement": false,
+    "pq_security_qualified": false,
+    "production_ready": false
+  },
+  "custody_defaults_changed": false,
+  "live_funds_authorized": false
+}

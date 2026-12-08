@@ -1,0 +1,426 @@
+{
+  "schema": "whir-trace05a/g1-coordinator-cpu-gpu-parity/v1",
+  "wall_seconds": 400.207,
+  "pinned_profile": {
+    "profile_id": "r1_f6_4_p16-116b-johnson/v1",
+    "anchor_vk_sha256": "718d6ab098baf799f4978e296baff501283592cae2b2a9d9fba936eafa8abdce",
+    "shard_k1_vk_sha256": "2c63be2e270271ccb9383ee405a85de095d2f6d381e964d9c54ab24316703271"
+  },
+  "gpu_admission": {
+    "pre_paired": {
+      "gpu_name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+      "total_vram_mib": 16303,
+      "used_vram_mib": 4744,
+      "free_vram_mib": 11172,
+      "utilization_pct": 10,
+      "temperature_c": 78,
+      "needed_vram_mib": 1800,
+      "max_total_used_mib": 12288,
+      "min_free_mib": 2048,
+      "admitted": true
+    },
+    "pre_batches": {
+      "gpu_name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+      "total_vram_mib": 16303,
+      "used_vram_mib": 4744,
+      "free_vram_mib": 11172,
+      "utilization_pct": 17,
+      "temperature_c": 79,
+      "needed_vram_mib": 1800,
+      "max_total_used_mib": 12288,
+      "min_free_mib": 2048,
+      "admitted": true
+    },
+    "post_run": {
+      "gpu_name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+      "total_vram_mib": 16303,
+      "used_vram_mib": 4744,
+      "free_vram_mib": 11172,
+      "utilization_pct": 14,
+      "temperature_c": 79,
+      "needed_vram_mib": 0,
+      "max_total_used_mib": 12288,
+      "min_free_mib": 0,
+      "admitted": true
+    }
+  },
+  "paired_two_shard_cpu_gpu": {
+    "shard0": {
+      "row_range": [
+        0,
+        1
+      ],
+      "vk_sha256": "2c63be2e270271ccb9383ee405a85de095d2f6d381e964d9c54ab24316703271",
+      "public_inputs_sha256": "1d1a4462202a991005d89c2d439bf5bd7855b1af453c08cc0034e0aa7cd6ee4f",
+      "proof_bytes_equal_cpu_vs_gpu": false,
+      "decoded_public_state_identical": true,
+      "decoded_public_state": {
+        "end_chain_hex": "7e724261f9926bf0566e95cd625936561354d2ee0b899d6e51bfc943d7196c10",
+        "end_totals": [
+          401330,
+          400330,
+          1000
+        ],
+        "k": 1,
+        "start_chain_hex": "a51334555b195d71f505d9e6b386076956c2688b12fee727c72a87d2a9efb8f7",
+        "start_totals": [
+          0,
+          0,
+          0
+        ],
+        "transcript_shas_hex": [
+          "f483e4b8809531d959bc33e33b02df7f5fedb7fefbc3984980bd7ad7e9fe8c2a"
+        ]
+      },
+      "cpu": {
+        "proof_sha256": "28bee7ebc5e4ba22a8dda2e6efe4158d7ce792e88de815577c404a91f0306ada",
+        "proof_bytes": 1103770,
+        "timing_seconds": {
+          "native_verify": 0.027118003,
+          "prove": 6.303770289,
+          "setup": 2.625392225,
+          "synthesis": 0.063339364,
+          "total": 10.693284843
+        },
+        "peak_rss_mib": 1670.6,
+        "independent_cpu_verify_seconds": 0.03
+      },
+      "gpu": {
+        "proof_sha256": "fdd95793089b347879854818652e829f5b31d960c468eb62d68854397c6a1a36",
+        "proof_bytes": 1099098,
+        "timing_seconds": {
+          "native_verify": 0.025215439,
+          "prove": 4.26697414,
+          "setup": 4.606080326,
+          "synthesis": 0.071879906,
+          "total": 10.033522427
+        },
+        "peak_rss_mib": 1696.1,
+        "peak_vram_pool_mib": 290.9,
+        "independent_cpu_verify_seconds": 0.0265
+      }
+    },
+    "shard1": {
+      "row_range": [
+        1,
+        2
+      ],
+      "vk_sha256": "2c63be2e270271ccb9383ee405a85de095d2f6d381e964d9c54ab24316703271",
+      "public_inputs_sha256": "306d8f1bf2099914609558bec86d33d3ed1c95d5dcf659a68e63c0c649ed47e2",
+      "proof_bytes_equal_cpu_vs_gpu": false,
+      "decoded_public_state_identical": true,
+      "decoded_public_state": {
+        "end_chain_hex": "b892feace5ca80c635684def045c84d59e23b74224c5cbde02058712493e4e45",
+        "end_totals": [
+          802660,
+          800660,
+          2000
+        ],
+        "k": 1,
+        "start_chain_hex": "7e724261f9926bf0566e95cd625936561354d2ee0b899d6e51bfc943d7196c10",
+        "start_totals": [
+          401330,
+          400330,
+          1000
+        ],
+        "transcript_shas_hex": [
+          "b534ddda6021474e2e796ba0e39e09dc37edb6117933f102f336f1162a6bef6b"
+        ]
+      },
+      "cpu": {
+        "proof_sha256": "7eac331fc9843f90fd27876ccff96b39e014d4119e4034163c978b3422e6f221",
+        "proof_bytes": 1102394,
+        "timing_seconds": {
+          "native_verify": 0.025766645,
+          "prove": 6.319885423,
+          "setup": 3.466472381,
+          "synthesis": 0.077262212,
+          "total": 11.059051735
+        },
+        "peak_rss_mib": 1687.0,
+        "independent_cpu_verify_seconds": 0.0225
+      },
+      "gpu": {
+        "proof_sha256": "8177435f82fdc62f1ecbc2e1726db01cb4b4c880650a0235fe08dab945b5d149",
+        "proof_bytes": 1101946,
+        "timing_seconds": {
+          "native_verify": 0.025711969,
+          "prove": 4.465646943,
+          "setup": 4.369529551,
+          "synthesis": 0.064747006,
+          "total": 10.002865434
+        },
+        "peak_rss_mib": 1697.1,
+        "peak_vram_pool_mib": 290.9,
+        "independent_cpu_verify_seconds": 0.0259
+      }
+    }
+  },
+  "native_cpu_negative_mutations": {
+    "cross_shard_pi_swap_rejected": {
+      "rejected": true,
+      "returncode": 1,
+      "stderr_tail": "whir_shard_prover error: cold SPARK verify FAILED: PublicInputMismatch"
+    },
+    "mutated_gpu_proof_byte_rejected": {
+      "rejected": true,
+      "returncode": 1,
+      "stderr_tail": "whir_shard_prover error: cold SPARK verify FAILED: WhirVerifyFailed"
+    },
+    "wrong_vk_rejected": {
+      "rejected": true,
+      "returncode": 1,
+      "stderr_tail": "whir_shard_prover error: cold SPARK verify FAILED: InvalidPublicInputLength"
+    }
+  },
+  "coordinator_batches_1_8_32": {
+    "rows1": {
+      "cpu": {
+        "case": "rows1_cpu_warm",
+        "scenario": "demo-1",
+        "rows": 1,
+        "prover_backend": "cpu",
+        "verifier_backend": "cpu-strictly-isolated",
+        "parallel": 1,
+        "threads": 4,
+        "wall_seconds": 19.193,
+        "harness_wall_seconds": 19.195,
+        "anchor_prove_seconds": 2.964,
+        "anchor_cpu_verify_seconds": 0.0221,
+        "shard_setup_seconds_sum": 3.237,
+        "shard_prove_seconds_sum": 5.802,
+        "shard_prove_seconds_mean": 5.802,
+        "shard_cpu_verify_seconds_sum": 0.0213,
+        "peak_worker_rss_mib": 1686.8,
+        "peak_aggregate_host_rss_mib": 1686.8,
+        "total_constraints_proved": 663751,
+        "total_proof_bytes": 2118519,
+        "anchor_vk_sha256": "718d6ab098baf799f4978e296baff501283592cae2b2a9d9fba936eafa8abdce",
+        "shard_k1_vk_sha256": "2c63be2e270271ccb9383ee405a85de095d2f6d381e964d9c54ab24316703271",
+        "batch_id_hex": "e8ca2f7de402d34ff819eea597b9855f1f63fd373a02388d3162587d5f07d98c",
+        "batch_commitment_root_hex": "88a4e2c81eeb150c1a5c13f0fb26830d8ee98cd27ff0ba6a80cc9871f8c846ff",
+        "shard_merkle_root_hex": "5347ad7f34b4a271ff8d27c91508127c5763fb6f10c19c1b3197aaebfa4074df",
+        "independent_cpu_verified_count": 2,
+        "gpu_summary": null,
+        "capabilities": {
+          "native_cpu_verified": true,
+          "v2_trace_verified": false,
+          "garbled_verified": false,
+          "bitcoin_l1_enforced": false,
+          "production_ready": false
+        }
+      },
+      "gpu": {
+        "case": "rows1_gpu_warm",
+        "scenario": "demo-1",
+        "rows": 1,
+        "prover_backend": "gpu",
+        "verifier_backend": "cpu-strictly-isolated",
+        "parallel": 1,
+        "threads": 4,
+        "wall_seconds": 20.081,
+        "harness_wall_seconds": 20.083,
+        "anchor_prove_seconds": 2.264,
+        "anchor_cpu_verify_seconds": 0.0218,
+        "shard_setup_seconds_sum": 4.344,
+        "shard_prove_seconds_sum": 4.413,
+        "shard_prove_seconds_mean": 4.413,
+        "shard_cpu_verify_seconds_sum": 0.0242,
+        "peak_worker_rss_mib": 1698.1,
+        "peak_aggregate_host_rss_mib": 1698.1,
+        "total_constraints_proved": 663751,
+        "total_proof_bytes": 2124663,
+        "anchor_vk_sha256": "718d6ab098baf799f4978e296baff501283592cae2b2a9d9fba936eafa8abdce",
+        "shard_k1_vk_sha256": "2c63be2e270271ccb9383ee405a85de095d2f6d381e964d9c54ab24316703271",
+        "batch_id_hex": "e8ca2f7de402d34ff819eea597b9855f1f63fd373a02388d3162587d5f07d98c",
+        "batch_commitment_root_hex": "64588bc14c4ff9f0a1c26d6d843905b6791c953d3ec08a2bf9b0fee46b38b7b4",
+        "shard_merkle_root_hex": "e701eb3e0a6283f9a0f0ffdaa1bb8053d653690958ce2a790589f8c2f5dc0793",
+        "independent_cpu_verified_count": 2,
+        "gpu_summary": {
+          "peak_worker_vram_pool_mib": 290.9,
+          "nvidia_smi_baseline_used_mib": 4744,
+          "nvidia_smi_peak_used_mib": 5229,
+          "nvidia_smi_peak_delta_mib": 485,
+          "total_gpu_kernel_ms": 53.86,
+          "total_gpu_h2d_mib": 578.18,
+          "total_gpu_d2h_mib": 402.5
+        },
+        "capabilities": {
+          "native_cpu_verified": true,
+          "v2_trace_verified": false,
+          "garbled_verified": false,
+          "bitcoin_l1_enforced": false,
+          "production_ready": false
+        }
+      },
+      "wall_speedup_gpu_vs_cpu": 0.956,
+      "shard_prove_speedup_gpu_vs_cpu": 1.315
+    },
+    "rows8": {
+      "cpu": {
+        "case": "rows8_cpu_warm",
+        "scenario": "demo-8",
+        "rows": 8,
+        "prover_backend": "cpu",
+        "verifier_backend": "cpu-strictly-isolated",
+        "parallel": 3,
+        "threads": 4,
+        "wall_seconds": 46.315,
+        "harness_wall_seconds": 46.317,
+        "anchor_prove_seconds": 2.988,
+        "anchor_cpu_verify_seconds": 0.0269,
+        "shard_setup_seconds_sum": 15.062,
+        "shard_prove_seconds_sum": 75.551,
+        "shard_prove_seconds_mean": 9.444,
+        "shard_cpu_verify_seconds_sum": 0.2455,
+        "peak_worker_rss_mib": 1759.9,
+        "peak_aggregate_host_rss_mib": 5251.7,
+        "total_constraints_proved": 3769644,
+        "total_proof_bytes": 9833517,
+        "anchor_vk_sha256": "718d6ab098baf799f4978e296baff501283592cae2b2a9d9fba936eafa8abdce",
+        "shard_k1_vk_sha256": "2c63be2e270271ccb9383ee405a85de095d2f6d381e964d9c54ab24316703271",
+        "batch_id_hex": "2f47e44af27c62d64b40d0944e1ab55000b1ecda969ca45c1fc72210f8a5b09f",
+        "batch_commitment_root_hex": "58e2613f8134001755e72edbc31b3aa08fd4b5380ccbfa19cacdd2940c65e311",
+        "shard_merkle_root_hex": "81f929400c3019697f2ad1b88e404651ef9e116060754371fba7ef4a1b83fa9e",
+        "independent_cpu_verified_count": 9,
+        "gpu_summary": null,
+        "capabilities": {
+          "native_cpu_verified": true,
+          "v2_trace_verified": false,
+          "garbled_verified": false,
+          "bitcoin_l1_enforced": false,
+          "production_ready": false
+        }
+      },
+      "gpu": {
+        "case": "rows8_gpu_warm",
+        "scenario": "demo-8",
+        "rows": 8,
+        "prover_backend": "gpu",
+        "verifier_backend": "cpu-strictly-isolated",
+        "parallel": 3,
+        "threads": 4,
+        "wall_seconds": 40.897,
+        "harness_wall_seconds": 40.9,
+        "anchor_prove_seconds": 1.97,
+        "anchor_cpu_verify_seconds": 0.0287,
+        "shard_setup_seconds_sum": 18.084,
+        "shard_prove_seconds_sum": 55.764,
+        "shard_prove_seconds_mean": 6.97,
+        "shard_cpu_verify_seconds_sum": 0.3201,
+        "peak_worker_rss_mib": 1729.4,
+        "peak_aggregate_host_rss_mib": 5144.8,
+        "total_constraints_proved": 3769644,
+        "total_proof_bytes": 9822829,
+        "anchor_vk_sha256": "718d6ab098baf799f4978e296baff501283592cae2b2a9d9fba936eafa8abdce",
+        "shard_k1_vk_sha256": "2c63be2e270271ccb9383ee405a85de095d2f6d381e964d9c54ab24316703271",
+        "batch_id_hex": "2f47e44af27c62d64b40d0944e1ab55000b1ecda969ca45c1fc72210f8a5b09f",
+        "batch_commitment_root_hex": "9db104447402523667a54d41fb9593cbb6a7e2df648559442a71e5bc7376d162",
+        "shard_merkle_root_hex": "d6ad13c72b536165fc093a5edf87c2c24069b8be00bddf94b9c011afeefb2e41",
+        "independent_cpu_verified_count": 9,
+        "gpu_summary": {
+          "peak_worker_vram_pool_mib": 290.9,
+          "nvidia_smi_baseline_used_mib": 4744,
+          "nvidia_smi_peak_used_mib": 6199,
+          "nvidia_smi_peak_delta_mib": 1455,
+          "total_gpu_kernel_ms": 396.83,
+          "total_gpu_h2d_mib": 3276.9,
+          "total_gpu_d2h_mib": 2282.44
+        },
+        "capabilities": {
+          "native_cpu_verified": true,
+          "v2_trace_verified": false,
+          "garbled_verified": false,
+          "bitcoin_l1_enforced": false,
+          "production_ready": false
+        }
+      },
+      "wall_speedup_gpu_vs_cpu": 1.132,
+      "shard_prove_speedup_gpu_vs_cpu": 1.355
+    },
+    "rows32": {
+      "cpu": {
+        "case": "rows32_cpu_warm",
+        "scenario": "demo-32",
+        "rows": 32,
+        "prover_backend": "cpu",
+        "verifier_backend": "cpu-strictly-isolated",
+        "parallel": 3,
+        "threads": 4,
+        "wall_seconds": 119.496,
+        "harness_wall_seconds": 119.499,
+        "anchor_prove_seconds": 3.324,
+        "anchor_cpu_verify_seconds": 0.0224,
+        "shard_setup_seconds_sum": 15.283,
+        "shard_prove_seconds_sum": 290.772,
+        "shard_prove_seconds_mean": 9.087,
+        "shard_cpu_verify_seconds_sum": 1.0549,
+        "peak_worker_rss_mib": 1808.0,
+        "peak_aggregate_host_rss_mib": 5207.9,
+        "total_constraints_proved": 14418420,
+        "total_proof_bytes": 36235805,
+        "anchor_vk_sha256": "718d6ab098baf799f4978e296baff501283592cae2b2a9d9fba936eafa8abdce",
+        "shard_k1_vk_sha256": "2c63be2e270271ccb9383ee405a85de095d2f6d381e964d9c54ab24316703271",
+        "batch_id_hex": "47f819d116b29aa8af53b48bc9ef04a2fb5b9316c15b03eca4ac0b5e2517f576",
+        "batch_commitment_root_hex": "97ee803dde59388f54b766831e70825645d434b1d09c2db0ac24edc80c7a11ae",
+        "shard_merkle_root_hex": "06078ea9891e21615e535f9c35901245861f8a0cbfbf449719567f5455c8b8e0",
+        "independent_cpu_verified_count": 33,
+        "gpu_summary": null,
+        "capabilities": {
+          "native_cpu_verified": true,
+          "v2_trace_verified": false,
+          "garbled_verified": false,
+          "bitcoin_l1_enforced": false,
+          "production_ready": false
+        }
+      },
+      "gpu": {
+        "case": "rows32_gpu_warm",
+        "scenario": "demo-32",
+        "rows": 32,
+        "prover_backend": "gpu",
+        "verifier_backend": "cpu-strictly-isolated",
+        "parallel": 3,
+        "threads": 4,
+        "wall_seconds": 87.386,
+        "harness_wall_seconds": 87.392,
+        "anchor_prove_seconds": 2.354,
+        "anchor_cpu_verify_seconds": 0.0217,
+        "shard_setup_seconds_sum": 18.657,
+        "shard_prove_seconds_sum": 192.791,
+        "shard_prove_seconds_mean": 6.025,
+        "shard_cpu_verify_seconds_sum": 0.9037,
+        "peak_worker_rss_mib": 1766.2,
+        "peak_aggregate_host_rss_mib": 5094.7,
+        "total_constraints_proved": 14418420,
+        "total_proof_bytes": 36228349,
+        "anchor_vk_sha256": "718d6ab098baf799f4978e296baff501283592cae2b2a9d9fba936eafa8abdce",
+        "shard_k1_vk_sha256": "2c63be2e270271ccb9383ee405a85de095d2f6d381e964d9c54ab24316703271",
+        "batch_id_hex": "47f819d116b29aa8af53b48bc9ef04a2fb5b9316c15b03eca4ac0b5e2517f576",
+        "batch_commitment_root_hex": "aaf9dffb89c83bf0ab63923981bfe8edb696ff94348b7961d8ac7b5fba5147e5",
+        "shard_merkle_root_hex": "3ca8fd78f22005fe937dfd5d943369516763ab1facda3df57873daa25b774a8b",
+        "independent_cpu_verified_count": 33,
+        "gpu_summary": {
+          "peak_worker_vram_pool_mib": 290.9,
+          "nvidia_smi_baseline_used_mib": 4744,
+          "nvidia_smi_peak_used_mib": 6199,
+          "nvidia_smi_peak_delta_mib": 1455,
+          "total_gpu_kernel_ms": 1498.69,
+          "total_gpu_h2d_mib": 12529.65,
+          "total_gpu_d2h_mib": 8727.95
+        },
+        "capabilities": {
+          "native_cpu_verified": true,
+          "v2_trace_verified": false,
+          "garbled_verified": false,
+          "bitcoin_l1_enforced": false,
+          "production_ready": false
+        }
+      },
+      "wall_speedup_gpu_vs_cpu": 1.367,
+      "shard_prove_speedup_gpu_vs_cpu": 1.508
+    }
+  },
+  "optional_128_row_note": "Historical 128-row matched CPU/GPU run preserved in receipts/whir_gpu01_settlement_1_8_32_128.json (259.03s GPU vs 410.39s CPU, 1.58x, 5,007 MiB RSS); fresh TRACE-05A coordinator matrix executed 1/8/32-row batches cleanly within <= 6 GiB host RSS and <= 12 GiB VRAM.",
+  "passed": true
+}
