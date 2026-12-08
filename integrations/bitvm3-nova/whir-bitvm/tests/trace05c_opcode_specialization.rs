@@ -13,7 +13,7 @@ use whir_bitvm::{
 };
 
 const OPS:[u8;3]=[MTV2_REG_ROUTE,MTV2_R_ALU,MTV2_BRANCH];
-const BASE:u64=3_244_810;
+const HISTORICAL_MEM_GARBLE_NONFREE:u64=3_244_810;
 fn hex(b:&[u8])->String{b.iter().map(|x|format!("{x:02x}")).collect()}
 struct Bits(Vec<bool>);
 impl CircuitInput for Bits{
@@ -42,7 +42,6 @@ fn check(w:&StepWitnessV2,op:u8,expect:bool,counts:&mut BTreeMap<u8,(u64,u64,u64
     let g=evaluate(w,None,p,n);let s=evaluate(w,Some(op),p,n);
     assert_eq!(g.0,expect,"generic opcode {op}");
     assert_eq!(s.0,expect,"specialization opcode {op}");
-    assert_eq!(g.1,BASE);
     assert!(s.1<g.1);
     let v=(g.1,g.2,s.1,s.2);
     if let Some(prior)=counts.insert(op,v){assert_eq!(prior,v,"gate shape must not depend on witness");}
@@ -124,16 +123,23 @@ fn trace05c_opcode_specialization(){
         fixture_reports.push(json!({"label":label,"family_signatures_checked":checked,"checkpoint_root_match":true}));
     }
     assert_eq!(families_tested.len(),3);
+    let measured_generic=counts[&MTV2_REG_ROUTE].0;
+    assert!(counts.values().all(|v|v.0==measured_generic),"generic circuit shape must match across families");
     let mut weighted=Vec::new();let mut all_base=0u64;let mut all_candidate=0u64;let mut totals=BTreeMap::<u8,u64>::new();
     for rec in prior["fixture_runs"].as_array().unwrap(){
-        let baseline=rec["baseline_generic_nonfree_gates"].as_u64().unwrap();
+        let prior_baseline=rec["baseline_generic_nonfree_gates"].as_u64().unwrap();
+        let mem_count=rec["step_counts"][5].as_u64().unwrap();
+        // Other classes retain their historical measured counts. Replace the
+        // historical garble count for generic memory with the matched ExecuteMode
+        // count so the new fixed-family comparison uses a consistent baseline.
+        let baseline=prior_baseline-mem_count*HISTORICAL_MEM_GARBLE_NONFREE+mem_count*measured_generic;
         let mut reduction=0u64;
         for op in rec["opcode_histogram"].as_array().unwrap(){
             if op["kind"].as_u64()!=Some(5){continue;}
             let sub=op["sub_op"].as_u64().unwrap() as u8;
             let n=op["count"].as_u64().unwrap();
-            if let Some(&(_,_,special,_))=counts.get(&sub){
-                reduction+=n*(BASE-special);*totals.entry(sub).or_default()+=n;
+            if let Some(&(generic,_,special,_))=counts.get(&sub){
+                reduction+=n*(generic-special);*totals.entry(sub).or_default()+=n;
             }
         }
         let candidate=baseline-reduction;all_base+=baseline;all_candidate+=candidate;
@@ -145,7 +151,8 @@ fn trace05c_opcode_specialization(){
         "ratio":*gn as f64/ *sn as f64,"specialized_ciphertext_bytes":16*sn})).collect();
     let result=json!({"schema":"whir-trace05c/opcode-specialization/v1","families":family,
         "fixture_reports":fixture_reports,"distinct_family_signatures":signatures.len(),"positive_checks":positives,
-        "negative_checks":negatives,"weighted_fixtures":weighted,"aggregate_baseline_nonfree":all_base,
+        "negative_checks":negatives,"historical_generic_mem_garble_nonfree":HISTORICAL_MEM_GARBLE_NONFREE,
+        "matched_generic_mem_execute_nonfree":measured_generic,"weighted_fixtures":weighted,"aggregate_baseline_nonfree":all_base,
         "aggregate_specialized_nonfree":all_candidate,"aggregate_ratio":all_base as f64/all_candidate as f64,
         "wall_seconds":started.elapsed().as_secs_f64(),"scope":"ExecuteMode exact gate measurements plus histogram-weighted one-instance projection; no fresh garbling or funded dispute",
         "macro_circuit_parity":false,"formal_implementation_refinement":false,"production_ready":false});
