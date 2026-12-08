@@ -434,10 +434,14 @@ class ProcessTreeMemoryEnforcer:
         total_memory_mib: int,
         cancel_event: threading.Event,
         poll_interval_seconds: float = 0.05,
+        track_gpu_vram: bool = False,
+        vram_cap_mib: Optional[int] = None,
     ) -> None:
         self.total_limit_bytes = total_memory_mib * (1 << 20)
         self.cancel_event = cancel_event
         self.poll_interval = poll_interval_seconds
+        self.track_gpu_vram = track_gpu_vram
+        self.vram_cap_mib = vram_cap_mib
         self._lock = threading.Lock()
         # pid -> (proc, limit_bytes, label)
         self._tracked: Dict[int, Tuple[subprocess.Popen[Any], int, str]] = {}
@@ -445,6 +449,16 @@ class ProcessTreeMemoryEnforcer:
         self.peak_worker_tree_hwm_bytes = 0
         self.peak_aggregate_tree_rss_bytes = 0
         self.max_concurrent_tree_pids = 0
+        self.baseline_gpu_vram_used_mib: Optional[int] = None
+        self.peak_gpu_vram_used_mib: int = 0
+        self.peak_gpu_vram_delta_mib: int = 0
+        self.gpu_vram_samples: int = 0
+        self._last_gpu_poll: float = 0.0
+        if track_gpu_vram:
+            g0 = probe_gpu_telemetry()
+            if g0:
+                self.baseline_gpu_vram_used_mib = int(g0["used_vram_mib"])
+                self.peak_gpu_vram_used_mib = int(g0["used_vram_mib"])
         self.samples = 0
         self.breach_reason: Optional[str] = None
         self._stop = threading.Event()
@@ -504,13 +518,40 @@ class ProcessTreeMemoryEnforcer:
                     self.cancel_event.set()
                     for proc, _ in breached_procs:
                         _kill_process_tree(proc)
+                if self.track_gpu_vram and (time.monotonic() - self._last_gpu_poll) >= 0.25:
+                    self._last_gpu_poll = time.monotonic()
+                    g = probe_gpu_telemetry()
+                    if g:
+                        used_mib = int(g["used_vram_mib"])
+                        base_mib = (
+                            self.baseline_gpu_vram_used_mib
+                            if self.baseline_gpu_vram_used_mib is not None
+                            else used_mib
+                        )
+                        delta_mib = max(0, used_mib - base_mib)
+                        with self._lock:
+                            self.gpu_vram_samples += 1
+                            self.peak_gpu_vram_used_mib = max(self.peak_gpu_vram_used_mib, used_mib)
+                            self.peak_gpu_vram_delta_mib = max(self.peak_gpu_vram_delta_mib, delta_mib)
+                        if self.vram_cap_mib is not None and (
+                            delta_mib > self.vram_cap_mib or used_mib > self.vram_cap_mib
+                        ):
+                            msg = (
+                                f"GPU VRAM usage (used={used_mib} MiB, delta={delta_mib} MiB) exceeded hard cap "
+                                f"({self.vram_cap_mib} MiB)"
+                            )
+                            with self._lock:
+                                self.breach_reason = self.breach_reason or msg
+                            self.cancel_event.set()
+                            for _, (proc, _, _) in snapshot:
+                                _kill_process_tree(proc)
             self._stop.wait(self.poll_interval)
 
     def stop(self) -> Dict[str, Any]:
         self._stop.set()
         self._thread.join(timeout=2.0)
         with self._lock:
-            return {
+            out: Dict[str, Any] = {
                 "enforcer": "linux-proc-tree-aggregate-watchdog" if os.name != "nt" else "windows-job-object",
                 "total_memory_limit_mib": self.total_limit_bytes >> 20,
                 "peak_worker_tree_rss_mib": round(self.peak_worker_tree_rss_bytes / (1 << 20), 1),
@@ -520,6 +561,13 @@ class ProcessTreeMemoryEnforcer:
                 "samples": self.samples,
                 "breach_reason": self.breach_reason,
             }
+            if self.track_gpu_vram:
+                out["gpu_vram_cap_mib"] = self.vram_cap_mib
+                out["baseline_gpu_vram_used_mib"] = self.baseline_gpu_vram_used_mib
+                out["peak_gpu_vram_used_mib"] = self.peak_gpu_vram_used_mib
+                out["peak_gpu_vram_delta_mib"] = self.peak_gpu_vram_delta_mib
+                out["gpu_vram_samples"] = self.gpu_vram_samples
+            return out
 
 
 def run_bounded_worker(
@@ -658,10 +706,16 @@ class WarmWorkerHandle:
         threads: int,
         enforcer: ProcessTreeMemoryEnforcer,
         cancel_event: threading.Event,
+        backend: str = "cpu",
+        vram_cap_mib: int = 12288,
     ) -> None:
+        if role == "verifier" and backend != "cpu":
+            raise ValueError("verifier warm worker is strictly CPU-only")
         self.role = role
         self.worker_id = worker_id
         self.memory_mib = memory_mib
+        self.backend = backend
+        self.vram_cap_mib = vram_cap_mib
         self.enforcer = enforcer
         self.cancel_event = cancel_event
         self.tasks_served = 0
@@ -671,7 +725,8 @@ class WarmWorkerHandle:
 
         env = dict(os.environ)
         env["RAYON_NUM_THREADS"] = str(threads)
-        env["CUDA_VISIBLE_DEVICES"] = ""
+        if backend != "gpu" or role == "verifier":
+            env["CUDA_VISIBLE_DEVICES"] = ""
         stderr_path.parent.mkdir(parents=True, exist_ok=True)
         self._err_f = stderr_path.open("wb")
         popen_kwargs: Dict[str, Any] = {
@@ -684,10 +739,10 @@ class WarmWorkerHandle:
         }
         if os.name != "nt":
             popen_kwargs["start_new_session"] = True
-        self.proc = subprocess.Popen(
-            [str(executable), "warm-worker", "--role", role],
-            **popen_kwargs,
-        )
+        cmd = [str(executable), "warm-worker", "--role", role]
+        if role == "prover" and backend == "gpu":
+            cmd.extend(["--backend", "gpu", "--vram-cap-mib", str(vram_cap_mib)])
+        self.proc = subprocess.Popen(cmd, **popen_kwargs)
         self.enforcer.register(self.proc, memory_mib=memory_mib, label=worker_id)
 
     def request(self, payload: Dict[str, Any], *, wall_seconds: float) -> Tuple[Dict[str, Any], Dict[str, Any]]:
@@ -797,6 +852,8 @@ class WarmWorkerPool:
         threads: int,
         enforcer: ProcessTreeMemoryEnforcer,
         cancel_event: threading.Event,
+        backend: str = "cpu",
+        vram_cap_mib: int = 12288,
     ) -> None:
         self.workers: List[WarmWorkerHandle] = []
         self._avail: "queue.Queue[WarmWorkerHandle]" = queue.Queue()
@@ -812,6 +869,8 @@ class WarmWorkerPool:
                 threads=threads,
                 enforcer=enforcer,
                 cancel_event=cancel_event,
+                backend=backend,
+                vram_cap_mib=vram_cap_mib,
             )
             self.workers.append(w)
             self._avail.put(w)
@@ -1389,8 +1448,18 @@ def cmd_calibrate(args: argparse.Namespace) -> Dict[str, Any]:
 
 def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
     started = time.perf_counter()
-    prover_bin = Path(args.prover_bin).resolve(strict=True)
+    verifier_bin = Path(args.prover_bin).resolve(strict=True)
+    prover_backend = getattr(args, "prover_backend", "cpu") or "cpu"
+    vram_cap_mib = int(getattr(args, "vram_cap_mib", 12288))
+    reserve_vram_mib = int(getattr(args, "reserve_vram_mib", 1024))
+    gpu_prover_bin_arg = getattr(args, "gpu_prover_bin", None)
+    prover_bin = (
+        Path(gpu_prover_bin_arg).resolve(strict=True)
+        if (prover_backend == "gpu" and gpu_prover_bin_arg)
+        else verifier_bin
+    )
     bin_sha = file_sha256(prover_bin)
+    verifier_bin_sha = file_sha256(verifier_bin)
 
     # Optionally load calibrated profile defaults
     k = args.k
@@ -1452,6 +1521,13 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
         gc_tuned=gc_tuned,
     )
     total_ram, free_ram = probe_host_memory()
+    gpu_info = probe_gpu_telemetry() if prover_backend == "gpu" else None
+    if prover_backend == "gpu":
+        if not gpu_info or not gpu_info.get("available"):
+            raise ValueError("GPU prover backend requested, but nvidia-smi GPU telemetry is unavailable")
+        if vram_cap_mib <= 0:
+            raise ValueError("positive --vram-cap-mib required for GPU backend")
+    per_worker_vram_est = min(vram_cap_mib, max(1024, vram_cap_mib // max(1, plan.parallel))) if prover_backend == "gpu" else 0
     budget = admit_whir_budget(
         memory_mib=plan.memory_mib,
         parallel=plan.parallel,
@@ -1459,10 +1535,16 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
         total_memory_mib=args.total_memory_mib,
         reserve_memory_mib=args.reserve_memory_mib,
         available_bytes=free_ram,
+        gpu_vram_mib=per_worker_vram_est if prover_backend == "gpu" else 0,
+        gpu_parallel=plan.parallel if prover_backend == "gpu" else 0,
+        reserve_vram_mib=reserve_vram_mib,
+        free_vram_mib=int(gpu_info["free_vram_mib"]) if gpu_info else None,
     )
     if args.plan_only:
         out = {
             "schema": "whir-bitvm-sharded-plan-only/v1",
+            "prover_backend": prover_backend,
+            "vram_cap_mib": vram_cap_mib if prover_backend == "gpu" else None,
             "batch_label": batch["label"],
             "batch_sha256": batch_sha,
             "plan": plan.summary(),
@@ -1472,7 +1554,7 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
         print(json.dumps(out, indent=2))
         return out
 
-    run_cfg = {
+    run_cfg: Dict[str, Any] = {
         "schema": "whir-bitvm-run-config/v1",
         "batch_label": batch["label"],
         "batch_sha256": batch_sha,
@@ -1481,6 +1563,10 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
         "k": plan.k,
         "gc_tuned": plan.gc_tuned,
     }
+    if prover_backend == "gpu":
+        run_cfg["prover_backend"] = "gpu"
+        run_cfg["vram_cap_mib"] = vram_cap_mib
+        run_cfg["verifier_binary_sha256"] = verifier_bin_sha
     _, resumed = _load_or_init_run_config(run_dir, run_cfg)
     run_digest = _run_config_digest(run_cfg)
     memo_dir = run_dir / "memo"
@@ -1494,6 +1580,8 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
     enforcer = ProcessTreeMemoryEnforcer(
         total_memory_mib=args.total_memory_mib,
         cancel_event=cancel,
+        track_gpu_vram=(prover_backend == "gpu"),
+        vram_cap_mib=vram_cap_mib if prover_backend == "gpu" else None,
     )
     seq = [0]
     worker_mode = args.worker_mode
@@ -1503,7 +1591,13 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
             with progress_log.open("a", encoding="utf-8") as f:
                 f.write(json.dumps(entry, sort_keys=True) + "\n")
 
-    def exec_worker(label: str, argv: List[str]) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    def exec_worker(
+        label: str,
+        argv: List[str],
+        *,
+        executable: Path = prover_bin,
+        allow_gpu: bool = False,
+    ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
         if cancel.is_set():
             raise RuntimeError(enforcer.breach_reason or "proving cancelled before launch")
         with proc_lock:
@@ -1513,7 +1607,7 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
         err_p = run_dir / "logs" / f"{tag}.err"
         try:
             pres = run_bounded_worker(
-                prover_bin,
+                executable,
                 argv,
                 cwd=run_dir,
                 owned_root=run_dir,
@@ -1522,6 +1616,7 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
                 memory_mib=plan.memory_mib,
                 wall_seconds=args.wall_seconds,
                 threads=plan.threads,
+                allow_gpu=allow_gpu,
                 cancel_event=cancel,
                 enforcer=enforcer,
                 worker_label=label,
@@ -1537,6 +1632,11 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
         except BaseException:
             cancel.set()
             raise
+
+    prover_backend_flags: List[str] = (
+        ["--backend", "gpu", "--vram-cap-mib", str(vram_cap_mib)] if prover_backend == "gpu" else []
+    )
+    use_gpu_for_prover = prover_backend == "gpu"
 
     prover_pool: Optional[WarmWorkerPool] = None
     verifier_pool: Optional[WarmWorkerPool] = None
@@ -1565,7 +1665,10 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
                     *(["--gc-tuned"] if plan.gc_tuned else []),
                     "--key-cache",
                     str(key_cache_dir),
+                    *prover_backend_flags,
                 ],
+                executable=prover_bin,
+                allow_gpu=use_gpu_for_prover,
             )
             anchor_replayed = False
             _atomic_write_json(anchor_memo_path, anchor_rec)
@@ -1623,7 +1726,10 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
                     *(["--gc-tuned"] if plan.gc_tuned else []),
                     "--key-cache",
                     str(key_cache_dir),
+                    *prover_backend_flags,
                 ],
+                executable=prover_bin,
+                allow_gpu=use_gpu_for_prover,
             )
             _atomic_write_json(mpath, rec)
             log_progress(
@@ -1692,6 +1798,8 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
                     threads=plan.threads,
                     enforcer=enforcer,
                     cancel_event=cancel,
+                    backend=prover_backend,
+                    vram_cap_mib=vram_cap_mib,
                 )
 
                 def prove_one_shard_warm(spec: WhirShardSpec) -> Tuple[Dict[str, Any], bool]:
@@ -1750,11 +1858,11 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
                         shard_replayed_flags[sp.index] = rep
                         shards_replayed += int(rep)
 
-        # 3. Independent verification on anchor + EVERY shard (strictly isolated from prover process!)
+        # 3. Independent CPU verification on anchor + EVERY shard (strictly isolated pure-CPU verifier!)
         if worker_mode == "warm":
             v_pool_size = min(plan.verify_parallel, max(1, len(plan.shards)))
             verifier_pool = WarmWorkerPool(
-                executable=prover_bin,
+                executable=verifier_bin,
                 role="verifier",
                 size=v_pool_size,
                 cwd=run_dir,
@@ -1763,6 +1871,7 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
                 threads=plan.threads,
                 enforcer=enforcer,
                 cancel_event=cancel,
+                backend="cpu",
             )
 
             def verify_one_warm(kind: str, label: str, art_dir: Path, vk_bin_str: str) -> Dict[str, Any]:
@@ -1813,6 +1922,8 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
                         "--vk-bin",
                         vk_bin_str,
                     ],
+                    executable=verifier_bin,
+                    allow_gpu=False,
                 )
                 _atomic_write_json(art_dir / "cold_verify.json", rec)
                 return rec
@@ -1846,9 +1957,11 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
             security_bits=116,
         )
 
-        # Confirm prover binary and batch input did not change during execution
+        # Confirm prover/verifier binaries and batch input did not change during execution
         if file_sha256(prover_bin) != bin_sha:
             raise RuntimeError("prover binary changed during proving run")
+        if file_sha256(verifier_bin) != verifier_bin_sha:
+            raise RuntimeError("verifier binary changed during proving run")
         if file_sha256(batch_path) != batch_sha:
             raise RuntimeError("batch input file changed during proving run")
 
@@ -1868,6 +1981,46 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
             1,
         )
 
+        # Aggregate GPU telemetry if prover_backend == "gpu"
+        gpu_summary: Optional[Dict[str, Any]] = None
+        if prover_backend == "gpu":
+            all_tels = []
+            if isinstance(anchor_rec.get("gpu_telemetry"), dict):
+                all_tels.append(anchor_rec["gpu_telemetry"])
+            shard_tels = [
+                r["gpu_telemetry"]
+                for r in shard_recs
+                if r and isinstance(r.get("gpu_telemetry"), dict)
+            ]
+            all_tels.extend(shard_tels)
+            peak_pool_bytes = max((int(t.get("peak_vram_bytes", 0)) for t in all_tels), default=0)
+            phase_means: Dict[str, float] = {}
+            if shard_tels:
+                keys = list((shard_tels[0].get("phase_timings_ms") or {}).keys())
+                for k_name in keys:
+                    vals = [float((t.get("phase_timings_ms") or {}).get(k_name, 0.0)) for t in shard_tels]
+                    phase_means[k_name] = round(sum(vals) / len(vals), 2)
+            gpu_summary = {
+                "backend": "gpu",
+                "vram_cap_mib": vram_cap_mib,
+                "peak_worker_vram_pool_mib": round(peak_pool_bytes / (1 << 20), 1),
+                "nvidia_smi_baseline_used_mib": proc_tree_stats.get("baseline_gpu_vram_used_mib"),
+                "nvidia_smi_peak_used_mib": proc_tree_stats.get("peak_gpu_vram_used_mib"),
+                "nvidia_smi_peak_delta_mib": proc_tree_stats.get("peak_gpu_vram_delta_mib"),
+                "total_gpu_kernel_ms": round(sum(float(t.get("gpu_kernel_ms", 0.0)) for t in all_tels), 2),
+                "total_gpu_h2d_ms": round(sum(float(t.get("gpu_h2d_ms", 0.0)) for t in all_tels), 2),
+                "total_gpu_d2h_ms": round(sum(float(t.get("gpu_d2h_ms", 0.0)) for t in all_tels), 2),
+                "total_gpu_h2d_mib": round(
+                    sum(int(t.get("gpu_h2d_bytes", 0)) for t in all_tels) / (1 << 20), 2
+                ),
+                "total_gpu_d2h_mib": round(
+                    sum(int(t.get("gpu_d2h_bytes", 0)) for t in all_tels) / (1 << 20), 2
+                ),
+                "total_resident_handoff_hits": sum(int(t.get("resident_handoff_hits", 0)) for t in all_tels),
+                "mean_shard_phase_timings_ms": phase_means,
+                "anchor_gpu_telemetry": anchor_rec.get("gpu_telemetry"),
+            }
+
         per_shard_summary = [
             {
                 "index": sp.index,
@@ -1881,6 +2034,7 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
                 "prove_seconds": round(rec["timing_seconds"]["prove"], 3) if rec else 0.0,
                 "peak_rss_mib": round((rec.get("peak_rss_bytes", 0) if rec else 0) / (1 << 20), 1),
                 "proof_bytes": rec.get("proof_bytes", 0) if rec else 0,
+                **({"gpu_telemetry": rec["gpu_telemetry"]} if (rec and rec.get("gpu_telemetry")) else {}),
             }
             for sp, rec in zip(plan.shards, shard_recs, strict=True)
         ]
@@ -1888,15 +2042,19 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
         report = {
             "schema": "whir-bitvm-sharded-proving-verified/v1",
             "passed": True,
+            "prover_backend": prover_backend,
+            "verifier_backend": "cpu-strictly-isolated",
             "worker_mode": worker_mode,
             "resumed_run": resumed,
             "batch_label": batch["label"],
             "batch_sha256": batch_sha,
             "prover_binary_sha256": bin_sha,
+            "verifier_binary_sha256": verifier_bin_sha,
             "run_digest": run_digest,
             "plan": plan.summary(),
             "memory_budget": budget,
             "process_tree_memory": proc_tree_stats,
+            "gpu_summary": gpu_summary,
             "initial_total_ram_mib": total_ram >> 20,
             "initial_available_ram_mib": free_ram >> 20,
             "observed_peak_worker_rss_mib": peak_worker_rss_mib,
@@ -1922,12 +2080,15 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
             "shard_cold_verifies": shard_colds,
             "capabilities": {
                 "native_shards_verified": True,
+                "independent_cpu_verifier_verified": True,
                 "continuity_verified": True,
                 "ordered_commitment_verified": True,
+                "experimental_gpu_prover": prover_backend == "gpu",
                 "recursively_merged_snark": False,
                 "circuit_verification": False,
                 "garbled_verification": False,
                 "bitcoin_enforcement": False,
+                "production_ready": False,
             },
             "wall_seconds": round(time.perf_counter() - started, 3),
         }
@@ -2042,6 +2203,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     p_prv.add_argument("--reserve-memory-mib", type=int, default=2048)
     p_prv.add_argument("--gc-tuned", action="store_true", default=True)
     p_prv.add_argument("--worker-mode", choices=["warm", "cold"], default="warm")
+    p_prv.add_argument("--prover-backend", choices=["cpu", "gpu"], default="cpu")
+    p_prv.add_argument("--gpu-prover-bin", default=None)
+    p_prv.add_argument("--vram-cap-mib", type=int, default=12288)
+    p_prv.add_argument("--reserve-vram-mib", type=int, default=1024)
     p_prv.add_argument("--plan-only", action="store_true")
     p_prv.add_argument("--summary-out", default=None)
     p_prv.add_argument("--wall-seconds", type=float, default=900)
