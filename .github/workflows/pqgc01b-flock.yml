@@ -1,4 +1,4 @@
-name: PQGC-01B Flock factored Frobenius assist
+name: PQGC-01B Flock joint slice rank contraction
 on:
   push:
     branches: [research/pqgc01b-flock]
@@ -70,6 +70,10 @@ jobs:
           diff -u integrations/flock-gym/tensor_dp_receipt.json tensor_actual.json
           node integrations/flock-gym/frobenius_probe.mjs > frobenius_actual.json
           diff -u integrations/flock-gym/frobenius_receipt.json frobenius_actual.json
+          mkdir -p rank
+          node integrations/flock-gym/matrix_rank_probe.mjs rank > rank-construction.json
+          diff -u integrations/flock-gym/matrix_rank_receipt.json rank-construction.json
+          (cd rank && sha256sum *.bin > SHA256SUMS)
           (cd dag && sha256sum *.bin > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         if: always()
@@ -100,8 +104,10 @@ jobs:
             balanced-construction.json
             tensor_actual.json
             frobenius_actual.json
+            rank-construction.json
+            rank/
             dag/
-  native-assist-verifier:
+  native-rank-verifier:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -151,6 +157,9 @@ jobs:
           python3 sidecar/integrations/flock-gym/instrument_v12.py flock 2>&1 | tee -a flock/receipts/instrument.log
           python3 sidecar/integrations/flock-gym/instrument_v13.py flock 2>&1 | tee -a flock/receipts/instrument.log
           python3 sidecar/integrations/flock-gym/instrument_v14.py flock 2>&1 | tee -a flock/receipts/instrument.log
+          python3 sidecar/integrations/flock-gym/instrument_v15.py flock 2>&1 | tee -a flock/receipts/instrument.log
+          node sidecar/integrations/flock-gym/matrix_rank_probe.mjs flock/receipts > flock/receipts/rank-construction.json
+          diff -u sidecar/integrations/flock-gym/matrix_rank_receipt.json flock/receipts/rank-construction.json
           git -C flock diff --check
       - name: Certify installed plans and verify identical full native proofs
         working-directory: flock
@@ -163,11 +172,11 @@ jobs:
           echo "$rc" > receipts/hash-profile.exit
           (cd .. && sha256sum -c flock/receipts/lock.sha256) || exit 1
           exit "$rc"
-      - name: Audit exact Frobenius assist savings and unchanged verifier stages
+      - name: Audit exact joint rank savings and unchanged verifier stages
         working-directory: flock
         run: |
-          python3 ../sidecar/integrations/flock-gym/compare_assist.py receipts > receipts/assist-comparison.json
-          cat receipts/assist-comparison.json
+          python3 ../sidecar/integrations/flock-gym/compare_rank.py receipts > receipts/rank-comparison.json
+          cat receipts/rank-comparison.json
       - name: Hash all reports after audit
         if: always()
         working-directory: flock
@@ -176,5 +185,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: flock-native-assist-verifier-v14
+          name: flock-native-rank-verifier-v15
           path: flock/receipts/
