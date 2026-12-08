@@ -1,0 +1,1098 @@
+{
+  "attested_cases": [
+    {
+      "branch": "honest",
+      "case_id": "shard0_cpu-0",
+      "malicious_quorum_wrong_award_mempool_allowed": true,
+      "post_funding_quorum_signatures": 2,
+      "presignatures": 6,
+      "reference_valid": true,
+      "scope": "f2e5d40ced88819d48e2f1781422e7a559a1d0f89381f995df222b3e65267bb1",
+      "total_vbytes": 852,
+      "transactions": [
+        {
+          "block_height": 121,
+          "blockhash": "18020197c6686e0f8150faeb651cd864841181cf626e55a827216162da2b2a2c",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 3.433,
+          "name": "fund",
+          "size_bytes": 284,
+          "txid": "0f921ba514251197f5ab0c35d161b58283c7f03b81379672b6142415903ebe22",
+          "vsize_vbytes": 233,
+          "weight_wu": 932
+        },
+        {
+          "block_height": 122,
+          "blockhash": "39d6cad0ede836c018ac57bc37c722424e4a8bd22b91c7f243a0bc7ebb58e95b",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 4.706,
+          "name": "activate",
+          "size_bytes": 396,
+          "txid": "0274f68d952209b8f1c67649c66a802340a796f22aa1bbc056fa2aa8fb6a516b",
+          "vsize_vbytes": 170,
+          "weight_wu": 678
+        },
+        {
+          "block_height": 123,
+          "blockhash": "48cd6a7002653489798acd2c9fd23ab6087ecfa5f9d5dfcf0b3e812e363c1e68",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 3.636,
+          "name": "deliver",
+          "size_bytes": 596,
+          "txid": "a6eff25544a818368c8e35ed2f6a3fa2ec15ebccabfea39b344763e06ad348f6",
+          "vsize_vbytes": 220,
+          "weight_wu": 878
+        },
+        {
+          "block_height": 124,
+          "blockhash": "2f7f023f4b4874db9fe1edb3cf37a5c095a9c8305685b82b867e619775d6a98e",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 3.493,
+          "name": "attested_reclaim",
+          "size_bytes": 631,
+          "txid": "70c3fba1eb3d5043427e749d583a1afad4f6b3aa5e3f4757488172f9dcce1ff9",
+          "vsize_vbytes": 229,
+          "weight_wu": 913
+        }
+      ]
+    },
+    {
+      "branch": "invalid",
+      "case_id": "shard0_cpu-32",
+      "malicious_quorum_wrong_award_mempool_allowed": true,
+      "post_funding_quorum_signatures": 2,
+      "presignatures": 6,
+      "reference_valid": false,
+      "scope": "c2ae9c5be1dc5ddfbe1e39e1df82d4d88dc92b5e58d3a7811b945cf4b68e810b",
+      "total_vbytes": 852,
+      "transactions": [
+        {
+          "block_height": 125,
+          "blockhash": "104e4923cc73ec6a1be3654703d63f22cf56a045508f1109a9cd4aba5a4bb86d",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 3.433,
+          "name": "fund",
+          "size_bytes": 284,
+          "txid": "50e7f93c4f2c4efaaeb7f814229c9ae7ac0bfce9b81f115c9ae86da64490ac3c",
+          "vsize_vbytes": 233,
+          "weight_wu": 932
+        },
+        {
+          "block_height": 126,
+          "blockhash": "2217562739e4957e503e408fb72dd61c2b76e157fe61c8f4c71ae9ef462eabdd",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 4.706,
+          "name": "activate",
+          "size_bytes": 396,
+          "txid": "54afb411133ae17f2bf81c2bd5e4632ffcddd727558f4ac544de0c642847fd40",
+          "vsize_vbytes": 170,
+          "weight_wu": 678
+        },
+        {
+          "block_height": 127,
+          "blockhash": "0d8e277b2e24aeef323a23e9a9e26aa9af3dfedf2c00bf35593911694066132b",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 3.636,
+          "name": "deliver",
+          "size_bytes": 596,
+          "txid": "566c35747c14c97e95b8fd8b7ec9c80336e35d9bd89466d97b16209e77fc200b",
+          "vsize_vbytes": 220,
+          "weight_wu": 878
+        },
+        {
+          "block_height": 128,
+          "blockhash": "174e1a646891711e847254ffb5cac5b2af2b0e6e56bd79ddabfe735b4d075f82",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 3.493,
+          "name": "attested_invalid",
+          "size_bytes": 631,
+          "txid": "593e3215c4d9468043b670666ee73a461026e0ccd792703b255728850e3071bc",
+          "vsize_vbytes": 229,
+          "weight_wu": 913
+        }
+      ]
+    },
+    {
+      "branch": "honest",
+      "case_id": "shard0_gpu-0",
+      "malicious_quorum_wrong_award_mempool_allowed": true,
+      "post_funding_quorum_signatures": 2,
+      "presignatures": 6,
+      "reference_valid": true,
+      "scope": "cf0748fb2977d0d57b64143ac50050c4ad82e6a56e42deef48fc7971104baabe",
+      "total_vbytes": 852,
+      "transactions": [
+        {
+          "block_height": 129,
+          "blockhash": "4410e58b369fb3b74dc7fe4abf23e8cad93e087eca28c923b0b4850f72a46f8a",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 3.433,
+          "name": "fund",
+          "size_bytes": 284,
+          "txid": "2edb67f466ce16cc1ee117cb212b6286973eb6bcff41e8e4a8f081802e990075",
+          "vsize_vbytes": 233,
+          "weight_wu": 932
+        },
+        {
+          "block_height": 130,
+          "blockhash": "33e486685acd0328d25d165efe9fb655fd56c4a832507e71c214d2bd79c4d6f6",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 4.706,
+          "name": "activate",
+          "size_bytes": 396,
+          "txid": "ca526876eea1b8ebf211bc265f21e3019adc03878044f8b6033c9c0dce4b3c7e",
+          "vsize_vbytes": 170,
+          "weight_wu": 678
+        },
+        {
+          "block_height": 131,
+          "blockhash": "76c730c3649da5485b366bf37b437729e483ba109180f4fae818b29bcb6142a0",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 3.636,
+          "name": "deliver",
+          "size_bytes": 596,
+          "txid": "7e816e59d8219c1164c9ccc8554f88e2537845bc4b94b147cd09f428a8d1b046",
+          "vsize_vbytes": 220,
+          "weight_wu": 878
+        },
+        {
+          "block_height": 132,
+          "blockhash": "0dc14b25dd9ba066ecbddcbbfb1e52b4c4d853c7db27fcb914e8a8a2c8ecef88",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 3.493,
+          "name": "attested_reclaim",
+          "size_bytes": 631,
+          "txid": "6f4428e64ceaeaea0f8c5b43d94eb1ce0237c4b35459318e8d1b94405b10818e",
+          "vsize_vbytes": 229,
+          "weight_wu": 913
+        }
+      ]
+    },
+    {
+      "branch": "invalid",
+      "case_id": "shard0_gpu-32",
+      "malicious_quorum_wrong_award_mempool_allowed": true,
+      "post_funding_quorum_signatures": 2,
+      "presignatures": 6,
+      "reference_valid": false,
+      "scope": "044c7d356b4e9fc6f94d6447e7186c915b724009c3f6665eb60f25df5149a158",
+      "total_vbytes": 852,
+      "transactions": [
+        {
+          "block_height": 133,
+          "blockhash": "63ed1ae4307f15f948d9bd63ff4ea2c01526bc1b72a943747ac9a6e7ad28458d",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 3.433,
+          "name": "fund",
+          "size_bytes": 284,
+          "txid": "bb0ad89f22e724348ea3254a72779ba76a939ed0523f46d02aceeaeb2b2c86a3",
+          "vsize_vbytes": 233,
+          "weight_wu": 932
+        },
+        {
+          "block_height": 134,
+          "blockhash": "59f90d1a68cff62ec2ff8f13a2c5a0964008bf0353d5512915dbc4b55a0d43fa",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 4.706,
+          "name": "activate",
+          "size_bytes": 396,
+          "txid": "db7e8c9dba698ca4540c4064d1112ff02285c680ab000531ae090d137294064c",
+          "vsize_vbytes": 170,
+          "weight_wu": 678
+        },
+        {
+          "block_height": 135,
+          "blockhash": "196307105c4b8d0ff23ab5ff4083fe67abc2257b0589f5583d1adcb183799f5c",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 3.636,
+          "name": "deliver",
+          "size_bytes": 596,
+          "txid": "516cd91b974c142294f8cba267689714a0001f92bf5e85c84f8df8d510620530",
+          "vsize_vbytes": 220,
+          "weight_wu": 878
+        },
+        {
+          "block_height": 136,
+          "blockhash": "1ec592ed185124236ce1fc916e18ce5c3da7133d56fb3ab3d6d23ed8efde9186",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 3.493,
+          "name": "attested_invalid",
+          "size_bytes": 631,
+          "txid": "8d1f68f74a2fed961753ecaac738d44dd55e116109428ee411f6fba559381bc7",
+          "vsize_vbytes": 229,
+          "weight_wu": 913
+        }
+      ]
+    },
+    {
+      "branch": "honest",
+      "case_id": "shard1_cpu-0",
+      "malicious_quorum_wrong_award_mempool_allowed": true,
+      "post_funding_quorum_signatures": 2,
+      "presignatures": 6,
+      "reference_valid": true,
+      "scope": "3d58b886d8557d3977cf47f4ee612a178a862b276d1bcb8cc79c3d72c12680e3",
+      "total_vbytes": 852,
+      "transactions": [
+        {
+          "block_height": 137,
+          "blockhash": "3b3704e030e44896da0ec0cc6eec2ee971fd9081a341ddbe9b15aef199fa12ff",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 3.433,
+          "name": "fund",
+          "size_bytes": 284,
+          "txid": "aa6265fe1887856296d3ff2a74ff2a0c9f070e1820d1b555e2baf340279cf84f",
+          "vsize_vbytes": 233,
+          "weight_wu": 932
+        },
+        {
+          "block_height": 138,
+          "blockhash": "254e1c23a8de1a78f88344da82e5b7d9238764e989a1bedad99dae7a8f932012",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 4.706,
+          "name": "activate",
+          "size_bytes": 396,
+          "txid": "07b0bb47e35d9eba9bc507c735d06b7d7a5aab0cc4dd711090fdb633dcb9c089",
+          "vsize_vbytes": 170,
+          "weight_wu": 678
+        },
+        {
+          "block_height": 139,
+          "blockhash": "371bb853909783a3b1de46c65ec41df4969bb4e55c46fc721038ea1afadd2f3f",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 3.636,
+          "name": "deliver",
+          "size_bytes": 596,
+          "txid": "d87496161ee423f6644a6e41088342829e9e1b92279c50423975dcec9c0f83b2",
+          "vsize_vbytes": 220,
+          "weight_wu": 878
+        },
+        {
+          "block_height": 140,
+          "blockhash": "7f3058adbae143542528592a59b3b53170ae0e99bd90c39d2f1f61800ff356aa",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 3.493,
+          "name": "attested_reclaim",
+          "size_bytes": 631,
+          "txid": "c50dfce5e8b82f38087b1083bce955c06266aa1cf32ab6c35229f5a57adeda90",
+          "vsize_vbytes": 229,
+          "weight_wu": 913
+        }
+      ]
+    },
+    {
+      "branch": "invalid",
+      "case_id": "shard1_cpu-32",
+      "malicious_quorum_wrong_award_mempool_allowed": true,
+      "post_funding_quorum_signatures": 2,
+      "presignatures": 6,
+      "reference_valid": false,
+      "scope": "648b18897b907459ebe4de1f127060bd5a2d60a9e1f987b2091688a68e30e976",
+      "total_vbytes": 852,
+      "transactions": [
+        {
+          "block_height": 141,
+          "blockhash": "330a83c088216659e3a086b420db03eb45a2e726ca931be0b34c27ce3a404168",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 3.433,
+          "name": "fund",
+          "size_bytes": 284,
+          "txid": "b24a18cfbd50e4de331aa7593a2ebf9d55db95eeb8f6a45a2e95c771f85a3a11",
+          "vsize_vbytes": 233,
+          "weight_wu": 932
+        },
+        {
+          "block_height": 142,
+          "blockhash": "3ff96fbbf86da0e5befd72baa4b99005806d408f26b0cb6b78a89e848af912ae",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 4.706,
+          "name": "activate",
+          "size_bytes": 396,
+          "txid": "8f2c8801823e29ae35c1d603ce943ac2ba9f3acf44d0bae618c3370cfd5512c7",
+          "vsize_vbytes": 170,
+          "weight_wu": 678
+        },
+        {
+          "block_height": 143,
+          "blockhash": "16d0ac9f0d14377dc3f0a285ae65769726635572b391065d4915bcb0a1a4f60f",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 3.636,
+          "name": "deliver",
+          "size_bytes": 596,
+          "txid": "ec9edff14cea0c35f1d4fe108243ac2fd23a010e6db33ec90c9ae1fc4b55b546",
+          "vsize_vbytes": 220,
+          "weight_wu": 878
+        },
+        {
+          "block_height": 144,
+          "blockhash": "218f7762875961059c111a01b4e57ae2ad6b4b8d8141e17f3d7a0068c3a7563f",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 3.493,
+          "name": "attested_invalid",
+          "size_bytes": 631,
+          "txid": "e28f5ee92cbde9000e5bd9608071a57caf48f676da1420910f96cae1f8d22ab4",
+          "vsize_vbytes": 229,
+          "weight_wu": 913
+        }
+      ]
+    },
+    {
+      "branch": "honest",
+      "case_id": "shard1_gpu-0",
+      "malicious_quorum_wrong_award_mempool_allowed": true,
+      "post_funding_quorum_signatures": 2,
+      "presignatures": 6,
+      "reference_valid": true,
+      "scope": "329826e89287cda00678cb8f1046b66542f62f92c3eeba0b690db9dc73bd653c",
+      "total_vbytes": 852,
+      "transactions": [
+        {
+          "block_height": 145,
+          "blockhash": "03ad842a8ba36666979d05ae0e56069f09c6e501e27cd1877962680ffb2d3b26",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 3.433,
+          "name": "fund",
+          "size_bytes": 284,
+          "txid": "ee94cd978a455507d8374b2c9d47ec7d309c9fb8505c0929ebc94ca7d6629708",
+          "vsize_vbytes": 233,
+          "weight_wu": 932
+        },
+        {
+          "block_height": 146,
+          "blockhash": "4c176dc0093fd20a9d1b7f7dd06d7dcb62d8e2acbd565354dd14fe716c9db255",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 4.706,
+          "name": "activate",
+          "size_bytes": 396,
+          "txid": "9ecd928a8e4141028737137ca787b646f5e251ad6a7127296d0e77857fe24c49",
+          "vsize_vbytes": 170,
+          "weight_wu": 678
+        },
+        {
+          "block_height": 147,
+          "blockhash": "27628236a6bf1e3f0345e0afdc10e030e5d9880a6aef24009c0a65e6814b00ae",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 3.636,
+          "name": "deliver",
+          "size_bytes": 596,
+          "txid": "6296ffaadf68f4dfe96edddd2731b0297c3c29854bbd087de279aaa5fc31808f",
+          "vsize_vbytes": 220,
+          "weight_wu": 878
+        },
+        {
+          "block_height": 148,
+          "blockhash": "591c4584f7d366bcaa30767a56f789cd2eea7c95c440e2df05900fd07da57aca",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 3.493,
+          "name": "attested_reclaim",
+          "size_bytes": 631,
+          "txid": "58c445e69ffc84c685069063a21b6d26a4a0abe0045ee842d84f0d8d97d12e56",
+          "vsize_vbytes": 229,
+          "weight_wu": 913
+        }
+      ]
+    },
+    {
+      "branch": "invalid",
+      "case_id": "shard1_gpu-32",
+      "malicious_quorum_wrong_award_mempool_allowed": true,
+      "post_funding_quorum_signatures": 2,
+      "presignatures": 6,
+      "reference_valid": false,
+      "scope": "f852ee27f86a01724b355ddf2453f39cf36913923e879989c1d0a0718ec00474",
+      "total_vbytes": 852,
+      "transactions": [
+        {
+          "block_height": 149,
+          "blockhash": "1ac4c21e631ed3df5a21a3ae5abc382181bd7f523d81594e6a8de793c78a578b",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 3.433,
+          "name": "fund",
+          "size_bytes": 284,
+          "txid": "d7998d6853066e41f69e363bb837e0580fa70fe04227aaa904d9663b5efaaec6",
+          "vsize_vbytes": 233,
+          "weight_wu": 932
+        },
+        {
+          "block_height": 150,
+          "blockhash": "32e037afff070364207c0255c82b1bd00b795b482eb1415b4c2bbada7e0bf376",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 4.706,
+          "name": "activate",
+          "size_bytes": 396,
+          "txid": "276759b113c5f3ca87506d2478f45e35d0350d1a1d9997ee45a2125bf9c29c6a",
+          "vsize_vbytes": 170,
+          "weight_wu": 678
+        },
+        {
+          "block_height": 151,
+          "blockhash": "471390b32ad599a60d17c1c820a0787de4dbd66801ec5b044b0b740479ddd908",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 3.636,
+          "name": "deliver",
+          "size_bytes": 596,
+          "txid": "4655f4aa27f322040b4c182a3290c9806e82d5f485db9103d1d1e715bea13692",
+          "vsize_vbytes": 220,
+          "weight_wu": 878
+        },
+        {
+          "block_height": 152,
+          "blockhash": "2847311ec9bc975e434f841f81ee07aecc8b87687362b9d21422521ac6698071",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 3.493,
+          "name": "attested_invalid",
+          "size_bytes": 631,
+          "txid": "dca6688e71523c174ee5dcea8ba80885ff42dea1be050f7ba02a0ced771cc0ca",
+          "vsize_vbytes": 229,
+          "weight_wu": 913
+        }
+      ]
+    }
+  ],
+  "bitcoin_core": "/Satoshi:31.1.0/",
+  "full_witness_delivery_qualified": false,
+  "hashlock_control": {
+    "block_height": 186,
+    "blockhash": "1f69ad778e0a8ea85c47072b2d2a5c770a3a8c52a651a93ce2447239665862f6",
+    "confirmations": 1,
+    "fee_sats": 800,
+    "feerate_sat_per_vb": 4.372,
+    "name": "precommitted_token_control",
+    "size_bytes": 448,
+    "txid": "8dfb9a4939f01fb2f8120c1e5e72bd241fbfcc0d62f6cac0d70348ac641b34ab",
+    "vsize_vbytes": 183,
+    "weight_wu": 730
+  },
+  "hostile_rejections": [
+    {
+      "case": "0:early_withholding",
+      "reason": "non-BIP68-final"
+    },
+    {
+      "case": "0:unsplit_128byte_opening",
+      "reason": "bad-witness-nonstandard"
+    },
+    {
+      "case": "0:wrong_chunk",
+      "reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    {
+      "case": "0:missing_piece",
+      "reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    {
+      "case": "0:reordered_pieces",
+      "reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    {
+      "case": "0:wrong_delivery_signer",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "0:one_attester",
+      "reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)"
+    },
+    {
+      "case": "0:no_attesters",
+      "reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)"
+    },
+    {
+      "case": "0:three_attesters_exact_two_script",
+      "reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)"
+    },
+    {
+      "case": "0:wrong_party",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "0:cross_verdict_signatures",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "0:changed_payout_with_fresh_quorum",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "1:early_withholding",
+      "reason": "non-BIP68-final"
+    },
+    {
+      "case": "1:unsplit_128byte_opening",
+      "reason": "bad-witness-nonstandard"
+    },
+    {
+      "case": "1:wrong_chunk",
+      "reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    {
+      "case": "1:missing_piece",
+      "reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    {
+      "case": "1:reordered_pieces",
+      "reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    {
+      "case": "1:wrong_delivery_signer",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "1:one_attester",
+      "reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)"
+    },
+    {
+      "case": "1:no_attesters",
+      "reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)"
+    },
+    {
+      "case": "1:three_attesters_exact_two_script",
+      "reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)"
+    },
+    {
+      "case": "1:wrong_party",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "1:cross_verdict_signatures",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "1:cross_session_attestations",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "1:cross_session_presignature",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "1:changed_payout_with_fresh_quorum",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "2:early_withholding",
+      "reason": "non-BIP68-final"
+    },
+    {
+      "case": "2:unsplit_128byte_opening",
+      "reason": "bad-witness-nonstandard"
+    },
+    {
+      "case": "2:wrong_chunk",
+      "reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    {
+      "case": "2:missing_piece",
+      "reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    {
+      "case": "2:reordered_pieces",
+      "reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    {
+      "case": "2:wrong_delivery_signer",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "2:one_attester",
+      "reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)"
+    },
+    {
+      "case": "2:no_attesters",
+      "reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)"
+    },
+    {
+      "case": "2:three_attesters_exact_two_script",
+      "reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)"
+    },
+    {
+      "case": "2:wrong_party",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "2:cross_verdict_signatures",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "2:cross_session_attestations",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "2:cross_session_presignature",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "2:changed_payout_with_fresh_quorum",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "3:early_withholding",
+      "reason": "non-BIP68-final"
+    },
+    {
+      "case": "3:unsplit_128byte_opening",
+      "reason": "bad-witness-nonstandard"
+    },
+    {
+      "case": "3:wrong_chunk",
+      "reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    {
+      "case": "3:missing_piece",
+      "reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    {
+      "case": "3:reordered_pieces",
+      "reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    {
+      "case": "3:wrong_delivery_signer",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "3:one_attester",
+      "reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)"
+    },
+    {
+      "case": "3:no_attesters",
+      "reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)"
+    },
+    {
+      "case": "3:three_attesters_exact_two_script",
+      "reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)"
+    },
+    {
+      "case": "3:wrong_party",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "3:cross_verdict_signatures",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "3:cross_session_attestations",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "3:cross_session_presignature",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "3:changed_payout_with_fresh_quorum",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "4:early_withholding",
+      "reason": "non-BIP68-final"
+    },
+    {
+      "case": "4:unsplit_128byte_opening",
+      "reason": "bad-witness-nonstandard"
+    },
+    {
+      "case": "4:wrong_chunk",
+      "reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    {
+      "case": "4:missing_piece",
+      "reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    {
+      "case": "4:reordered_pieces",
+      "reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    {
+      "case": "4:wrong_delivery_signer",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "4:one_attester",
+      "reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)"
+    },
+    {
+      "case": "4:no_attesters",
+      "reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)"
+    },
+    {
+      "case": "4:three_attesters_exact_two_script",
+      "reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)"
+    },
+    {
+      "case": "4:wrong_party",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "4:cross_verdict_signatures",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "4:cross_session_attestations",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "4:cross_session_presignature",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "4:changed_payout_with_fresh_quorum",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "5:early_withholding",
+      "reason": "non-BIP68-final"
+    },
+    {
+      "case": "5:unsplit_128byte_opening",
+      "reason": "bad-witness-nonstandard"
+    },
+    {
+      "case": "5:wrong_chunk",
+      "reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    {
+      "case": "5:missing_piece",
+      "reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    {
+      "case": "5:reordered_pieces",
+      "reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    {
+      "case": "5:wrong_delivery_signer",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "5:one_attester",
+      "reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)"
+    },
+    {
+      "case": "5:no_attesters",
+      "reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)"
+    },
+    {
+      "case": "5:three_attesters_exact_two_script",
+      "reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)"
+    },
+    {
+      "case": "5:wrong_party",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "5:cross_verdict_signatures",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "5:cross_session_attestations",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "5:cross_session_presignature",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "5:changed_payout_with_fresh_quorum",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "6:early_withholding",
+      "reason": "non-BIP68-final"
+    },
+    {
+      "case": "6:unsplit_128byte_opening",
+      "reason": "bad-witness-nonstandard"
+    },
+    {
+      "case": "6:wrong_chunk",
+      "reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    {
+      "case": "6:missing_piece",
+      "reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    {
+      "case": "6:reordered_pieces",
+      "reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    {
+      "case": "6:wrong_delivery_signer",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "6:one_attester",
+      "reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)"
+    },
+    {
+      "case": "6:no_attesters",
+      "reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)"
+    },
+    {
+      "case": "6:three_attesters_exact_two_script",
+      "reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)"
+    },
+    {
+      "case": "6:wrong_party",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "6:cross_verdict_signatures",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "6:cross_session_attestations",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "6:cross_session_presignature",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "6:changed_payout_with_fresh_quorum",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "7:early_withholding",
+      "reason": "non-BIP68-final"
+    },
+    {
+      "case": "7:unsplit_128byte_opening",
+      "reason": "bad-witness-nonstandard"
+    },
+    {
+      "case": "7:wrong_chunk",
+      "reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    {
+      "case": "7:missing_piece",
+      "reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    {
+      "case": "7:reordered_pieces",
+      "reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    {
+      "case": "7:wrong_delivery_signer",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "7:one_attester",
+      "reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)"
+    },
+    {
+      "case": "7:no_attesters",
+      "reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)"
+    },
+    {
+      "case": "7:three_attesters_exact_two_script",
+      "reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)"
+    },
+    {
+      "case": "7:wrong_party",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "7:cross_verdict_signatures",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "7:cross_session_attestations",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "7:cross_session_presignature",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "7:changed_payout_with_fresh_quorum",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "timeout-0:before_deadline",
+      "reason": "non-BIP68-final"
+    },
+    {
+      "case": "timeout-after-restart-before-deadline",
+      "reason": "non-BIP68-final"
+    },
+    {
+      "case": "timeout-1:before_deadline",
+      "reason": "non-BIP68-final"
+    },
+    {
+      "case": "unchallenged_reclaim_too_early",
+      "reason": "non-BIP68-final"
+    },
+    {
+      "case": "late_token_against_prefunded_hash",
+      "reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    {
+      "case": "late_script_against_prefunded_output",
+      "reason": "mempool-script-verify-flag-failed (Witness program hash mismatch)"
+    }
+  ],
+  "label_acquisition_qualified": false,
+  "malicious_quorum_counterexamples": 8,
+  "network": "regtest",
+  "production_ready": false,
+  "real_reference_windows": 8,
+  "schema": "whir-trace06b/funded-duty-regtest/v1",
+  "scope": "Real V2 CPU reference manifest; stock Bitcoin fixed-payout duty and 2-of-3 trusted attestation routing. Hashlock control synthetic. No actual new terminal garbling, full DA, independent threshold implementation or key-erasure proof.",
+  "scope_manifest_sha256": "c33eb31bdf515914b9fc9cc1a1972e0c53952b971550aad0c4308a3c24513ae2",
+  "seconds": 54.015591306999994,
+  "statistical_garbling_qualified": false,
+  "trusted_threshold_route_only": true,
+  "trustless_funded_verdict_binding": false,
+  "unchallenged_case": [
+    {
+      "block_height": 167,
+      "blockhash": "1efb7a6ea025a5f85f8baf564fa6951b0bb93b640b02e2c984c6772c52129a19",
+      "confirmations": 1,
+      "fee_sats": 800,
+      "feerate_sat_per_vb": 3.433,
+      "name": "fund",
+      "size_bytes": 284,
+      "txid": "f787af3f80f0dc834efe08fea2c1c66c10746d351e038689b7e5317d4ebf4989",
+      "vsize_vbytes": 233,
+      "weight_wu": 932
+    },
+    {
+      "block_height": 184,
+      "blockhash": "1d88335fb6ea11a2061fa75599e75a839b72c23c334d657ada7779f2f3715ae4",
+      "confirmations": 1,
+      "fee_sats": 800,
+      "feerate_sat_per_vb": 4.678,
+      "name": "unchallenged_reclaim",
+      "size_bytes": 399,
+      "txid": "f155695f1788289bec72d01a8804709fec9350f6d3e187c4aec11875a8232b01",
+      "vsize_vbytes": 171,
+      "weight_wu": 681
+    }
+  ],
+  "withholding_cases": [
+    {
+      "award": "withholding_duty_only",
+      "case_id": "shard0_cpu-0",
+      "late_delivery_race": true,
+      "reference_valid": true,
+      "restart_reorg_replay": true,
+      "total_vbytes": 574,
+      "transactions": [
+        {
+          "block_height": 153,
+          "blockhash": "612e3bd65555aa347aa08a4968deda0edb1e958a88a565e117c608f494fcefe6",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 3.433,
+          "name": "fund",
+          "size_bytes": 284,
+          "txid": "27cc57c08c6f52d156fd3283ee254d5ab5bbab074d6f939876d28b84c416f2de",
+          "vsize_vbytes": 233,
+          "weight_wu": 932
+        },
+        {
+          "block_height": 154,
+          "blockhash": "0c028e1790f914614c23fda73c14b8257c9117b5daf8b6847abc34624051ed3b",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 4.706,
+          "name": "activate",
+          "size_bytes": 396,
+          "txid": "afed570ccc0255060eb63722a52763a2e957687b402435d8b0851d1b37a98578",
+          "vsize_vbytes": 170,
+          "weight_wu": 678
+        },
+        {
+          "block_height": 159,
+          "blockhash": "2196eebc87d6b372f95e508d986fc1f2eb364d16263f0e234e694e42af99a299",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 4.678,
+          "name": "withholding_award",
+          "original_invalidated_blockhash": "2196eebc87d6b372f95e508d986fc1f2eb364d16263f0e234e694e42af99a299",
+          "replacement_blockhash": "6b75fc6ea0f417e285a22e1bbb0b74e2f4f8f28c8bb927c0d214dee2684248d7",
+          "size_bytes": 399,
+          "txid": "265ab57f04a759891251d274f7bd7d48818a2226f479b79bfa0000f2f5843329",
+          "vsize_vbytes": 171,
+          "weight_wu": 681
+        }
+      ]
+    },
+    {
+      "award": "withholding_duty_only",
+      "case_id": "shard0_cpu-32",
+      "late_delivery_race": true,
+      "reference_valid": false,
+      "restart_reorg_replay": false,
+      "total_vbytes": 574,
+      "transactions": [
+        {
+          "block_height": 160,
+          "blockhash": "39157323fff836a22ba9dfca5382d03ff5609fd725f543ddc3ddfb0371857ba0",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 3.433,
+          "name": "fund",
+          "size_bytes": 284,
+          "txid": "bed0ed70ca6aa46120af618b934c83422065b035e7af504a09352800b6082ede",
+          "vsize_vbytes": 233,
+          "weight_wu": 932
+        },
+        {
+          "block_height": 161,
+          "blockhash": "60503d52b7d3c6f85e30b57cfd858b4a12e52d339ee68c4892ed0da4cb8e5893",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 4.706,
+          "name": "activate",
+          "size_bytes": 396,
+          "txid": "0e74c3cc6d3f7622e8e9d28526b368d15f1a423ed7e569cf218dcd2593f21018",
+          "vsize_vbytes": 170,
+          "weight_wu": 678
+        },
+        {
+          "block_height": 166,
+          "blockhash": "6edddd10d86bcfd8c1c15d6dd86dad9ba1332eb3e448511137477a2a1a218f12",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 4.678,
+          "name": "withholding_award",
+          "size_bytes": 399,
+          "txid": "ee379a5d99c9542d2c43ba5f5dafacb0fb9612d70fa4ddf422d7ca55d9ff241a",
+          "vsize_vbytes": 171,
+          "weight_wu": 681
+        }
+      ]
+    }
+  ]
+}
