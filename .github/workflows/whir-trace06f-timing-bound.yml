@@ -1,0 +1,30 @@
+name: WHIR TRACE-06F Timing Bound CI
+on:
+  push:
+    branches: ['research/whir-trace06f-timing-bound']
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/scripts/trace06f_timing_bound.py'
+      - 'integrations/bitvm3-nova/whir-bitvm/receipts/trace06f_timing_bound.json'
+      - '.github/workflows/whir-trace06f-timing-bound.yml'
+  pull_request:
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/scripts/trace06f_timing_bound.py'
+      - 'integrations/bitvm3-nova/whir-bitvm/receipts/trace06f_timing_bound.json'
+      - '.github/workflows/whir-trace06f-timing-bound.yml'
+permissions:
+  contents: read
+jobs:
+  timing-bound:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: integrations/bitvm3-nova/whir-bitvm
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Finite timing model and exact receipt replay
+        run: |
+          python3 -m unittest discover -s scripts -p trace06f_timing_bound.py -v
+          python3 scripts/trace06f_timing_bound.py > "$RUNNER_TEMP/timing-bound.json"
+          cmp "$RUNNER_TEMP/timing-bound.json" receipts/trace06f_timing_bound.json
+          sha256sum "$RUNNER_TEMP/timing-bound.json"
