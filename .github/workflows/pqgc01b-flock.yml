@@ -1,4 +1,4 @@
-name: PQGC-01B Flock novel basis specialization
+name: PQGC-01B Flock static matrix XOR plan
 on:
   push:
     branches: [research/pqgc01b-flock]
@@ -56,6 +56,11 @@ jobs:
           diff -u integrations/flock-gym/novel_basis_receipt.json novel_basis_actual.json
           node integrations/flock-gym/novel_residual_probe.mjs > novel_residual_actual.json
           diff -u integrations/flock-gym/novel_residual_receipt.json novel_residual_actual.json
+      - name: Replay V9 archive and matrix XOR schedule certificates
+        run: |
+          python3 integrations/flock-gym/replay_v9.py > novel_v9_reaudit.json
+          node integrations/flock-gym/matrix_xor_probe.mjs > matrix_xor_actual.json
+          diff -u integrations/flock-gym/matrix_xor_receipt.json matrix_xor_actual.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -79,7 +84,9 @@ jobs:
             pcs_lane_actual.json
             novel_basis_actual.json
             novel_residual_actual.json
-  native-novel-profile:
+            novel_v9_reaudit.json
+            matrix_xor_actual.json
+  native-matrix-xor:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -101,38 +108,35 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: 1.100.1
-      - name: Install guarded profiling-only instrumentation
+      - name: Verify pins and install standalone matrix compiler
         shell: bash
         run: |
           mkdir -p flock/receipts
-          git -C flock rev-parse HEAD > flock/receipts/upstream-head.txt
           git -C sidecar rev-parse HEAD > flock/receipts/sidecar-head.txt
+          git -C flock rev-parse HEAD > flock/receipts/upstream-head.txt
+          test "$(cat flock/receipts/upstream-head.txt)" = d5050a6baaccec3270c0609dd74c9f8d75dd5f24
           rustc -Vv > flock/receipts/toolchain.txt
           cargo -V >> flock/receipts/toolchain.txt
-          python3 sidecar/integrations/flock-gym/instrument.py flock 2>&1 | tee flock/receipts/instrument.log
-          python3 sidecar/integrations/flock-gym/instrument_v3.py flock 2>&1 | tee -a flock/receipts/instrument.log
-          python3 sidecar/integrations/flock-gym/instrument_v4.py flock 2>&1 | tee -a flock/receipts/instrument.log
-          python3 sidecar/integrations/flock-gym/instrument_v7.py flock 2>&1 | tee -a flock/receipts/instrument.log
-          python3 sidecar/integrations/flock-gym/instrument_v8.py flock 2>&1 | tee -a flock/receipts/instrument.log
-          python3 sidecar/integrations/flock-gym/instrument_v9.py flock 2>&1 | tee -a flock/receipts/instrument.log
+          lscpu > flock/receipts/cpu.txt
+          sha256sum flock/Cargo.lock > flock/receipts/lock.sha256
+          cp sidecar/integrations/flock-gym/matrix_xor_plan.rs flock/crates/flock-prover/benches/verifier_hash_count.rs
           git -C flock diff --check
-          git -C flock diff > flock/receipts/instrument.diff
-      - name: Matched CPU proof generation and native verification
+      - name: Compile and verify fixed XOR schedules on actual matrices
         working-directory: flock
         shell: bash
         run: |
           set +e
-          set -o pipefail
           export PQGC_RECEIPT_DIR="$PWD/receipts"
-          /usr/bin/time -v cargo bench --locked -p flock-prover --bench verifier_hash_count --features hash-count,mul-count 2>&1 | tee receipts/hash-profile.log
+          /usr/bin/time -v cargo bench --locked -p flock-prover --bench verifier_hash_count --features hash-count,mul-count 2>&1 | tee receipts/matrix-xor.log
           rc=${PIPESTATUS[0]}
-          echo "$rc" > receipts/hash-profile.exit
+          echo "$rc" > receipts/matrix-xor.exit
+          (cd .. && sha256sum -c flock/receipts/lock.sha256) || exit 1
           exit "$rc"
-      - name: Audit exact native files against logged novel profiles
+      - name: Audit complete native ledger and serialized winning plan
         working-directory: flock
         run: |
-          python3 ../sidecar/integrations/flock-gym/compare_novel.py receipts > receipts/novel-comparison.json
-          cat receipts/novel-comparison.json
+          python3 ../sidecar/integrations/flock-gym/compare_matrix_xor.py receipts > receipts/matrix-xor-comparison.json
+          cat receipts/matrix-xor-comparison.json
       - name: Hash all reports after audit
         if: always()
         working-directory: flock
@@ -141,5 +145,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: flock-native-novel-v9
+          name: flock-native-matrix-xor-v10
           path: flock/receipts/
