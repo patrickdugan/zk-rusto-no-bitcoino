@@ -1,0 +1,9 @@
+{
+  "schema": "pqgc01b-matrix-xor-plan/v1",
+  "cases": 72,
+  "plans": 432,
+  "assertions": 1296,
+  "baseline_word_xors": 10798,
+  "best_per_fixture_word_xors": 4855,
+  "scope": "Synthetic exact symbolic support parity, fixed 128-bit words, duplicate and empty supports, 4/8/12-bit block subsets with optional bounded predecessor deltas; best includes direct baseline. Not a Flock matrix measurement."
+}
