@@ -51,7 +51,7 @@ def restore(source, dest, codec, expected):
     t = time.perf_counter()
     expected_size, expected_hash = expected
     require(0 <= expected_size <= MAX_BYTES, "bounded expected data")
-    dec = zlib.decompressobj() if codec == "zlib1" else lzma.LZMADecompressor()
+    dec = zlib.decompressobj() if codec == "zlib1" else lzma.LZMADecompressor(memlimit=64 * CHUNK)
     n = 0
     h = hashlib.sha256()
     with source.open("rb") as src, dest.open("wb") as dst:
