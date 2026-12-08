@@ -163,6 +163,87 @@ pub fn merkle_root_from_leaves(leaves: &[[u8; 32]]) -> [u8; 32] {
     level[0]
 }
 
+/// Incremental root for the same duplicate-odd-node tree as
+/// merkle_root_from_leaves. One pending complete subtree per binary level.
+#[derive(Default)]
+pub(crate) struct CheckpointMerkleFrontier {
+    levels: Vec<Option<[u8; 32]>>,
+}
+
+impl CheckpointMerkleFrontier {
+    pub(crate) fn push(&mut self, mut root: [u8; 32]) {
+        let mut level = 0;
+        loop {
+            if level == self.levels.len() {
+                self.levels.push(Some(root));
+                return;
+            }
+            match self.levels[level].take() {
+                None => {
+                    self.levels[level] = Some(root);
+                    return;
+                }
+                Some(left) => {
+                    root = hash_merkle_node(&left, &root);
+                    level += 1;
+                }
+            }
+        }
+    }
+
+    pub(crate) fn finish(self) -> [u8; 32] {
+        let mut suffix: Option<([u8; 32], usize)> = None;
+        for (level, peak) in self.levels.into_iter().enumerate() {
+            if let Some(left) = peak {
+                suffix = Some(match suffix {
+                    None => (left, level),
+                    Some((mut right, mut height)) => {
+                        // Lift the rightmost incomplete subtree exactly as
+                        // the batch algorithm duplicates an odd node.
+                        while height < level {
+                            right = hash_merkle_node(&right, &right);
+                            height += 1;
+                        }
+                        debug_assert_eq!(height, level);
+                        (hash_merkle_node(&left, &right), level + 1)
+                    }
+                });
+            }
+        }
+        suffix.map(|(root, _)| root)
+            .unwrap_or_else(|| merkle_root_from_leaves(&[]))
+    }
+}
+
+#[cfg(test)]
+#[test]
+fn checkpoint_merkle_frontier_differential() {
+    let leaves: Vec<[u8; 32]> = (0u64..4097)
+        .map(|i| Sha256::digest(i.to_le_bytes()).into())
+        .collect();
+    let mut lengths: Vec<usize> = (0..=256).collect();
+    for power in [512usize, 1024, 2048, 4096] {
+        lengths.extend([power - 1, power, power + 1]);
+    }
+    for n in lengths {
+        let mut f = CheckpointMerkleFrontier::default();
+        for &leaf in &leaves[..n] {
+            f.push(leaf);
+        }
+        assert_eq!(f.finish(), merkle_root_from_leaves(&leaves[..n]), "length {n}");
+    }
+    let root = |xs: &[[u8; 32]]| {
+        let mut f = CheckpointMerkleFrontier::default();
+        for &x in xs { f.push(x); }
+        f.finish()
+    };
+    assert_ne!(root(&leaves[..2]), root(&[leaves[1], leaves[0]]));
+    assert_ne!(root(&leaves[..2]), root(&leaves[..3]));
+    // Duplicate-last ambiguity is inherited from the existing tree; leaf
+    // count must be bound separately by the execution summary.
+    assert_eq!(root(&leaves[..3]), root(&[leaves[0], leaves[1], leaves[2], leaves[2]]));
+}
+
 /// Generate a binary SHA-256 Merkle inclusion path for `leaf_idx` from `leaves`.
 pub fn merkle_prove_from_leaves(leaves: &[[u8; 32]], leaf_idx: usize) -> Vec<[u8; 32]> {
     assert!(leaf_idx < leaves.len());

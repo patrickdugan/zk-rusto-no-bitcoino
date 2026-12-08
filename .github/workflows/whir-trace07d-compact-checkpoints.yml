@@ -1,0 +1,113 @@
+name: WHIR TRACE-07D Compact Checkpoints CI
+on:
+  push:
+    branches: ['research/whir-trace07d-compact-checkpoints']
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/src/bitvm3.rs'
+      - 'integrations/bitvm3-nova/whir-bitvm/src/trace_vm_v2.rs'
+      - 'integrations/bitvm3-nova/whir-bitvm/src/spark_program_v2.rs'
+      - 'integrations/bitvm3-nova/whir-bitvm/tests/trace07d_reference_window.rs'
+      - 'integrations/bitvm3-nova/whir-bitvm/scripts/trace07d_compact_checkpoints.py'
+      - '.github/workflows/whir-trace07d-compact-checkpoints.yml'
+  pull_request:
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/src/bitvm3.rs'
+      - 'integrations/bitvm3-nova/whir-bitvm/src/trace_vm_v2.rs'
+      - 'integrations/bitvm3-nova/whir-bitvm/src/spark_program_v2.rs'
+      - 'integrations/bitvm3-nova/whir-bitvm/tests/trace07d_reference_window.rs'
+      - 'integrations/bitvm3-nova/whir-bitvm/scripts/trace07d_compact_checkpoints.py'
+      - '.github/workflows/whir-trace07d-compact-checkpoints.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: trace07d-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  compact-checkpoints:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CARGO_BUILD_JOBS: '4'
+      RAYON_NUM_THREADS: '4'
+      CUDA_VISIBLE_DEVICES: ''
+      RUSTUP_TOOLCHAIN: stable
+    defaults:
+      run:
+        shell: bash
+        working-directory: integrations/bitvm3-nova/whir-bitvm
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Locked CPU build
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/trace07d"
+          mkdir -p "$OUT"
+          rustc --version | tee "$OUT/rust-version.txt"
+          python3 --version | tee "$OUT/python-version.txt"
+          sha256sum Cargo.lock | tee "$OUT/lockfile-sha256.txt"
+          python3 -m py_compile scripts/trace07d_compact_checkpoints.py
+          cargo test --release --locked -j4 --lib checkpoint_merkle_frontier_differential -- --nocapture 2>&1 | tee "$OUT/frontier-tests.log"
+          cargo test --release --locked -j4 --test trace07d_reference_window --no-run 2>&1 | tee "$OUT/build.log"
+      - name: Matched reference retention and memory guard
+        run: |
+          set -euo pipefail
+          export OUT="$RUNNER_TEMP/trace07d"
+          python3 - <<'PY'
+          import json, os, subprocess, sys, threading
+          from pathlib import Path
+          sys.path.insert(0, str(Path("scripts").resolve()))
+          from whir_proving_shards import ProcessTreeMemoryEnforcer
+          out = Path(os.environ["OUT"])
+          cancel = threading.Event()
+          guard = ProcessTreeMemoryEnforcer(total_memory_mib=6144, cancel_event=cancel)
+          try:
+              proc = subprocess.Popen(
+                  ["python3", "scripts/trace07d_compact_checkpoints.py", "--out", str(out / "receipt.json")],
+                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                  start_new_session=True, bufsize=1)
+              guard.register(proc, memory_mib=6144, label="trace07d")
+              with (out / "replay.log").open("w", encoding="utf-8") as log:
+                  for line in proc.stdout:
+                      log.write(line)
+                      log.flush()
+                      print(line, end="", flush=True)
+              code = proc.wait()
+          finally:
+              telemetry = guard.stop()
+              (out / "rss-watchdog.json").write_text(json.dumps(telemetry, indent=2, sort_keys=True) + "\n")
+              print("TRACE07D_WATCHDOG", json.dumps(telemetry, sort_keys=True))
+          if code or cancel.is_set() or telemetry["breach_reason"] or telemetry["samples"] == 0:
+              raise SystemExit(1)
+          PY
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          out=Path(os.environ["OUT"])
+          r=json.loads((out/"receipt.json").read_text())
+          assert r["schema"]=="whir-trace07d/compact-checkpoints/v1"
+          assert len(r["cases"])==2
+          assert {c["case_id"] for c in r["cases"]}=={"shard0_cpu-0","shard0_cpu-32"}
+          for c in r["cases"]:
+              assert set(c["arms"])=={"full","window"}
+              a,b=(c["arms"][k] for k in ("full","window"))
+              for k in ("summary","selected_checkpoint_hashes_sha256","witness_serialized_sha256",
+                        "packed_witness_sha256","descriptor_id","operator_window_root","verdict_valid","native_nonfree"):
+                  assert a[k]==b[k],k
+              assert a["summary"]["accepted"]
+              assert a["summary"]["total_steps"]==7137082
+              assert a["verdict_valid"]==(c["case_id"]=="shard0_cpu-0")
+              assert a["retained_checkpoints"]==7137083 and a["retained_step_kinds"]==7137082
+              assert b["retained_checkpoints"]==9 and b["retained_step_kinds"]==0
+              assert c["saved_mib"]==(a["peak_rss_kib"]-b["peak_rss_kib"])/1024
+          assert r["memory_gate_passed"]==all(c["saved_mib"]>=128 for c in r["cases"])
+          assert not any(r[k] for k in ("ciphertext_transfer_reduced","malicious_garbler_qualified","trustless_funded_verdict_binding","production_ready"))
+          print("TRACE07D_AUDIT",json.dumps({"real_cases":2,"matched_pairs":2,"memory_gate_passed":r["memory_gate_passed"]}))
+          PY
+          sha256sum "$OUT/receipt.json" "$OUT/rss-watchdog.json" | tee "$OUT/sha256.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: trace07d-${{ github.sha }}
+          path: ${{ runner.temp }}/trace07d
+          if-no-files-found: warn
