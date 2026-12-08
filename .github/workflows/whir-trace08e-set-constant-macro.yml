@@ -1,0 +1,135 @@
+name: WHIR TRACE-08E SET_CONST_U0 Macro CI
+on:
+  push:
+    branches: ['research/whir-trace08e-set-constant-macro']
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/src/trace08e_set_constant_macro.rs'
+      - 'integrations/bitvm3-nova/whir-bitvm/src/trace08d_set_constant_local.rs'
+      - 'integrations/bitvm3-nova/whir-bitvm/src/trace_step_circuits_v2.rs'
+      - '.github/workflows/whir-trace08e-set-constant-macro.yml'
+  pull_request:
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/src/trace08e_set_constant_macro.rs'
+      - '.github/workflows/whir-trace08e-set-constant-macro.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: trace08e-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  macro-ciphertext:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CARGO_BUILD_JOBS: '4'
+      RAYON_NUM_THREADS: '4'
+      CUDA_VISIBLE_DEVICES: ''
+      RUSTUP_TOOLCHAIN: stable
+    defaults:
+      run:
+        shell: bash
+        working-directory: integrations/bitvm3-nova/whir-bitvm
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Locked test-only CPU build
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/trace08e"
+          mkdir -p "$OUT"
+          rustc --version | tee "$OUT/rust-version.txt"
+          sha256sum Cargo.lock | tee "$OUT/lockfile-sha256.txt"
+          cargo test --release --locked -j4 --lib trace08e_set_constant_macro --no-run 2>&1 | tee "$OUT/build.log"
+      - name: Matched macro and serialized ciphertext replay
+        run: |
+          set -euo pipefail
+          export OUT="$RUNNER_TEMP/trace08e"
+          python3 - <<'PY'
+          import json, os, subprocess, sys, tempfile, threading
+          from pathlib import Path
+          sys.path.insert(0,str(Path("scripts").resolve()))
+          from whir_proving_shards import ProcessTreeMemoryEnforcer
+          out=Path(os.environ["OUT"])
+          cancel=threading.Event()
+          guard=ProcessTreeMemoryEnforcer(total_memory_mib=6144,cancel_event=cancel)
+          code=0
+          try:
+              for start in (0,32):
+                  with tempfile.TemporaryDirectory(prefix="trace08e-private-",dir=os.environ["RUNNER_TEMP"]) as scratch:
+                      env=dict(os.environ,TRACE08E_START=str(start),TRACE08E_SCRATCH=scratch)
+                      proc=subprocess.Popen(
+                          ["cargo","test","--release","--locked","-j4","--lib","trace08e_set_constant_macro","--","--ignored","--nocapture","--test-threads=1"],
+                          stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,env=env,
+                          start_new_session=True,bufsize=1)
+                      guard.register(proc,memory_mib=6144,label=f"trace08e-{start}")
+                      with (out/f"window-{start}.log").open("w",encoding="utf-8") as log:
+                          for line in proc.stdout:
+                              log.write(line)
+                              log.flush()
+                              print(line,end="",flush=True)
+                      code=proc.wait()
+                      if code or cancel.is_set(): break
+          finally:
+              telemetry=guard.stop()
+              (out/"rss-watchdog.json").write_text(json.dumps(telemetry,indent=2,sort_keys=True)+"\n")
+              print("TRACE08E_WATCHDOG",json.dumps(telemetry,sort_keys=True))
+          if code or cancel.is_set() or telemetry["breach_reason"] or telemetry["samples"]==0:
+              raise SystemExit(1)
+          PY
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          out=Path(os.environ["OUT"])
+          cases=[]
+          negatives={"u0","u1","q","r","transcript","memory_root","leaf24","proof_cursor","pc",
+                     "step_index","latch","halted","flags","code_path"}
+          for start,base,operator in ((0,10293259,True),(32,8274971,False)):
+              matches=[json.loads(s.split("TRACE08E_RECEIPT ",1)[1]) for s in (out/f"window-{start}.log").read_text().splitlines() if "TRACE08E_RECEIPT " in s]
+              assert len(matches)==1
+              r=matches[0]
+              assert r["schema"]=="whir-trace08e/set-constant-macro/v1"
+              assert r["case_id"]==f"shard0_cpu-{start}" and r["reference_steps"]==7137082
+              assert r["replaced_steps"]==(4 if start==0 else 0)
+              assert len(r["arms"])==2
+              a,b=r["arms"]
+              assert a["candidate"] is False and b["candidate"] is True and a["nonfree"]==base
+              required={"honest","operator","terminal_endpoint","interior_boundary"}
+              if start==0: required|=negatives
+              for arm in (a,b):
+                  assert arm["nonfree"]>0
+                  assert len(arm["controls"])==len(required)
+                  assert {c["case"] for c in arm["controls"]}==required
+                  for c in arm["controls"]:
+                      expected=c["case"]=="honest" or (c["case"]=="operator" and operator)
+                      assert c["expected"]==c["verdict"]==expected
+              assert r["saved_nonfree"]==a["nonfree"]-b["nonfree"]
+              if start==0:
+                  g=r["garblings"]
+                  assert len(g)==4
+                  assert {(x["candidate"],x["expected"]) for x in g}=={(False,False),(False,True),(True,False),(True,True)}
+                  for x in g:
+                      assert x["verdict"]==x["expected"]
+                      assert x["verified_full_ciphertext"] and x["actual_output_commitment_match"] and x["same_process_fixture"]
+                      assert x["ciphertext_bytes"]==16*x["ciphertext_count"]
+                      assert x["ciphertext_bytes"]>0
+                  assert g[0]["ciphertext_bytes"]==g[1]["ciphertext_bytes"]==164691888
+                  assert g[2]["ciphertext_bytes"]==g[3]["ciphertext_bytes"]
+                  assert r["advancement_gate_passed"]==(2*b["nonfree"]<=a["nonfree"] and 2*g[2]["ciphertext_bytes"]<=g[0]["ciphertext_bytes"])
+                  assert not r["unchanged_control"]
+              else:
+                  assert not r["garblings"] and a["nonfree"]==b["nonfree"]
+                  assert r["unchanged_control"] and not r["advancement_gate_passed"]
+              assert not r["production_relation_changed"] and not r["security_promoted"]
+              cases.append(r)
+          summary={"cases":cases,"advancement_gate_passed":cases[0]["advancement_gate_passed"],
+                   "unchanged_control":cases[1]["unchanged_control"],"fresh_garblings":4}
+          (out/"receipt.json").write_text(json.dumps(summary,indent=2,sort_keys=True)+"\n")
+          print("TRACE08E_AUDIT",json.dumps({k:v for k,v in summary.items() if k!="cases"}))
+          PY
+          sha256sum "$OUT/receipt.json" "$OUT/rss-watchdog.json" | tee "$OUT/sha256.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: trace08e-${{ github.sha }}
+          path: ${{ runner.temp }}/trace08e
+          if-no-files-found: warn
