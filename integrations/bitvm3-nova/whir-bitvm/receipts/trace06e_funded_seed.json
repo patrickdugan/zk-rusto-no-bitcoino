@@ -1,0 +1,287 @@
+{
+  "bitcoin_core": "/Satoshi:31.1.0/",
+  "bounded_seed_publication_tested": true,
+  "bounded_separate_evaluation_tested": true,
+  "cases": [
+    {
+      "alternate_label_wrong_award_mempool_allowed": true,
+      "case_id": "shard0_cpu-0",
+      "ciphertext_bytes": 164691888,
+      "ciphertext_sha256": "c939d62d844130649a02409aa8c850d029a06b04ca2496ca6fbd26fcd97b146c",
+      "evaluation": {
+        "actual_output_commitment_match": true,
+        "case_id": "shard0_cpu-0",
+        "ciphertext_bytes": 164691888,
+        "negative_public_checks": 8,
+        "offer_sha256": "cbf70d3128dbccc6e36a3b77e8f95f0f04c86b6b735003fd8c55c9a25cac5404",
+        "output_label_sha256": "a0961b1d5cafda98e04719820359dc03525217bc8279a1c09e87fdf88c21632c",
+        "private_path_supplied": false,
+        "same_uid_isolation_only": true,
+        "seconds": 4.222109736,
+        "separate_process": true,
+        "verdict_valid": true
+      },
+      "offer_sha256": "cbf70d3128dbccc6e36a3b77e8f95f0f04c86b6b735003fd8c55c9a25cac5404",
+      "operator_garbler_false_reclaim_counterexample": false,
+      "presignatures": 6,
+      "restart_reorg_recovered": true,
+      "scope": "b2a3eacc32e7dabef092d2208fc1123fbe2284cc0649cf79da1af8d77bbd0688",
+      "seed_bytes": 32,
+      "total_vbytes": 773,
+      "transactions": [
+        {
+          "block_height": 121,
+          "blockhash": "1c53d8ba25afcb5c22d8decbb42d3e22a374ccb75a269e70a6b003c459609c3b",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 3.433,
+          "name": "fund",
+          "size_bytes": 284,
+          "txid": "83968bddcf9ad8560a1ecb1fd2e7ce269a3493074f276cd7792f8f2a294d393e",
+          "vsize_vbytes": 233,
+          "weight_wu": 932
+        },
+        {
+          "block_height": 122,
+          "blockhash": "7c5fcd187cdeb30fc4a10fa45738cfcb34e9950b86ba9b4f3acb0f8704e99fbc",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 4.706,
+          "name": "activate",
+          "size_bytes": 396,
+          "txid": "1fb0db5d3851c889882ad07b2e7e046eed113e285b3c8d652ee5e1d649e4f855",
+          "vsize_vbytes": 170,
+          "weight_wu": 678
+        },
+        {
+          "block_height": 123,
+          "blockhash": "485e0979f4ea815145eff5c51c6a81e1e68f9a53b3d47e32ff86b7d40b40eb07",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 4.278,
+          "name": "seed_release",
+          "size_bytes": 464,
+          "txid": "3c7f631f8c16adf526a55bf70664ec37790d50247fd591615fb0f30e239f0b7f",
+          "vsize_vbytes": 187,
+          "weight_wu": 746
+        },
+        {
+          "block_height": 124,
+          "blockhash": "46f559e7b2220f817585e78e4c8cf8fd6f582ea94d4fb75f309e4bb2905a73f0",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 4.372,
+          "name": "derived_accept",
+          "size_bytes": 448,
+          "txid": "8fcf7d64d3d7e6d2c4564828665a2822e8d4866b9c5067e8a50716565e8e26d5",
+          "vsize_vbytes": 183,
+          "weight_wu": 730
+        }
+      ]
+    },
+    {
+      "alternate_label_wrong_award_mempool_allowed": true,
+      "case_id": "shard0_cpu-32",
+      "ciphertext_bytes": 132399392,
+      "ciphertext_sha256": "24056d5885e8fc542bbbc7be04d5dd570ee1e7010af8e12e95001228060a3aab",
+      "evaluation": {
+        "actual_output_commitment_match": true,
+        "case_id": "shard0_cpu-32",
+        "ciphertext_bytes": 132399392,
+        "negative_public_checks": 8,
+        "offer_sha256": "0588dd0ff6d6519c47833d7d5a167975999ede5238ea0987da43473d73d700a6",
+        "output_label_sha256": "086e82a60b950462c91bba33cd27590ddeedc3cd98cc36907bbf5bb386fc7db5",
+        "private_path_supplied": false,
+        "same_uid_isolation_only": true,
+        "seconds": 3.5870174009999998,
+        "separate_process": true,
+        "verdict_valid": false
+      },
+      "offer_sha256": "0588dd0ff6d6519c47833d7d5a167975999ede5238ea0987da43473d73d700a6",
+      "operator_garbler_false_reclaim_counterexample": true,
+      "presignatures": 6,
+      "restart_reorg_recovered": false,
+      "scope": "db1697701bc88f1959d6d114b3536c78d806d16ef1bb393e59e47fe0c23f277c",
+      "seed_bytes": 32,
+      "total_vbytes": 773,
+      "transactions": [
+        {
+          "block_height": 125,
+          "blockhash": "77f84127d8c394b55909a2060d478dd72a0fa29a2e88112ff86e7f3b98773fdb",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 3.433,
+          "name": "fund",
+          "size_bytes": 284,
+          "txid": "41b22d6de8b25c9e4c585dc936eadf36320dfdfbee8d27621f37b4836adede83",
+          "vsize_vbytes": 233,
+          "weight_wu": 932
+        },
+        {
+          "block_height": 126,
+          "blockhash": "783b5637596826343ca413c3f6d359ca6381b2cdab06997028bbb4cfc7dbebe4",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 4.706,
+          "name": "activate",
+          "size_bytes": 396,
+          "txid": "9a02a194fcfe20461d357e47e6e2ab025b4d60c1abd4f932b88547cfa0cd956b",
+          "vsize_vbytes": 170,
+          "weight_wu": 678
+        },
+        {
+          "block_height": 127,
+          "blockhash": "2973fc6803542ab79bb7b9a242ea558595990177554ee0e8e9684b80d77f3b8e",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 4.278,
+          "name": "seed_release",
+          "size_bytes": 464,
+          "txid": "9704400505c8417aed680039de9d74f171b2d270597750cb1ef29ff5a3fcc4de",
+          "vsize_vbytes": 187,
+          "weight_wu": 746
+        },
+        {
+          "block_height": 128,
+          "blockhash": "13b44db0380b941e99b9793d6a24c02fccd3bdabddec6f17e77d40565f366d12",
+          "confirmations": 1,
+          "fee_sats": 800,
+          "feerate_sat_per_vb": 4.372,
+          "name": "derived_reject",
+          "size_bytes": 448,
+          "txid": "f784716ca370da5a8ea7504dce6072647895b488975718a5d3be9bf973c48cbf",
+          "vsize_vbytes": 183,
+          "weight_wu": 730
+        }
+      ]
+    }
+  ],
+  "cryptographic_seeded_input_security_qualified": false,
+  "hostile_rejections": [
+    {
+      "case": "0:early_timeout",
+      "reason": "non-BIP68-final"
+    },
+    {
+      "case": "0:wrong_seed",
+      "reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    {
+      "case": "0:wrong_release_signer",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "0:derived_label_wrong_branch",
+      "reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    {
+      "case": "0:wrong_recipient_signature",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "0:changed_payout",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "0:replay_spent_terminal",
+      "reason": "txn-already-known"
+    },
+    {
+      "case": "32:early_timeout",
+      "reason": "non-BIP68-final"
+    },
+    {
+      "case": "32:wrong_seed",
+      "reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    {
+      "case": "32:wrong_release_signer",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "32:cross_instance_seed",
+      "reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    {
+      "case": "32:derived_label_wrong_branch",
+      "reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    {
+      "case": "32:wrong_recipient_signature",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "32:changed_payout",
+      "reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)"
+    },
+    {
+      "case": "32:cross_instance_label",
+      "reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)"
+    },
+    {
+      "case": "32:replay_spent_terminal",
+      "reason": "txn-already-known"
+    },
+    {
+      "case": "withholding:early_timeout",
+      "reason": "non-BIP68-final"
+    },
+    {
+      "case": "withholding:release_after_spent",
+      "reason": "missing-inputs"
+    }
+  ],
+  "label_acquisition_qualified": false,
+  "lazy_terminal_garbling_qualified": false,
+  "network": "regtest",
+  "operator_false_reclaim_counterexamples": 1,
+  "production_ready": false,
+  "schema": "whir-trace06e/funded-seed-pilot/v1",
+  "scope": "two real pre-funded fixed-input instances; full public ciphertext prepositioned and verified; separate same-UID evaluator with private files removed; third fresh withholding control; garbler-known labels allow incorrect awards",
+  "seconds": 47.64234632100002,
+  "statistical_garbling_qualified": false,
+  "trustless_funded_verdict_binding": false,
+  "withholding": {
+    "award": "delivery_duty_only",
+    "late_release_race": true,
+    "total_vbytes": 574,
+    "transactions": [
+      {
+        "block_height": 129,
+        "blockhash": "0d402e149ab19262da2c63394176af23ed72ae35deb65af8dd8c13749dcf65c8",
+        "confirmations": 1,
+        "fee_sats": 800,
+        "feerate_sat_per_vb": 3.433,
+        "name": "fund",
+        "size_bytes": 284,
+        "txid": "e43a84d0148c30aba6c2fc5f469338f11def714a78d09a65d85c97e1a4607748",
+        "vsize_vbytes": 233,
+        "weight_wu": 932
+      },
+      {
+        "block_height": 130,
+        "blockhash": "7068c19d8f32f8d6b686e7e55c0a1e02fd527b6c16c388952b53bfac4565f85f",
+        "confirmations": 1,
+        "fee_sats": 800,
+        "feerate_sat_per_vb": 4.706,
+        "name": "activate",
+        "size_bytes": 396,
+        "txid": "bc2da43b1627d8c49f6192871de5ac0197bd65f45b2992e7793a074061f67d3e",
+        "vsize_vbytes": 170,
+        "weight_wu": 678
+      },
+      {
+        "block_height": 135,
+        "blockhash": "353be6044e823f8bea7311c2317faea7f7a3ef58ab754d7fee3b9d8c94a7979e",
+        "confirmations": 1,
+        "fee_sats": 800,
+        "feerate_sat_per_vb": 4.678,
+        "name": "seed_withholding_duty",
+        "size_bytes": 399,
+        "txid": "95d6ebf2be10637d35e1ee1a795f41ea359df10662981f91eeedf29047107a0f",
+        "vsize_vbytes": 171,
+        "weight_wu": 681
+      }
+    ]
+  }
+}
