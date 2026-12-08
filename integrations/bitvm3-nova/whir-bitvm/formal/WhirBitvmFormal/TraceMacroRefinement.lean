@@ -665,4 +665,115 @@ theorem canonical_path_exit_unique (step : S → S → W → Prop)
 
 end PinnedRomAndSchedule
 
+
+section LazySettlement
+
+/-- The adjudicator's output separates invalid-transition evidence from a
+contractual nonresponse penalty. An unavailable transcript is not an
+authenticated statement about the truth of a transition. -/
+inductive LazyAward where
+  | reclaim
+  | slashInvalid
+  | slashWithholding
+  | pending
+  | rejectChallenge
+  deriving DecidableEq, Repr
+
+/-- All flags here are abstract externally verified observations. In
+particular a true nonresponse flag assumes a verified delivery obligation,
+attribution and deadline; this structure does not supply a Bitcoin verifier
+for those facts. The transition flag matters only with authenticated verdict. -/
+structure LazyObservation where
+  scopeOK : Bool
+  verdictAuthenticated : Bool
+  transitionValid : Bool
+  dutyEstablished : Bool
+  deadlineConfirmed : Bool
+  nonresponseAuthenticated : Bool
+  deriving DecidableEq, Repr
+
+/-- Explicit research policy: a verified verdict takes priority; a separate
+nonresponse award requires its own verified obligation and deadline. -/
+def lazyAdjudicate (o : LazyObservation) : LazyAward :=
+  if o.scopeOK then
+    if o.verdictAuthenticated then
+      if o.transitionValid then .reclaim else .slashInvalid
+    else if o.dutyEstablished && o.deadlineConfirmed && o.nonresponseAuthenticated then
+      .slashWithholding
+    else .pending
+  else .rejectChallenge
+
+theorem lazy_invalid_requires_verdict (o : LazyObservation) :
+    lazyAdjudicate o = .slashInvalid ↔
+      o.scopeOK = true ∧ o.verdictAuthenticated = true ∧ o.transitionValid = false := by
+  cases o with
+  | mk s a v d t r =>
+    cases s <;> cases a <;> cases v <;> cases d <;> cases t <;> cases r <;> decide
+
+theorem lazy_withholding_requires_duty (o : LazyObservation) :
+    lazyAdjudicate o = .slashWithholding ↔
+      o.scopeOK = true ∧ o.verdictAuthenticated = false ∧
+      o.dutyEstablished = true ∧ o.deadlineConfirmed = true ∧
+      o.nonresponseAuthenticated = true := by
+  cases o with
+  | mk s a v d t r =>
+    cases s <;> cases a <;> cases v <;> cases d <;> cases t <;> cases r <;> decide
+
+theorem lazy_reclaim_requires_verdict (o : LazyObservation) :
+    lazyAdjudicate o = .reclaim ↔
+      o.scopeOK = true ∧ o.verdictAuthenticated = true ∧ o.transitionValid = true := by
+  cases o with
+  | mk s a v d t r =>
+    cases s <;> cases a <;> cases v <;> cases d <;> cases t <;> cases r <;> decide
+
+theorem lazy_unauthorized_scope_rejected (o : LazyObservation)
+    (h : o.scopeOK = false) :
+    lazyAdjudicate o = .rejectChallenge := by
+  simp [lazyAdjudicate, h]
+
+/-- An identical public observation of two worlds cannot drive distinct
+mandatory outcomes. This is conditional on observational equivalence, not
+an impossibility result for every interactive Bitcoin dispute protocol. -/
+theorem lazy_indistinguishable_impossible {Obs : Type}
+    (adjudicate : Obs → LazyAward) (validWorld invalidWorld : Obs)
+    (hsame : validWorld = invalidWorld) :
+    ¬ (adjudicate validWorld = .reclaim ∧ adjudicate invalidWorld = .slashInvalid) := by
+  intro h
+  rcases h with ⟨hv, hi⟩
+  rw [← hsame, hv] at hi
+  contradiction
+
+def lazyValidErrors : List LazyAward → Nat
+  | [] => 0
+  | v :: vs => (if v = .reclaim then 0 else 1) + lazyValidErrors vs
+
+def lazyInvalidErrors : List LazyAward → Nat
+  | [] => 0
+  | v :: vs => (if v = .slashInvalid then 0 else 1) + lazyInvalidErrors vs
+
+/-- Each shared outcome misses at least one of the two required awards.
+A withholding award is deliberately not a fraud certificate. -/
+theorem lazy_common_outcome_error_bound (vs : List LazyAward) :
+    vs.length ≤ lazyValidErrors vs + lazyInvalidErrors vs := by
+  induction vs with
+  | nil => decide
+  | cons v vs ih =>
+    cases v <;> simp [lazyValidErrors, lazyInvalidErrors] <;> omega
+
+/-- Finite uniform seed space: if both worlds yield the same public
+observation, the sum of error counts is at least the number of seeds.
+For nonempty seeds, division by their count gives an error-sum bound of
+one. No probabilistic cryptographic assumption is asserted here. -/
+theorem lazy_same_observation_randomized_bound {Obs Seed : Type}
+    (adjudicate : Seed → Obs → LazyAward) (validWorld invalidWorld : Obs)
+    (hsame : validWorld = invalidWorld) (seeds : List Seed) :
+    seeds.length ≤
+      lazyValidErrors (seeds.map (fun s => adjudicate s validWorld)) +
+      lazyInvalidErrors (seeds.map (fun s => adjudicate s invalidWorld)) := by
+  subst invalidWorld
+  simpa using lazy_common_outcome_error_bound
+    (seeds.map (fun s => adjudicate s validWorld))
+
+end LazySettlement
+
 end WhirBitvmFormal.TraceMacroRefinement
