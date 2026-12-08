@@ -1,5 +1,5 @@
 import { probe } from "./subfield_probe.mjs";
-function compileLinear(rows,n,width){
+export function compileLinear(rows,n,width){
  const expr=Array.from({length:n},(_,i)=>1n<<BigInt(i));
  const depth=Array(n).fill(0);
  const tables=Array.from({length:Math.ceil(n/width)},()=>new Map());
@@ -20,4 +20,7 @@ function xorProbe(terms){
  const a=choose(input),b=choose(output);
  return {schema:"pqgc01b-subfield-linear-cse/v1",nonfree_ands:terms.length,input_sweep:input,output_sweep:output,chosen_input:a,chosen_output:b,total_xors:2*a.xor_gates+b.xor_gates,logic_depth_upper:a.depth+1+b.depth,verified_linear_outputs:input.length*inputRows.length+output.length*outputRows.length,scope:"Deterministic block-subset XOR synthesis with symbolic checks on every output of every width; exact gate count for this construction; no global minimum claim."};
 }
-console.log(JSON.stringify(xorProbe(probe(true).terms),null,2));
+import { pathToFileURL } from "node:url";
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  console.log(JSON.stringify(xorProbe(probe(true).terms),null,2));
+}
