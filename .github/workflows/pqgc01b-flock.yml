@@ -1,4 +1,4 @@
-name: PQGC-01B Flock matrix contraction
+name: PQGC-01B Flock cached matrix and lane factorization
 on:
   push:
     branches: [research/pqgc01b-flock]
@@ -49,6 +49,9 @@ jobs:
           node integrations/flock-gym/matrix_probe.mjs > matrix_actual.json
           diff -u integrations/flock-gym/matrix_receipt.json matrix_actual.json
           python3 integrations/flock-gym/compare_garbling.py integrations/flock-gym/native_v6_karatsuba.json integrations/flock-gym/native_v6_subfield.json > garbling_v6_comparison.json
+          python3 integrations/flock-gym/compare_lane.py --archive > matrix_v7_reaudit.json
+          node integrations/flock-gym/pcs_lane_probe.mjs > pcs_lane_actual.json
+          diff -u integrations/flock-gym/pcs_lane_receipt.json pcs_lane_actual.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -68,7 +71,9 @@ jobs:
             gf128_karatsuba.bristol.sha256
             matrix_actual.json
             garbling_v6_comparison.json
-  native-matrix-profile:
+            matrix_v7_reaudit.json
+            pcs_lane_actual.json
+  native-lane-profile:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -102,6 +107,7 @@ jobs:
           python3 sidecar/integrations/flock-gym/instrument_v3.py flock 2>&1 | tee -a flock/receipts/instrument.log
           python3 sidecar/integrations/flock-gym/instrument_v4.py flock 2>&1 | tee -a flock/receipts/instrument.log
           python3 sidecar/integrations/flock-gym/instrument_v7.py flock 2>&1 | tee -a flock/receipts/instrument.log
+          python3 sidecar/integrations/flock-gym/instrument_v8.py flock 2>&1 | tee -a flock/receipts/instrument.log
           git -C flock diff --check
           git -C flock diff > flock/receipts/instrument.diff
       - name: Matched CPU proof generation and native verification
@@ -110,18 +116,23 @@ jobs:
         run: |
           set +e
           set -o pipefail
+          export PQGC_RECEIPT_DIR="$PWD/receipts"
           /usr/bin/time -v cargo bench --locked -p flock-prover --bench verifier_hash_count --features hash-count,mul-count 2>&1 | tee receipts/hash-profile.log
           rc=${PIPESTATUS[0]}
           echo "$rc" > receipts/hash-profile.exit
-          (cd receipts && sha256sum -- * > SHA256SUMS)
           exit "$rc"
-      - name: Audit paired matrix profiles
+      - name: Audit exact native files against logged lane profiles
         working-directory: flock
         run: |
-          python3 ../sidecar/integrations/flock-gym/compare_matrix.py receipts > receipts/matrix-comparison.json
-          cat receipts/matrix-comparison.json
+          python3 ../sidecar/integrations/flock-gym/compare_lane.py receipts > receipts/lane-comparison.json
+          cat receipts/lane-comparison.json
+      - name: Hash all reports after audit
+        if: always()
+        working-directory: flock
+        run: |
+          (cd receipts && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: flock-native-matrix-v7
+          name: flock-native-lane-v8
           path: flock/receipts/
