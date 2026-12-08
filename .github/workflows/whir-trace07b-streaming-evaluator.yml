@@ -1,0 +1,110 @@
+name: WHIR TRACE-07B Streaming Evaluator CI
+on:
+  push:
+    branches: ['research/whir-trace07b-streaming-evaluator']
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/tests/trace07b_streaming_roles.rs'
+      - 'integrations/bitvm3-nova/whir-bitvm/scripts/trace07b_streaming_memory.py'
+      - '.github/workflows/whir-trace07b-streaming-evaluator.yml'
+  pull_request:
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/tests/trace07b_streaming_roles.rs'
+      - 'integrations/bitvm3-nova/whir-bitvm/scripts/trace07b_streaming_memory.py'
+      - '.github/workflows/whir-trace07b-streaming-evaluator.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: trace07b-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  streaming-memory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CARGO_BUILD_JOBS: '4'
+      RAYON_NUM_THREADS: '4'
+      CUDA_VISIBLE_DEVICES: ''
+      RUSTUP_TOOLCHAIN: stable
+    defaults:
+      run:
+        shell: bash
+        working-directory: integrations/bitvm3-nova/whir-bitvm
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Locked CPU build
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/trace07b"
+          mkdir -p "$OUT"
+          rustc --version | tee "$OUT/rust-version.txt"
+          python3 --version | tee "$OUT/python-version.txt"
+          sha256sum Cargo.lock | tee "$OUT/lockfile-sha256.txt"
+          python3 -m py_compile scripts/trace07b_streaming_memory.py
+          cargo test --release --locked -j4 --test trace06e_funded_seed_roles --test trace07b_streaming_roles --no-run 2>&1 | tee "$OUT/build.log"
+      - name: Matched streaming roles and memory guard
+        run: |
+          set -euo pipefail
+          export OUT="$RUNNER_TEMP/trace07b"
+          python3 - <<'PY'
+          import json, os, subprocess, sys, threading
+          from pathlib import Path
+          sys.path.insert(0, str(Path("scripts").resolve()))
+          from whir_proving_shards import ProcessTreeMemoryEnforcer
+          out = Path(os.environ["OUT"])
+          cancel = threading.Event()
+          guard = ProcessTreeMemoryEnforcer(total_memory_mib=6144, cancel_event=cancel)
+          try:
+              proc = subprocess.Popen(
+                  ["python3", "scripts/trace07b_streaming_memory.py", "--out", str(out / "receipt.json")],
+                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                  start_new_session=True, bufsize=1)
+              guard.register(proc, memory_mib=6144, label="trace07b")
+              with (out / "replay.log").open("w", encoding="utf-8") as log:
+                  for line in proc.stdout:
+                      log.write(line)
+                      log.flush()
+                      print(line, end="", flush=True)
+              code = proc.wait()
+          finally:
+              telemetry = guard.stop()
+              (out / "rss-watchdog.json").write_text(json.dumps(telemetry, indent=2, sort_keys=True) + "\n")
+              print("TRACE07B_WATCHDOG", json.dumps(telemetry, sort_keys=True))
+          if code or cancel.is_set() or telemetry["breach_reason"] or telemetry["samples"] == 0:
+              raise SystemExit(1)
+          PY
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          out=Path(os.environ["OUT"])
+          r=json.loads((out/"receipt.json").read_text())
+          assert r["schema"]=="whir-trace07b/streaming-memory/v1"
+          assert {c["case_id"] for c in r["cases"]}=={"shard0_cpu-0","shard0_cpu-32"}
+          assert len(r["cases"])==2
+          for c in r["cases"]:
+              assert set(c["arms"])=={"evaluate","stream"}
+              a,b=(c["arms"][k] for k in ("evaluate","stream"))
+              for arm in (a,b):
+                  ev=arm["evaluation"]
+                  assert ev["full_ciphertext_commitments_match"] and ev["actual_output_commitment_match"]
+                  assert ev["separate_process"] and not ev["private_path_supplied"]
+                  assert ev["ciphertext_bytes"]==c["ciphertext_bytes"]
+                  assert ev["verdict_valid"]==(c["case_id"]=="shard0_cpu-0")
+              assert a["evaluation"]["offer_sha256"]==b["evaluation"]["offer_sha256"]
+              assert a["evaluation"]["output_label_sha256"]==b["evaluation"]["output_label_sha256"]
+              assert c["saved_mib"]==(a["peak_rss_kib"]-b["peak_rss_kib"])/1024
+          neg=r["negative_controls"]
+          for k in ("altered","truncated","trailing"):
+              assert neg[k]["returncode"]!=0 and not neg[k]["output_emitted"]
+          assert neg["restored_replay"]["evaluation"]["full_ciphertext_commitments_match"]
+          assert r["memory_gate_passed"]==all(c["saved_mib"]>=64 for c in r["cases"])
+          assert not any(r[k] for k in ("ciphertext_transfer_reduced","malicious_garbler_qualified","trustless_funded_verdict_binding","production_ready"))
+          print("TRACE07B_AUDIT",json.dumps({"real_cases":2,"matched_evaluations":4,"negative_controls":3,"memory_gate_passed":r["memory_gate_passed"]}))
+          PY
+          sha256sum "$OUT/receipt.json" "$OUT/rss-watchdog.json" | tee "$OUT/sha256.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: trace07b-${{ github.sha }}
+          path: ${{ runner.temp }}/trace07b
+          if-no-files-found: warn
