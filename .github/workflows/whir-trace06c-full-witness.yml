@@ -1,0 +1,107 @@
+name: WHIR TRACE-06C Full Witness Publication CI
+on:
+  push:
+    branches: ['research/whir-trace06c-full-witness']
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/tests/trace06c_full_witness.rs'
+      - 'integrations/bitvm3-nova/whir-bitvm/scripts/regtest_trace06c_full_witness.py'
+      - '.github/workflows/whir-trace06c-full-witness.yml'
+  pull_request:
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/tests/trace06c_full_witness.rs'
+      - 'integrations/bitvm3-nova/whir-bitvm/scripts/regtest_trace06c_full_witness.py'
+      - '.github/workflows/whir-trace06c-full-witness.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: whir-trace06c-witness-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  full-witness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CARGO_BUILD_JOBS: '4'
+      RAYON_NUM_THREADS: '4'
+      CUDA_VISIBLE_DEVICES: ''
+      RUSTUP_TOOLCHAIN: stable
+    defaults:
+      run:
+        shell: bash
+        working-directory: integrations/bitvm3-nova/whir-bitvm
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Prepare locked CPU build and digest-pinned Core 31.1
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/trace06c"
+          mkdir -p "$OUT"
+          rustc --version | tee "$OUT/rust-version.txt"
+          sha256sum Cargo.lock | tee "$OUT/lockfile-sha256.txt"
+          python3 -m py_compile scripts/regtest_trace06c_full_witness.py
+          cargo test --release --locked -j4 --test trace06c_full_witness --no-run 2>&1 | tee "$OUT/build.log"
+          cd "$RUNNER_TEMP"
+          TARBALL=bitcoin-31.1-x86_64-linux-gnu.tar.gz
+          curl -fsSL --retry 3 "https://bitcoincore.org/bin/bitcoin-core-31.1/$TARBALL" -o "$TARBALL"
+          echo "b80d9c3e04da78fb6f0569685673418cf686fadba9042d926d13fb87ff503f9e  $TARBALL" | tee "$OUT/core-archive-sha256.txt" | sha256sum -c -
+          tar -xzf "$TARBALL" bitcoin-31.1/bin/bitcoind
+          "$RUNNER_TEMP/bitcoin-31.1/bin/bitcoind" --version | tee "$OUT/core-version.txt"
+      - name: Export pinned fixture inputs, confirm publications, independently replay recovered bytes
+        run: |
+          set -euo pipefail
+          export OUT="$RUNNER_TEMP/trace06c"
+          export PACKED="$RUNNER_TEMP/trace06c-packed"
+          export BITCOIND="$RUNNER_TEMP/bitcoin-31.1/bin/bitcoind"
+          python3 - <<'PY'
+          import json, os, subprocess, sys, threading
+          from pathlib import Path
+          sys.path.insert(0, str(Path("scripts").resolve()))
+          from whir_proving_shards import ProcessTreeMemoryEnforcer
+          out = Path(os.environ["OUT"])
+          packed = Path(os.environ["PACKED"])
+          recovered = out / "recovered"
+          cargo = ["cargo", "test", "--release", "--locked", "-j4",
+                   "--test", "trace06c_full_witness", "--", "--nocapture", "--test-threads=1"]
+          def run(stage, args, extra):
+              cancel = threading.Event()
+              guard = ProcessTreeMemoryEnforcer(total_memory_mib=6144, cancel_event=cancel)
+              try:
+                  proc = subprocess.Popen(args, env={**os.environ, **extra},
+                      stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                      start_new_session=True, bufsize=1)
+                  guard.register(proc, memory_mib=6144, label=stage)
+                  with (out / (stage+".log")).open("w") as log:
+                      for line in proc.stdout:
+                          log.write(line)
+                          log.flush()
+                          print(line, end="", flush=True)
+                  code = proc.wait()
+              finally:
+                  telemetry = guard.stop()
+                  (out / (stage+"-rss.json")).write_text(json.dumps(telemetry, indent=2, sort_keys=True)+"\n")
+                  print("TRACE06C_WATCHDOG",stage,json.dumps(telemetry,sort_keys=True),flush=True)
+              if code or cancel.is_set() or telemetry["breach_reason"] or telemetry["samples"]==0:
+                  raise SystemExit(1)
+          run("export",cargo,{"TRACE06C_PACKED_DIR":str(packed)})
+          run("regtest",["python3","scripts/regtest_trace06c_full_witness.py",
+              "--bitcoind",os.environ["BITCOIND"],
+              "--manifest","receipts/trace06b_terminal_manifest.json",
+              "--packed",str(packed),"--recovered",str(recovered),
+              "--out",str(out/"regtest.json")],{})
+          # Remove the original exported inputs before a fresh CPU evaluator
+          # independently rederives the path and reads the confirmed data.
+          import shutil
+          shutil.rmtree(packed)
+          run("replay",cargo,{"TRACE06C_RECOVERED_DIR":str(recovered),"TRACE06C_REPLAY_OUT":str(out/"replay.json")})
+          j=json.loads((out/"replay.json").read_text())
+          assert len(j["rows"])==16 and sum(r["verdict_valid"] for r in j["rows"])==8
+          assert all(r["exact_reference_bytes"] for r in j["rows"])
+          PY
+          sha256sum "$OUT/regtest.json" "$OUT/replay.json" "$OUT/"*-rss.json "$OUT/recovered/"*.bin | tee "$OUT/receipt-sha256.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: trace06c-${{ github.sha }}
+          path: ${{ runner.temp }}/trace06c
+          if-no-files-found: warn
