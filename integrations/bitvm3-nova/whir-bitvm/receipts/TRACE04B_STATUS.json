@@ -1,0 +1,72 @@
+{
+  "schema": "whir-trace04b/status/v1",
+  "branch": "research/whir-trace04-soundness",
+  "pr_url": "https://github.com/patrickdugan/zk-rusto-no-bitcoino/pull/37",
+  "starting_commit": "00c8385dc78290e43bc693a99d320e6917ad285d",
+  "pinned_shz_prover": "https://github.com/patrickdugan/SatsHedgeZero/tree/7d86c01b19476ebc270119ee6139a1630f2d9048/research/whir_batch_settlement",
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "python": "Python 3.12.3",
+    "lean": "leanprover/lean4:v4.19.0",
+    "bitcoind": "Bitcoin Core 31.1 (regtest)",
+    "execution_mode": "CPU-only (CUDA_VISIBLE_DEVICES=''), 4 threads (RAYON_NUM_THREADS=4, -j 4), 6 GiB aggregate runtime RSS cap"
+  },
+  "hashes": {
+    "vk_sha256": "2c63be2e270271ccb9383ee405a85de095d2f6d381e964d9c54ab24316703271",
+    "program_id_v2": "f1a9174352fcebe64bd0cced6a47f05d075e2c8946b7f435609fc703863985d6",
+    "code_root_v2": "2ac9369ae9defeffdb95e43a0bed9847ffd44bf4bf1740d6ebde557567c7386d",
+    "shard0_proof_sha256": "9a728f0261bc1f8c78a369f960d28863e591ec342b4a6b457d1cd454cafd90f5",
+    "shard0_public_inputs_sha256": "64b40f77d5f239b60953706731be07877d9414ac0ff57934c95255adff13f681",
+    "shard1_proof_sha256": "1b0f0467399a6ece925b0bdd940b4b25af18ac03c8cb64231de4124239260755",
+    "shard1_public_inputs_sha256": "306d8f1bf2099914609558bec86d33d3ed1c95d5dcf659a68e63c0c649ed47e2"
+  },
+  "gates": {
+    "G0": {
+      "status": "passed",
+      "receipt": "receipts/trace04_hosted_regression.json",
+      "commands": [
+        "cargo test --release --locked -j 4 --test trace04_soundness -- --nocapture",
+        "python3 scripts/trace04_indexed_merkle_reference.py",
+        "cargo test (root crate, zero unsafe)"
+      ]
+    },
+    "G1": {
+      "status": "passed",
+      "receipt": "receipts/trace04b_g1_isa_and_parity.json",
+      "commands": [
+        "cargo test --release --locked -j 4 --test trace04b_g1_isa_and_parity -- --nocapture"
+      ],
+      "code_len": 96602,
+      "code_depth": 17,
+      "shard0_steps": 7152329,
+      "shard1_steps": 7177597,
+      "distinct_verifier_op_sigs_circuit_verified": 76,
+      "adversarial_regression_families_verified": 19,
+      "peak_rss_kib": 2041224,
+      "sample_garbled_v2_nonfree_gates": 1467800,
+      "sample_garbled_v2_mib": 22.4
+    },
+    "G2": { "status": "in_progress" },
+    "G3": { "status": "pending" },
+    "G4": { "status": "pending" },
+    "G5": { "status": "pending" }
+  },
+  "capability_flags": {
+    "native_proof_verified": true,
+    "deterministic_program_bound": true,
+    "native_instruction_refinement": true,
+    "circuit_instruction_refinement": true,
+    "authenticated_dispute": false,
+    "full_bitcoin_bisection_enforced": false,
+    "garbled_transition_verified": true,
+    "formal_model_verified": false,
+    "formal_implementation_refinement": false,
+    "pq_security_qualified": false,
+    "production_ready": false
+  },
+  "limitations": [
+    "G2 authenticated dispute envelopes, G3 pre-funded regtest graph, G4 Lean V2 refinement, and G5 full 6-circuit footprint & PQ audit are in progress.",
+    "Classical Bitcoin Taproot/BIP-340 and AES-CCR Free-XOR garbling are not post-quantum settled."
+  ]
+}

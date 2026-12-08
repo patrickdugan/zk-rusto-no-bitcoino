@@ -1,0 +1,186 @@
+{
+  "adversarial_local_transition_regressions": [
+    {
+      "circuit_rejected": true,
+      "family": "01_unprescribed_opcode",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "family": "02_wrong_immediate",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "family": "03_skipped_assertion_pc_jump",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "family": "04_unprescribed_early_halt",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "family": "05_wrong_expected_constant",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "family": "06_swapped_routing",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "family": "07_altered_challenge_preimage_mismatch",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "family": "08_noncanonical_field_word_ge_P",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "family": "09_pc_high_bit_index_alias",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "family": "10_mem_addr_high_bit_index_alias",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "family": "11_instruction_unused_high_bits",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "family": "12_wrong_transcript_length_gt_8",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "family": "13_forged_memory_merkle_path",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "family": "14_forged_code_merkle_path",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "family": "15_wrong_terminal_length_on_halt",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "family": "16_wrong_program_id_mutation",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "family": "17_sticky_rejection_latch_bypass",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "family": "18_checked_alu_u32_overflow",
+      "native_rejected": true
+    },
+    {
+      "circuit_rejected": true,
+      "family": "19_tr_slot_io_noncanonical_len_gt_8",
+      "native_rejected": true
+    }
+  ],
+  "bounded_rejection_sampling_completeness": {
+    "completeness_error_note": "With KoalaBear P = 2^31 - 2^24 + 1 and k <= 20, per-draw rejection rate is <= 2^-11 and max_query_draws provides a large additive + multiplicative slack over target_queries, making honest-prover completeness failure negligible (<< 2^-64) while guaranteeing a strict deterministic step cap without unbounded loops.",
+    "modulus_p": 2130706433,
+    "rule": "For each WHIR round with folded domain size D = 2^k, uniform threshold m = floor(P / 2^k) * 2^k; rejection probability per draw is (P - m)/P < 2^(k - 31) and duplicate collision probability is < num_queries / D. Each round caps draws at WhirRoundSpec::max_query_draws (SpartanWhirVerifierSpec::default_round_bounds) and fails closed (acc_ok = false) if target unique queries are not reached."
+  },
+  "full_proof_negative_checks": {
+    "cross_shard_public_inputs_rejected": true,
+    "mutated_proof_word_rejected": true,
+    "trailing_proof_bytes_rejected": true,
+    "truncated_proof_tape_sticky_rejected": true,
+    "wrong_program_profile_or_vk_rejected": true
+  },
+  "garbled_v2_step_sample": {
+    "cnc_n4_verified": true,
+    "equivocation_delta_recovered": true,
+    "forged_reject_label_verified": true,
+    "garble_and_cnc_wall_seconds": 1.17,
+    "honest_accept_label_verified": true,
+    "input_bits": 11684,
+    "input_commits_merkle_root_hex": "9914b4b92263978889b8cde02248f7b91a421f70a61b6c3cf6296a3b274a5d10",
+    "kind": "quintic_arith_and_sumcheck",
+    "nonfree_gates": 1467800,
+    "one_time_ciphertext_bytes": 23484800,
+    "one_time_ciphertext_mib": 22.4
+  },
+  "independent_real_shz_k1_executions": [
+    {
+      "accepted": true,
+      "all_6_kinds_native_circuit_parity": true,
+      "checkpoint_merkle_root_hex": "f853bb42650b2fd2f0c035904235e660b7fc3462c9f5fb647186fe952fba4d35",
+      "distinct_verifier_op_signatures_circuit_verified": 76,
+      "final_state_hash_hex": "3da9a82a542e6ef9ceff5979e29cf09029cee4e30398f04f85a1c2f3e6a6cc41",
+      "fixture": "fixtures/shz_k1_shard/shard0_spark_proof.bin",
+      "initial_state_hash_hex": "affb2de1335d64abc77e1624dac43ff7817a9ed41bef142a220ee968d1facf3a",
+      "native_self_check_failures": 0,
+      "proof_sha256": "9a728f0261bc1f8c78a369f960d28863e591ec342b4a6b457d1cd454cafd90f5",
+      "public_inputs_sha256": "64b40f77d5f239b60953706731be07877d9414ac0ff57934c95255adff13f681",
+      "step_counts": [
+        2304,
+        8858,
+        156610,
+        71976,
+        16574,
+        6896007
+      ],
+      "total_steps": 7152329,
+      "wall_seconds": 25.967
+    },
+    {
+      "accepted": true,
+      "all_6_kinds_native_circuit_parity": true,
+      "checkpoint_merkle_root_hex": "6948331aeb2bd021351463a717f2ff569000f97eab6cc65b1e16ebd21b77cec1",
+      "distinct_verifier_op_signatures_circuit_verified": 76,
+      "final_state_hash_hex": "f686982666a156a99db85969ecc81456982fb6df44b0eea93933d44754e1903b",
+      "fixture": "fixtures/shz_k1_shard/shard1_spark_proof.bin",
+      "initial_state_hash_hex": "fded031129eea0b02d9621eb9a65755b0e95bffd1d45e7d19311b348ebaf3654",
+      "native_self_check_failures": 0,
+      "proof_sha256": "1b0f0467399a6ece925b0bdd940b4b25af18ac03c8cb64231de4124239260755",
+      "public_inputs_sha256": "306d8f1bf2099914609558bec86d33d3ed1c95d5dcf659a68e63c0c649ed47e2",
+      "step_counts": [
+        2305,
+        8858,
+        156610,
+        71976,
+        16636,
+        6921212
+      ],
+      "total_steps": 7177597,
+      "wall_seconds": 24.16
+    }
+  ],
+  "program": {
+    "code_depth": 17,
+    "code_len": 96602,
+    "code_root_hex": "2ac9369ae9defeffdb95e43a0bed9847ffd44bf4bf1740d6ebde557567c7386d",
+    "compile_wall_seconds": 0.025,
+    "expected_framed_proof_words": 301619,
+    "framing_version": 2,
+    "isa_version": 2,
+    "profile_id": "r1_f6_4_p16-116b-johnson/v1",
+    "program_id_hex": "f1a9174352fcebe64bd0cced6a47f05d075e2c8946b7f435609fc703863985d6",
+    "relation_id": "shz-k1-clearing-spark-r1cs/v1",
+    "terminal_pc": 96601,
+    "vk_sha256": "2c63be2e270271ccb9383ee405a85de095d2f6d381e964d9c54ab24316703271"
+  },
+  "schema": "whir-trace04b/g1-isa-and-parity/v1",
+  "total_wall_seconds": 104.329
+}
