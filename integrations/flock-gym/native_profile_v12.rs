@@ -1,0 +1,533 @@
+// PQGC-01B diagnostic: matched native verifier counters, not a synthesized circuit.
+use std::{array::from_fn, env, fs, sync::atomic::Ordering::Relaxed, time::Instant};
+use flock_core::{field::gf2_128::op_count, test_rng::Rng};
+use flock_prover::{
+    challenger::{FsChallenger, fs_count},
+    init_perf_thread_pool,
+    merkle::{HashKind, hash_count},
+    pcs::ligerito::LigeritoProfile,
+    proof_io::R1csProofBundleLigerito,
+    r1cs_hashes::blake3::{Blake3Setup, Compression},
+};
+const DOMAIN: &[u8] = b"pqgc01b/native-profile/v2";
+use flock_core::zerocheck::multilinear::{PQGC_INTERPOLATION, pqgc_warm_interpolation, lagrange_weights_naive, lagrange_weights_lambda_naive, interpolate_at_z_on_lambda, interpolate_at_z_combined};
+use flock_core::field::{F128, F256, PHI_8_TABLE, mul_by_x};
+use flock_core::pcs::ligerito::{pqgc_lane_test,pqgc_warm_novel,pqgc_novel_test};
+use std::path::PathBuf;
+fn receipt_path(name:&str)->PathBuf { let p=PathBuf::from(env::var_os("PQGC_RECEIPT_DIR").expect("absolute receipt directory")); assert!(p.is_absolute()); p.join(name) }
+use flock_multilinear::{PQGC_EQ_BUTTERFLY, eq_table_scaled, IndexOrder};
+use flock_core::lincheck::{CscCircuit, LincheckCircuit, PQGC_MATRIX_MODE, PQGC_MATRIX_USED, PQGC_MATRIX_ROWS, PQGC_MATRIX_COLS, PQGC_MATRIX_A_GROUPS, PQGC_MATRIX_B_GROUPS, PQGC_MATRIX_PAIR_GROUPS};
+use flock_core::r1cs::SparseBinaryMatrix;
+use flock_core::lincheck::{PQGC_DAG_CALLS,PQGC_DAG_WORD_XORS};
+fn challenger(chain: bool, domain: &[u8]) -> FsChallenger {
+    if chain { FsChallenger::with_chained_blake3(domain) }
+    else { FsChallenger::with_hash(domain, HashKind::Blake3) }
+}
+fn run(profile: LigeritoProfile, name: &str, chain: bool, blocks: &[Compression]) {
+    let mode = if chain { "chain" } else { "tree" };
+    let label = format!("{name}-{mode}");
+    PQGC_INTERPOLATION.store(false, Relaxed);
+    PQGC_EQ_BUTTERFLY.store(false, Relaxed);
+    PQGC_MATRIX_MODE.store(0, Relaxed);
+    op_count::PQGC_LANE_FACTOR.store(false,Relaxed);
+    op_count::PQGC_LANE_MEASURE.store(false,Relaxed);
+    op_count::PQGC_NOVEL_MODE.store(0,Relaxed);
+    op_count::PQGC_NOVEL_MEASURE.store(false,Relaxed);
+    let setup = Blake3Setup::with_profile(blocks.len(), profile);
+    assert_eq!(setup.pcs_params.merkle_hash, HashKind::Blake3);
+    let mut ch_p = challenger(chain, DOMAIN);
+    let t = Instant::now();
+    let (proof, commitment, _) = setup.prove_fast(blocks, &mut ch_p);
+    let prove_ms = t.elapsed().as_millis();
+    let bundle = R1csProofBundleLigerito { commitment, proof };
+    let bytes = bundle.to_bytes();
+    fs::write(receipt_path(&format!("{label}.proof.bin")), &bytes).unwrap();
+    let decoded = R1csProofBundleLigerito::from_bytes(&bytes).expect("proof roundtrip");
+    pqgc_warm_interpolation();
+    let plan_t=Instant::now();
+    setup.r1cs.csc_lincheck_circuit().pqgc_warm_support_plan();
+    let plan_build_us=plan_t.elapsed().as_micros();
+    let seq=fs::read(receipt_path("matrix_transpose_dag.bin")).unwrap();
+    let bal=fs::read(receipt_path("matrix_balanced_dag.bin")).unwrap();
+    let csc=setup.r1cs.csc_lincheck_circuit();
+    let t=Instant::now();
+    csc.pqgc_install_dag(3,&seq).expect("certify sequential transpose");
+    let sequential_certify_us=t.elapsed().as_micros();
+    let t=Instant::now();
+    csc.pqgc_install_dag(4,&bal).expect("certify balanced transpose");
+    let balanced_certify_us=t.elapsed().as_micros();
+    // A well-formed but wrong output is not installable, and neither is a
+    // malformed plan. Verify with the owning CSC rather than trusting a hash.
+    let mut bad=bal.clone();bad[0]^=1;
+    assert!(csc.pqgc_check_dag(&bad).is_err());
+    let mut bad=bal.clone();bad[40..44].copy_from_slice(&u32::MAX.to_le_bytes());
+    assert!(csc.pqgc_check_dag(&bad).is_err());
+    let mut bad=bal.clone();
+    let first_output=bad.len()-2*16384*4;
+    bad[first_output..first_output+4].copy_from_slice(&u32::MAX.to_le_bytes());
+    assert!(csc.pqgc_check_dag(&bad).is_err(),"well-formed but wrong first column");
+    let mut bad=bal.clone();bad.push(0);
+    assert!(csc.pqgc_check_dag(&bad).is_err());
+    let novel_mode=2u8;
+    let mut claims = None;
+    let mut base_counts = None;
+    let mut baseline_muls=None;
+    for matrix_mode in [1u8,3,4] {
+    let optimized=matrix_mode!=1;
+    PQGC_INTERPOLATION.store(true, Relaxed);
+    PQGC_EQ_BUTTERFLY.store(true, Relaxed);
+    PQGC_MATRIX_MODE.store(matrix_mode,Relaxed);
+    PQGC_DAG_CALLS.store(0,Relaxed);
+    PQGC_DAG_WORD_XORS.store(0,Relaxed);
+    op_count::PQGC_LANE_FACTOR.store(true,Relaxed);
+    op_count::PQGC_NOVEL_MODE.store(novel_mode,Relaxed);
+    op_count::PQGC_NOVEL_MEASURE.store(true,Relaxed);
+    for c in [&op_count::PQGC_NOVEL_CALLS,&op_count::PQGC_NOVEL_QUERIES,&op_count::PQGC_NOVEL_MAP_MULS,&op_count::PQGC_NOVEL_MAP_INVS,&op_count::PQGC_NOVEL_TAIL_MULS,&op_count::PQGC_NOVEL_TOTAL_MULS,&op_count::PQGC_NOVEL_TOTAL_INVS]{c.store(0,Relaxed);}
+    op_count::PQGC_LANE_MEASURE.store(true,Relaxed);
+    for c in [&op_count::PQGC_LANE_CALLS,&op_count::PQGC_LANE_WORDS,&op_count::PQGC_LANE_ROWS,&op_count::PQGC_LANE_LIVE,&op_count::PQGC_LANE_BODY_MULS]{c.store(0,Relaxed);}
+    for c in [&PQGC_MATRIX_USED,&PQGC_MATRIX_ROWS,&PQGC_MATRIX_COLS,&PQGC_MATRIX_A_GROUPS,&PQGC_MATRIX_B_GROUPS,&PQGC_MATRIX_PAIR_GROUPS]{c.store(0,Relaxed);}
+    let arm=match matrix_mode{1=>"novel-seeded",3=>"sequential-dag",_=>"balanced-dag"};
+    let out_label = format!("{label}-{arm}");
+    hash_count::reset();
+    hash_count::PQGC_B3_LEAF_CALLS.store(0, Relaxed);
+    hash_count::PQGC_B3_PAIR_CALLS.store(0, Relaxed);
+    fs_count::reset();
+    op_count::reset();
+    fs_count::PQGC_TREE_ROWS.store(0, Relaxed);
+    fs_count::PQGC_CHAIN_ROWS.store(0, Relaxed);
+    fs_count::PQGC_FUSED_POW.store(0, Relaxed);
+    op_count::PQGC_UNREDUCED.store(0, Relaxed);
+    for a in [&op_count::PQGC_FIXED, &op_count::PQGC_SQUARE, &op_count::PQGC_PIOP_END, &op_count::PQGC_MATRIX_END, &op_count::PQGC_COEFF_START, &op_count::PQGC_COEFF_END, &op_count::PQGC_ASSIST_END] { a.store(0, Relaxed); }
+    let mut ch_v = challenger(chain, DOMAIN);
+    let t = Instant::now();
+    let claim = setup.verify(&decoded.commitment, &decoded.proof, &mut ch_v).expect("honest verification");
+    if let Some(old) = &claims { assert_eq!(&claim, old, "accepted R1CS claim changed"); } else { claims = Some(claim); }
+    let verify_us = t.elapsed().as_micros();
+    let verify_ms = verify_us/1000;
+    let (leaf_calls, leaf_compr, pairs) = hash_count::snapshot();
+    assert_eq!(hash_count::PQGC_B3_LEAF_CALLS.load(Relaxed), leaf_calls, "all counted leaves must be scalar BLAKE3 calls");
+    assert_eq!(hash_count::PQGC_B3_PAIR_CALLS.load(Relaxed), pairs, "all counted pairs must be scalar BLAKE3 calls");
+    let (squeezes, squeezed_bytes, pow) = fs_count::snapshot();
+    let tree_rows = fs_count::PQGC_TREE_ROWS.load(Relaxed);
+    let chain_rows = fs_count::PQGC_CHAIN_ROWS.load(Relaxed);
+    let fused_pow = fs_count::PQGC_FUSED_POW.load(Relaxed);
+    let standalone_pow = pow.checked_sub(fused_pow).expect("pow ledger");
+    let mul = op_count::snapshot();
+    let unreduced = op_count::PQGC_UNREDUCED.load(Relaxed);
+    let fixed = op_count::PQGC_FIXED.load(Relaxed);
+    let squares = op_count::PQGC_SQUARE.load(Relaxed);
+    let p = op_count::PQGC_PIOP_END.load(Relaxed);
+    let m = op_count::PQGC_MATRIX_END.load(Relaxed);
+    let c0 = op_count::PQGC_COEFF_START.load(Relaxed);
+    let c1 = op_count::PQGC_COEFF_END.load(Relaxed);
+    let a = op_count::PQGC_ASSIST_END.load(Relaxed);
+    assert!(0 < p && p <= m && m <= c0 && c0 <= c1 && c1 <= a && a <= mul.native_muls, "stage ledger");
+    assert_eq!(fixed, 2 * 128 * 128, "two proof-independent Moore inverse products");
+    assert!(squares > 0);
+    let matrix_calls=PQGC_MATRIX_USED.load(Relaxed);
+    let matrix_rows=PQGC_MATRIX_ROWS.load(Relaxed);
+    let matrix_cols=PQGC_MATRIX_COLS.load(Relaxed);
+    let matrix_a=PQGC_MATRIX_A_GROUPS.load(Relaxed);
+    let matrix_b=PQGC_MATRIX_B_GROUPS.load(Relaxed);
+    let matrix_pairs=PQGC_MATRIX_PAIR_GROUPS.load(Relaxed);
+    assert_eq!(matrix_calls,1,"registered single-slot hook must be exercised");
+    let dag_calls=PQGC_DAG_CALLS.load(Relaxed);
+    let dag_xors=PQGC_DAG_WORD_XORS.load(Relaxed);
+    assert_eq!(dag_calls,u64::from(optimized));
+    assert_eq!(dag_xors,match matrix_mode{1=>0,3=>97679,_=>88095});
+    let lane_calls=op_count::PQGC_LANE_CALLS.load(Relaxed);
+    let lane_words=op_count::PQGC_LANE_WORDS.load(Relaxed);
+    let lane_rows=op_count::PQGC_LANE_ROWS.load(Relaxed);
+    let lane_live=op_count::PQGC_LANE_LIVE.load(Relaxed);
+    let lane_body=op_count::PQGC_LANE_BODY_MULS.load(Relaxed);
+    assert!(lane_calls>0&&lane_words>0);
+    assert_eq!(lane_body,lane_words+2*lane_live);
+    let novel_calls=op_count::PQGC_NOVEL_CALLS.load(Relaxed);
+    let novel_queries=op_count::PQGC_NOVEL_QUERIES.load(Relaxed);
+    let novel_map=op_count::PQGC_NOVEL_MAP_MULS.load(Relaxed);
+    let novel_map_invs=op_count::PQGC_NOVEL_MAP_INVS.load(Relaxed);
+    let novel_tail=op_count::PQGC_NOVEL_TAIL_MULS.load(Relaxed);
+    let novel_total=op_count::PQGC_NOVEL_TOTAL_MULS.load(Relaxed);
+    let novel_invs=op_count::PQGC_NOVEL_TOTAL_INVS.load(Relaxed);
+    assert_eq!(novel_calls,3);
+    assert_eq!(novel_queries,lane_rows);
+    assert_eq!(novel_map_invs,novel_invs);
+    if novel_mode!=0{assert_eq!((novel_map,novel_invs),(0,0));}
+    let outside=(m-p,lane_body,lane_calls,lane_words,lane_rows,lane_live,novel_calls,novel_queries,mul.native_muls-novel_total,mul.invs-novel_invs);
+    if let Some(old)=baseline_muls{assert_eq!(old,outside,"non-novel arithmetic changed");}else{baseline_muls=Some(outside);}
+    op_count::PQGC_LANE_MEASURE.store(false,Relaxed);
+    op_count::PQGC_NOVEL_MEASURE.store(false,Relaxed);
+    let known_nonlinear_products = mul.muls_excluding_inv().checked_sub(fixed+squares).expect("disjoint source tags") + unreduced;
+    let conditional_reciprocal_proxy = (known_nonlinear_products + mul.invs) * 2187;
+    assert!(leaf_calls > 0 && leaf_compr > 0 && pairs > 0);
+    assert!(mul.native_muls > 0);
+    if chain { assert!(chain_rows > 0 && tree_rows == 0); }
+    else { assert!(tree_rows > 0 && chain_rows == 0 && fused_pow == 0); }
+    // Pair calls are one compression for this BLAKE3 profile.
+    // Standalone BLAKE3 PoW uses exactly one 64-byte block.
+    let hash_rows = leaf_compr + pairs + tree_rows + chain_rows + standalone_pow;
+    let hash_ands = hash_rows * 10_298;
+    let counted_mul_proxy = (mul.native_muls + unreduced) * 2_187;
+    let counts = (leaf_calls, leaf_compr, pairs, squeezes, squeezed_bytes, pow, tree_rows, chain_rows, fused_pow);
+    if let Some(old) = base_counts { assert_eq!(counts, old, "hash/transcript schedule changed"); } else { base_counts = Some(counts); }
+    // Repeat warmed verification for a median, without changing the saved
+    // primary operation snapshots. Every repetition must return the same claim.
+    let mut times=Vec::with_capacity(7);
+    for _ in 0..7{
+        let mut ch=challenger(chain,DOMAIN);let start=Instant::now();
+        let got=setup.verify(&decoded.commitment,&decoded.proof,&mut ch).expect("timed honest verification");
+        times.push(start.elapsed().as_micros());
+        assert_eq!(Some(&got),claims.as_ref());
+    }
+    times.sort_unstable();let median_verify_us=times[3];
+    let mut wrong = challenger(chain, b"pqgc01b/wrong-domain");
+    assert!(setup.verify(&decoded.commitment, &decoded.proof, &mut wrong).is_err());
+    let mut wrong_cap = decoded.commitment.clone();
+    wrong_cap.cap[0][0] ^= 1;
+    let mut correct = challenger(chain, DOMAIN);
+    assert!(setup.verify(&wrong_cap, &decoded.proof, &mut correct).is_err());
+    let mut bad_matrix=decoded.proof.clone();
+    bad_matrix.lincheck.z_partial[0]+=F128::ONE;
+    let mut correct=challenger(chain,DOMAIN);
+    assert!(setup.verify(&decoded.commitment,&bad_matrix,&mut correct).is_err(),"modified lincheck vector");
+    let mut bad_open=decoded.proof.clone();
+    bad_open.pcs_open.inner.split_mut().ligerito.initial_proof.opened_rows[0][0]+=F128::ONE;
+    let mut correct=challenger(chain,DOMAIN);
+    assert!(setup.verify(&decoded.commitment,&bad_open,&mut correct).is_err(),"changed authenticated L0 word");
+    let mut trailing = bytes.clone();
+    trailing.push(0);
+    assert!(R1csProofBundleLigerito::from_bytes(&trailing).is_err());
+    let row = format!("{{{}}}", [
+        format!("\"schema\":{:?}", "pqgc01b-native-dag/v12"),
+        format!("\"arithmetic\":{:?}", arm),
+        format!("\"same_proof_claim_parity\":{}", optimized),
+        format!("\"profile\":{:?}", name),
+        format!("\"transcript\":{:?}", mode),
+        format!("\"m\":{}", setup.m()),
+        format!("\"pcs_m\":{}", setup.pcs_params.m),
+        format!("\"blocks\":{}", blocks.len()),
+        format!("\"proof_bundle_bytes\":{}", bytes.len()),
+        format!("\"prove_ms\":{}", prove_ms),
+        format!("\"verify_ms\":{}", verify_ms),
+        format!("\"verify_us\":{}", verify_us),
+        format!("\"median_verify_us\":{}", median_verify_us),
+        format!("\"timing_repetitions\":{}", 7),
+        format!("\"merkle_leaf_calls\":{}", leaf_calls),
+        format!("\"merkle_leaf_compressions\":{}", leaf_compr),
+        format!("\"merkle_pair_calls\":{}", pairs),
+        format!("\"merkle_hash\":{:?}", "blake3"),
+        format!("\"fs_squeezes\":{}", squeezes),
+        format!("\"fs_squeezed_bytes\":{}", squeezed_bytes),
+        format!("\"fs_tree_schedule_rows\":{}", tree_rows),
+        format!("\"fs_chain_compressions\":{}", chain_rows),
+        format!("\"pow_calls\":{}", pow),
+        format!("\"fused_pow\":{}", fused_pow),
+        format!("\"standalone_pow\":{}", standalone_pow),
+        format!("\"hash_compression_proxy\":{}", hash_rows),
+        format!("\"hash_and_proxy\":{}", hash_ands),
+        format!("\"f128_mul_calls_including_inv\":{}", mul.native_muls),
+        format!("\"f128_inv_calls\":{}", mul.invs),
+        format!("\"f128_mul_calls_excluding_inv\":{}", mul.muls_excluding_inv()),
+        format!("\"f128_mul_unreduced_calls\":{}", unreduced),
+        format!("\"counted_mul_and_proxy\":{}", counted_mul_proxy),
+        format!("\"fixed_moore_mul_calls\":{}", fixed),
+        format!("\"explicit_frobenius_square_calls\":{}", squares),
+        format!("\"unclassified_noninv_mul_calls\":{}", known_nonlinear_products),
+        format!("\"conditional_reciprocal_and_proxy\":{}", conditional_reciprocal_proxy),
+        format!("\"piop_native_muls\":{}", p),
+        format!("\"matrix_discharge_native_muls\":{}", m-p),
+        format!("\"matrix_plan_build_us\":{}", plan_build_us),
+        format!("\"sequential_certify_us\":{}", sequential_certify_us),
+        format!("\"balanced_certify_us\":{}", balanced_certify_us),
+        format!("\"dag_calls\":{}", dag_calls),
+        format!("\"dag_word_xors\":{}", dag_xors),
+        format!("\"dag_install_symbolic_columns\":{}", 32768),
+        format!("\"dag_negative_cases\":{}", 4),
+        format!("\"lane_contraction_calls\":{}", lane_calls),
+        format!("\"lane_words\":{}", lane_words),
+        format!("\"lane_rows\":{}", lane_rows),
+        format!("\"lane_live_sum\":{}", lane_live),
+        format!("\"lane_body_muls\":{}", lane_body),
+        format!("\"novel_calls\":{}", novel_calls),
+        format!("\"novel_queries\":{}", novel_queries),
+        format!("\"novel_map_native_muls\":{}", novel_map),
+        format!("\"novel_map_invs\":{}", novel_map_invs),
+        format!("\"novel_tail_native_muls\":{}", novel_tail),
+        format!("\"novel_total_native_muls\":{}", novel_total),
+        format!("\"novel_total_invs\":{}", novel_invs),
+        format!("\"matrix_hook_calls\":{}", matrix_calls),
+        format!("\"matrix_active_rows\":{}", matrix_rows),
+        format!("\"matrix_active_cols\":{}", matrix_cols),
+        format!("\"matrix_a_support_groups\":{}", matrix_a),
+        format!("\"matrix_b_support_groups\":{}", matrix_b),
+        format!("\"matrix_pair_support_groups\":{}", matrix_pairs),
+        format!("\"modified_lincheck_vector_rejected\":{}", true),
+        format!("\"modified_l0_word_rejected\":{}", true),
+        format!("\"conditional_subfield_table_bytes_16\":{}", ((known_nonlinear_products+mul.invs)*837+hash_ands)*16),
+        format!("\"pcs_precoeff_native_muls\":{}", c0-m),
+        format!("\"pcs_coefficient_native_muls\":{}", c1-c0),
+        format!("\"pcs_assist_native_muls\":{}", a-c1),
+        format!("\"pcs_inner_tail_native_muls\":{}", mul.native_muls-a),
+        format!("\"wrong_domain_rejected\":{}", true),
+        format!("\"wrong_cap_rejected\":{}", true),
+        format!("\"trailing_byte_rejected\":{}", true),
+        format!("\"merkle_kind_coverage\":{}", true),
+        format!("\"complete_gate_count\":{}", false),
+        format!("\"pq_security_qualified\":{}", false),
+    ].join(","));
+    println!("PQGC_PROFILE {row}");
+    fs::write(receipt_path(&format!("{out_label}.json")), &row).unwrap();
+    }
+    PQGC_INTERPOLATION.store(false, Relaxed);
+    PQGC_EQ_BUTTERFLY.store(false, Relaxed);
+    PQGC_MATRIX_MODE.store(0,Relaxed);
+    op_count::PQGC_LANE_FACTOR.store(false,Relaxed);
+    op_count::PQGC_LANE_MEASURE.store(false,Relaxed);
+    op_count::PQGC_NOVEL_MODE.store(0,Relaxed);
+    op_count::PQGC_NOVEL_MEASURE.store(false,Relaxed);
+}
+fn check_interpolation() {
+    pqgc_warm_interpolation();
+    let mut rng = Rng::new(0xC0DE_003B);
+    let mut cases = 0usize;
+    let mut check = |d: usize, z: F128| {
+        let n = 1usize << d;
+        let values: Vec<F128> = (0..n).map(|_| F128::new(rng.next_u32() as u64 | ((rng.next_u32() as u64) << 32), rng.next_u32() as u64 | ((rng.next_u32() as u64) << 32))).collect();
+        PQGC_INTERPOLATION.store(false, Relaxed);
+        let w0 = lagrange_weights_naive(d, z);
+        let l0 = lagrange_weights_lambda_naive(d, z);
+        let e0 = interpolate_at_z_on_lambda(&values, d, z);
+        let c0 = interpolate_at_z_combined(&values, d, z);
+        PQGC_INTERPOLATION.store(true, Relaxed);
+        op_count::reset();
+        let w1 = lagrange_weights_naive(d, z);
+        let s = op_count::snapshot();
+        assert_eq!(s.native_muls, n.saturating_sub(2) as u64);
+        assert_eq!(s.invs, 0);
+        op_count::reset();
+        let l1 = lagrange_weights_lambda_naive(d, z);
+        let s = op_count::snapshot();
+        assert_eq!(s.native_muls, n.saturating_sub(2) as u64);
+        assert_eq!(s.invs, 0);
+        op_count::reset();
+        let e1 = interpolate_at_z_on_lambda(&values, d, z);
+        let s = op_count::snapshot();
+        assert_eq!(s.native_muls, (n-1) as u64);
+        assert_eq!(s.invs, 0);
+        op_count::reset();
+        let c1 = interpolate_at_z_combined(&values, d, z);
+        let s = op_count::snapshot();
+        assert_eq!(s.native_muls, n as u64);
+        assert_eq!(s.invs, 0);
+        assert_eq!((w0, l0, e0, c0), (w1, l1, e1, c1), "interpolation parity dimension={d}");
+        cases += 1;
+    };
+    let mut zrng = Rng::new(0xC0DE_00AB);
+    for d in 0..=7 {
+        for &z in &PHI_8_TABLE[..(2usize << d)] {
+            check(d, z);
+        }
+        for _ in 0..8 {
+            let z = F128::new(zrng.next_u32() as u64 | ((zrng.next_u32() as u64) << 32), zrng.next_u32() as u64 | ((zrng.next_u32() as u64) << 32));
+            check(d, z);
+        }
+    }
+    PQGC_INTERPOLATION.store(false, Relaxed);
+    println!("PQGC_INTERPOLATION_CHECK cases={cases} routines=4");
+}
+
+// Independently check scaled equality tensors for both bit orders, including
+// zero/one coordinates and seeds. No data-dependent gate pruning.
+fn check_butterfly() {
+    let mut rng = Rng::new(0xC0DE_004B);
+    let mut cases = 0;
+    for d in 0..=12usize {
+        for t in 0..4 {
+            let seed = match t { 0 => F128::ZERO, 1 => F128::ONE, _ => rng.f128() };
+            let point: Vec<F128> = (0..d).map(|i| match (i+t)%5 { 0 => F128::ZERO, 1 => F128::ONE, _ => rng.f128() }).collect();
+            for order in [IndexOrder::LowToHigh, IndexOrder::HighToLow] {
+                PQGC_EQ_BUTTERFLY.store(false, Relaxed);
+                op_count::reset();
+                let old = eq_table_scaled(&point, F128::ONE, seed, order);
+                assert_eq!(op_count::snapshot().native_muls, 2*((1u64<<d)-1));
+                PQGC_EQ_BUTTERFLY.store(true, Relaxed);
+                op_count::reset();
+                let new = eq_table_scaled(&point, F128::ONE, seed, order);
+                assert_eq!(op_count::snapshot().native_muls, (1u64<<d)-1);
+                assert_eq!(old,new);
+                cases+=1;
+            }
+            let w: Vec<F128> = (0..64).map(|_| rng.f128()).collect();
+            PQGC_EQ_BUTTERFLY.store(false, Relaxed);
+            let old = flock_core::lincheck::build_quirky_eq_table_from_weights(&w,&point);
+            PQGC_EQ_BUTTERFLY.store(true, Relaxed);
+            op_count::reset();
+            let new = flock_core::lincheck::build_quirky_eq_table_from_weights(&w,&point);
+            assert_eq!(op_count::snapshot().native_muls, 64*((1u64<<d)-1));
+            assert_eq!(old,new);
+            cases+=1;
+        }
+    }
+    PQGC_EQ_BUTTERFLY.store(false, Relaxed);
+    println!("PQGC_BUTTERFLY_CHECK cases={cases}");
+}
+// Straight-line XOR count (no common-subexpression elimination) for the
+// universal Moore inverse map on 16,384 input/output bits. Each field-constant
+// product is expanded into its 128 basis images. Per output row subtract the
+// number of output bits with any incoming contribution.
+fn check_moore_map() {
+    let minv = flock_core::pcs::ring_switch::moore_inverse();
+    assert_eq!(minv.len(),128*128);
+    let mut xor_count = 0u64;
+    for row in minv.chunks_exact(128) {
+        let mut ones = 0u64;
+        let mut cover_lo = 0u64;
+        let mut cover_hi = 0u64;
+        for &c in row {
+            let mut x=c;
+            for _ in 0..128 {
+                ones += u64::from(x.lo.count_ones()+x.hi.count_ones());
+                cover_lo |= x.lo;
+                cover_hi |= x.hi;
+                x=mul_by_x(x);
+            }
+        }
+        xor_count += ones - u64::from(cover_lo.count_ones()+cover_hi.count_ones());
+    }
+    // Independent linear evaluation via column images on small deterministic
+    // variable vectors, compared with the original field multiplication.
+    let mut rng = Rng::new(0xC0DE_4D4F);
+    for _ in 0..4 {
+        let values: Vec<F128> = (0..128).map(|_|rng.f128()).collect();
+        for row in minv.chunks_exact(128) {
+            let mut refv = F128::ZERO;
+            let mut got = F128::ZERO;
+            for (&c,&v) in row.iter().zip(&values) {
+                refv += c*v;
+                let mut col = c;
+                for i in 0..128 {
+                    let bit = if i<64 {(v.lo>>i)&1} else {(v.hi>>(i-64))&1};
+                    if bit!=0 {got += col;}
+                    col=mul_by_x(col);
+                }
+            }
+            assert_eq!(refv,got);
+        }
+    }
+    println!("PQGC_MOORE_MAP row_checks=512 fixed_muls_per_map=16384 naive_xors_per_map={xor_count}");
+}
+
+fn check_matrix() {
+    let mut rng=Rng::new(0xC0DE_007B);
+    let mut cases=0;
+    PQGC_EQ_BUTTERFLY.store(true,Relaxed);
+    for d in 0..=5usize {for t in 0..12usize {
+        let l=4usize;let n=l<<d;
+        let active=if t%4==0{0}else{(n*(t%4)/4).max(1)};
+        let mut ar=vec![Vec::new();n];let mut br=vec![Vec::new();n];
+        for i in 0..active{
+            if t%3!=0{for j in 0..=i%4{ar[(i%7+3*j)%active].push(i);}}
+            if t%5!=0{br[(i%5)%active].push(i);br[(i%7+1)%active].push(i);}
+        }
+        let a=SparseBinaryMatrix::new(n,n,ar);
+        let b=SparseBinaryMatrix::new(n,n,br);
+        let pin=if t%3==0{None}else{Some(n-1)};
+        let csc=CscCircuit::from_matrices(&a,&b).with_const_pin(pin);
+        let seed:Vec<_>=(0..l).map(|_|rng.f128()).collect();
+        let z:Vec<_>=(0..l).map(|_|rng.f128()).collect();
+        let row:Vec<_>=(0..d).map(|i|if t%3==0&&i%4==0{F128::ZERO}else if t%3==0&&i%4==1{F128::ONE}else{rng.f128()}).collect();
+        let col:Vec<_>=(0..d).map(|i|if t%3==0&&i%4==0{F128::ZERO}else if t%3==0&&i%4==1{F128::ONE}else{rng.f128()}).collect();
+        let alpha=match t%4{0=>F128::ZERO,1=>F128::ONE,_=>rng.f128()};
+        let beta=if t%2==0{None}else{Some(rng.f128())};
+        let u=flock_core::lincheck::build_quirky_eq_table_from_weights(&seed,&row);
+        let v=flock_core::lincheck::build_quirky_eq_table_from_weights(&z,&col);
+        let mut comb=csc.fold_alpha_batched(alpha,&u);
+        if let (Some(p),Some(b))=(pin,beta){comb[p]+=b;}
+        let reference=comb.iter().zip(&v).fold(F128::ZERO,|acc,(&x,&y)|acc+x*y);
+        for mode in [1,2] {
+            let got=csc.pqgc_contract(mode,alpha,&seed,&row,&z,&col,beta);
+            assert_eq!(got,reference,"mode={mode} dim={d} case={t}");
+        }
+        cases+=1;
+    }}
+    PQGC_EQ_BUTTERFLY.store(false,Relaxed);
+    println!("PQGC_MATRIX_CHECK cases={cases} arms=2");
+}
+
+fn check_lane_factor(){
+    let mut rng=Rng::new(0xC0DE_008B);
+    let mut cases=0;
+    PQGC_EQ_BUTTERFLY.store(true,Relaxed);
+    op_count::PQGC_LANE_MEASURE.store(true,Relaxed);
+    for d in 0..=4usize{for e in 0..=4usize{for t in 0..4usize{
+        let l=1usize<<d;
+        let q=(1usize<<e)-usize::from(t==1&&e>0);
+        let point:Vec<F256>=(0..d).map(|i|if t==2&&i==0{F256::ZERO}else if t==3&&i==0{F256::ONE}else{F256::new(rng.f128(),rng.f128())}).collect();
+        let alpha:Vec<F128>=(0..e).map(|i|if t==2&&i==0{F128::ZERO}else if t==3&&i==0{F128::ONE}else{rng.f128()}).collect();
+        let rows:Vec<Vec<F128>>=(0..q).map(|i|{
+            let len=if t==1{(i*5+l-1)%(l+1)}else if t==2{0}else{l};
+            (0..len).map(|_|rng.f128()).collect()
+        }).collect();
+        op_count::PQGC_LANE_FACTOR.store(false,Relaxed);
+        let old=pqgc_lane_test(&rows,&point,&alpha);
+        op_count::PQGC_LANE_FACTOR.store(true,Relaxed);
+        let new=pqgc_lane_test(&rows,&point,&alpha);
+        assert_eq!(old,new,"lane contraction parity");
+        cases+=1;
+    }}}
+    PQGC_EQ_BUTTERFLY.store(false,Relaxed);
+    op_count::PQGC_LANE_FACTOR.store(false,Relaxed);
+    op_count::PQGC_LANE_MEASURE.store(false,Relaxed);
+    println!("PQGC_LANE_CHECK cases={cases}");
+}
+
+fn check_novel(){
+    pqgc_warm_novel();
+    let mut rng=Rng::new(0xc0de_009b);
+    let mut cases=0usize;
+    PQGC_EQ_BUTTERFLY.store(true,Relaxed);
+    op_count::PQGC_NOVEL_MEASURE.store(true,Relaxed);
+    for n in 0..=15usize {
+        for t in 0..8usize{
+            let r=n.min(t%5);
+            let fixed:Vec<F256>=(0..n-r).map(|i|if t==1&&i==0{F256::ZERO}else if t==2&&i==0{F256::ONE}else{F256::new(rng.f128(),rng.f128())}).collect();
+            let alpha:Vec<F128>=(0..3).map(|i|if t==3&&i==0{F128::ZERO}else if t==4&&i==0{F128::ONE}else{rng.f128()}).collect();
+            let qs=if t==0{Vec::new()}else{vec![0usize,1usize,usize::MAX,1usize<<63,rng.next_u32() as usize]};
+            op_count::PQGC_NOVEL_MODE.store(0,Relaxed);
+            let reference=pqgc_novel_test(n,&qs,&alpha,&fixed,r);
+            for mode in [1u8,2]{
+                op_count::PQGC_NOVEL_MODE.store(mode,Relaxed);
+                let actual=pqgc_novel_test(n,&qs,&alpha,&fixed,r);
+                assert_eq!(reference,actual,"novel residual parity n={n} case={t} mode={mode}");
+            }
+            cases+=1;
+        }
+    }
+    PQGC_EQ_BUTTERFLY.store(false,Relaxed);
+    op_count::PQGC_NOVEL_MODE.store(0,Relaxed);
+    op_count::PQGC_NOVEL_MEASURE.store(false,Relaxed);
+    println!("PQGC_NOVEL_CHECK cases={cases} arms=2");
+}
+
+fn main() {
+    assert!(env::var_os("FLOCK_NO_GRIND").is_none(), "no grinding bypass");
+    init_perf_thread_pool();
+    check_interpolation();
+    check_butterfly();
+    check_moore_map();
+    check_matrix();
+    check_lane_factor();
+    check_novel();
+    fs::create_dir_all(receipt_path("")).unwrap();
+    let mut rng = Rng::new(0xC0DE_001B);
+    let blocks: Vec<Compression> = (0..256).map(|_| {
+        let cv: [u32; 8] = from_fn(|_| rng.next_u32());
+        let m: [u32; 16] = from_fn(|_| rng.next_u32());
+        (cv, m, rng.next_u32() as u64, 64u32, 11u32)
+    }).collect();
+    for (profile, name) in [(LigeritoProfile::Fast, "fast"), (LigeritoProfile::Slim, "slim")] {
+        for chain in [false, true] {
+            run(profile, name, chain, &blocks);
+        }
+    }
+}
