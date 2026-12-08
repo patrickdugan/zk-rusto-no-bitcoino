@@ -1,0 +1,202 @@
+{
+  "source": "GitHub Actions job log extracted JSON; not original ZIP bytes",
+  "source_commit": "ebdf421a88b8d932dfce63e868480ea0e6d1bc9c",
+  "tested_merge": "71d8ea3a07bad75445087135da92294400d7b277",
+  "matched_blobs": [
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/scripts/trace07b_streaming_memory.py",
+      "sha": "5fc932dc6a68e099b9e8dd8753e61792a8adf559",
+      "match": true
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/tests/trace07b_streaming_roles.rs",
+      "sha": "75fbfa25c621ef6339286ce02c800cbf4f714aed",
+      "match": true
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/scripts/regtest_trace06e_funded_seed.py",
+      "sha": "05c9cf1aaadf82d580dc8aaa4716904c86bfd1be",
+      "match": true
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/tests/trace06e_funded_seed_roles.rs",
+      "sha": "b195ab5fbe3af8fdf65f898e030799e2f900283c",
+      "match": true
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/Cargo.lock",
+      "sha": "e81ffc73771ac1757f4c3595414c570707b1f343",
+      "match": true
+    },
+    {
+      "path": ".github/workflows/whir-trace07b-streaming-evaluator.yml",
+      "sha": "3dac1bdd94a2ddd3095bcff603bbbcb099e56d27",
+      "match": true
+    }
+  ],
+  "run_id": 48057982981,
+  "job_id": 147448517750,
+  "artifact": {
+    "id": 16166398337,
+    "github_reported_sha256": "9d47ecf642914da9ba397e81e39df63c5ae9b3536486078b98e292a6f4a44fc2",
+    "receipt_sha256": "136e41fba37bae5404b90449cb7615814317ca4ca8f85f356d5b8ca1bc2d0d6b",
+    "watchdog_sha256": "106b7efa0a6c6249f4fc5e8d6a17d26f2bd5ae9d9cef7c2ca93517efce1f4c65"
+  },
+  "cancelled_push_run": 48057950508,
+  "receipt": {
+    "cases": [
+      {
+        "arms": {
+          "evaluate": {
+            "evaluation": {
+              "actual_output_commitment_match": true,
+              "case_id": "shard0_cpu-0",
+              "ciphertext_bytes": 164691888,
+              "full_ciphertext_commitments_match": true,
+              "offer_sha256": "ee3ef81c4762c8f764ec250fa82792a54db2347c35491d8866bb3b376649232d",
+              "output_label_sha256": "9b02ceb2bad73fc3e08f7db9e2726d7f6f93297900489cdc8e59b5aa650fae95",
+              "private_path_supplied": false,
+              "same_uid_isolation_only": true,
+              "seconds": 2.969435296,
+              "separate_process": true,
+              "streaming": false,
+              "verdict_valid": true
+            },
+            "peak_rss_kib": 592468,
+            "wall_seconds": 8.468940816000014
+          },
+          "stream": {
+            "evaluation": {
+              "actual_output_commitment_match": true,
+              "case_id": "shard0_cpu-0",
+              "ciphertext_bytes": 164691888,
+              "full_ciphertext_commitments_match": true,
+              "offer_sha256": "ee3ef81c4762c8f764ec250fa82792a54db2347c35491d8866bb3b376649232d",
+              "output_label_sha256": "9b02ceb2bad73fc3e08f7db9e2726d7f6f93297900489cdc8e59b5aa650fae95",
+              "private_path_supplied": false,
+              "same_uid_isolation_only": true,
+              "seconds": 2.232796431,
+              "separate_process": true,
+              "streaming": true,
+              "verdict_valid": true
+            },
+            "peak_rss_kib": 592584,
+            "wall_seconds": 7.701938068000004
+          }
+        },
+        "case_id": "shard0_cpu-0",
+        "ciphertext_bytes": 164691888,
+        "order": [
+          "evaluate",
+          "stream"
+        ],
+        "saved_mib": -0.11328125
+      },
+      {
+        "arms": {
+          "evaluate": {
+            "evaluation": {
+              "actual_output_commitment_match": true,
+              "case_id": "shard0_cpu-32",
+              "ciphertext_bytes": 132399392,
+              "full_ciphertext_commitments_match": true,
+              "offer_sha256": "f5065cef5e9e10899c1b7814d7a184c056135f76602454ff17c6848672e4fc1e",
+              "output_label_sha256": "27fb2273c07f4e29e257f747c858c15d7e662c1fde5f1369ebc077a9e76f021b",
+              "private_path_supplied": false,
+              "same_uid_isolation_only": true,
+              "seconds": 2.3768627159999998,
+              "separate_process": true,
+              "streaming": false,
+              "verdict_valid": false
+            },
+            "peak_rss_kib": 592600,
+            "wall_seconds": 7.775291402999983
+          },
+          "stream": {
+            "evaluation": {
+              "actual_output_commitment_match": true,
+              "case_id": "shard0_cpu-32",
+              "ciphertext_bytes": 132399392,
+              "full_ciphertext_commitments_match": true,
+              "offer_sha256": "f5065cef5e9e10899c1b7814d7a184c056135f76602454ff17c6848672e4fc1e",
+              "output_label_sha256": "27fb2273c07f4e29e257f747c858c15d7e662c1fde5f1369ebc077a9e76f021b",
+              "private_path_supplied": false,
+              "same_uid_isolation_only": true,
+              "seconds": 1.768106472,
+              "separate_process": true,
+              "streaming": true,
+              "verdict_valid": false
+            },
+            "peak_rss_kib": 592588,
+            "wall_seconds": 7.041645087999996
+          }
+        },
+        "case_id": "shard0_cpu-32",
+        "ciphertext_bytes": 132399392,
+        "order": [
+          "stream",
+          "evaluate"
+        ],
+        "saved_mib": 0.01171875
+      }
+    ],
+    "ciphertext_transfer_reduced": false,
+    "malicious_garbler_qualified": false,
+    "memory_gate_passed": false,
+    "negative_controls": {
+      "altered": {
+        "output_emitted": false,
+        "reason": "stream commitment mismatch",
+        "returncode": 101
+      },
+      "restored_replay": {
+        "evaluation": {
+          "actual_output_commitment_match": true,
+          "case_id": "shard0_cpu-32",
+          "ciphertext_bytes": 132399392,
+          "full_ciphertext_commitments_match": true,
+          "offer_sha256": "f5065cef5e9e10899c1b7814d7a184c056135f76602454ff17c6848672e4fc1e",
+          "output_label_sha256": "27fb2273c07f4e29e257f747c858c15d7e662c1fde5f1369ebc077a9e76f021b",
+          "private_path_supplied": false,
+          "same_uid_isolation_only": true,
+          "seconds": 1.782012116,
+          "separate_process": true,
+          "streaming": true,
+          "verdict_valid": false
+        },
+        "peak_rss_kib": 592620,
+        "wall_seconds": 7.089223524000005
+      },
+      "trailing": {
+        "output_emitted": false,
+        "reason": "stream length",
+        "returncode": 101
+      },
+      "truncated": {
+        "output_emitted": false,
+        "reason": "stream length",
+        "returncode": 101
+      }
+    },
+    "production_ready": false,
+    "schema": "whir-trace07b/streaming-memory/v1",
+    "seconds": 71.12267362999998,
+    "trustless_funded_verdict_binding": false
+  },
+  "watchdog": {
+    "breach_reason": null,
+    "enforcer": "linux-proc-tree-aggregate-watchdog",
+    "max_concurrent_tree_pids": 4,
+    "peak_aggregate_tree_rss_mib": 648.4,
+    "peak_worker_tree_hwm_mib": 653.2,
+    "peak_worker_tree_rss_mib": 648.4,
+    "samples": 1318,
+    "total_memory_limit_mib": 6144
+  },
+  "audit": {
+    "real_cases": 2,
+    "matched_evaluations": 4,
+    "negative_controls": 3,
+    "memory_gate_passed": false
+  }
+}
