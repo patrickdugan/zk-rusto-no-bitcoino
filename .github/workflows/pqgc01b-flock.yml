@@ -1,4 +1,4 @@
-name: PQGC-01B Flock static matrix XOR plan
+name: PQGC-01B Flock expression graph transpose
 on:
   push:
     branches: [research/pqgc01b-flock]
@@ -61,6 +61,10 @@ jobs:
           python3 integrations/flock-gym/replay_v9.py > novel_v9_reaudit.json
           node integrations/flock-gym/matrix_xor_probe.mjs > matrix_xor_actual.json
           diff -u integrations/flock-gym/matrix_xor_receipt.json matrix_xor_actual.json
+          mkdir -p dag
+          node integrations/flock-gym/matrix_dag_probe.mjs dag > dag-construction.json
+          diff -u integrations/flock-gym/matrix_dag_receipt.json dag-construction.json
+          (cd dag && sha256sum *.bin > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -86,7 +90,9 @@ jobs:
             novel_residual_actual.json
             novel_v9_reaudit.json
             matrix_xor_actual.json
-  native-matrix-xor:
+            dag-construction.json
+            dag/
+  native-expression-transpose:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -105,10 +111,13 @@ jobs:
           ref: d5050a6baaccec3270c0609dd74c9f8d75dd5f24
           path: flock
           persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: 1.100.1
-      - name: Verify pins and install standalone matrix compiler
+      - name: Verify pins and regenerate exact DAG programs
         shell: bash
         run: |
           mkdir -p flock/receipts
@@ -117,26 +126,29 @@ jobs:
           test "$(cat flock/receipts/upstream-head.txt)" = d5050a6baaccec3270c0609dd74c9f8d75dd5f24
           rustc -Vv > flock/receipts/toolchain.txt
           cargo -V >> flock/receipts/toolchain.txt
+          node -v >> flock/receipts/toolchain.txt
           lscpu > flock/receipts/cpu.txt
           sha256sum flock/Cargo.lock > flock/receipts/lock.sha256
-          cp sidecar/integrations/flock-gym/matrix_xor_plan.rs flock/crates/flock-prover/benches/verifier_hash_count.rs
+          node sidecar/integrations/flock-gym/matrix_dag_probe.mjs flock/receipts > flock/receipts/dag-construction.json
+          diff -u sidecar/integrations/flock-gym/matrix_dag_receipt.json flock/receipts/dag-construction.json
+          cp sidecar/integrations/flock-gym/matrix_dag_native.rs flock/crates/flock-prover/benches/verifier_hash_count.rs
           git -C flock diff --check
-      - name: Compile and verify fixed XOR schedules on actual matrices
+      - name: Verify all actual matrix rows and transposed columns
         working-directory: flock
         shell: bash
         run: |
           set +e
           export PQGC_RECEIPT_DIR="$PWD/receipts"
-          /usr/bin/time -v cargo bench --locked -p flock-prover --bench verifier_hash_count --features hash-count,mul-count 2>&1 | tee receipts/matrix-xor.log
+          /usr/bin/time -v cargo bench --locked -p flock-prover --bench verifier_hash_count --features hash-count,mul-count 2>&1 | tee receipts/matrix-dag.log
           rc=${PIPESTATUS[0]}
-          echo "$rc" > receipts/matrix-xor.exit
+          echo "$rc" > receipts/matrix-dag.exit
           (cd .. && sha256sum -c flock/receipts/lock.sha256) || exit 1
           exit "$rc"
-      - name: Audit complete native ledger and serialized winning plan
+      - name: Audit bounded programs and complete support receipts
         working-directory: flock
         run: |
-          python3 ../sidecar/integrations/flock-gym/compare_matrix_xor.py receipts > receipts/matrix-xor-comparison.json
-          cat receipts/matrix-xor-comparison.json
+          python3 ../sidecar/integrations/flock-gym/compare_matrix_dag.py receipts > receipts/dag-comparison.json
+          cat receipts/dag-comparison.json
       - name: Hash all reports after audit
         if: always()
         working-directory: flock
@@ -145,5 +157,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: flock-native-matrix-xor-v10
+          name: flock-native-expression-transpose-v11
           path: flock/receipts/
