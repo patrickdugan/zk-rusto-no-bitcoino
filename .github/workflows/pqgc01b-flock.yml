@@ -168,7 +168,7 @@ jobs:
       - name: Verify pins and install isolated BLAKE3 fragment benchmark
         shell: bash
         run: |
-          mkdir -p receipts
+          mkdir -p receipts crt24-receipts
           git -C sidecar rev-parse HEAD > receipts/sidecar-head.txt
           git -C trace05b rev-parse HEAD > receipts/trace05b-head.txt
           test "$(cat receipts/trace05b-head.txt)" = 795666a6ab0912b876aad3ef35b7f9dc187574dc
