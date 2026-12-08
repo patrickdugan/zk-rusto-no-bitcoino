@@ -235,7 +235,9 @@ def run(binary, manifest, work, out):
                             "prior rejection no longer confirmed")
                     if correct["txid"] not in chain.rpc.call("getrawmempool"):
                         chain.rpc.call("sendrawtransaction", [spend(win, party, chunk=label).hex()])
-                    replacement = chain.mine()[0]
+                    # A distinct coinbase destination prevents re-mining the invalidated block.
+                    replacement_address = chain.wallet.call("getnewaddress", ["trace06f-reorg-replacement", "bech32m"])
+                    replacement = chain.wallet.call("generatetoaddress", [1, replacement_address])[0]
                     reconfirmed = tx_summary(chain.rpc, "derived_reject_reconfirmed", correct["txid"], FEE)
                     require(reconfirmed["blockhash"] == replacement != correct["blockhash"],
                             "same rejection on replacement block")
