@@ -2517,6 +2517,113 @@ pub fn step_circuit_v2_mem_path<C:CircuitContext>(
     ff::and_all_safe(c,&checks)
 }
 
+/// Independently authenticated dispute context for the selected macro.
+/// The caller must obtain these fields from its own reference execution and
+/// authenticated operator assertion. This helper does not verify signatures,
+/// chain confirmation, DA, or that a Bitcoin output commits to this context.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ExpectedV2MemPathContext {
+    pub session_id: [u8;32],
+    pub funding_outpoint: crate::dispute_v2::OutPointV2,
+    pub program_id: [u8;32],
+    pub code_root: [u8;32],
+    pub checkpoint_root: [u8;32],
+    pub total_microsteps: u32,
+    pub start_step: u32,
+    pub end_step: u32,
+    pub descriptor_id: [u8;32],
+    pub shared_authentication: bool,
+}
+
+/// Checked host statement for a single selected bounded path. Fields cannot
+/// be constructed by deserializing arbitrary claimant data. The context's
+/// interval and descriptor are independent inputs to this construction.
+#[derive(Clone, Debug)]
+pub struct BoundV2MemPath {
+    path: CheckedV2MemPath,
+    context: ExpectedV2MemPathContext,
+    prev_hash: [u8;32],
+    next_hash: [u8;32],
+}
+
+impl BoundV2MemPath {
+    pub fn checked(
+        path: &CheckedV2MemPath,
+        expected: &ExpectedV2MemPathContext,
+        prev_hash: [u8;32],
+        next_hash: [u8;32],
+        prev_opening: &[[u8;32]],
+        next_opening: &[[u8;32]],
+    ) -> Result<Self,String> {
+        let end = path.start_step.checked_add(path.len() as u32)
+            .ok_or("macro interval overflow")?;
+        if path.start_step != expected.start_step || end != expected.end_step
+            || end > expected.total_microsteps || path.descriptor_id()!=expected.descriptor_id
+            || path.pins[0].program_id!=expected.program_id
+            || path.pins[0].code_root!=expected.code_root {
+            return Err("macro interval or independent descriptor mismatch".into());
+        }
+        // The trace commitment includes the initial checkpoint and every
+        // successor, with count = total_microsteps + 1. Merkle root alone does
+        // not authenticate count; the count must come from the assertion.
+        let count=(expected.total_microsteps as usize).checked_add(1)
+            .ok_or("trace checkpoint count overflow")?;
+        if !crate::trace04::verify_indexed_path(prev_hash,expected.start_step as usize,
+                count,prev_opening,expected.checkpoint_root)
+            || !crate::trace04::verify_indexed_path(next_hash,expected.end_step as usize,
+                count,next_opening,expected.checkpoint_root) {
+            return Err("invalid exact-size checkpoint endpoint opening".into());
+        }
+        Ok(Self{path:path.clone(),context:expected.clone(),prev_hash,next_hash})
+    }
+
+    /// Public digest of the exact host-checked statement, including circuit
+    /// variant. A later commitment protocol must bind and independently
+    /// authorize this digest; its existence alone confers no authorization.
+    pub fn statement_id(&self)->[u8;32] {
+        use sha2::{Digest,Sha256};
+        let x=&self.context;
+        let mut h=Sha256::new();
+        h.update(b"WHIR-TRACE-05C/bound-memory-path/v1");
+        h.update(x.session_id);
+        h.update(x.funding_outpoint.txid);
+        h.update(x.funding_outpoint.vout.to_le_bytes());
+        h.update(x.program_id);
+        h.update(x.code_root);
+        h.update(x.checkpoint_root);
+        h.update(x.total_microsteps.to_le_bytes());
+        h.update(x.start_step.to_le_bytes());
+        h.update(x.end_step.to_le_bytes());
+        h.update(x.descriptor_id);
+        h.update([u8::from(x.shared_authentication)]);
+        h.update(self.prev_hash);
+        h.update(self.next_hash);
+        h.finalize().into()
+    }
+
+    pub fn matches_statement_id(&self, expected: &[u8;32])->bool {
+        &self.statement_id()==expected
+    }
+}
+
+/// Circuit bound to the independently checked operator endpoints. The
+/// context is host-authenticated, while the actual endpoint digest wires
+/// are compared to the statement constants inside the circuit. A malicious
+/// witness cannot replace either endpoint with a locally valid alternative.
+pub fn step_circuit_v2_bound_mem_path<C:CircuitContext>(
+    statement:&BoundV2MemPath,c:&mut C,wires:&Vec<WireId>
+)->WireId {
+    let stride=step_circuit_v2_input_bits(StepKind::MemAndTranscript);
+    assert_eq!(wires.len(),stride*statement.path.len());
+    let first:Digest256=std::array::from_fn(|i|wires[i]);
+    let last_start=(statement.path.len()-1)*stride+PATH_DIGEST_BITS;
+    let last:Digest256=std::array::from_fn(|i|wires[last_start+i]);
+    let a=pinned_digest_eq(c,&first,&statement.prev_hash);
+    let b=pinned_digest_eq(c,&last,&statement.next_hash);
+    let path_ok=step_circuit_v2_mem_path(&statement.path,statement.context.shared_authentication,c,wires);
+    ff::and_all_safe(c,&[a,b,path_ok])
+}
+
 // ---------------------------------------------------------------------------
 // Dispatch, Exact Bit Counts, and Plain `ExecuteMode` Evaluation Helper
 // ---------------------------------------------------------------------------
