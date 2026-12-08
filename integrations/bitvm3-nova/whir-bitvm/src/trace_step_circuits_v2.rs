@@ -580,9 +580,29 @@ fn check_common_v2<C: CircuitContext>(
     code_path: &[Digest256; CODE_DEPTH_V2],
     checks: &mut Vec<W>,
 ) {
-    let got_prev = hash_header_v2_circuit(c, prev);
+    check_common_v2_linked(c, expected_kind, prev_sh, next_sh, prev, next,
+        inst, code_path, checks, true);
+}
+
+fn check_common_v2_linked<C: CircuitContext>(
+    c: &mut C,
+    expected_kind: StepKind,
+    prev_sh: &Digest256,
+    next_sh: &Digest256,
+    prev: &HeaderV2Wires,
+    next: &HeaderV2Wires,
+    inst: &InstV2Wires,
+    code_path: &[Digest256; CODE_DEPTH_V2],
+    checks: &mut Vec<W>,
+    authenticate_prev: bool,
+) {
+    // Only the private linked-path caller can omit a repeated previous
+    // authentication, after requiring complete boundary equality.
+    let got_prev = if authenticate_prev { Some(hash_header_v2_circuit(c, prev)) } else { None };
     let got_next = hash_header_v2_circuit(c, next);
-    checks.push(digest256_eq(c, &got_prev, prev_sh));
+    if let Some(got_prev) = got_prev {
+        checks.push(digest256_eq(c, &got_prev, prev_sh));
+    }
     checks.push(digest256_eq(c, &got_next, next_sh));
 
     // !prev.halted, step_index < u32::MAX, next.step_index == prev.step_index + 1
@@ -1251,6 +1271,15 @@ pub fn step_circuit_v2_mem_and_transcript<C: CircuitContext>(
     c: &mut C,
     wires: &Vec<WireId>,
 ) -> WireId {
+    step_circuit_v2_mem_and_transcript_linked(c, wires, None, true)
+}
+
+fn step_circuit_v2_mem_and_transcript_linked<C: CircuitContext>(
+    c: &mut C,
+    wires: &Vec<WireId>,
+    pinned: Option<&PinnedV2RomInstruction>,
+    authenticate_prev: bool,
+) -> WireId {
     let mut rd = WireReader::new(wires);
     let prev_sh = rd.digest256();
     let next_sh = rd.digest256();
@@ -1269,26 +1298,26 @@ pub fn step_circuit_v2_mem_and_transcript<C: CircuitContext>(
     rd.assert_exhausted();
 
     let mut checks = Vec::new();
-    check_common_v2(
-        c,
-        StepKind::MemAndTranscript,
-        &prev_sh,
-        &next_sh,
-        &prev,
-        &next,
-        &inst,
-        &code_path,
-        &mut checks,
-    );
+    if let Some(pinned) = pinned {
+        check_common_v2_pinned_rom(c, &prev_sh, &next_sh, &prev, &next,
+            &inst, &code_path, pinned, &mut checks, authenticate_prev);
+    } else {
+        check_common_v2_linked(c, StepKind::MemAndTranscript, &prev_sh,
+            &next_sh, &prev, &next, &inst, &code_path, &mut checks, authenticate_prev);
+    }
     checks.push(digest256_eq(c, &next.leaf24_hash, &prev.leaf24_hash));
 
-    let got_pr = hash_regs_v2_circuit(c, &prev_regs);
+    let got_pr = if authenticate_prev { Some(hash_regs_v2_circuit(c, &prev_regs)) } else { None };
     let got_nr = hash_regs_v2_circuit(c, &next_regs);
-    let got_pt = hash_tr_v2_circuit(c, &prev_tr);
+    let got_pt = if authenticate_prev { Some(hash_tr_v2_circuit(c, &prev_tr)) } else { None };
     let got_nt = hash_tr_v2_circuit(c, &next_tr);
-    checks.push(digest256_eq(c, &got_pr, &prev.regs_hash));
+    if let Some(got_pr) = got_pr {
+        checks.push(digest256_eq(c, &got_pr, &prev.regs_hash));
+    }
     checks.push(digest256_eq(c, &got_nr, &next.regs_hash));
-    checks.push(digest256_eq(c, &got_pt, &prev.tr_hash));
+    if let Some(got_pt) = got_pt {
+        checks.push(digest256_eq(c, &got_pt, &prev.tr_hash));
+    }
     checks.push(digest256_eq(c, &got_nt, &next.tr_hash));
 
     let op_is: [W; 15] = std::array::from_fn(|k| byte_eq_const(c, &inst.sub_op, k as u8));
@@ -1864,6 +1893,22 @@ impl PinnedV2RomInstruction {
         expected_program_id: [u8; 32],
         pc: u32,
     ) -> Result<Self, String> {
+        let pin = Self::checked_any(program, expected_program_id, pc)?;
+        if pin.inst.kind != StepKind::MemAndTranscript as u8
+            || !matches!(pin.inst.sub_op, MTV2_REG_ROUTE | MTV2_R_ALU | MTV2_BRANCH)
+        {
+            return Err("unsupported pinned ROM instruction family".into());
+        }
+        Ok(pin)
+    }
+
+    // Used by the linked macro constructor to authenticate the generic
+    // fallback instructions and the short-path exit instruction.
+    fn checked_any(
+        program: &crate::trace_vm_v2::ProgramImageV2,
+        expected_program_id: [u8; 32],
+        pc: u32,
+    ) -> Result<Self, String> {
         use crate::trace_vm_v2::{hash_code_inst_v2, verify_indexed_sha256_path};
         if program.program_id != expected_program_id
             || program.descriptor.compute_program_id() != expected_program_id
@@ -1877,10 +1922,10 @@ impl PinnedV2RomInstruction {
             return Err("pinned ROM descriptor / PC mismatch".into());
         }
         let inst = program.rom.fetch(pc as usize);
-        if inst.kind != StepKind::MemAndTranscript as u8
-            || !matches!(inst.sub_op, MTV2_REG_ROUTE | MTV2_R_ALU | MTV2_BRANCH)
+        if inst.kind > StepKind::MemAndTranscript as u8
+            || (inst.kind == StepKind::MemAndTranscript as u8 && inst.sub_op > MTV2_BRANCH)
         {
-            return Err("unsupported pinned ROM instruction family".into());
+            return Err("unsupported ROM instruction encoding".into());
         }
         let code_path = program.rom.merkle_path(pc as usize);
         let code_root = program.descriptor.code_root;
@@ -1928,10 +1973,15 @@ fn check_common_v2_pinned_rom<C: CircuitContext>(
     code_path: &[Digest256; CODE_DEPTH_V2],
     pinned: &PinnedV2RomInstruction,
     checks: &mut Vec<W>,
+    authenticate_prev: bool,
 ) {
-    let got_prev = hash_header_v2_circuit(c, prev);
+    // Only the private linked-path caller can omit a repeated previous
+    // authentication, after requiring complete boundary equality.
+    let got_prev = if authenticate_prev { Some(hash_header_v2_circuit(c, prev)) } else { None };
     let got_next = hash_header_v2_circuit(c, next);
-    checks.push(digest256_eq(c, &got_prev, prev_sh));
+    if let Some(got_prev) = got_prev {
+        checks.push(digest256_eq(c, &got_prev, prev_sh));
+    }
     checks.push(digest256_eq(c, &got_next, next_sh));
 
     // !prev.halted, step_index < u32::MAX, next.step_index == prev.step_index + 1
@@ -1979,7 +2029,7 @@ pub fn step_circuit_v2_mem_pinned_rom<C: CircuitContext>(
     c: &mut C,
     wires: &Vec<WireId>,
 ) -> WireId {
-    step_circuit_v2_mem_specialized_impl(pinned.opcode(), Some(pinned), c, wires)
+    step_circuit_v2_mem_specialized_impl(pinned.opcode(), Some(pinned), c, wires, true)
 }
 
 /// Experimental fixed-family memory/transcript specialization (TRACE-05C-B).
@@ -1994,7 +2044,7 @@ pub fn step_circuit_v2_mem_specialized<C: CircuitContext>(
     c: &mut C,
     wires: &Vec<WireId>,
 ) -> WireId {
-    step_circuit_v2_mem_specialized_impl(opcode, None, c, wires)
+    step_circuit_v2_mem_specialized_impl(opcode, None, c, wires, true)
 }
 
 fn step_circuit_v2_mem_specialized_impl<C: CircuitContext>(
@@ -2002,6 +2052,7 @@ fn step_circuit_v2_mem_specialized_impl<C: CircuitContext>(
     pinned: Option<&PinnedV2RomInstruction>,
     c: &mut C,
     wires: &Vec<WireId>,
+    authenticate_prev: bool,
 ) -> WireId {
     assert!(matches!(opcode, MTV2_REG_ROUTE | MTV2_R_ALU | MTV2_BRANCH));
     let mut rd = WireReader::new(wires);
@@ -2025,9 +2076,9 @@ fn step_circuit_v2_mem_specialized_impl<C: CircuitContext>(
     if let Some(pinned) = pinned {
         assert_eq!(pinned.opcode(), opcode);
         check_common_v2_pinned_rom(c, &prev_sh, &next_sh, &prev, &next, &inst,
-            &code_path, pinned, &mut checks);
+            &code_path, pinned, &mut checks, authenticate_prev);
     } else {
-        check_common_v2(
+        check_common_v2_linked(
             c,
             StepKind::MemAndTranscript,
             &prev_sh,
@@ -2037,17 +2088,22 @@ fn step_circuit_v2_mem_specialized_impl<C: CircuitContext>(
             &inst,
             &code_path,
             &mut checks,
+            authenticate_prev,
         );
     }
     checks.push(digest256_eq(c, &next.leaf24_hash, &prev.leaf24_hash));
 
-    let got_pr = hash_regs_v2_circuit(c, &prev_regs);
+    let got_pr = if authenticate_prev { Some(hash_regs_v2_circuit(c, &prev_regs)) } else { None };
     let got_nr = hash_regs_v2_circuit(c, &next_regs);
-    let got_pt = hash_tr_v2_circuit(c, &prev_tr);
+    let got_pt = if authenticate_prev { Some(hash_tr_v2_circuit(c, &prev_tr)) } else { None };
     let got_nt = hash_tr_v2_circuit(c, &next_tr);
-    checks.push(digest256_eq(c, &got_pr, &prev.regs_hash));
+    if let Some(got_pr) = got_pr {
+        checks.push(digest256_eq(c, &got_pr, &prev.regs_hash));
+    }
     checks.push(digest256_eq(c, &got_nr, &next.regs_hash));
-    checks.push(digest256_eq(c, &got_pt, &prev.tr_hash));
+    if let Some(got_pt) = got_pt {
+        checks.push(digest256_eq(c, &got_pt, &prev.tr_hash));
+    }
     checks.push(digest256_eq(c, &got_nt, &next.tr_hash));
 
 
@@ -2314,6 +2370,151 @@ fn step_circuit_v2_mem_specialized_impl<C: CircuitContext>(
         _ => unreachable!("unsupported specialization"),
     }
     ff::and_all_safe(c, &checks)
+}
+
+/// Fixed path descriptor for a bounded, branch-inclusive MemAndTranscript
+/// macro. All ROM openings are checked in the host constructor. A local
+/// circuit is not evidence that the funded protocol selected this descriptor
+/// correctly: independent descriptor derivation/commitment remains required.
+#[derive(Clone, Debug)]
+pub struct CheckedV2MemPath {
+    pins: Vec<PinnedV2RomInstruction>,
+    exit: PinnedV2RomInstruction,
+    start_step: u32,
+}
+
+impl CheckedV2MemPath {
+    pub const WIDTH: usize = 8;
+
+    pub fn checked(
+        program: &crate::trace_vm_v2::ProgramImageV2,
+        expected_program_id: [u8; 32],
+        start_step: u32,
+        pcs: &[u32],
+        exit_pc: u32,
+    ) -> Result<Self, String> {
+        if pcs.is_empty() || pcs.len() > Self::WIDTH
+            || start_step.checked_add(pcs.len() as u32).is_none() {
+            return Err("invalid bounded macro length or index".into());
+        }
+        let pins = pcs.iter().map(|&pc| PinnedV2RomInstruction::checked_any(
+            program, expected_program_id, pc
+        )).collect::<Result<Vec<_>,_>>()?;
+        let exit = PinnedV2RomInstruction::checked_any(program, expected_program_id, exit_pc)?;
+        for (i, pin) in pins.iter().enumerate() {
+            let inst = &pin.inst;
+            if inst.kind != StepKind::MemAndTranscript as u8 {
+                return Err("non-memory kind in bounded memory path".into());
+            }
+            let last = i + 1 == pins.len();
+            let next_pc = if last { exit_pc } else { pins[i+1].pc };
+            if next_pc != inst.next_pc
+                && !(inst.sub_op == MTV2_BRANCH && next_pc == inst.branch_pc) {
+                return Err("path contains non-ROM control-flow edge".into());
+            }
+            if inst.sub_op == MTV2_HALT && (!last || pin.pc != program.descriptor.terminal_pc) {
+                return Err("interior or unprescribed halt".into());
+            }
+        }
+        let last = &pins[pins.len()-1];
+        if pins.len() < Self::WIDTH && last.inst.sub_op != MTV2_HALT
+            && exit.inst.kind == StepKind::MemAndTranscript as u8 {
+            return Err("short path without authenticated kind or terminal boundary".into());
+        }
+        Ok(Self { pins, exit, start_step })
+    }
+
+    pub fn len(&self) -> usize { self.pins.len() }
+    pub fn is_empty(&self) -> bool { self.pins.is_empty() }
+    pub fn descriptor_id(&self) -> [u8;32] {
+        use sha2::{Digest,Sha256};
+        let mut h=Sha256::new();
+        h.update(b"WHIR-TRACE-05C/linked-mem-path/v1");
+        h.update((Self::WIDTH as u32).to_le_bytes());
+        h.update(self.start_step.to_le_bytes());
+        h.update((self.len() as u32).to_le_bytes());
+        for pin in &self.pins { h.update(pin.descriptor_id()); }
+        h.update(self.exit.descriptor_id());
+        h.finalize().into()
+    }
+}
+
+// Full V2 wire ABI, including redundant interior boundary fields. Compare
+// all of them rather than just adjacent claimed checkpoint digests.
+const PATH_DIGEST_BITS: usize = 256;
+const PATH_HEADER_BITS: usize = 4*32+2+8*256;
+const PATH_REG_BITS: usize = 36*32;
+const PATH_TR_BITS: usize = 32*32+16;
+const PATH_COMMON_BITS: usize = 2*PATH_DIGEST_BITS+2*PATH_HEADER_BITS+160+CODE_DEPTH_V2*256;
+
+fn linked_mem_boundary<C: CircuitContext>(c:&mut C,left:&[W],right:&[W])->W {
+    let h=2*PATH_DIGEST_BITS;
+    let r=PATH_COMMON_BITS;
+    let t=r+2*PATH_REG_BITS;
+    let checks=[
+        bits_eq(c,&left[PATH_DIGEST_BITS..h],&right[..PATH_DIGEST_BITS]),
+        bits_eq(c,&left[h+PATH_HEADER_BITS..h+2*PATH_HEADER_BITS],&right[h..h+PATH_HEADER_BITS]),
+        bits_eq(c,&left[r+PATH_REG_BITS..r+2*PATH_REG_BITS],&right[r..r+PATH_REG_BITS]),
+        bits_eq(c,&left[t+PATH_TR_BITS..t+2*PATH_TR_BITS],&right[t..t+PATH_TR_BITS]),
+    ];
+    ff::and_all_safe(c,&checks)
+}
+
+/// Concatenate complete V2 witness encodings. For tests, deliberately keep
+/// independently supplied duplicate boundary fields so the circuit can reject
+/// a mutation of either copy. Endpoint hashes are first and last V2 hashes.
+pub fn encode_v2_mem_path_bits(witnesses:&[StepWitnessV2])->Result<Vec<bool>,String> {
+    if witnesses.is_empty()||witnesses.len()>CheckedV2MemPath::WIDTH
+        || witnesses.iter().any(|w|w.kind!=StepKind::MemAndTranscript) {
+        return Err("invalid bounded memory witness list".into());
+    }
+    let mut out=Vec::with_capacity(witnesses.len()*step_circuit_v2_input_bits(StepKind::MemAndTranscript));
+    for w in witnesses {
+        out.extend(encode_step_witness_v2_bits(&w.prev.state_hash(),&w.next.state_hash(),w));
+    }
+    Ok(out)
+}
+
+/// The exact same pinned path and per-opcode local relation in both arms.
+/// In the shared arm, each interior previous header/register/transcript hash
+/// has already been checked as the preceding successor; exact full-field
+/// equality is enforced before accepting the conjunction. No semantic checks,
+/// RAM/tape openings or sticky-rejection checks are omitted. The generic
+/// fallback remains pinned to the authenticated ROM instruction.
+pub fn step_circuit_v2_mem_path<C:CircuitContext>(
+    path:&CheckedV2MemPath,
+    share_authentication:bool,
+    c:&mut C,
+    wires:&Vec<WireId>,
+)->WireId {
+    let stride=step_circuit_v2_input_bits(StepKind::MemAndTranscript);
+    assert_eq!(wires.len(),stride*path.len());
+    assert_eq!(PATH_COMMON_BITS+2*PATH_REG_BITS+2*PATH_TR_BITS+512+
+        (MEM_DEPTH_V2+PROOF_TAPE_DEPTH_V2)*256,stride);
+    let mut checks=Vec::new();
+    for (i,pin) in path.pins.iter().enumerate() {
+        let part=&wires[i*stride..(i+1)*stride];
+        if i>0 {
+            checks.push(linked_mem_boundary(c,&wires[(i-1)*stride..i*stride],part));
+        }
+        let local=part.to_vec();
+        let authenticate_prev=!share_authentication||i==0;
+        let op=pin.opcode();
+        let result=if matches!(op,MTV2_REG_ROUTE|MTV2_R_ALU|MTV2_BRANCH) {
+            step_circuit_v2_mem_specialized_impl(op,Some(pin),c,&local,authenticate_prev)
+        }else{
+            step_circuit_v2_mem_and_transcript_linked(c,&local,Some(pin),authenticate_prev)
+        };
+        checks.push(result);
+    }
+    // Bind the dynamic start step and the actual exit PC. Host construction
+    // authenticates a short group's next instruction or terminal halt.
+    let initial_step:Word32=std::array::from_fn(|i|wires[2*PATH_DIGEST_BITS+i]);
+    let final_base=(path.len()-1)*stride+2*PATH_DIGEST_BITS+PATH_HEADER_BITS;
+    let exit_pc:Word32=std::array::from_fn(|i|wires[final_base+32+i]);
+    checks.push(word32_eq(c,&initial_step,&const_word32(path.start_step)));
+    checks.push(word32_eq(c,&exit_pc,&const_word32(path.exit.pc)));
+    ff::and_all_safe(c,&checks)
 }
 
 // ---------------------------------------------------------------------------
