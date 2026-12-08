@@ -1,0 +1,43 @@
+{
+  "schema": "pqgc01b-novel-basis-linear-map/v1",
+  "cases": 1344,
+  "assertions": 1424,
+  "field": "GHASH polynomial basis",
+  "max_log_cols": 15,
+  "query_bits": 64,
+  "stats": [
+    {
+      "log_cols": 3,
+      "input_bits": 64,
+      "output_bits": 384,
+      "xor_gates_without_cse": 4653,
+      "nonfree_gates": 0,
+      "all_query_bits_retained": true
+    },
+    {
+      "log_cols": 6,
+      "input_bits": 64,
+      "output_bits": 768,
+      "xor_gates_without_cse": 14648,
+      "nonfree_gates": 0,
+      "all_query_bits_retained": true
+    },
+    {
+      "log_cols": 9,
+      "input_bits": 64,
+      "output_bits": 1152,
+      "xor_gates_without_cse": 24679,
+      "nonfree_gates": 0,
+      "all_query_bits_retained": true
+    },
+    {
+      "log_cols": 15,
+      "input_bits": 64,
+      "output_bits": 1920,
+      "xor_gates_without_cse": 42982,
+      "nonfree_gates": 0,
+      "all_query_bits_retained": true
+    }
+  ],
+  "scope": "Independent standard-basis normalized subspace recurrence; fixed linear map on all 64 query bits, exact GF2-linearity and parity, no transcript or proof changes."
+}
