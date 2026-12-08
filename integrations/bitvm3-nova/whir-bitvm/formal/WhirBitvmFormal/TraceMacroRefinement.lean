@@ -413,4 +413,121 @@ example : runRam 8 (fun _ : Nat => (0 : Nat)) [.write 8 7] = none := by rfl
 
 end RAM
 
+
+section SharedAuthentication
+
+/-- The full boundary state contains the checkpoint digest, committed header,
+register preimage and transcript preimage. Equality here means equality of
+the complete record, not only equality of a claimed digest. -/
+structure BoundaryRecord (S W : Type) where
+  prev : S
+  next : S
+  witness : W
+
+/-- Control: authenticate both endpoints of every adjacent local transition. -/
+def FullyAuthenticatedRecords (auth : S → Prop) (step : S → S → W → Prop) :
+    S → List (BoundaryRecord S W) → S → Prop
+  | start, [], finish => finish = start
+  | start, r :: rs, finish =>
+    r.prev = start ∧ auth r.prev ∧ step r.prev r.next r.witness ∧
+      auth r.next ∧ FullyAuthenticatedRecords auth step r.next rs finish
+
+/-- Candidate: authenticate the initial boundary outside this recursion,
+check every successor, and require exact equality at each linkage. -/
+def SharedAuthenticatedRecords (auth : S → Prop) (step : S → S → W → Prop) :
+    S → List (BoundaryRecord S W) → S → Prop
+  | start, [], finish => finish = start
+  | start, r :: rs, finish =>
+    r.prev = start ∧ step r.prev r.next r.witness ∧ auth r.next ∧
+      SharedAuthenticatedRecords auth step r.next rs finish
+
+theorem full_records_imply_shared (auth : S → Prop) (step : S → S → W → Prop)
+    (rs : List (BoundaryRecord S W)) :
+    ∀ start finish, FullyAuthenticatedRecords auth step start rs finish →
+      SharedAuthenticatedRecords auth step start rs finish := by
+  induction rs with
+  | nil =>
+    intro start finish h
+    exact h
+  | cons r rs ih =>
+    intro start finish h
+    rcases h with ⟨hl, _, hs, ha, ht⟩
+    exact ⟨hl, hs, ha, ih r.next finish ht⟩
+
+theorem shared_records_imply_full (auth : S → Prop) (step : S → S → W → Prop)
+    (rs : List (BoundaryRecord S W)) :
+    ∀ start finish, auth start → SharedAuthenticatedRecords auth step start rs finish →
+      FullyAuthenticatedRecords auth step start rs finish := by
+  induction rs with
+  | nil =>
+    intro start finish _ h
+    exact h
+  | cons r rs ih =>
+    intro start finish hstart h
+    rcases h with ⟨hl, hs, ha, ht⟩
+    have hp : auth r.prev := by rw [hl]; exact hstart
+    exact ⟨hl, hp, hs, ha, ih r.next finish ha ht⟩
+
+/-- Main model-level refinement: with the same initial authenticated
+boundary, checking each successor once is equivalent to checking every
+previous/successor pair. This assumes complete field-wise linkage and the
+same local semantic checks; it is not a Rust or gate-level proof. -/
+theorem shared_authentication_equivalent (auth : S → Prop) (step : S → S → W → Prop)
+    (rs : List (BoundaryRecord S W)) (start finish : S) (ha : auth start) :
+    SharedAuthenticatedRecords auth step start rs finish ↔
+      FullyAuthenticatedRecords auth step start rs finish :=
+  ⟨shared_records_imply_full auth step rs start finish ha,
+    full_records_imply_shared auth step rs start finish⟩
+
+theorem shared_records_authenticate_final (auth : S → Prop) (step : S → S → W → Prop)
+    (rs : List (BoundaryRecord S W)) :
+    ∀ start finish, auth start → SharedAuthenticatedRecords auth step start rs finish →
+      auth finish := by
+  induction rs with
+  | nil =>
+    intro start finish ha h
+    change finish = start at h
+    rw [h]
+    exact ha
+  | cons r rs ih =>
+    intro start finish _ h
+    rcases h with ⟨_, _, ha, ht⟩
+    exact ih r.next finish ha ht
+
+theorem shared_records_reject_mismatched_link (auth : S → Prop)
+    (step : S → S → W → Prop) (r : BoundaryRecord S W)
+    (rs : List (BoundaryRecord S W)) (start finish : S) (hbad : r.prev ≠ start) :
+    ¬ SharedAuthenticatedRecords auth step start (r :: rs) finish := by
+  intro h
+  exact hbad h.1
+
+theorem shared_records_expand (auth : S → Prop) (step : S → S → W → Prop)
+    (rs : List (BoundaryRecord S W)) :
+    ∀ start finish, SharedAuthenticatedRecords auth step start rs finish →
+      ValidPath step start (rs.map BoundaryRecord.witness) finish := by
+  induction rs with
+  | nil =>
+    intro start finish h
+    exact h
+  | cons r rs ih =>
+    intro start finish h
+    rcases h with ⟨hl, hs, _, ht⟩
+    have hs' : step start r.next r.witness := by rw [← hl]; exact hs
+    exact ⟨r.next, hs', ih r.next finish ht⟩
+
+/-- A nonempty length-n linked path needs n+1 boundary authentications,
+versus 2n when repeated. The count concerns the model, not circuit cost. -/
+theorem boundary_authentication_count (n : Nat) (hn : 0 < n) :
+    2 * n - (n + 1) = n - 1 := by omega
+
+theorem short_path_requires_boundary (n width : Nat) (exitKind terminal : Prop)
+    (hvalid : n ≤ width ∧ (n = width ∨ exitKind ∨ terminal))
+    (hshort : n < width) : exitKind ∨ terminal := by
+  rcases hvalid.2 with h | h | h
+  · exact False.elim (Nat.ne_of_lt hshort h)
+  · exact Or.inl h
+  · exact Or.inr h
+
+end SharedAuthentication
+
 end WhirBitvmFormal.TraceMacroRefinement
