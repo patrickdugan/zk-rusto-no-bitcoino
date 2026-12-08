@@ -52,6 +52,13 @@ fn eligible(pc: usize, inst: &InstructionV2) -> bool {
 /// Unsupported kinds remain singleton V2 steps. Static ROM, not proof or witness,
 /// selects the partition. No claim that an actual macro circuit implements it yet.
 fn static_plan(code: &[InstructionV2], width: usize) -> Vec<Plan> {
+    static_plan_arm(code,width,false)
+}
+
+/// Arm B permits one authenticated branch as the last microstep only.
+/// Target marking is identical to the conservative arm; every non-final
+/// microstep must still fall through, so entry into an interior PC is invalid.
+fn static_plan_arm(code: &[InstructionV2], width: usize, terminal_branch: bool) -> Vec<Plan> {
     assert!(width > 0 && width <= 128);
     let n = code.len();
     let mut target = vec![false; n];
@@ -77,6 +84,11 @@ fn static_plan(code: &[InstructionV2], width: usize) -> Vec<Plan> {
         if eligible(pc, &code[pc]) {
             while len < width && pc + len < n && !target[pc + len]
                 && eligible(pc + len, &code[pc + len])
+            {
+                len += 1;
+            }
+            if terminal_branch && len < width && pc + len < n && !target[pc + len]
+                && code[pc + len].kind == MEM_KIND && code[pc + len].sub_op == MTV2_BRANCH
             {
                 len += 1;
             }
@@ -259,8 +271,8 @@ struct Profile {
 }
 
 impl Profile {
-    fn new(code: &[InstructionV2], width: usize) -> Self {
-        let plan = static_plan(code, width);
+    fn new(code: &[InstructionV2], width: usize, terminal_branch: bool) -> Self {
+        let plan = if terminal_branch { static_plan_arm(code,width,true) } else { static_plan(code,width) };
         let static_groups = plan.iter().enumerate().filter(|(i,p)| *i == p.start as usize).count();
         Self { plan, group: Group::default(),
             metrics: Metrics { width, static_groups, ..Metrics::default() } }
@@ -390,6 +402,33 @@ fn trace05c_static_plan_and_union_cost() {
         Plan {start:3,len:1}, Plan {start:4,len:2}, Plan {start:4,len:2},
         Plan {start:6,len:1},
     ]);
+    let b = static_plan_arm(&code,16,true);
+    assert_eq!(b,vec![
+        Plan {start:0,len:1}, Plan {start:1,len:3}, Plan {start:1,len:3},
+        Plan {start:1,len:3}, Plan {start:4,len:2}, Plan {start:4,len:2},
+        Plan {start:6,len:1},
+    ]);
+    let mut targeted_branch=code.clone();
+    targeted_branch[3].branch_pc=3;
+    assert_eq!(static_plan_arm(&targeted_branch,16,true)[3],Plan{start:3,len:1});
+    // Every group is statically prescribed, with no non-final branch or
+    // branch/explicit-jump destination entering a group's interior.
+    for width in WIDTHS {
+        let plan=static_plan_arm(&code,width,true);
+        for (pc,inst) in code.iter().enumerate() {
+            let p=plan[pc];
+            assert!(p.len<=width);
+            if pc+1 < p.start as usize+p.len {
+                assert!(eligible(pc,inst));
+            }
+            let next=inst.next_pc as usize;
+            if next<code.len() && next!=pc+1 {assert_eq!(plan[next].start as usize,next);}
+            if inst.kind==MEM_KIND && inst.sub_op==MTV2_BRANCH {
+                let target=inst.branch_pc as usize;
+                if target<code.len(){assert_eq!(plan[target].start as usize,target);}
+            }
+        }
+    }
     assert_eq!(parents(4,&[0,1]),4);
     assert_eq!(parents(4,&[0,15]),7);
     assert_eq!(union_cost(4,&[0,1]),(10,3));
@@ -419,6 +458,7 @@ fn trace05c_real_locality() {
     assert_eq!(hex(&program.program_id),PINNED_PROGRAM);
     assert_eq!(hex(&program.descriptor.code_root),PINNED_CODE);
     let code = &program.rom.instructions[..program.rom.code_len];
+    let terminal_arm = std::env::var_os("TRACE05CB_TERMINAL_BRANCH").is_some();
     let mut reports = Vec::new();
     for entry in prior["paired_cpu_gpu_v2_executions"].as_array().unwrap() {
         let label = entry["label"].as_str().unwrap();
@@ -436,7 +476,8 @@ fn trace05c_real_locality() {
         assert_eq!(cursor.position() as usize,raw.len());
         let framed = frame_poseidon_spark_proof(&spec,&pi,&proof).unwrap();
         let tape = ProofTapeTree::from_framed(&framed);
-        let mut profiles = WIDTHS.iter().map(|&w| Profile::new(code,w)).collect::<Vec<_>>();
+        let mut profiles = WIDTHS.iter().map(|&w| Profile::new(code,w,false)).collect::<Vec<_>>();
+        if terminal_arm { profiles.extend(WIDTHS.iter().map(|&w| Profile::new(code,w,true))); }
         let mut opcode = BTreeMap::<(u8,u8,u8),u64>::new();
         let started = Instant::now();
         let run = execute_program_v2_with_observer(
@@ -458,7 +499,7 @@ fn trace05c_real_locality() {
         let mut results = Vec::new();
         let mut baseline: Option<Cost> = None;
         let mut access_counts = None;
-        for profile in profiles {
+        for (i,profile) in profiles.into_iter().enumerate() {
             let m = profile.finish(steps);
             if let Some(b) = baseline { assert_eq!(b,m.baseline_blocks); }
             else { baseline = Some(m.baseline_blocks); }
@@ -469,9 +510,13 @@ fn trace05c_real_locality() {
             let block_ratio = m.baseline_blocks.total() as f64 / m.candidate_blocks.total() as f64;
             let baseline_total = m.baseline_blocks.total();
             let candidate_total = m.candidate_blocks.total();
-            results.push(json!({"metrics":m,"microstep_to_leaf_ratio":leaf_ratio,
+            let mut result=json!({"metrics":m,"microstep_to_leaf_ratio":leaf_ratio,
                 "authentication_sha_block_ratio":block_ratio,
-                "baseline_sha_blocks_total":baseline_total,"candidate_sha_blocks_total":candidate_total}));
+                "baseline_sha_blocks_total":baseline_total,"candidate_sha_blocks_total":candidate_total});
+            if terminal_arm {
+                result["planner_arm"]=json!(if i<WIDTHS.len(){"conservative"}else{"terminal_branch"});
+            }
+            results.push(result);
         }
         let baseline_gates: u64 = run.summary.step_counts.iter().zip(NONFREE).map(|(n,g)| *n*g).sum();
         let histogram:Vec<_> = opcode.into_iter().map(|((kind,sub_op,variant),count)|
@@ -491,7 +536,7 @@ fn trace05c_real_locality() {
     }
     assert_eq!(reports.len(),4);
     let report = json!({
-        "schema":"whir-trace05c/real-locality-reference/v1",
+        "schema":if terminal_arm {"whir-trace05c/terminal-branch-locality/v1"} else {"whir-trace05c/real-locality-reference/v1"},
         "program_id":PINNED_PROGRAM,"code_root":PINNED_CODE,"vk_sha256":PINNED_VK,
         "fixture_runs":reports,
         "scope":"actual V2 chronology, static partition, optimistic RAM/ROM/tape authentication SHA blocks; excludes all macro circuit overhead and other state commitments",
