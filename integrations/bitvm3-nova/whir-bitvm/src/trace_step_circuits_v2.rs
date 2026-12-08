@@ -2628,3 +2628,109 @@ pub fn eval_step_circuit_v2_plain(
     );
     res.output_value
 }
+
+
+/// Standalone cost diagnostic. No changes to the actual transition relation.
+#[cfg(test)]
+#[test]
+fn trace08a_authentication_cost_inventory() {
+    use crate::trace_vm_v2::{hash_tr_v2, hash_leaf24_v2};
+    use garbled_snark_verifier::circuit::StreamingResult;
+    use serde_json::json;
+    let mut rows = Vec::new();
+    for (name, message_bytes, blocks) in [
+        ("header", 298usize, 5usize),
+        ("registers", 165, 3),
+        ("transcript", 150, 3),
+        ("leaf24", 117, 2),
+    ] {
+        assert_eq!((message_bytes + 9).div_ceil(64), blocks);
+        let mut counts = Vec::new();
+        let mut positives = 0;
+        let mut negatives = 0;
+        for pattern in 0u32..2 {
+            let word = |i: u32| if pattern == 0 { 0 } else { i.wrapping_mul(0x10203).wrapping_add(17) };
+            let digest = |i: u32| std::array::from_fn::<u8, 32, _>(|j| word(i + j as u32) as u8);
+            let mut bits = Vec::new();
+            let expected = match name {
+                "header" => {
+                    let h = VmHeaderV2 {
+                        step_index: word(1), pc: word(2), proof_cursor: word(3), proof_len: word(4),
+                        acc_ok: pattern != 0, halted: false,
+                        program_id: digest(10), code_root: digest(20), proof_tape_root: digest(30),
+                        statement_vk_root: digest(40), mem_root: digest(50), tr_hash: digest(60),
+                        leaf24_hash: digest(70), regs_hash: digest(80),
+                    };
+                    push_header_v2(&mut bits, &h);
+                    h.state_hash()
+                }
+                "registers" => {
+                    let mut r = VmRegsV2::default();
+                    for (i, q) in r.q.iter_mut().enumerate() {
+                        for (j, w) in q.iter_mut().enumerate() { *w = word((5*i+j) as u32); }
+                    }
+                    for (i, w) in r.u.iter_mut().enumerate() { *w = word(20+i as u32); }
+                    for (i, w) in r.r.iter_mut().enumerate() { *w = word(28+i as u32); }
+                    push_regs_v2(&mut bits, &r);
+                    r.hash()
+                }
+                "transcript" => {
+                    let mut t = NativeDuplexState::default();
+                    for (i, w) in t.sponge.iter_mut().enumerate() { *w = word(i as u32); }
+                    for (i, w) in t.input_buf.iter_mut().enumerate() { *w = word(16+i as u32); }
+                    for (i, w) in t.output_buf.iter_mut().enumerate() { *w = word(24+i as u32); }
+                    t.input_len = pattern as u8 * 3;
+                    t.output_len = pattern as u8 * 5;
+                    push_tr(&mut bits, &t);
+                    hash_tr_v2(&t)
+                }
+                "leaf24" => {
+                    let a: [u32;24] = std::array::from_fn(|i| word(i as u32));
+                    push_u32_slice(&mut bits, &a);
+                    hash_leaf24_v2(&a)
+                }
+                _ => unreachable!(),
+            };
+            for bad in [false, true] {
+                let mut input = bits.clone();
+                let mut supplied = expected;
+                if bad { supplied[0] ^= 1; }
+                push_bytes32(&mut input, &supplied);
+                let result: StreamingResult<_, _, bool> = CircuitBuilder::run_streaming(
+                    PlainBitsInV2(input), ExecuteMode::with_capacity(1 << 20),
+                    |c, wires| {
+                        let mut rd = WireReader::new(wires);
+                        let actual = match name {
+                            "header" => hash_header_v2_circuit(c, &rd.header()),
+                            "registers" => hash_regs_v2_circuit(c, &rd.regs()),
+                            "transcript" => hash_tr_v2_circuit(c, &rd.tr()),
+                            "leaf24" => hash_leaf24_v2_circuit(c, &rd.word32_arr::<24>()),
+                            _ => unreachable!(),
+                        };
+                        let target = rd.digest256();
+                        rd.assert_exhausted();
+                        digest256_eq(c, &actual, &target)
+                    });
+                assert_eq!(result.output_value, !bad, "{name} pattern {pattern} bad {bad}");
+                counts.push(result.gate_count.nonfree_gate_count());
+                if bad { negatives += 1; } else { positives += 1; }
+            }
+        }
+        assert_eq!(counts.len(), 4);
+        assert!(counts.iter().all(|&n| n == counts[0]));
+        assert!(counts[0] > 0);
+        rows.push(json!({"gadget":name,"message_bytes":message_bytes,"sha256_blocks":blocks,
+            "nonfree_gate_count":counts[0],"estimated_ciphertext_bytes":16*counts[0],
+            "native_parity":positives,"wrong_digest_rejected":negatives}));
+    }
+    let projected_nonfree: u64 = 9 * rows.iter().filter(|r| r["gadget"] != "leaf24")
+        .map(|r| r["nonfree_gate_count"].as_u64().unwrap()).sum::<u64>();
+    println!("TRACE08A_RECEIPT {}", json!({
+        "schema":"whir-trace08a/authentication-cost/v1","gadgets":rows,
+        "shared_macro_authentication_calls":27,"sha256_blocks":99,
+        "standalone_projected_nonfree":projected_nonfree,
+        "standalone_projected_ciphertext_bytes":16*projected_nonfree,
+        "measured_macro_ciphertext_bytes":[164691888u64,132399392u64],
+        "exact_marginal_attribution":false,"verifier_changed":false,"security_promoted":false
+    }));
+}
