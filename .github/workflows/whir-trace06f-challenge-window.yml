@@ -3,14 +3,14 @@ on:
   push:
     branches: ['research/whir-trace06f-challenge-window']
     paths:
-      - 'integrations/bitvm3-nova/whir-bitvm/tests/trace06f_funded_seed_roles.rs'
+      - 'integrations/bitvm3-nova/whir-bitvm/tests/trace06e_funded_seed_roles.rs'
       - 'integrations/bitvm3-nova/whir-bitvm/scripts/regtest_trace06f_challenge_window.py'
       - 'integrations/bitvm3-nova/whir-bitvm/scripts/audit_trace06f_challenge_window.py'
       - 'integrations/bitvm3-nova/whir-bitvm/scripts/regtest_trace06e_funded_seed.py'
       - '.github/workflows/whir-trace06f-challenge-window.yml'
   pull_request:
     paths:
-      - 'integrations/bitvm3-nova/whir-bitvm/tests/trace06f_funded_seed_roles.rs'
+      - 'integrations/bitvm3-nova/whir-bitvm/tests/trace06e_funded_seed_roles.rs'
       - 'integrations/bitvm3-nova/whir-bitvm/scripts/regtest_trace06f_challenge_window.py'
       - 'integrations/bitvm3-nova/whir-bitvm/scripts/audit_trace06f_challenge_window.py'
       - 'integrations/bitvm3-nova/whir-bitvm/scripts/regtest_trace06e_funded_seed.py'
