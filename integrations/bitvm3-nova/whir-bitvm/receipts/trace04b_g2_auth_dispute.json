@@ -1,0 +1,37 @@
+{
+  "code_root_hex": "2ac9369ae9defeffdb95e43a0bed9847ffd44bf4bf1740d6ebde557567c7386d",
+  "honest_bisection": {
+    "isolated_step_index": 0,
+    "native_and_circuit_verdict": "OperatorHonest",
+    "replay_after_settlement_rejected": true,
+    "signed_rounds": 22,
+    "total_steps": 7152329
+  },
+  "malicious_bisection": {
+    "isolated_fraud_step": 500000,
+    "native_and_circuit_verdict": "OperatorSlashed(InvalidV2StepTransition)",
+    "signed_rounds": 23,
+    "total_steps": 7103400
+  },
+  "program_id_hex": "f1a9174352fcebe64bd0cced6a47f05d075e2c8946b7f435609fc703863985d6",
+  "protocol_security_checks": {
+    "bogus_challenger_opening_rejected_without_slashing": true,
+    "chain_derived_deadlines_premature_rejected": true,
+    "challenger_turn_timeout_operator_honest": true,
+    "dual_root_equivocation_authenticated": true,
+    "exact_tree_size_and_endpoint_binding": true,
+    "forged_second_root_rejected_without_slashing": true,
+    "midpoint_equivocation_authenticated": true,
+    "one_step_interval_immediate_isolation": true,
+    "operator_turn_timeout_slashed": true,
+    "reorg_rolls_back_orphaned_settlement_and_confirmation": true,
+    "signed_da_forged_response_slashed_distinctly": true,
+    "signed_da_honest_response_accepted": true,
+    "signed_da_no_response_timeout_slashed_distinctly": true,
+    "unavailable_unconfirmed_evidence_fails_closed": true
+  },
+  "schema": "whir-trace04b/g2-authenticated-dispute/v1",
+  "signature_scheme": "BIP-340 Schnorr over secp256k1 (pure safe Rust, zero external crypto crates)",
+  "vk_sha256": "2c63be2e270271ccb9383ee405a85de095d2f6d381e964d9c54ab24316703271",
+  "wall_seconds": 63.798
+}

@@ -1,0 +1,22 @@
+name: WHIR TRACE-04 soundness regressions
+on:
+  push:
+    branches: [research/whir-trace04-soundness]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      CARGO_BUILD_JOBS: 4
+      RAYON_NUM_THREADS: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup update stable && rustup default stable
+      - name: Require committed lockfile
+        run: |
+          test -f integrations/bitvm3-nova/whir-bitvm/Cargo.lock
+          sha256sum integrations/bitvm3-nova/whir-bitvm/Cargo.lock
+      - run: cargo test --manifest-path integrations/bitvm3-nova/whir-bitvm/Cargo.toml --release --locked -j 4 --test trace04_soundness -- --nocapture
