@@ -1,4 +1,4 @@
-name: PQGC-01B Flock interpolation profiling
+name: PQGC-01B Flock linear arithmetic profiling
 on:
   push:
     branches: [research/pqgc01b-flock]
@@ -24,6 +24,10 @@ jobs:
         run: |
           node integrations/flock-gym/interpolation_probe.mjs > interpolation_actual.json
           diff -u integrations/flock-gym/interpolation_receipt.json interpolation_actual.json
+      - name: Replay butterfly reference
+        run: |
+          node integrations/flock-gym/butterfly_probe.mjs > butterfly_actual.json
+          diff -u integrations/flock-gym/butterfly_receipt.json butterfly_actual.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -31,6 +35,7 @@ jobs:
           path: |
             primitive_actual.json
             interpolation_actual.json
+            butterfly_actual.json
   native-hash-profile:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -63,6 +68,7 @@ jobs:
           cargo -V >> flock/receipts/toolchain.txt
           python3 sidecar/integrations/flock-gym/instrument.py flock 2>&1 | tee flock/receipts/instrument.log
           python3 sidecar/integrations/flock-gym/instrument_v3.py flock 2>&1 | tee -a flock/receipts/instrument.log
+          python3 sidecar/integrations/flock-gym/instrument_v4.py flock 2>&1 | tee -a flock/receipts/instrument.log
           git -C flock diff --check
           git -C flock diff > flock/receipts/instrument.diff
       - name: Matched CPU proof generation and native verification
@@ -79,5 +85,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: flock-native-interpolation-v3
+          name: flock-native-linear-v4
           path: flock/receipts/
