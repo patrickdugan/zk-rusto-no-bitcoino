@@ -5,10 +5,6 @@ on:
     paths:
       - 'integrations/flock-gym/**'
       - '.github/workflows/pqgc01b-flock.yml'
-  pull_request:
-    paths:
-      - 'integrations/flock-gym/**'
-      - '.github/workflows/pqgc01b-flock.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -35,30 +31,46 @@ jobs:
     env:
       RAYON_NUM_THREADS: '4'
       CARGO_BUILD_JOBS: '4'
-      VHC_RUNS: '22:1,22:2'
       CUDA_VISIBLE_DEVICES: ''
+      CARGO_TERM_COLOR: never
     steps:
+      - uses: actions/checkout@v4
+        with:
+          path: sidecar
+          persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: succinctlabs/flock
           ref: d5050a6baaccec3270c0609dd74c9f8d75dd5f24
+          path: flock
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
-      - name: Capture exact native verifier hash-profile logs
+        with:
+          toolchain: 1.100.1
+      - name: Install guarded profiling-only instrumentation
         shell: bash
         run: |
-          mkdir -p receipts
-          git rev-parse HEAD > receipts/upstream-head.txt
-          rustc -Vv > receipts/toolchain.txt
-          cargo -V >> receipts/toolchain.txt
+          mkdir -p flock/receipts
+          git -C flock rev-parse HEAD > flock/receipts/upstream-head.txt
+          git -C sidecar rev-parse HEAD > flock/receipts/sidecar-head.txt
+          rustc -Vv > flock/receipts/toolchain.txt
+          cargo -V >> flock/receipts/toolchain.txt
+          python3 sidecar/integrations/flock-gym/instrument.py flock 2>&1 | tee flock/receipts/instrument.log
+          git -C flock diff --check
+          git -C flock diff > flock/receipts/instrument.diff
+      - name: Matched CPU proof generation and native verification
+        working-directory: flock
+        shell: bash
+        run: |
           set +e
           set -o pipefail
-          cargo bench --locked -p flock-prover --bench verifier_hash_count --features hash-count 2>&1 | tee receipts/hash-profile.log
+          /usr/bin/time -v cargo bench --locked -p flock-prover --bench verifier_hash_count --features hash-count,mul-count 2>&1 | tee receipts/hash-profile.log
           rc=${PIPESTATUS[0]}
           echo "$rc" > receipts/hash-profile.exit
+          (cd receipts && sha256sum -- * > SHA256SUMS)
           exit "$rc"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: flock-native-hash-profile
-          path: receipts/
+          name: flock-native-hash-profile-v2
+          path: flock/receipts/
