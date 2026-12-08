@@ -64,6 +64,7 @@ p.write_text(s)
 p=root/"crates/flock-field/src/gf2_128.rs"
 s=p.read_text()
 s=once(s,"pub mod op_count {\n","""pub mod op_count {
+    pub static PQGC_LANE_MEASURE: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
     pub static PQGC_LANE_FACTOR: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
     pub static PQGC_LANE_CALLS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
     pub static PQGC_LANE_WORDS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
@@ -101,7 +102,7 @@ part=once(part,"    opened_rows\n        .par_iter()", """    #[cfg(feature="mul
 part=once(part,"        .reduce(|| F256::ZERO, |a, b| a + b)\n}", """        .reduce(|| F256::ZERO, |a, b| a + b)
     };
     #[cfg(feature="mul-count")]
-    {
+    if crate::field::gf2_128::op_count::PQGC_LANE_MEASURE.load(Ordering::Relaxed) {
         use crate::field::gf2_128::op_count::*;
         let words=opened_rows[..rows].iter().map(Vec::len).sum::<usize>() as u64;
         let body=snapshot().native_muls-start;
