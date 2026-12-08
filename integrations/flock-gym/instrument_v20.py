@@ -12,6 +12,8 @@ s=once(s,"pub mod op_count {\n","""pub mod op_count {
     pub static PQGC_EXT_SCALAR: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
     pub static PQGC_EXT_SQUARE: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
     pub static PQGC_EXT_FIXED: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    pub static PQGC_EXT_FULL_BEFORE_TAIL: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    pub static PQGC_EXT_SCALAR_BEFORE_TAIL: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
     pub static PQGC_INV_CAPTURE: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
     pub static PQGC_INV_PAIRS: std::sync::Mutex<Vec<(super::F128,super::F128)>> = std::sync::Mutex::new(Vec::new());
 """)
@@ -50,6 +52,21 @@ s=once(s,"pair[1] = F256::U * v;","pair[1] = pqgc_ext_fixed(v,F256::U);")
 s=once(s,"F256::ONE + challenge * (F256::ONE + F256::U)","F256::ONE + pqgc_ext_fixed(challenge,F256::ONE + F256::U)")
 s+="\n"+Path(__file__).with_name("extension_ledger.rs").read_text()
 p.write_text(s)
+p=root/"crates/flock-core/src/pcs.rs"
+s=p.read_text()
+a=s.index("fn verify_batch_merged_core<")
+b=s.index("/// The affine inner open",a)
+segment=s[a:b]
+segment=once(segment,"    let t = Instant::now();\n    match (&proof.inner","""    #[cfg(feature="mul-count")]
+    {
+        use crate::field::gf2_128::op_count::*;
+        use std::sync::atomic::Ordering::Relaxed;
+        PQGC_EXT_FULL_BEFORE_TAIL.store(PQGC_EXT_FULL.load(Relaxed),Relaxed);
+        PQGC_EXT_SCALAR_BEFORE_TAIL.store(PQGC_EXT_SCALAR.load(Relaxed),Relaxed);
+    }
+    let t = Instant::now();
+    match (&proof.inner""")
+p.write_text(s[:a]+segment+s[b:])
 p=root/"crates/flock-prover/benches/verifier_hash_count.rs"
 p.write_text(Path(__file__).with_name("native_profile_v20.rs").read_text())
 print("V20 extension categories and bounded reciprocal capture installed")
