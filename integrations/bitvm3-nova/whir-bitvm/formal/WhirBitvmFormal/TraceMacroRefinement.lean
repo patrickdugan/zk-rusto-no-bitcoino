@@ -868,4 +868,74 @@ theorem spent_duty_disables_both (opening gate op ch : Bool) (age delay : Nat) :
 
 end ThresholdDuty
 
+
+section BearerLabelTerminal
+
+/-- Local hashlock authorization assumes the fixed edge and recipient
+signature have already been verified. Knowledge of a preimage is a
+bearer capability; the relation has no transition-truth premise. -/
+def KnownOpening {Label Digest : Type} (hash : Label → Digest)
+    (known : Label → Prop) (target : Digest) : Prop :=
+  ∃ l : Label, known l ∧ hash l = target
+
+def TerminalBranchEnabled {Label Digest : Type} (hash : Label → Digest)
+    (known : Label → Prop) (target : Digest)
+    (unspent fixedEdge recipientSig : Bool) (age delay : Nat) : Prop :=
+  unspent = true ∧ fixedEdge = true ∧ recipientSig = true ∧
+    delay ≤ age ∧ KnownOpening hash known target
+
+theorem known_output_authorizes_branch {Label Digest : Type}
+    (hash : Label → Digest) (known : Label → Prop)
+    (label : Label) (hk : known label) (age delay : Nat) (hm : delay ≤ age) :
+    TerminalBranchEnabled hash known (hash label) true true true age delay :=
+  ⟨rfl, rfl, rfl, hm, label, hk, rfl⟩
+
+/-- Even a perfectly binding hash does not force the holder of the accept
+label to have evaluated a valid transition. The counterexample uses the
+garbler's actual known label, not a hash collision or signature forgery. -/
+theorem bearer_hashlock_counterexample {Label Digest : Type}
+    (hash : Label → Digest) (known : Label → Prop)
+    (accept : Label) (hk : known accept) (truth : Bool) (hf : truth = false)
+    (age delay : Nat) (hm : delay ≤ age) :
+    TerminalBranchEnabled hash known (hash accept) true true true age delay ∧
+      truth = false :=
+  ⟨known_output_authorizes_branch hash known accept hk age delay hm, hf⟩
+
+theorem delayed_reclaim_blocks_early_known_label {Label Digest : Type}
+    (hash : Label → Digest) (known : Label → Prop) (target : Digest)
+    (u g s : Bool) (age delay : Nat) (he : age < delay) :
+    ¬ TerminalBranchEnabled hash known target u g s age delay := by
+  intro h
+  exact (Nat.not_le_of_gt he) h.2.2.2.1
+
+theorem mature_terminal_race {Label Digest : Type}
+    (hash : Label → Digest) (opKnown chKnown : Label → Prop)
+    (accept reject : Label) (ha : opKnown accept) (hr : chKnown reject)
+    (age delay : Nat) (hm : delay ≤ age) :
+    TerminalBranchEnabled hash opKnown (hash accept) true true true age delay ∧
+      TerminalBranchEnabled hash chKnown (hash reject) true true true age 0 :=
+  ⟨known_output_authorizes_branch hash opKnown accept ha age delay hm,
+    known_output_authorizes_branch hash chKnown reject hr age 0 (Nat.zero_le _)⟩
+
+theorem confirmed_terminal_spend_disables_other {Label Digest : Type}
+    (hash : Label → Digest) (known : Label → Prop) (target : Digest)
+    (gate sig : Bool) (age delay : Nat) :
+    ¬ TerminalBranchEnabled hash known target false gate sig age delay := by
+  intro h
+  cases h.1
+
+/-- Conditional optimistic challenge window. If the reject capability is
+available while reclaim is immature, a reject spend is enabled and reclaim
+is disabled. Confirmation before maturity is a separate liveness assumption. -/
+theorem exclusive_early_reject_window {Label Digest : Type}
+    (hash : Label → Digest) (opKnown chKnown : Label → Prop)
+    (accept reject : Label) (hr : chKnown reject)
+    (age delay : Nat) (he : age < delay) :
+    TerminalBranchEnabled hash chKnown (hash reject) true true true age 0 ∧
+      ¬ TerminalBranchEnabled hash opKnown (hash accept) true true true age delay :=
+  ⟨known_output_authorizes_branch hash chKnown reject hr age 0 (Nat.zero_le _),
+    delayed_reclaim_blocks_early_known_label hash opKnown (hash accept) true true true age delay he⟩
+
+end BearerLabelTerminal
+
 end WhirBitvmFormal.TraceMacroRefinement
