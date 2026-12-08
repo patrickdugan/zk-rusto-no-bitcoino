@@ -1,0 +1,17 @@
+{
+  "schema": "whir-trace06b/split-delivery-reorg-failure/v1",
+  "tested_commit": "6a06d2bbc2e243ae1c7d7f3c9125c8fa1ef9fa6d",
+  "run_id": 48033916574,
+  "job_id": 147365683430,
+  "artifact_id": 16156690296,
+  "artifact_zip_sha256": "17024be2175cbbf33149aff52201a03d3d827519090669d65ce22a6e78bcb0fa",
+  "manifest_sha256": "3f372beee60fdb818b87457c88af4feda98e0b5447f7e1c0cd5d85f978a9dc98",
+  "manifest_test": "passed",
+  "manifest_peak_aggregate_rss_mib": 661.1,
+  "regtest_peak_aggregate_rss_mib": 88.2,
+  "failure": "RPC error -32603: ProcessNewBlock, block not accepted",
+  "failure_stage": "first withholding case, mining replacement block after invalidateblock",
+  "prior_stage_inference": "Control flow reached the first reorg after eight attested-case loops; no per-case durable receipt was emitted by this revision.",
+  "repair": "Use fresh coinbase destination, assert distinct replacement hash and confirmed exact transaction. Emit each completed case before subsequent steps.",
+  "full_regtest_qualified": false
+}
