@@ -1845,6 +1845,325 @@ pub fn step_circuit_v2_mem_and_transcript<C: CircuitContext>(
     ff::and_all_safe(c, &checks)
 }
 
+/// Experimental fixed-family memory/transcript specialization (TRACE-05C-B).
+/// Preserves the full V2 witness ABI and common authentication checks. The
+/// opcode argument is a circuit-construction constant, AND the authenticated
+/// instruction byte is constrained to equal it. No unrelated RAM/tape hashing
+/// is required for these three families. The default V2 dispatch is unchanged.
+/// This is a local relation candidate; terminal protocol/circuit IDs must
+/// explicitly bind the family before using it in a funded dispute.
+pub fn step_circuit_v2_mem_specialized<C: CircuitContext>(
+    opcode: u8,
+    c: &mut C,
+    wires: &Vec<WireId>,
+) -> WireId {
+    assert!(matches!(opcode, MTV2_REG_ROUTE | MTV2_R_ALU | MTV2_BRANCH));
+    let mut rd = WireReader::new(wires);
+    let prev_sh = rd.digest256();
+    let next_sh = rd.digest256();
+    let prev = rd.header();
+    let next = rd.header();
+    let inst = rd.inst();
+    let code_path: [Digest256; CODE_DEPTH_V2] = std::array::from_fn(|_| rd.digest256());
+    let prev_regs = rd.regs();
+    let next_regs = rd.regs();
+    let prev_tr = rd.tr();
+    let next_tr = rd.tr();
+    let _mem_old_slot = rd.word32_arr::<8>();
+    let _mem_path: [Digest256; MEM_DEPTH_V2] = std::array::from_fn(|_| rd.digest256());
+    let _proof_chunk = rd.word32_arr::<8>();
+    let _proof_path: [Digest256; PROOF_TAPE_DEPTH_V2] = std::array::from_fn(|_| rd.digest256());
+    rd.assert_exhausted();
+
+    let mut checks = Vec::new();
+    check_common_v2(
+        c,
+        StepKind::MemAndTranscript,
+        &prev_sh,
+        &next_sh,
+        &prev,
+        &next,
+        &inst,
+        &code_path,
+        &mut checks,
+    );
+    checks.push(digest256_eq(c, &next.leaf24_hash, &prev.leaf24_hash));
+
+    let got_pr = hash_regs_v2_circuit(c, &prev_regs);
+    let got_nr = hash_regs_v2_circuit(c, &next_regs);
+    let got_pt = hash_tr_v2_circuit(c, &prev_tr);
+    let got_nt = hash_tr_v2_circuit(c, &next_tr);
+    checks.push(digest256_eq(c, &got_pr, &prev.regs_hash));
+    checks.push(digest256_eq(c, &got_nr, &next.regs_hash));
+    checks.push(digest256_eq(c, &got_pt, &prev.tr_hash));
+    checks.push(digest256_eq(c, &got_nt, &next.tr_hash));
+
+
+    checks.push(byte_eq_const(c, &inst.sub_op, opcode));
+    checks.push(g::not(c, next.halted));
+    checks.push(word32_eq(c, &next.proof_cursor, &prev.proof_cursor));
+    checks.push(digest256_eq(c, &next.mem_root, &prev.mem_root));
+    checks.push(tr_eq(c, &next_tr, &prev_tr));
+
+    match opcode {
+        MTV2_REG_ROUTE => {
+            checks.push(bits_all_zero(c, &inst.flags));
+            checks.push(bits_all_zero(c, &inst.aux));
+            let zero_w32 = [FALSE_WIRE; 32];
+            let u0_canon = word32_is_canonical_koala(c, &prev_regs.u[0]);
+            let rr_hi_lo = bits_all_zero(c, &inst.imm0[12..16]);
+            let rr_hi_hi = bits_all_zero(c, &inst.imm0[20..32]);
+            let rr_hi_zero = g::and(c, rr_hi_lo, rr_hi_hi);
+            let mode_b: ByteW = std::array::from_fn(|i| inst.imm0[i]);
+            let mut a_b = [FALSE_WIRE; 8];
+            a_b[0..4].copy_from_slice(&inst.imm0[8..12]);
+            let mut b_b = [FALSE_WIRE; 8];
+            b_b[0..4].copy_from_slice(&inst.imm0[16..20]);
+            let rr_is: [W; 10] = std::array::from_fn(|m| byte_eq_const(c, &mode_b, m as u8));
+            let a_eq: [W; 8] = std::array::from_fn(|k| byte_eq_const(c, &a_b, k as u8));
+            let b_eq: [W; 8] = std::array::from_fn(|k| byte_eq_const(c, &b_b, k as u8));
+            let a_lt8 = ff::or_all_safe(c, &a_eq[0..8]);
+            let b_lt8 = ff::or_all_safe(c, &b_eq[0..8]);
+            let a_lt4 = ff::or_all_safe(c, &a_eq[0..4]);
+            let b_lt4 = ff::or_all_safe(c, &b_eq[0..4]);
+            let b_lt5 = ff::or_all_safe(c, &b_eq[0..5]);
+
+            let u05_canon = {
+                let cs: Vec<W> = (0..5)
+                    .map(|i| word32_is_canonical_koala(c, &prev_regs.u[i]))
+                    .collect();
+                ff::and_all_safe(c, &cs)
+            };
+            let imm1_canon = word32_is_canonical_koala(c, &inst.imm1);
+
+            let rr_m0 = ff::and_all_safe(c, &[rr_is[RR_U_TO_U as usize], a_lt8, b_lt8]);
+            let rr_m1 = ff::and_all_safe(c, &[rr_is[RR_U0_TO_Q_COORD as usize], a_lt4, b_lt5, u0_canon]);
+            let rr_m2 = ff::and_all_safe(c, &[rr_is[RR_Q_COORD_TO_U0 as usize], a_lt4, b_lt5]);
+            let rr_m3 = ff::and_all_safe(c, &[rr_is[RR_Q_TO_Q as usize], a_lt4, b_lt4]);
+            let rr_m4 = ff::and_all_safe(c, &[rr_is[RR_U_TO_Q as usize], a_lt4, b_eq[0], u05_canon]);
+            let rr_m5 = ff::and_all_safe(c, &[rr_is[RR_Q_TO_U as usize], a_lt4, b_eq[0]]);
+            let rr_m6 = ff::and_all_safe(c, &[rr_is[RR_CONST_TO_Q as usize], a_lt4, b_eq[0], imm1_canon]);
+            let rr_m7 = ff::and_all_safe(c, &[rr_is[RR_ZERO_U as usize], a_eq[0], b_eq[0]]);
+            let rr_m8 = ff::and_all_safe(c, &[rr_is[RR_U_TO_R as usize], a_lt8, b_lt8]);
+            let rr_m9 = ff::and_all_safe(c, &[rr_is[RR_R_TO_U as usize], a_lt8, b_lt8]);
+            let rr_mode_ok = ff::or_all_safe(
+                c,
+                &[rr_m0, rr_m1, rr_m2, rr_m3, rr_m4, rr_m5, rr_m6, rr_m7, rr_m8, rr_m9],
+            );
+            let rr_valid = g::and(c, rr_hi_zero, rr_mode_ok);
+            checks.push(rr_valid);
+
+            let mut route_regs = prev_regs.clone();
+            // RR_U_TO_U
+            let mut src_ub = prev_regs.u[0];
+            for k in 1..8 {
+                src_ub = select_word32(c, b_eq[k], &src_ub, &prev_regs.u[k]);
+            }
+            for k in 0..8 {
+                let do_w = g::and(c, rr_is[RR_U_TO_U as usize], a_eq[k]);
+                route_regs.u[k] = select_word32(c, do_w, &route_regs.u[k], &src_ub);
+            }
+            // RR_U0_TO_Q_COORD
+            for qi in 0..4 {
+                for ci in 0..5 {
+                    let ab = g::and(c, a_eq[qi], b_eq[ci]);
+                    let do_w = g::and(c, rr_is[RR_U0_TO_Q_COORD as usize], ab);
+                    route_regs.q[qi][ci] = select_word32(c, do_w, &route_regs.q[qi][ci], &prev_regs.u[0]);
+                }
+            }
+            // RR_Q_COORD_TO_U0
+            let mut qab = prev_regs.q[0][0];
+            for qi in 0..4 {
+                for ci in 0..5 {
+                    let ab = g::and(c, a_eq[qi], b_eq[ci]);
+                    qab = select_word32(c, ab, &qab, &prev_regs.q[qi][ci]);
+                }
+            }
+            route_regs.u[0] = select_word32(c, rr_is[RR_Q_COORD_TO_U0 as usize], &route_regs.u[0], &qab);
+            // RR_Q_TO_Q
+            let mut src_qb = prev_regs.q[0];
+            for qi in 1..4 {
+                src_qb = select_q_words(c, b_eq[qi], &src_qb, &prev_regs.q[qi]);
+            }
+            for qi in 0..4 {
+                let do_w = g::and(c, rr_is[RR_Q_TO_Q as usize], a_eq[qi]);
+                route_regs.q[qi] = select_q_words(c, do_w, &route_regs.q[qi], &src_qb);
+            }
+            // RR_U_TO_Q
+            let u05: [Word32; 5] = std::array::from_fn(|i| prev_regs.u[i]);
+            for qi in 0..4 {
+                let do_w = g::and(c, rr_is[RR_U_TO_Q as usize], a_eq[qi]);
+                route_regs.q[qi] = select_q_words(c, do_w, &route_regs.q[qi], &u05);
+            }
+            // RR_Q_TO_U
+            let mut src_qa = prev_regs.q[0];
+            for qi in 1..4 {
+                src_qa = select_q_words(c, a_eq[qi], &src_qa, &prev_regs.q[qi]);
+            }
+            let qa_as_u: [Word32; 8] = std::array::from_fn(|i| if i < 5 { src_qa[i] } else { zero_w32 });
+            route_regs.u = select_u8_words(c, rr_is[RR_Q_TO_U as usize], &route_regs.u, &qa_as_u);
+            // RR_CONST_TO_Q (uses inst.imm1, strictly checked < P!)
+            let const_q: [Word32; 5] = [inst.imm1, zero_w32, zero_w32, zero_w32, zero_w32];
+            for qi in 0..4 {
+                let do_w = g::and(c, rr_is[RR_CONST_TO_Q as usize], a_eq[qi]);
+                route_regs.q[qi] = select_q_words(c, do_w, &route_regs.q[qi], &const_q);
+            }
+            // RR_ZERO_U
+            route_regs.u = select_u8_words(c, rr_is[RR_ZERO_U as usize], &route_regs.u, &[zero_w32; 8]);
+            // RR_U_TO_R: r[a] = u[b]
+            for k in 0..8 {
+                let do_w = g::and(c, rr_is[RR_U_TO_R as usize], a_eq[k]);
+                route_regs.r[k] = select_word32(c, do_w, &route_regs.r[k], &src_ub);
+            }
+            // RR_R_TO_U: u[a] = r[b]
+            let mut src_rb_rr = prev_regs.r[0];
+            for k in 1..8 {
+                src_rb_rr = select_word32(c, b_eq[k], &src_rb_rr, &prev_regs.r[k]);
+            }
+            for k in 0..8 {
+                let do_w = g::and(c, rr_is[RR_R_TO_U as usize], a_eq[k]);
+                route_regs.u[k] = select_word32(c, do_w, &route_regs.u[k], &src_rb_rr);
+            }
+
+
+            checks.push(regs_v2_eq(c, &next_regs, &route_regs));
+            checks.push(word32_eq(c, &next.pc, &inst.next_pc));
+            checks.push(bit_eq(c, next.acc_ok, prev.acc_ok));
+        }
+        MTV2_R_ALU => {
+            let alu_f46_zero = bits_all_zero(c, &inst.flags[4..7]);
+            let alu_aux3_zero = g::not(c, inst.aux[3]);
+            let alu_aux7_zero = g::not(c, inst.aux[7]);
+            let alu_hi_ok = ff::and_all_safe(c, &[alu_f46_zero, alu_aux3_zero, alu_aux7_zero]);
+            let mut alu_op_b = [FALSE_WIRE; 8];
+            alu_op_b[0..4].copy_from_slice(&inst.flags[0..4]);
+            let alu_is: [W; 8] = std::array::from_fn(|k| byte_eq_const(c, &alu_op_b, k as u8));
+            let alu_op_valid = ff::or_all_safe(c, &alu_is);
+
+            let alu_dst_bits = [inst.aux[0], inst.aux[1], inst.aux[2]];
+            let alu_src_bits = [inst.aux[4], inst.aux[5], inst.aux[6]];
+            let alu_lhs = select_r_reg(c, &prev_regs.r, &alu_dst_bits);
+            let alu_src_val = select_r_reg(c, &prev_regs.r, &alu_src_bits);
+            let alu_rhs = select_word32(c, inst.flags[7], &inst.imm0, &alu_src_val);
+
+            let (alu_add_v, alu_add_ov) = word32_add_checked(c, &alu_lhs, &alu_rhs);
+            let (alu_sub_v, alu_sub_uv) = word32_sub_checked(c, &alu_lhs, &alu_rhs);
+            let alu_shl1_v: Word32 =
+                std::array::from_fn(|i| if i == 0 { FALSE_WIRE } else { alu_lhs[i - 1] });
+            let alu_shl1_ok = g::not(c, alu_lhs[31]);
+            let alu_shr1_v: Word32 =
+                std::array::from_fn(|i| if i == 31 { FALSE_WIRE } else { alu_lhs[i + 1] });
+            let alu_and_v: Word32 = std::array::from_fn(|i| g::and(c, alu_lhs[i], alu_rhs[i]));
+            let alu_xor_v: Word32 = std::array::from_fn(|i| g::xor(c, alu_lhs[i], alu_rhs[i]));
+            let alu_shl3_v: Word32 =
+                std::array::from_fn(|i| if i < 3 { FALSE_WIRE } else { alu_lhs[i - 3] });
+            let alu_shl3_ok = bits_all_zero(c, &alu_lhs[29..32]);
+
+            let mut alu_res = alu_rhs; // ALU_MOV
+            alu_res = select_word32(c, alu_is[ALU_ADD as usize], &alu_res, &alu_add_v);
+            alu_res = select_word32(c, alu_is[ALU_SUB as usize], &alu_res, &alu_sub_v);
+            alu_res = select_word32(c, alu_is[ALU_SHL1 as usize], &alu_res, &alu_shl1_v);
+            alu_res = select_word32(c, alu_is[ALU_SHR1 as usize], &alu_res, &alu_shr1_v);
+            alu_res = select_word32(c, alu_is[ALU_AND as usize], &alu_res, &alu_and_v);
+            alu_res = select_word32(c, alu_is[ALU_XOR as usize], &alu_res, &alu_xor_v);
+            alu_res = select_word32(c, alu_is[ALU_SHL3 as usize], &alu_res, &alu_shl3_v);
+
+            let alu_add_no_ov = g::not(c, alu_add_ov);
+            let alu_sub_no_uv = g::not(c, alu_sub_uv);
+            let mut alu_no_ov = TRUE_WIRE;
+            alu_no_ov = g::mux(c, alu_is[ALU_ADD as usize], alu_no_ov, alu_add_no_ov);
+            alu_no_ov = g::mux(c, alu_is[ALU_SUB as usize], alu_no_ov, alu_sub_no_uv);
+            alu_no_ov = g::mux(c, alu_is[ALU_SHL1 as usize], alu_no_ov, alu_shl1_ok);
+            alu_no_ov = g::mux(c, alu_is[ALU_SHL3 as usize], alu_no_ov, alu_shl3_ok);
+            let alu_all_ok = ff::and_all_safe(c, &[alu_hi_ok, alu_op_valid, alu_no_ov]);
+            checks.push(alu_all_ok);
+
+            let mut alu_r_out = prev_regs.r;
+            for k in 0..8usize {
+                let mut is_k = TRUE_WIRE;
+                for b in 0..3 {
+                    let want = ((k >> b) & 1) == 1;
+                    let m = if want {
+                        alu_dst_bits[b]
+                    } else {
+                        g::not(c, alu_dst_bits[b])
+                    };
+                    is_k = g::and(c, is_k, m);
+                }
+                alu_r_out[k] = select_word32(c, is_k, &prev_regs.r[k], &alu_res);
+            }
+
+
+            let mut exp_regs = prev_regs.clone();
+            exp_regs.r = alu_r_out;
+            checks.push(regs_v2_eq(c, &next_regs, &exp_regs));
+            checks.push(word32_eq(c, &next.pc, &inst.next_pc));
+            checks.push(bit_eq(c, next.acc_ok, prev.acc_ok));
+        }
+        MTV2_BRANCH => {
+            let in_len_eq: [W; 9] = std::array::from_fn(|k| byte_eq_const(c, &prev_tr.input_len, k as u8));
+            let out_len_eq: [W; 9] = std::array::from_fn(|k| byte_eq_const(c, &prev_tr.output_len, k as u8));
+            let in_len_le8 = ff::or_all_safe(c, &in_len_eq);
+            let out_len_le8 = ff::or_all_safe(c, &out_len_eq);
+            let tr_lens_le8 = g::and(c, in_len_le8, out_len_le8);
+            let br_f57_zero = bits_all_zero(c, &inst.flags[5..8]);
+            let br_aux3_zero = g::not(c, inst.aux[3]);
+            let br_aux7_zero = g::not(c, inst.aux[7]);
+            let br_hi_ok = ff::and_all_safe(c, &[br_f57_zero, br_aux3_zero, br_aux7_zero]);
+            let mut br_op_b = [FALSE_WIRE; 8];
+            br_op_b[0..4].copy_from_slice(&inst.flags[0..4]);
+            let br_is: [W; 9] = std::array::from_fn(|k| byte_eq_const(c, &br_op_b, k as u8));
+            let br_op_valid = ff::or_all_safe(c, &br_is);
+            let br_uses_tr = ff::or_all_safe(
+                c,
+                &[
+                    br_is[BR_TR_INPUT_FULL as usize],
+                    br_is[BR_TR_NEED_DUPLEX as usize],
+                ],
+            );
+            let br_tr_ok = g::mux(c, br_uses_tr, TRUE_WIRE, tr_lens_le8);
+            let br_valid = ff::and_all_safe(c, &[br_hi_ok, br_op_valid, br_tr_ok]);
+            checks.push(br_valid);
+
+            let br_lhs = select_r_reg(c, &prev_regs.r, &[inst.aux[0], inst.aux[1], inst.aux[2]]);
+            let br_rb = select_r_reg(c, &prev_regs.r, &[inst.aux[4], inst.aux[5], inst.aux[6]]);
+            let br_rhs = select_word32(c, inst.flags[4], &inst.imm0, &br_rb);
+
+            let br_eq_v = word32_eq(c, &br_lhs, &br_rhs);
+            let br_ne_v = g::not(c, br_eq_v);
+            let br_lt_v = word32_lt(c, &br_lhs, &br_rhs);
+            let br_ge_v = g::not(c, br_lt_v);
+            let br_le_v = word32_le(c, &br_lhs, &br_rhs);
+            let tr_in_full = in_len_eq[8];
+            let in_len_nonzero = g::not(c, in_len_eq[0]);
+            let tr_need_dup = ff::or_all_safe(c, &[in_len_nonzero, out_len_eq[0]]);
+
+            let mut br_taken = FALSE_WIRE;
+            br_taken = g::mux(c, br_is[BR_EQ as usize], br_taken, br_eq_v);
+            br_taken = g::mux(c, br_is[BR_NE as usize], br_taken, br_ne_v);
+            br_taken = g::mux(c, br_is[BR_LT as usize], br_taken, br_lt_v);
+            br_taken = g::mux(c, br_is[BR_GE as usize], br_taken, br_ge_v);
+            br_taken = g::mux(c, br_is[BR_TR_INPUT_FULL as usize], br_taken, tr_in_full);
+            br_taken = g::mux(c, br_is[BR_TR_NEED_DUPLEX as usize], br_taken, tr_need_dup);
+
+            let exp_pc = select_word32(c, br_taken, &inst.next_pc, &inst.branch_pc);
+            checks.push(word32_eq(c, &next.pc, &exp_pc));
+
+            let mut br_step_ok = TRUE_WIRE;
+            br_step_ok = g::mux(c, br_is[BR_ASSERT_EQ as usize], br_step_ok, br_eq_v);
+            br_step_ok = g::mux(c, br_is[BR_ASSERT_LE as usize], br_step_ok, br_le_v);
+            br_step_ok = g::mux(c, br_is[BR_ASSERT_FALSE as usize], br_step_ok, FALSE_WIRE);
+
+
+            checks.push(regs_v2_eq(c, &next_regs, &prev_regs));
+            let exp_ok = g::and(c, prev.acc_ok, br_step_ok);
+            checks.push(bit_eq(c, next.acc_ok, exp_ok));
+        }
+        _ => unreachable!("unsupported specialization"),
+    }
+    ff::and_all_safe(c, &checks)
+}
+
 // ---------------------------------------------------------------------------
 // Dispatch, Exact Bit Counts, and Plain `ExecuteMode` Evaluation Helper
 // ---------------------------------------------------------------------------
