@@ -1,0 +1,210 @@
+{
+  "schema": "whir-trace05a/g3-security-limits-and-manifest/v1",
+  "smoke_test_garbling_status": {
+    "implemented_cut_and_choose": "vanilla n=4, f=1 (1 evaluated circuit selected uniformly from 4)",
+    "one_bad_circuit_survival_prob": 0.25,
+    "soundness_bits": 2.0,
+    "classification": "SMOKE_TEST_ONLY \u2014 NOT a cryptographic security parameter; increasing n with f=1 only achieves 1/n (e.g., 1/40 = 2.5%, 1/128 = 0.78%), which fails under repeated/adaptive disputes.",
+    "statistical_garbling_qualified": false
+  },
+  "target_cryptographic_garbling_threat_models": {
+    "model_a_majority_of_k_cut_and_choose": {
+      "mechanism": "Garbler commits to n circuits; evaluator opens n - k circuits and checks regarbling; evaluator executes the remaining k circuits and accepts the majority output. Cheating requires >= floor(k/2) + 1 bad circuits with 0 bad circuits among the n - k opened.",
+      "mandatory_input_consistency_requirement": "Evaluator MUST verify that all k evaluated circuits receive the EXACT same committed input bits (e.g., via universal input-commitment consistency proofs / XOR-tree or committed-wire MAC checks / Lindell-Pinkas input consistency), otherwise a malicious garbler can feed honest inputs to honest circuits and forged inputs to bad circuits, breaking majority voting.",
+      "combinatorial_parameters": [
+        {
+          "n_total_circuits": 40,
+          "k_evaluated_circuits": 20,
+          "opened_checked_circuits": 20,
+          "bad_circuits_needed_for_majority": 11,
+          "cheating_survival_upper_bound": "7.265e-05",
+          "combinatorial_soundness_bits": 13.75,
+          "setup_gib_worst_v2_128b_labels": 1.934,
+          "setup_gib_worst_v2_256b_labels": 3.868
+        },
+        {
+          "n_total_circuits": 128,
+          "k_evaluated_circuits": 64,
+          "opened_checked_circuits": 64,
+          "bad_circuits_needed_for_majority": 33,
+          "cheating_survival_upper_bound": "4.134e-13",
+          "combinatorial_soundness_bits": 41.14,
+          "setup_gib_worst_v2_128b_labels": 6.189,
+          "setup_gib_worst_v2_256b_labels": 12.378
+        },
+        {
+          "n_total_circuits": 256,
+          "k_evaluated_circuits": 128,
+          "opened_checked_circuits": 128,
+          "bad_circuits_needed_for_majority": 65,
+          "cheating_survival_upper_bound": "4.192e-25",
+          "combinatorial_soundness_bits": 80.98,
+          "setup_gib_worst_v2_128b_labels": 12.378,
+          "setup_gib_worst_v2_256b_labels": 24.756
+        },
+        {
+          "n_total_circuits": 440,
+          "k_evaluated_circuits": 220,
+          "opened_checked_circuits": 220,
+          "bad_circuits_needed_for_majority": 111,
+          "cheating_survival_upper_bound": "2.404e-42",
+          "combinatorial_soundness_bits": 138.26,
+          "setup_gib_worst_v2_128b_labels": 21.275,
+          "setup_gib_worst_v2_256b_labels": 42.549
+        }
+      ],
+      "implemented_in_trace05a": false
+    },
+    "model_b_authenticated_garbling_or_dual_execution": {
+      "mechanism": "Authenticated garbling (WRK / TinyLEGO) or SNARK-attested garbling binds every wire label with information-theoretic MACs or a succinct proof of honest garbling, achieving s-bit active security without O(s) full circuit replications; dual-execution reduces replication to 2 circuits with an equality-check leakage bound (1-bit leakage per cheat attempt + immediate slashing).",
+      "implemented_in_trace05a": false
+    }
+  },
+  "post_quantum_and_consensus_limits": {
+    "pq_security_qualified": false,
+    "production_ready": false,
+    "reasons": [
+      "256-bit wire labels alone (99.02 MiB worst-case V2 step) do NOT prove post-quantum garbling: Free-XOR + Half-Gates relies on circular/tweakable correlation robustness (CCR/TCCR) under related-label offsets (L0 XOR Delta), requiring a QROM-proven hash/PRF gate hasher rather than AES-CCR.",
+      "Pinned WHIR profile r1_f6_4_p16 is 116-bit classical JohnsonBound (not calibrated for >=128-bit QROM Fiat-Shamir).",
+      "Bitcoin L1 Taproot / BIP-340 Schnorr signatures and 1-of-N presigning committees rely on secp256k1 ECDLP, which is strictly classical (broken by Shor's algorithm).",
+      "Lean 4.19 formally verifies the abstract Trace-VM V2 ISA model (75 theorems, 0 sorry, 0 custom axioms), NOT mechanized equivalence to Rust, Boolean circuits, or Bitcoin Script (`formal_implementation_refinement: false`).",
+      "Stock Bitcoin lacks covenants (OP_CAT/OP_CTV/OP_CSFS); bounded pre-funded graphs are live-verified for W in {8, 32, 128} (`bounded_prefunded_dispute_graph_verified: true`), while a full 2^23-step tree requires 16,777,216 path-dependent presigned txs (~6.5+ GiB/shard), keeping `full_bitcoin_bisection_enforced: false`."
+    ]
+  },
+  "full_trace_scaling_summary": {
+    "full_shz_k1_trace_steps": 7152329,
+    "covering_power_of_two_W": 8388608,
+    "bisection_depth_d": 23,
+    "onchain_challenged_path_txs_logarithmic": 26,
+    "onchain_challenged_path_vbytes_est": 5506,
+    "onchain_fee_sats_at_10_sat_vb": 55060,
+    "onchain_fee_sats_at_100_sat_vb": 550600,
+    "presigned_tree_transactions_linear_2W": 16777216,
+    "presignatures_per_committee_member": 16777216,
+    "measured_avg_presigned_tx_bytes_from_W128": 401.45,
+    "extrapolated_setup_storage_1signer_gib_per_shard": 8.734,
+    "extrapolated_setup_storage_10committee_gib_per_shard": 18.734,
+    "exceeds_6_gib_host_budget_single_shard": true,
+    "flat_1round_fanout_leaves_alternative": {
+      "leaves": 8388608,
+      "presigned_leaf_entry_txs": 8388608,
+      "control_block_bytes_per_spend": 769,
+      "extrapolated_setup_storage_1signer_gib": 5.597,
+      "still_linear_in_W": true
+    },
+    "scaling_conclusion": "LOGARITHMIC DEPTH DOES NOT IMPLY LOGARITHMIC SETUP SIZE ON STOCK BITCOIN WITHOUT COVENANTS. Because every child transaction's BIP-341 sighash commits to its parent's path-dependent txid, a full 2^23-step pre-signed tree requires 16,777,216 presigned transactions (~8.734 GiB for 1 signer, ~18.734 GiB for a 10-member committee per single shard proof), exceeding the 6 GiB host cap. Accordingly, `bounded_prefunded_dispute_graph_verified` is true for W in {8, 32, 128} while `full_bitcoin_bisection_enforced` MUST remain false until covenant opcodes (OP_CAT/OP_CTV/OP_CSFS) or compact verifier folding shrinks trace length."
+  },
+  "sha256_manifest": [
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/TRACE05A_NEON_HANDOFF.md",
+      "bytes": 9272,
+      "sha256": "5afe8f00750a99721dc2510033a7d3d8cd8791d41c439b853d8e9501f3fe734f"
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/TRACE05A_BOUNDED_GRAPH_SPEC.md",
+      "bytes": 10938,
+      "sha256": "834952c4e0e44f24fe91cba4ce4291f4957bafd40ab364fb8d5806aab094b499"
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/TRACE05A.md",
+      "bytes": 10194,
+      "sha256": "0d1b25c2435f2bec6c5515d3fb2af35ca13b5facf90ce72c958536dd4d9f34a1"
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/scripts/whir_proving_shards.py",
+      "bytes": 96424,
+      "sha256": "80c7b14df2c65469444d0c32ec0df228005568a9d87ca8a5785e60782a4bce49"
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/scripts/run_trace05a_g1_parity.py",
+      "bytes": 21175,
+      "sha256": "dd3e32f769223d77bf648ae9b92d63e232437872c7c5631d6dd70a7649a496d0"
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/scripts/regtest_trace05a_bounded_graph.py",
+      "bytes": 60487,
+      "sha256": "5248b992bc8306366968518bfff3e26bd7cb0e3602fa7747cc55c9c505cb6daf"
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/scripts/trace05a_g3_audit.py",
+      "bytes": 13345,
+      "sha256": "63943a534e10fb4b75981bb0607a3fb645bfd51c7268ffd043adbf61458640ad"
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/tests/trace05a_g1_g2_v2_parity.rs",
+      "bytes": 29591,
+      "sha256": "ebe786586fea940835f53a76e0bee80c8e53136dff51a1151812c33c88cc54a0"
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/fixtures/trace05a_gpu_cpu_parity/spark_vk_compact.json",
+      "bytes": 5643,
+      "sha256": "e2e8cd5472cefa1635a78a88e06b6e44f5e41e1c601de409177eaca09f522f8a"
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/fixtures/trace05a_gpu_cpu_parity/batch_demo2_metadata.json",
+      "bytes": 2156,
+      "sha256": "0240a856868bc8565817cc676f0ea30e1a48dab53aa3b90f3fb76cf88666b913"
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/fixtures/trace05a_gpu_cpu_parity/shard0_cpu_proof.bin",
+      "bytes": 1103770,
+      "sha256": "28bee7ebc5e4ba22a8dda2e6efe4158d7ce792e88de815577c404a91f0306ada"
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/fixtures/trace05a_gpu_cpu_parity/shard0_gpu_proof.bin",
+      "bytes": 1099098,
+      "sha256": "fdd95793089b347879854818652e829f5b31d960c468eb62d68854397c6a1a36"
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/fixtures/trace05a_gpu_cpu_parity/shard0_public_inputs.bin",
+      "bytes": 584,
+      "sha256": "1d1a4462202a991005d89c2d439bf5bd7855b1af453c08cc0034e0aa7cd6ee4f"
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/fixtures/trace05a_gpu_cpu_parity/shard1_cpu_proof.bin",
+      "bytes": 1102394,
+      "sha256": "7eac331fc9843f90fd27876ccff96b39e014d4119e4034163c978b3422e6f221"
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/fixtures/trace05a_gpu_cpu_parity/shard1_gpu_proof.bin",
+      "bytes": 1101946,
+      "sha256": "8177435f82fdc62f1ecbc2e1726db01cb4b4c880650a0235fe08dab945b5d149"
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/fixtures/trace05a_gpu_cpu_parity/shard1_public_inputs.bin",
+      "bytes": 584,
+      "sha256": "306d8f1bf2099914609558bec86d33d3ed1c95d5dcf659a68e63c0c649ed47e2"
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/receipts/trace05a_g0_baseline.json",
+      "bytes": 4064,
+      "sha256": "9d5fb1dd6af83f42bafb7c2c07f0c1b7fc3063844051790325f20c2c562eff0a"
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/receipts/trace05a_g1_coordinator_batches.json",
+      "bytes": 16434,
+      "sha256": "9b1881d2ab928dd764ebff9d4739b29bd0cc4488863711b2a8ea1d267367d6a9"
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/receipts/trace05a_g1_v2_execution_parity.json",
+      "bytes": 3229,
+      "sha256": "b287f09b4bcc4818aea7ee55f2615888be0aed82ba6a7ca8056036626b75ecf2"
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/receipts/trace05a_g2_real_window_anchor.json",
+      "bytes": 127386,
+      "sha256": "c2fb0966461d9328221642b451516192dcef770fe75dd19af8354a6bf2e30101"
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/receipts/trace05a_g2_bounded_regtest_graph.json",
+      "bytes": 33432,
+      "sha256": "021c75d6c2f10dd5df93e5d51a1842fd8b1a7df5a19241d7d4c3d73db8c7a20c"
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/receipts/WHIR_GPU01_STATUS.json",
+      "bytes": 5421,
+      "sha256": "bc213604f6b180baca3d8cb6dcf7bbb0dff77a582f6de259487a225f14c2ea72"
+    }
+  ],
+  "passed": true
+}
