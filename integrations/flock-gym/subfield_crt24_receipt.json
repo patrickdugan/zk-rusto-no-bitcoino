@@ -1,0 +1,18 @@
+{
+  "schema": "pqgc01b-gf128-crt24-bilinear/v1",
+  "assertions": 83219,
+  "byte_field_pairs": 65536,
+  "field_basis_pairs": 16384,
+  "random_field_pairs": 128,
+  "edge_field_pairs": 16,
+  "extension_basis_rank": 128,
+  "interpolation_points": 31,
+  "byte_multiplication_ands": 24,
+  "premerge_rank_terms": 744,
+  "nonfree_ands": 744,
+  "input_xors_without_cse": 93404,
+  "output_xors_without_cse": 47722,
+  "total_xors_without_cse": 141126,
+  "previous_karatsuba_ands": 2187,
+  "scope": "Exact bilinear 31-point GF256 interpolation composed with 24-AND mixed-degree CRT byte multiplication; full ordered GHASH basis-pair certificate."
+}
