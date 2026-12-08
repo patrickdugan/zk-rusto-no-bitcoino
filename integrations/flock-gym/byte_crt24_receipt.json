@@ -1,0 +1,25 @@
+{
+  "schema": "pqgc01b-gf256-crt24/v1",
+  "omega": 188,
+  "coordinate_basis": [
+    1,
+    188,
+    2,
+    99,
+    4,
+    198,
+    8,
+    151
+  ],
+  "quadratic": [
+    2,
+    1,
+    1
+  ],
+  "finite_places": 4,
+  "infinity_places": 1,
+  "quadratic_places": 1,
+  "and_gates": 24,
+  "exhaustive_byte_pairs": 65536,
+  "assertions": 65851
+}
