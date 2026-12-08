@@ -2738,3 +2738,7 @@ fn trace08a_authentication_cost_inventory() {
 #[cfg(test)]
 #[path = "trace08c_rom_constant_diagnostic.rs"]
 mod trace08c_rom_constant_diagnostic;
+
+#[cfg(test)]
+#[path = "trace08d_set_constant_local.rs"]
+mod trace08d_set_constant_local;

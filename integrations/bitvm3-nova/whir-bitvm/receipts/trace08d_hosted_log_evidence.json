@@ -1,0 +1,552 @@
+{
+  "source": "GitHub Actions job log extracted JSON; not original ZIP bytes",
+  "source_commit": "af06838e953b396b2fa43edcaaef25345377407d",
+  "tested_merge": "01888b66820dc14c1fb277490d2be408e92e3eae",
+  "matched_blobs": [
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/src/trace_step_circuits_v2.rs",
+      "sha": "d31ab2695254d9972ec28515f6db4ab6ffe5999a",
+      "match": true
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/src/trace08d_set_constant_local.rs",
+      "sha": "7b168acdfc6817849d2901efd33af0e879b268a6",
+      "match": true
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/src/trace_vm_v2.rs",
+      "sha": "90495387ad5b014d8756f023aed3c2bfdb7b89ce",
+      "match": true
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/Cargo.lock",
+      "sha": "e81ffc73771ac1757f4c3595414c570707b1f343",
+      "match": true
+    },
+    {
+      "path": ".github/workflows/whir-trace08d-set-constant-local.yml",
+      "sha": "1fc8de149ed7473b3f0455af2f80327977b2533b",
+      "match": true
+    }
+  ],
+  "run_id": 48072678787,
+  "job_id": 147499567694,
+  "artifact": {
+    "id": 16173167233,
+    "github_reported_sha256": "fdeb325ac12cb8b6013cae79efb2ab8645204d4cefc34089cf405a7f8d93e909",
+    "receipt_sha256": "3cad359050f1bb19c469e6bff4e26f83eea9b2b4bee7a663dc02dc72feb28870"
+  },
+  "receipt": {
+    "actual_ciphertext_measured": false,
+    "advancement_gate_passed": true,
+    "production_relation_changed": false,
+    "reference_steps": 7137082,
+    "rows": [
+      {
+        "baseline_nonfree": 2489380,
+        "candidate_nonfree": 492002,
+        "controls": [
+          {
+            "baseline": true,
+            "candidate": true,
+            "expected": true,
+            "native": true,
+            "variant": "honest"
+          },
+          {
+            "baseline": true,
+            "candidate": true,
+            "expected": true,
+            "native": true,
+            "variant": "sticky_false"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "u0"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "u1"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "q"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "r"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "transcript"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "memory_root"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "leaf24"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "proof_cursor"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "pc"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "step_index"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "latch"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "halted"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "flags"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "code_path"
+          }
+        ],
+        "estimated_baseline_bytes": 39830080,
+        "estimated_candidate_bytes": 7872032,
+        "gate_passed": true,
+        "opcode": 10,
+        "pc": 1,
+        "step": 1
+      },
+      {
+        "baseline_nonfree": 2489380,
+        "candidate_nonfree": 492002,
+        "controls": [
+          {
+            "baseline": true,
+            "candidate": true,
+            "expected": true,
+            "native": true,
+            "variant": "honest"
+          },
+          {
+            "baseline": true,
+            "candidate": true,
+            "expected": true,
+            "native": true,
+            "variant": "sticky_false"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "u0"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "u1"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "q"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "r"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "transcript"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "memory_root"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "leaf24"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "proof_cursor"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "pc"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "step_index"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "latch"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "halted"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "flags"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "code_path"
+          }
+        ],
+        "estimated_baseline_bytes": 39830080,
+        "estimated_candidate_bytes": 7872032,
+        "gate_passed": true,
+        "opcode": 10,
+        "pc": 3,
+        "step": 3
+      },
+      {
+        "baseline_nonfree": 2489380,
+        "candidate_nonfree": 492002,
+        "controls": [
+          {
+            "baseline": true,
+            "candidate": true,
+            "expected": true,
+            "native": true,
+            "variant": "honest"
+          },
+          {
+            "baseline": true,
+            "candidate": true,
+            "expected": true,
+            "native": true,
+            "variant": "sticky_false"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "u0"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "u1"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "q"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "r"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "transcript"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "memory_root"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "leaf24"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "proof_cursor"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "pc"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "step_index"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "latch"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "halted"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "flags"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "code_path"
+          }
+        ],
+        "estimated_baseline_bytes": 39830080,
+        "estimated_candidate_bytes": 7872032,
+        "gate_passed": true,
+        "opcode": 10,
+        "pc": 5,
+        "step": 5
+      },
+      {
+        "baseline_nonfree": 2489380,
+        "candidate_nonfree": 492002,
+        "controls": [
+          {
+            "baseline": true,
+            "candidate": true,
+            "expected": true,
+            "native": true,
+            "variant": "honest"
+          },
+          {
+            "baseline": true,
+            "candidate": true,
+            "expected": true,
+            "native": true,
+            "variant": "sticky_false"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "u0"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "u1"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "q"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "r"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "transcript"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "memory_root"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "leaf24"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "proof_cursor"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "pc"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "step_index"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "latch"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "halted"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "flags"
+          },
+          {
+            "baseline": false,
+            "candidate": false,
+            "expected": false,
+            "native": false,
+            "variant": "code_path"
+          }
+        ],
+        "estimated_baseline_bytes": 39830080,
+        "estimated_candidate_bytes": 7872032,
+        "gate_passed": true,
+        "opcode": 10,
+        "pc": 7,
+        "step": 7
+      }
+    ],
+    "schema": "whir-trace08d/set-constant-local/v1",
+    "seconds": 19.841714092,
+    "security_promoted": false
+  },
+  "audit": {
+    "pins": 4,
+    "positive_cases": 8,
+    "negative_cases": 56,
+    "advancement_gate_passed": true
+  }
+}
