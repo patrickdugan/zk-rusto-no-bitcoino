@@ -1,0 +1,55 @@
+name: WHIR TRACE-05C Real Trace Locality CI
+on:
+  push:
+    branches: ['research/whir-trace05c-real-locality']
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/**'
+      - '.github/workflows/whir-trace05c-real-locality.yml'
+  pull_request:
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/tests/trace05c_real_locality.rs'
+      - 'integrations/bitvm3-nova/whir-bitvm/src/trace_vm_v2.rs'
+      - '.github/workflows/whir-trace05c-real-locality.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: whir-trace05c-real-locality-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  real-locality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      CARGO_BUILD_JOBS: '4'
+      RAYON_NUM_THREADS: '4'
+      CUDA_VISIBLE_DEVICES: ''
+      RUSTUP_TOOLCHAIN: stable
+    defaults:
+      run:
+        shell: bash
+        working-directory: integrations/bitvm3-nova/whir-bitvm
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Prepare locked CPU build and report directory
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/trace05c-locality"
+          rustup update stable
+          rustc --version | tee "$RUNNER_TEMP/trace05c-locality/rust-version.txt"
+          sha256sum Cargo.lock | tee "$RUNNER_TEMP/trace05c-locality/lockfile-sha256.txt"
+          cargo test --locked --release -j 4 --test trace05c_real_locality --no-run 2>&1 | tee "$RUNNER_TEMP/trace05c-locality/build.log"
+      - name: Real V2 fixture replay and locality reference
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/trace05c-locality"
+          export TRACE05C_LOCALITY_OUT="$OUT/receipt.json"
+          /usr/bin/time -v -o "$OUT/runtime-resource.txt" cargo test --release --locked -j 4 --test trace05c_real_locality -- --nocapture --test-threads=1 2>&1 | tee "$OUT/replay.log"
+          test -s "$OUT/receipt.json"
+          sha256sum "$OUT/receipt.json" | tee "$OUT/receipt-sha256.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: trace05c-real-locality-${{ github.sha }}
+          path: ${{ runner.temp }}/trace05c-locality
+          if-no-files-found: warn

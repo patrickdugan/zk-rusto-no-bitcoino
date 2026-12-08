@@ -1,0 +1,4953 @@
+{
+  "actual_garbling_reduction_verified": false,
+  "code_root": "2ac9369ae9defeffdb95e43a0bed9847ffd44bf4bf1740d6ebde557567c7386d",
+  "fixture_runs": [
+    {
+      "baseline_generic_nonfree_gates": 22713127853918,
+      "baseline_one_instance_ciphertext_bytes": 363410045662688,
+      "checkpoint_merkle_root": "e6192b54fcae14d318aa581a34cc997f58349b5ce3b7e004066970389b84879d",
+      "label": "shard0_cpu",
+      "native_self_check_failures": 0,
+      "opcode_histogram": [
+        {
+          "count": 2305,
+          "kind": 0,
+          "sub_op": 0,
+          "variant": 0
+        },
+        {
+          "count": 4956,
+          "kind": 1,
+          "sub_op": 0,
+          "variant": 0
+        },
+        {
+          "count": 1895,
+          "kind": 1,
+          "sub_op": 0,
+          "variant": 1
+        },
+        {
+          "count": 1895,
+          "kind": 1,
+          "sub_op": 0,
+          "variant": 2
+        },
+        {
+          "count": 112,
+          "kind": 1,
+          "sub_op": 0,
+          "variant": 3
+        },
+        {
+          "count": 35093,
+          "kind": 2,
+          "sub_op": 0,
+          "variant": 0
+        },
+        {
+          "count": 30871,
+          "kind": 2,
+          "sub_op": 1,
+          "variant": 0
+        },
+        {
+          "count": 35287,
+          "kind": 2,
+          "sub_op": 2,
+          "variant": 0
+        },
+        {
+          "count": 27309,
+          "kind": 2,
+          "sub_op": 3,
+          "variant": 0
+        },
+        {
+          "count": 27303,
+          "kind": 2,
+          "sub_op": 4,
+          "variant": 0
+        },
+        {
+          "count": 24,
+          "kind": 2,
+          "sub_op": 5,
+          "variant": 0
+        },
+        {
+          "count": 195,
+          "kind": 2,
+          "sub_op": 6,
+          "variant": 0
+        },
+        {
+          "count": 419,
+          "kind": 2,
+          "sub_op": 7,
+          "variant": 0
+        },
+        {
+          "count": 20,
+          "kind": 2,
+          "sub_op": 8,
+          "variant": 0
+        },
+        {
+          "count": 89,
+          "kind": 2,
+          "sub_op": 9,
+          "variant": 0
+        },
+        {
+          "count": 41185,
+          "kind": 3,
+          "sub_op": 0,
+          "variant": 0
+        },
+        {
+          "count": 24224,
+          "kind": 3,
+          "sub_op": 1,
+          "variant": 0
+        },
+        {
+          "count": 2007,
+          "kind": 3,
+          "sub_op": 2,
+          "variant": 0
+        },
+        {
+          "count": 4560,
+          "kind": 3,
+          "sub_op": 3,
+          "variant": 0
+        },
+        {
+          "count": 16833,
+          "kind": 4,
+          "sub_op": 0,
+          "variant": 3
+        },
+        {
+          "count": 301619,
+          "kind": 5,
+          "sub_op": 0,
+          "variant": 0
+        },
+        {
+          "count": 402192,
+          "kind": 5,
+          "sub_op": 1,
+          "variant": 1
+        },
+        {
+          "count": 263669,
+          "kind": 5,
+          "sub_op": 2,
+          "variant": 0
+        },
+        {
+          "count": 466474,
+          "kind": 5,
+          "sub_op": 2,
+          "variant": 1
+        },
+        {
+          "count": 152076,
+          "kind": 5,
+          "sub_op": 3,
+          "variant": 0
+        },
+        {
+          "count": 228585,
+          "kind": 5,
+          "sub_op": 3,
+          "variant": 1
+        },
+        {
+          "count": 14221,
+          "kind": 5,
+          "sub_op": 4,
+          "variant": 0
+        },
+        {
+          "count": 6086,
+          "kind": 5,
+          "sub_op": 5,
+          "variant": 0
+        },
+        {
+          "count": 82,
+          "kind": 5,
+          "sub_op": 6,
+          "variant": 0
+        },
+        {
+          "count": 2140,
+          "kind": 5,
+          "sub_op": 7,
+          "variant": 0
+        },
+        {
+          "count": 3567,
+          "kind": 5,
+          "sub_op": 8,
+          "variant": 0
+        },
+        {
+          "count": 144,
+          "kind": 5,
+          "sub_op": 8,
+          "variant": 1
+        },
+        {
+          "count": 1,
+          "kind": 5,
+          "sub_op": 9,
+          "variant": 0
+        },
+        {
+          "count": 3144,
+          "kind": 5,
+          "sub_op": 10,
+          "variant": 0
+        },
+        {
+          "count": 459771,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 0
+        },
+        {
+          "count": 85721,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 1
+        },
+        {
+          "count": 109505,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 2
+        },
+        {
+          "count": 2008,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 3
+        },
+        {
+          "count": 231610,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 4
+        },
+        {
+          "count": 134087,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 5
+        },
+        {
+          "count": 59869,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 6
+        },
+        {
+          "count": 97373,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 7
+        },
+        {
+          "count": 512816,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 8
+        },
+        {
+          "count": 96981,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 9
+        },
+        {
+          "count": 1,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 0
+        },
+        {
+          "count": 1,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 1
+        },
+        {
+          "count": 1,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 2
+        },
+        {
+          "count": 1,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 3
+        },
+        {
+          "count": 1,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 4
+        },
+        {
+          "count": 2,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 16
+        },
+        {
+          "count": 2,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 17
+        },
+        {
+          "count": 2,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 18
+        },
+        {
+          "count": 2,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 19
+        },
+        {
+          "count": 2,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 20
+        },
+        {
+          "count": 37174,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 0
+        },
+        {
+          "count": 954549,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 1
+        },
+        {
+          "count": 131080,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 2
+        },
+        {
+          "count": 16833,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 4
+        },
+        {
+          "count": 18844,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 5
+        },
+        {
+          "count": 228,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 6
+        },
+        {
+          "count": 14843,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 7
+        },
+        {
+          "count": 258874,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 128
+        },
+        {
+          "count": 59904,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 129
+        },
+        {
+          "count": 133177,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 0
+        },
+        {
+          "count": 17061,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 1
+        },
+        {
+          "count": 16849,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 2
+        },
+        {
+          "count": 286851,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 3
+        },
+        {
+          "count": 14221,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 4
+        },
+        {
+          "count": 6086,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 5
+        },
+        {
+          "count": 16,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 6
+        },
+        {
+          "count": 16,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 7
+        },
+        {
+          "count": 917430,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 16
+        },
+        {
+          "count": 9389,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 17
+        },
+        {
+          "count": 128838,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 18
+        },
+        {
+          "count": 224464,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 19
+        },
+        {
+          "count": 17,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 22
+        }
+      ],
+      "proof_sha256": "28bee7ebc5e4ba22a8dda2e6efe4158d7ce792e88de815577c404a91f0306ada",
+      "public_inputs_sha256": "1d1a4462202a991005d89c2d439bf5bd7855b1af453c08cc0034e0aa7cd6ee4f",
+      "step_counts": [
+        2305,
+        8858,
+        156610,
+        71976,
+        16833,
+        6880500
+      ],
+      "steps": 7137082,
+      "wall_seconds": 30.157045595,
+      "width_profiles": [
+        {
+          "authentication_sha_block_ratio": 1.3125528955528454,
+          "baseline_sha_blocks_total": 317385658,
+          "candidate_sha_blocks_total": 241807899,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 249797870,
+              "ram": 44362025,
+              "tape": 23225763
+            },
+            "candidate_blocks": {
+              "code": 174818996,
+              "ram": 43763140,
+              "tape": 23225763
+            },
+            "code_group_frontier_nodes": 81502389,
+            "dynamic_leaves": 4798514,
+            "length_histogram": {
+              "1": 2459946,
+              "2": 2338568
+            },
+            "max_candidate_blocks_per_leaf": 137,
+            "max_ram_touched_per_leaf": 2,
+            "max_tape_chunks_per_leaf": 1,
+            "microsteps": 7137082,
+            "multi_microsteps": 4677136,
+            "ram_accesses": 1149064,
+            "ram_group_dirty": 378288,
+            "ram_group_frontier_nodes": 15665516,
+            "ram_group_unique": 1149064,
+            "ram_writes": 380661,
+            "static_groups": 69594,
+            "tape_group_frontier_nodes": 11260976,
+            "tape_group_unique": 703811,
+            "tape_reads": 703811,
+            "width": 2
+          },
+          "microstep_to_leaf_ratio": 1.4873525428914034,
+          "planner_arm": "conservative"
+        },
+        {
+          "authentication_sha_block_ratio": 1.5634391027483536,
+          "baseline_sha_blocks_total": 317385658,
+          "candidate_sha_blocks_total": 203004810,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 249797870,
+              "ram": 44362025,
+              "tape": 23225763
+            },
+            "candidate_blocks": {
+              "code": 144926192,
+              "ram": 40072749,
+              "tape": 18005869
+            },
+            "code_group_frontier_nodes": 65622464,
+            "dynamic_leaves": 3864991,
+            "length_histogram": {
+              "1": 2365613,
+              "2": 565855,
+              "3": 94333,
+              "4": 839190
+            },
+            "max_candidate_blocks_per_leaf": 160,
+            "max_ram_touched_per_leaf": 3,
+            "max_tape_chunks_per_leaf": 2,
+            "microsteps": 7137082,
+            "multi_microsteps": 4771469,
+            "ram_accesses": 1149064,
+            "ram_group_dirty": 378288,
+            "ram_group_frontier_nodes": 13702245,
+            "ram_group_unique": 1132157,
+            "ram_writes": 380661,
+            "static_groups": 62594,
+            "tape_group_frontier_nodes": 8708115,
+            "tape_group_unique": 559385,
+            "tape_reads": 703811,
+            "width": 4
+          },
+          "microstep_to_leaf_ratio": 1.8465973141981442,
+          "planner_arm": "conservative"
+        },
+        {
+          "authentication_sha_block_ratio": 1.709285022612563,
+          "baseline_sha_blocks_total": 317385658,
+          "candidate_sha_blocks_total": 185683285,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 249797870,
+              "ram": 44362025,
+              "tape": 23225763
+            },
+            "candidate_blocks": {
+              "code": 134044092,
+              "ram": 39229332,
+              "tape": 12409861
+            },
+            "code_group_frontier_nodes": 59835958,
+            "dynamic_leaves": 3519535,
+            "length_histogram": {
+              "1": 2291252,
+              "2": 537735,
+              "3": 84493,
+              "4": 260599,
+              "5": 74361,
+              "6": 28120,
+              "7": 9840,
+              "8": 233135
+            },
+            "max_candidate_blocks_per_leaf": 189,
+            "max_ram_touched_per_leaf": 4,
+            "max_tape_chunks_per_leaf": 2,
+            "microsteps": 7137082,
+            "multi_microsteps": 4845830,
+            "ram_accesses": 1149064,
+            "ram_group_dirty": 378288,
+            "ram_group_frontier_nodes": 13325934,
+            "ram_group_unique": 1129410,
+            "ram_writes": 380661,
+            "static_groups": 59249,
+            "tape_group_frontier_nodes": 5931583,
+            "tape_group_unique": 427441,
+            "tape_reads": 703811,
+            "width": 8
+          },
+          "microstep_to_leaf_ratio": 2.0278479969655083,
+          "planner_arm": "conservative"
+        },
+        {
+          "authentication_sha_block_ratio": 1.7923861946119803,
+          "baseline_sha_blocks_total": 317385658,
+          "candidate_sha_blocks_total": 177074371,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 249797870,
+              "ram": 44362025,
+              "tape": 23225763
+            },
+            "candidate_blocks": {
+              "code": 129660016,
+              "ram": 38106431,
+              "tape": 9307924
+            },
+            "code_group_frontier_nodes": 57506551,
+            "dynamic_leaves": 3382166,
+            "length_histogram": {
+              "1": 2287339,
+              "10": 315,
+              "11": 4073,
+              "12": 14844,
+              "13": 2055,
+              "14": 18824,
+              "15": 3,
+              "16": 93342,
+              "2": 537420,
+              "3": 80420,
+              "4": 245755,
+              "5": 72306,
+              "6": 9296,
+              "7": 9837,
+              "8": 2424,
+              "9": 3913
+            },
+            "max_candidate_blocks_per_leaf": 222,
+            "max_ram_touched_per_leaf": 8,
+            "max_tape_chunks_per_leaf": 2,
+            "microsteps": 7137082,
+            "multi_microsteps": 4849743,
+            "ram_accesses": 1149064,
+            "ram_group_dirty": 378285,
+            "ram_group_frontier_nodes": 12962016,
+            "ram_group_unique": 1125368,
+            "ram_writes": 380661,
+            "static_groups": 58502,
+            "tape_group_frontier_nodes": 4405324,
+            "tape_group_unique": 347374,
+            "tape_reads": 703811,
+            "width": 16
+          },
+          "microstep_to_leaf_ratio": 2.1102104391091387,
+          "planner_arm": "conservative"
+        },
+        {
+          "authentication_sha_block_ratio": 1.8262056740104453,
+          "baseline_sha_blocks_total": 317385658,
+          "candidate_sha_blocks_total": 173795133,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 249797870,
+              "ram": 44362025,
+              "tape": 23225763
+            },
+            "candidate_blocks": {
+              "code": 127440090,
+              "ram": 38098127,
+              "tape": 8256916
+            },
+            "code_group_frontier_nodes": 56326959,
+            "dynamic_leaves": 3312537,
+            "length_histogram": {
+              "1": 2268947,
+              "10": 315,
+              "11": 4072,
+              "12": 14843,
+              "13": 2055,
+              "14": 18824,
+              "15": 3,
+              "16": 2,
+              "17": 18392,
+              "19": 18661,
+              "2": 537420,
+              "21": 3,
+              "22": 6851,
+              "24": 2009,
+              "27": 1,
+              "28": 1,
+              "3": 61759,
+              "32": 23711,
+              "4": 245755,
+              "5": 72303,
+              "6": 2445,
+              "7": 9837,
+              "8": 415,
+              "9": 3913
+            },
+            "max_candidate_blocks_per_leaf": 281,
+            "max_ram_touched_per_leaf": 12,
+            "max_tape_chunks_per_leaf": 3,
+            "microsteps": 7137082,
+            "multi_microsteps": 4868135,
+            "ram_accesses": 1149064,
+            "ram_group_dirty": 378285,
+            "ram_group_frontier_nodes": 12955909,
+            "ram_group_unique": 1125368,
+            "ram_writes": 380661,
+            "static_groups": 58343,
+            "tape_group_frontier_nodes": 3884087,
+            "tape_group_unique": 322812,
+            "tape_reads": 703811,
+            "width": 32
+          },
+          "microstep_to_leaf_ratio": 2.1545667263490187,
+          "planner_arm": "conservative"
+        },
+        {
+          "authentication_sha_block_ratio": 1.8438180134683109,
+          "baseline_sha_blocks_total": 317385658,
+          "candidate_sha_blocks_total": 172135024,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 249797870,
+              "ram": 44362025,
+              "tape": 23225763
+            },
+            "candidate_blocks": {
+              "code": 126676738,
+              "ram": 37490701,
+              "tape": 7967585
+            },
+            "code_group_frontier_nodes": 55921572,
+            "dynamic_leaves": 3288826,
+            "length_histogram": {
+              "1": 2268947,
+              "10": 315,
+              "11": 4072,
+              "12": 14843,
+              "13": 2055,
+              "14": 18824,
+              "16": 2,
+              "17": 18392,
+              "19": 18661,
+              "2": 537420,
+              "21": 3,
+              "24": 2,
+              "27": 1,
+              "28": 1,
+              "3": 61759,
+              "36": 14842,
+              "39": 7,
+              "4": 230913,
+              "41": 1,
+              "47": 3,
+              "5": 72303,
+              "54": 6851,
+              "56": 2007,
+              "6": 2445,
+              "7": 9830,
+              "8": 415,
+              "9": 3912
+            },
+            "max_candidate_blocks_per_leaf": 352,
+            "max_ram_touched_per_leaf": 12,
+            "max_tape_chunks_per_leaf": 4,
+            "microsteps": 7137082,
+            "multi_microsteps": 4868135,
+            "ram_accesses": 1149064,
+            "ram_group_dirty": 378285,
+            "ram_group_frontier_nodes": 12752631,
+            "ram_group_unique": 1125368,
+            "ram_writes": 380661,
+            "static_groups": 58270,
+            "tape_group_frontier_nodes": 3742200,
+            "tape_group_unique": 315047,
+            "tape_reads": 703811,
+            "width": 64
+          },
+          "microstep_to_leaf_ratio": 2.170100212051352,
+          "planner_arm": "conservative"
+        },
+        {
+          "authentication_sha_block_ratio": 1.8438180134683109,
+          "baseline_sha_blocks_total": 317385658,
+          "candidate_sha_blocks_total": 172135024,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 249797870,
+              "ram": 44362025,
+              "tape": 23225763
+            },
+            "candidate_blocks": {
+              "code": 126676738,
+              "ram": 37490701,
+              "tape": 7967585
+            },
+            "code_group_frontier_nodes": 55921572,
+            "dynamic_leaves": 3288826,
+            "length_histogram": {
+              "1": 2268947,
+              "10": 315,
+              "11": 4072,
+              "12": 14843,
+              "13": 2055,
+              "14": 18824,
+              "16": 2,
+              "17": 18392,
+              "19": 18661,
+              "2": 537420,
+              "21": 3,
+              "24": 2,
+              "27": 1,
+              "28": 1,
+              "3": 61759,
+              "36": 14842,
+              "39": 7,
+              "4": 230913,
+              "41": 1,
+              "47": 3,
+              "5": 72303,
+              "54": 6851,
+              "56": 2007,
+              "6": 2445,
+              "7": 9830,
+              "8": 415,
+              "9": 3912
+            },
+            "max_candidate_blocks_per_leaf": 352,
+            "max_ram_touched_per_leaf": 12,
+            "max_tape_chunks_per_leaf": 4,
+            "microsteps": 7137082,
+            "multi_microsteps": 4868135,
+            "ram_accesses": 1149064,
+            "ram_group_dirty": 378285,
+            "ram_group_frontier_nodes": 12752631,
+            "ram_group_unique": 1125368,
+            "ram_writes": 380661,
+            "static_groups": 58270,
+            "tape_group_frontier_nodes": 3742200,
+            "tape_group_unique": 315047,
+            "tape_reads": 703811,
+            "width": 128
+          },
+          "microstep_to_leaf_ratio": 2.170100212051352,
+          "planner_arm": "conservative"
+        },
+        {
+          "authentication_sha_block_ratio": 1.370697373195446,
+          "baseline_sha_blocks_total": 317385658,
+          "candidate_sha_blocks_total": 231550497,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 249797870,
+              "ram": 44362025,
+              "tape": 23225763
+            },
+            "candidate_blocks": {
+              "code": 164561594,
+              "ram": 43763140,
+              "tape": 23225763
+            },
+            "code_group_frontier_nodes": 76050668,
+            "dynamic_leaves": 4475494,
+            "length_histogram": {
+              "1": 1813906,
+              "2": 2661588
+            },
+            "max_candidate_blocks_per_leaf": 137,
+            "max_ram_touched_per_leaf": 2,
+            "max_tape_chunks_per_leaf": 1,
+            "microsteps": 7137082,
+            "multi_microsteps": 5323176,
+            "ram_accesses": 1149064,
+            "ram_group_dirty": 378288,
+            "ram_group_frontier_nodes": 15665516,
+            "ram_group_unique": 1149064,
+            "ram_writes": 380661,
+            "static_groups": 68836,
+            "tape_group_frontier_nodes": 11260976,
+            "tape_group_unique": 703811,
+            "tape_reads": 703811,
+            "width": 2
+          },
+          "microstep_to_leaf_ratio": 1.5947026183031414,
+          "planner_arm": "terminal_branch"
+        },
+        {
+          "authentication_sha_block_ratio": 1.8001404740196172,
+          "baseline_sha_blocks_total": 317385658,
+          "candidate_sha_blocks_total": 176311606,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 249797870,
+              "ram": 44362025,
+              "tape": 23225763
+            },
+            "candidate_blocks": {
+              "code": 118232988,
+              "ram": 40072749,
+              "tape": 18005869
+            },
+            "code_group_frontier_nodes": 51435992,
+            "dynamic_leaves": 3025121,
+            "length_histogram": {
+              "1": 1277525,
+              "2": 297223,
+              "3": 536381,
+              "4": 913992
+            },
+            "max_candidate_blocks_per_leaf": 160,
+            "max_ram_touched_per_leaf": 3,
+            "max_tape_chunks_per_leaf": 2,
+            "microsteps": 7137082,
+            "multi_microsteps": 5859557,
+            "ram_accesses": 1149064,
+            "ram_group_dirty": 378288,
+            "ram_group_frontier_nodes": 13702245,
+            "ram_group_unique": 1132157,
+            "ram_writes": 380661,
+            "static_groups": 53821,
+            "tape_group_frontier_nodes": 8708115,
+            "tape_group_unique": 559385,
+            "tape_reads": 703811,
+            "width": 4
+          },
+          "microstep_to_leaf_ratio": 2.359271579550041,
+          "planner_arm": "terminal_branch"
+        },
+        {
+          "authentication_sha_block_ratio": 2.053348853746427,
+          "baseline_sha_blocks_total": 317385658,
+          "candidate_sha_blocks_total": 154569769,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 249797870,
+              "ram": 44362025,
+              "tape": 23225763
+            },
+            "candidate_blocks": {
+              "code": 102930576,
+              "ram": 39229332,
+              "tape": 12409861
+            },
+            "code_group_frontier_nodes": 43297706,
+            "dynamic_leaves": 2538041,
+            "length_histogram": {
+              "1": 1067636,
+              "2": 281986,
+              "3": 516951,
+              "4": 184388,
+              "5": 209889,
+              "6": 15237,
+              "7": 19430,
+              "8": 242524
+            },
+            "max_candidate_blocks_per_leaf": 189,
+            "max_ram_touched_per_leaf": 4,
+            "max_tape_chunks_per_leaf": 2,
+            "microsteps": 7137082,
+            "multi_microsteps": 6069446,
+            "ram_accesses": 1149064,
+            "ram_group_dirty": 378288,
+            "ram_group_frontier_nodes": 13325934,
+            "ram_group_unique": 1129410,
+            "ram_writes": 380661,
+            "static_groups": 49173,
+            "tape_group_frontier_nodes": 5931583,
+            "tape_group_unique": 427441,
+            "tape_reads": 703811,
+            "width": 8
+          },
+          "microstep_to_leaf_ratio": 2.8120436194687164,
+          "planner_arm": "terminal_branch"
+        },
+        {
+          "authentication_sha_block_ratio": 2.1745864575612983,
+          "baseline_sha_blocks_total": 317385658,
+          "candidate_sha_blocks_total": 145952191,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 249797870,
+              "ram": 44362025,
+              "tape": 23225763
+            },
+            "candidate_blocks": {
+              "code": 98537836,
+              "ram": 38106431,
+              "tape": 9307924
+            },
+            "code_group_frontier_nodes": 40963700,
+            "dynamic_leaves": 2400405,
+            "length_histogram": {
+              "1": 1065463,
+              "10": 2200,
+              "11": 2188,
+              "12": 2008,
+              "13": 14850,
+              "14": 2048,
+              "15": 18827,
+              "16": 93342,
+              "2": 279786,
+              "3": 514763,
+              "4": 182380,
+              "5": 195039,
+              "6": 13189,
+              "7": 603,
+              "8": 11546,
+              "9": 2173
+            },
+            "max_candidate_blocks_per_leaf": 222,
+            "max_ram_touched_per_leaf": 8,
+            "max_tape_chunks_per_leaf": 2,
+            "microsteps": 7137082,
+            "multi_microsteps": 6071619,
+            "ram_accesses": 1149064,
+            "ram_group_dirty": 378285,
+            "ram_group_frontier_nodes": 12962016,
+            "ram_group_unique": 1125368,
+            "ram_writes": 380661,
+            "static_groups": 48371,
+            "tape_group_frontier_nodes": 4405324,
+            "tape_group_unique": 347374,
+            "tape_reads": 703811,
+            "width": 16
+          },
+          "microstep_to_leaf_ratio": 2.9732824252574046,
+          "planner_arm": "terminal_branch"
+        },
+        {
+          "authentication_sha_block_ratio": 2.2245685853886354,
+          "baseline_sha_blocks_total": 317385658,
+          "candidate_sha_blocks_total": 142672903,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 249797870,
+              "ram": 44362025,
+              "tape": 23225763
+            },
+            "candidate_blocks": {
+              "code": 96317860,
+              "ram": 38098127,
+              "tape": 8256916
+            },
+            "code_group_frontier_nodes": 39784081,
+            "dynamic_leaves": 2330774,
+            "length_histogram": {
+              "1": 1065461,
+              "10": 2200,
+              "11": 2187,
+              "12": 2007,
+              "13": 14850,
+              "14": 2048,
+              "15": 18827,
+              "17": 2,
+              "18": 18392,
+              "19": 5,
+              "2": 261394,
+              "20": 18656,
+              "21": 3,
+              "22": 6851,
+              "24": 2008,
+              "25": 1,
+              "27": 1,
+              "28": 1,
+              "3": 514758,
+              "32": 23711,
+              "4": 163724,
+              "5": 195036,
+              "6": 6338,
+              "7": 603,
+              "8": 9538,
+              "9": 2172
+            },
+            "max_candidate_blocks_per_leaf": 281,
+            "max_ram_touched_per_leaf": 12,
+            "max_tape_chunks_per_leaf": 3,
+            "microsteps": 7137082,
+            "multi_microsteps": 6071621,
+            "ram_accesses": 1149064,
+            "ram_group_dirty": 378285,
+            "ram_group_frontier_nodes": 12955909,
+            "ram_group_unique": 1125368,
+            "ram_writes": 380661,
+            "static_groups": 48210,
+            "tape_group_frontier_nodes": 3884087,
+            "tape_group_unique": 322812,
+            "tape_reads": 703811,
+            "width": 32
+          },
+          "microstep_to_leaf_ratio": 3.0621081237391525,
+          "planner_arm": "terminal_branch"
+        },
+        {
+          "authentication_sha_block_ratio": 2.25075788513204,
+          "baseline_sha_blocks_total": 317385658,
+          "candidate_sha_blocks_total": 141012794,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 249797870,
+              "ram": 44362025,
+              "tape": 23225763
+            },
+            "candidate_blocks": {
+              "code": 95554508,
+              "ram": 37490701,
+              "tape": 7967585
+            },
+            "code_group_frontier_nodes": 39378694,
+            "dynamic_leaves": 2307063,
+            "length_histogram": {
+              "1": 1065461,
+              "10": 2200,
+              "11": 2187,
+              "12": 2007,
+              "13": 14850,
+              "14": 2048,
+              "15": 18824,
+              "17": 2,
+              "18": 18392,
+              "19": 5,
+              "2": 261394,
+              "20": 18656,
+              "21": 3,
+              "24": 1,
+              "25": 1,
+              "27": 1,
+              "28": 1,
+              "3": 514758,
+              "36": 14842,
+              "39": 7,
+              "4": 148882,
+              "41": 1,
+              "47": 3,
+              "5": 195036,
+              "54": 6851,
+              "56": 2007,
+              "6": 6338,
+              "7": 596,
+              "8": 9538,
+              "9": 2171
+            },
+            "max_candidate_blocks_per_leaf": 352,
+            "max_ram_touched_per_leaf": 12,
+            "max_tape_chunks_per_leaf": 4,
+            "microsteps": 7137082,
+            "multi_microsteps": 6071621,
+            "ram_accesses": 1149064,
+            "ram_group_dirty": 378285,
+            "ram_group_frontier_nodes": 12752631,
+            "ram_group_unique": 1125368,
+            "ram_writes": 380661,
+            "static_groups": 48137,
+            "tape_group_frontier_nodes": 3742200,
+            "tape_group_unique": 315047,
+            "tape_reads": 703811,
+            "width": 64
+          },
+          "microstep_to_leaf_ratio": 3.093579152368184,
+          "planner_arm": "terminal_branch"
+        },
+        {
+          "authentication_sha_block_ratio": 2.25075788513204,
+          "baseline_sha_blocks_total": 317385658,
+          "candidate_sha_blocks_total": 141012794,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 249797870,
+              "ram": 44362025,
+              "tape": 23225763
+            },
+            "candidate_blocks": {
+              "code": 95554508,
+              "ram": 37490701,
+              "tape": 7967585
+            },
+            "code_group_frontier_nodes": 39378694,
+            "dynamic_leaves": 2307063,
+            "length_histogram": {
+              "1": 1065461,
+              "10": 2200,
+              "11": 2187,
+              "12": 2007,
+              "13": 14850,
+              "14": 2048,
+              "15": 18824,
+              "17": 2,
+              "18": 18392,
+              "19": 5,
+              "2": 261394,
+              "20": 18656,
+              "21": 3,
+              "24": 1,
+              "25": 1,
+              "27": 1,
+              "28": 1,
+              "3": 514758,
+              "36": 14842,
+              "39": 7,
+              "4": 148882,
+              "41": 1,
+              "47": 3,
+              "5": 195036,
+              "54": 6851,
+              "56": 2007,
+              "6": 6338,
+              "7": 596,
+              "8": 9538,
+              "9": 2171
+            },
+            "max_candidate_blocks_per_leaf": 352,
+            "max_ram_touched_per_leaf": 12,
+            "max_tape_chunks_per_leaf": 4,
+            "microsteps": 7137082,
+            "multi_microsteps": 6071621,
+            "ram_accesses": 1149064,
+            "ram_group_dirty": 378285,
+            "ram_group_frontier_nodes": 12752631,
+            "ram_group_unique": 1125368,
+            "ram_writes": 380661,
+            "static_groups": 48137,
+            "tape_group_frontier_nodes": 3742200,
+            "tape_group_unique": 315047,
+            "tape_reads": 703811,
+            "width": 128
+          },
+          "microstep_to_leaf_ratio": 3.093579152368184,
+          "planner_arm": "terminal_branch"
+        }
+      ]
+    },
+    {
+      "baseline_generic_nonfree_gates": 22786397161912,
+      "baseline_one_instance_ciphertext_bytes": 364582354590592,
+      "checkpoint_merkle_root": "d20ae874239521b95011f2f98281e4e7cd8d72bb03dee6154f633e35bbe8424d",
+      "label": "shard0_gpu",
+      "native_self_check_failures": 0,
+      "opcode_histogram": [
+        {
+          "count": 2305,
+          "kind": 0,
+          "sub_op": 0,
+          "variant": 0
+        },
+        {
+          "count": 4956,
+          "kind": 1,
+          "sub_op": 0,
+          "variant": 0
+        },
+        {
+          "count": 1895,
+          "kind": 1,
+          "sub_op": 0,
+          "variant": 1
+        },
+        {
+          "count": 1895,
+          "kind": 1,
+          "sub_op": 0,
+          "variant": 2
+        },
+        {
+          "count": 112,
+          "kind": 1,
+          "sub_op": 0,
+          "variant": 3
+        },
+        {
+          "count": 35093,
+          "kind": 2,
+          "sub_op": 0,
+          "variant": 0
+        },
+        {
+          "count": 30871,
+          "kind": 2,
+          "sub_op": 1,
+          "variant": 0
+        },
+        {
+          "count": 35287,
+          "kind": 2,
+          "sub_op": 2,
+          "variant": 0
+        },
+        {
+          "count": 27309,
+          "kind": 2,
+          "sub_op": 3,
+          "variant": 0
+        },
+        {
+          "count": 27303,
+          "kind": 2,
+          "sub_op": 4,
+          "variant": 0
+        },
+        {
+          "count": 24,
+          "kind": 2,
+          "sub_op": 5,
+          "variant": 0
+        },
+        {
+          "count": 195,
+          "kind": 2,
+          "sub_op": 6,
+          "variant": 0
+        },
+        {
+          "count": 419,
+          "kind": 2,
+          "sub_op": 7,
+          "variant": 0
+        },
+        {
+          "count": 20,
+          "kind": 2,
+          "sub_op": 8,
+          "variant": 0
+        },
+        {
+          "count": 89,
+          "kind": 2,
+          "sub_op": 9,
+          "variant": 0
+        },
+        {
+          "count": 41185,
+          "kind": 3,
+          "sub_op": 0,
+          "variant": 0
+        },
+        {
+          "count": 24224,
+          "kind": 3,
+          "sub_op": 1,
+          "variant": 0
+        },
+        {
+          "count": 2007,
+          "kind": 3,
+          "sub_op": 2,
+          "variant": 0
+        },
+        {
+          "count": 4560,
+          "kind": 3,
+          "sub_op": 3,
+          "variant": 0
+        },
+        {
+          "count": 16687,
+          "kind": 4,
+          "sub_op": 0,
+          "variant": 3
+        },
+        {
+          "count": 301619,
+          "kind": 5,
+          "sub_op": 0,
+          "variant": 0
+        },
+        {
+          "count": 401024,
+          "kind": 5,
+          "sub_op": 1,
+          "variant": 1
+        },
+        {
+          "count": 262294,
+          "kind": 5,
+          "sub_op": 2,
+          "variant": 0
+        },
+        {
+          "count": 469851,
+          "kind": 5,
+          "sub_op": 2,
+          "variant": 1
+        },
+        {
+          "count": 151492,
+          "kind": 5,
+          "sub_op": 3,
+          "variant": 0
+        },
+        {
+          "count": 231367,
+          "kind": 5,
+          "sub_op": 3,
+          "variant": 1
+        },
+        {
+          "count": 14221,
+          "kind": 5,
+          "sub_op": 4,
+          "variant": 0
+        },
+        {
+          "count": 6095,
+          "kind": 5,
+          "sub_op": 5,
+          "variant": 0
+        },
+        {
+          "count": 82,
+          "kind": 5,
+          "sub_op": 6,
+          "variant": 0
+        },
+        {
+          "count": 2140,
+          "kind": 5,
+          "sub_op": 7,
+          "variant": 0
+        },
+        {
+          "count": 3713,
+          "kind": 5,
+          "sub_op": 8,
+          "variant": 0
+        },
+        {
+          "count": 144,
+          "kind": 5,
+          "sub_op": 8,
+          "variant": 1
+        },
+        {
+          "count": 1,
+          "kind": 5,
+          "sub_op": 9,
+          "variant": 0
+        },
+        {
+          "count": 3144,
+          "kind": 5,
+          "sub_op": 10,
+          "variant": 0
+        },
+        {
+          "count": 458749,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 0
+        },
+        {
+          "count": 85575,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 1
+        },
+        {
+          "count": 109359,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 2
+        },
+        {
+          "count": 2008,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 3
+        },
+        {
+          "count": 231610,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 4
+        },
+        {
+          "count": 134087,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 5
+        },
+        {
+          "count": 59869,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 6
+        },
+        {
+          "count": 96935,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 7
+        },
+        {
+          "count": 514766,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 8
+        },
+        {
+          "count": 96543,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 9
+        },
+        {
+          "count": 1,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 0
+        },
+        {
+          "count": 1,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 1
+        },
+        {
+          "count": 1,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 2
+        },
+        {
+          "count": 1,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 3
+        },
+        {
+          "count": 1,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 4
+        },
+        {
+          "count": 2,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 16
+        },
+        {
+          "count": 2,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 17
+        },
+        {
+          "count": 2,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 18
+        },
+        {
+          "count": 2,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 19
+        },
+        {
+          "count": 2,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 20
+        },
+        {
+          "count": 37037,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 0
+        },
+        {
+          "count": 953186,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 1
+        },
+        {
+          "count": 134148,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 2
+        },
+        {
+          "count": 16687,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 4
+        },
+        {
+          "count": 18707,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 5
+        },
+        {
+          "count": 228,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 6
+        },
+        {
+          "count": 14697,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 7
+        },
+        {
+          "count": 264512,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 128
+        },
+        {
+          "count": 59259,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 129
+        },
+        {
+          "count": 136251,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 0
+        },
+        {
+          "count": 16915,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 1
+        },
+        {
+          "count": 16703,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 2
+        },
+        {
+          "count": 286878,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 3
+        },
+        {
+          "count": 14221,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 4
+        },
+        {
+          "count": 6095,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 5
+        },
+        {
+          "count": 16,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 6
+        },
+        {
+          "count": 16,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 7
+        },
+        {
+          "count": 925048,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 16
+        },
+        {
+          "count": 9182,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 17
+        },
+        {
+          "count": 131760,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 18
+        },
+        {
+          "count": 224914,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 19
+        },
+        {
+          "count": 17,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 22
+        }
+      ],
+      "proof_sha256": "fdd95793089b347879854818652e829f5b31d960c468eb62d68854397c6a1a36",
+      "public_inputs_sha256": "1d1a4462202a991005d89c2d439bf5bd7855b1af453c08cc0034e0aa7cd6ee4f",
+      "step_counts": [
+        2305,
+        8858,
+        156610,
+        71976,
+        16687,
+        6903180
+      ],
+      "steps": 7159616,
+      "wall_seconds": 30.231999631,
+      "width_profiles": [
+        {
+          "authentication_sha_block_ratio": 1.3120505147534247,
+          "baseline_sha_blocks_total": 318321346,
+          "candidate_sha_blocks_total": 242613636,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250586560,
+              "ram": 44547567,
+              "tape": 23187219
+            },
+            "candidate_blocks": {
+              "code": 175469910,
+              "ram": 43956507,
+              "tape": 23187219
+            },
+            "code_group_frontier_nodes": 81812340,
+            "dynamic_leaves": 4816809,
+            "length_histogram": {
+              "1": 2474002,
+              "2": 2342807
+            },
+            "max_candidate_blocks_per_leaf": 137,
+            "max_ram_touched_per_leaf": 2,
+            "max_tape_chunks_per_leaf": 1,
+            "microsteps": 7159616,
+            "multi_microsteps": 4685614,
+            "ram_accesses": 1153264,
+            "ram_group_dirty": 380635,
+            "ram_group_frontier_nodes": 15726214,
+            "ram_group_unique": 1153264,
+            "ram_writes": 382859,
+            "static_groups": 69594,
+            "tape_group_frontier_nodes": 11242288,
+            "tape_group_unique": 702643,
+            "tape_reads": 702643,
+            "width": 2
+          },
+          "microstep_to_leaf_ratio": 1.4863815442962343,
+          "planner_arm": "conservative"
+        },
+        {
+          "authentication_sha_block_ratio": 1.5617250958727218,
+          "baseline_sha_blocks_total": 318321346,
+          "candidate_sha_blocks_total": 203826747,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250586560,
+              "ram": 44547567,
+              "tape": 23187219
+            },
+            "candidate_blocks": {
+              "code": 145566902,
+              "ram": 40282988,
+              "tape": 17976857
+            },
+            "code_group_frontier_nodes": 65926986,
+            "dynamic_leaves": 3882959,
+            "length_histogram": {
+              "1": 2379867,
+              "2": 569242,
+              "3": 94135,
+              "4": 839715
+            },
+            "max_candidate_blocks_per_leaf": 160,
+            "max_ram_touched_per_leaf": 3,
+            "max_tape_chunks_per_leaf": 2,
+            "microsteps": 7159616,
+            "multi_microsteps": 4779749,
+            "ram_accesses": 1153264,
+            "ram_group_dirty": 380635,
+            "ram_group_frontier_nodes": 13772097,
+            "ram_group_unique": 1136503,
+            "ram_writes": 382859,
+            "static_groups": 62594,
+            "tape_group_frontier_nodes": 8694101,
+            "tape_group_unique": 558473,
+            "tape_reads": 702643,
+            "width": 4
+          },
+          "microstep_to_leaf_ratio": 1.84385567810528,
+          "planner_arm": "conservative"
+        },
+        {
+          "authentication_sha_block_ratio": 1.706220725174832,
+          "baseline_sha_blocks_total": 318321346,
+          "candidate_sha_blocks_total": 186565162,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250586560,
+              "ram": 44547567,
+              "tape": 23187219
+            },
+            "candidate_blocks": {
+              "code": 134730076,
+              "ram": 39444791,
+              "tape": 12390295
+            },
+            "code_group_frontier_nodes": 60164492,
+            "dynamic_leaves": 3538878,
+            "length_histogram": {
+              "1": 2305652,
+              "2": 541268,
+              "3": 84502,
+              "4": 263375,
+              "5": 74215,
+              "6": 27974,
+              "7": 9633,
+              "8": 232259
+            },
+            "max_candidate_blocks_per_leaf": 189,
+            "max_ram_touched_per_leaf": 4,
+            "max_tape_chunks_per_leaf": 2,
+            "microsteps": 7159616,
+            "multi_microsteps": 4853964,
+            "ram_accesses": 1153264,
+            "ram_group_dirty": 380635,
+            "ram_group_frontier_nodes": 13398194,
+            "ram_group_unique": 1133756,
+            "ram_writes": 382859,
+            "static_groups": 59249,
+            "tape_group_frontier_nodes": 5922245,
+            "tape_group_unique": 426755,
+            "tape_reads": 702643,
+            "width": 8
+          },
+          "microstep_to_leaf_ratio": 2.0231316253343574,
+          "planner_arm": "conservative"
+        },
+        {
+          "authentication_sha_block_ratio": 1.788384762005996,
+          "baseline_sha_blocks_total": 318321346,
+          "candidate_sha_blocks_total": 177993770,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250586560,
+              "ram": 44547567,
+              "tape": 23187219
+            },
+            "candidate_blocks": {
+              "code": 130365362,
+              "ram": 38330362,
+              "tape": 9298046
+            },
+            "code_group_frontier_nodes": 57845350,
+            "dynamic_leaves": 3402093,
+            "length_histogram": {
+              "1": 2301739,
+              "10": 315,
+              "11": 4073,
+              "12": 14698,
+              "13": 2055,
+              "14": 18678,
+              "15": 3,
+              "16": 93050,
+              "2": 540953,
+              "3": 80429,
+              "4": 248677,
+              "5": 72160,
+              "6": 9296,
+              "7": 9630,
+              "8": 2424,
+              "9": 3913
+            },
+            "max_candidate_blocks_per_leaf": 222,
+            "max_ram_touched_per_leaf": 8,
+            "max_tape_chunks_per_leaf": 2,
+            "microsteps": 7159616,
+            "multi_microsteps": 4857877,
+            "ram_accesses": 1153264,
+            "ram_group_dirty": 380632,
+            "ram_group_frontier_nodes": 13036904,
+            "ram_group_unique": 1129714,
+            "ram_writes": 382859,
+            "static_groups": 58502,
+            "tape_group_frontier_nodes": 4400654,
+            "tape_group_unique": 347000,
+            "tape_reads": 702643,
+            "width": 16
+          },
+          "microstep_to_leaf_ratio": 2.1044739223766076,
+          "planner_arm": "conservative"
+        },
+        {
+          "authentication_sha_block_ratio": 1.8218509922089243,
+          "baseline_sha_blocks_total": 318321346,
+          "candidate_sha_blocks_total": 174724139,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250586560,
+              "ram": 44547567,
+              "tape": 23187219
+            },
+            "candidate_blocks": {
+              "code": 128150388,
+              "ram": 38322058,
+              "tape": 8251693
+            },
+            "code_group_frontier_nodes": 56668380,
+            "dynamic_leaves": 3332610,
+            "length_histogram": {
+              "1": 2283347,
+              "10": 315,
+              "11": 4072,
+              "12": 14697,
+              "13": 2055,
+              "14": 18678,
+              "15": 3,
+              "16": 2,
+              "17": 18392,
+              "19": 18661,
+              "2": 540953,
+              "21": 3,
+              "22": 6851,
+              "24": 2009,
+              "27": 1,
+              "28": 1,
+              "3": 61768,
+              "32": 23565,
+              "4": 248677,
+              "5": 72157,
+              "6": 2445,
+              "7": 9630,
+              "8": 415,
+              "9": 3913
+            },
+            "max_candidate_blocks_per_leaf": 281,
+            "max_ram_touched_per_leaf": 12,
+            "max_tape_chunks_per_leaf": 3,
+            "microsteps": 7159616,
+            "multi_microsteps": 4876269,
+            "ram_accesses": 1153264,
+            "ram_group_dirty": 380632,
+            "ram_group_frontier_nodes": 13030797,
+            "ram_group_unique": 1129714,
+            "ram_writes": 382859,
+            "static_groups": 58343,
+            "tape_group_frontier_nodes": 3881751,
+            "tape_group_unique": 322531,
+            "tape_reads": 702643,
+            "width": 32
+          },
+          "microstep_to_leaf_ratio": 2.1483509921653,
+          "planner_arm": "conservative"
+        },
+        {
+          "authentication_sha_block_ratio": 1.8392634421265308,
+          "baseline_sha_blocks_total": 318321346,
+          "candidate_sha_blocks_total": 173070012,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250586560,
+              "ram": 44547567,
+              "tape": 23187219
+            },
+            "candidate_blocks": {
+              "code": 127392014,
+              "ram": 37715636,
+              "tape": 7962362
+            },
+            "code_group_frontier_nodes": 56265628,
+            "dynamic_leaves": 3309045,
+            "length_histogram": {
+              "1": 2283347,
+              "10": 315,
+              "11": 4072,
+              "12": 14697,
+              "13": 2055,
+              "14": 18678,
+              "16": 2,
+              "17": 18392,
+              "19": 18661,
+              "2": 540953,
+              "21": 3,
+              "24": 2,
+              "27": 1,
+              "28": 1,
+              "3": 61768,
+              "36": 14696,
+              "39": 7,
+              "4": 233981,
+              "41": 1,
+              "47": 3,
+              "5": 72157,
+              "54": 6851,
+              "56": 2007,
+              "6": 2445,
+              "7": 9623,
+              "8": 415,
+              "9": 3912
+            },
+            "max_candidate_blocks_per_leaf": 352,
+            "max_ram_touched_per_leaf": 12,
+            "max_tape_chunks_per_leaf": 4,
+            "microsteps": 7159616,
+            "multi_microsteps": 4876269,
+            "ram_accesses": 1153264,
+            "ram_group_dirty": 380632,
+            "ram_group_frontier_nodes": 12828167,
+            "ram_group_unique": 1129714,
+            "ram_writes": 382859,
+            "static_groups": 58270,
+            "tape_group_frontier_nodes": 3739864,
+            "tape_group_unique": 314766,
+            "tape_reads": 702643,
+            "width": 64
+          },
+          "microstep_to_leaf_ratio": 2.1636502374552173,
+          "planner_arm": "conservative"
+        },
+        {
+          "authentication_sha_block_ratio": 1.8392634421265308,
+          "baseline_sha_blocks_total": 318321346,
+          "candidate_sha_blocks_total": 173070012,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250586560,
+              "ram": 44547567,
+              "tape": 23187219
+            },
+            "candidate_blocks": {
+              "code": 127392014,
+              "ram": 37715636,
+              "tape": 7962362
+            },
+            "code_group_frontier_nodes": 56265628,
+            "dynamic_leaves": 3309045,
+            "length_histogram": {
+              "1": 2283347,
+              "10": 315,
+              "11": 4072,
+              "12": 14697,
+              "13": 2055,
+              "14": 18678,
+              "16": 2,
+              "17": 18392,
+              "19": 18661,
+              "2": 540953,
+              "21": 3,
+              "24": 2,
+              "27": 1,
+              "28": 1,
+              "3": 61768,
+              "36": 14696,
+              "39": 7,
+              "4": 233981,
+              "41": 1,
+              "47": 3,
+              "5": 72157,
+              "54": 6851,
+              "56": 2007,
+              "6": 2445,
+              "7": 9623,
+              "8": 415,
+              "9": 3912
+            },
+            "max_candidate_blocks_per_leaf": 352,
+            "max_ram_touched_per_leaf": 12,
+            "max_tape_chunks_per_leaf": 4,
+            "microsteps": 7159616,
+            "multi_microsteps": 4876269,
+            "ram_accesses": 1153264,
+            "ram_group_dirty": 380632,
+            "ram_group_frontier_nodes": 12828167,
+            "ram_group_unique": 1129714,
+            "ram_writes": 382859,
+            "static_groups": 58270,
+            "tape_group_frontier_nodes": 3739864,
+            "tape_group_unique": 314766,
+            "tape_reads": 702643,
+            "width": 128
+          },
+          "microstep_to_leaf_ratio": 2.1636502374552173,
+          "planner_arm": "conservative"
+        },
+        {
+          "authentication_sha_block_ratio": 1.3700676063870947,
+          "baseline_sha_blocks_total": 318321346,
+          "candidate_sha_blocks_total": 232339882,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250586560,
+              "ram": 44547567,
+              "tape": 23187219
+            },
+            "candidate_blocks": {
+              "code": 165196156,
+              "ram": 43956507,
+              "tape": 23187219
+            },
+            "code_group_frontier_nodes": 76351842,
+            "dynamic_leaves": 4493188,
+            "length_histogram": {
+              "1": 1826760,
+              "2": 2666428
+            },
+            "max_candidate_blocks_per_leaf": 137,
+            "max_ram_touched_per_leaf": 2,
+            "max_tape_chunks_per_leaf": 1,
+            "microsteps": 7159616,
+            "multi_microsteps": 5332856,
+            "ram_accesses": 1153264,
+            "ram_group_dirty": 380635,
+            "ram_group_frontier_nodes": 15726214,
+            "ram_group_unique": 1153264,
+            "ram_writes": 382859,
+            "static_groups": 68836,
+            "tape_group_frontier_nodes": 11242288,
+            "tape_group_unique": 702643,
+            "tape_reads": 702643,
+            "width": 2
+          },
+          "microstep_to_leaf_ratio": 1.593437888643876,
+          "planner_arm": "terminal_branch"
+        },
+        {
+          "authentication_sha_block_ratio": 1.7983317944400428,
+          "baseline_sha_blocks_total": 318321346,
+          "candidate_sha_blocks_total": 177009241,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250586560,
+              "ram": 44547567,
+              "tape": 23187219
+            },
+            "candidate_blocks": {
+              "code": 118749396,
+              "ram": 40282988,
+              "tape": 17976857
+            },
+            "code_group_frontier_nodes": 51674384,
+            "dynamic_leaves": 3039110,
+            "length_histogram": {
+              "1": 1287001,
+              "2": 298031,
+              "3": 539759,
+              "4": 914319
+            },
+            "max_candidate_blocks_per_leaf": 160,
+            "max_ram_touched_per_leaf": 3,
+            "max_tape_chunks_per_leaf": 2,
+            "microsteps": 7159616,
+            "multi_microsteps": 5872615,
+            "ram_accesses": 1153264,
+            "ram_group_dirty": 380635,
+            "ram_group_frontier_nodes": 13772097,
+            "ram_group_unique": 1136503,
+            "ram_writes": 382859,
+            "static_groups": 53821,
+            "tape_group_frontier_nodes": 8694101,
+            "tape_group_unique": 558473,
+            "tape_reads": 702643,
+            "width": 4
+          },
+          "microstep_to_leaf_ratio": 2.355826541322953,
+          "planner_arm": "terminal_branch"
+        },
+        {
+          "authentication_sha_block_ratio": 2.050497487030362,
+          "baseline_sha_blocks_total": 318321346,
+          "candidate_sha_blocks_total": 155241032,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250586560,
+              "ram": 44547567,
+              "tape": 23187219
+            },
+            "candidate_blocks": {
+              "code": 103405946,
+              "ram": 39444791,
+              "tape": 12390295
+            },
+            "code_group_frontier_nodes": 43514032,
+            "dynamic_leaves": 2550483,
+            "length_histogram": {
+              "1": 1074336,
+              "2": 282794,
+              "3": 520475,
+              "4": 184251,
+              "5": 212665,
+              "6": 15237,
+              "7": 19284,
+              "8": 241441
+            },
+            "max_candidate_blocks_per_leaf": 189,
+            "max_ram_touched_per_leaf": 4,
+            "max_tape_chunks_per_leaf": 2,
+            "microsteps": 7159616,
+            "multi_microsteps": 6085280,
+            "ram_accesses": 1153264,
+            "ram_group_dirty": 380635,
+            "ram_group_frontier_nodes": 13398194,
+            "ram_group_unique": 1133756,
+            "ram_writes": 382859,
+            "static_groups": 49173,
+            "tape_group_frontier_nodes": 5922245,
+            "tape_group_unique": 426755,
+            "tape_reads": 702643,
+            "width": 8
+          },
+          "microstep_to_leaf_ratio": 2.807160839731141,
+          "planner_arm": "terminal_branch"
+        },
+        {
+          "authentication_sha_block_ratio": 2.1704570273690256,
+          "baseline_sha_blocks_total": 318321346,
+          "candidate_sha_blocks_total": 146660976,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250586560,
+              "ram": 44547567,
+              "tape": 23187219
+            },
+            "candidate_blocks": {
+              "code": 99032568,
+              "ram": 38330362,
+              "tape": 9298046
+            },
+            "code_group_frontier_nodes": 41190291,
+            "dynamic_leaves": 2413431,
+            "length_histogram": {
+              "1": 1072163,
+              "10": 2200,
+              "11": 2188,
+              "12": 2008,
+              "13": 14704,
+              "14": 2048,
+              "15": 18681,
+              "16": 93050,
+              "2": 280594,
+              "3": 518287,
+              "4": 182243,
+              "5": 197961,
+              "6": 13189,
+              "7": 603,
+              "8": 11339,
+              "9": 2173
+            },
+            "max_candidate_blocks_per_leaf": 222,
+            "max_ram_touched_per_leaf": 8,
+            "max_tape_chunks_per_leaf": 2,
+            "microsteps": 7159616,
+            "multi_microsteps": 6087453,
+            "ram_accesses": 1153264,
+            "ram_group_dirty": 380632,
+            "ram_group_frontier_nodes": 13036904,
+            "ram_group_unique": 1129714,
+            "ram_writes": 382859,
+            "static_groups": 48371,
+            "tape_group_frontier_nodes": 4400654,
+            "tape_group_unique": 347000,
+            "tape_reads": 702643,
+            "width": 16
+          },
+          "microstep_to_leaf_ratio": 2.9665716566995286,
+          "planner_arm": "terminal_branch"
+        },
+        {
+          "authentication_sha_block_ratio": 2.219948888808069,
+          "baseline_sha_blocks_total": 318321346,
+          "candidate_sha_blocks_total": 143391295,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250586560,
+              "ram": 44547567,
+              "tape": 23187219
+            },
+            "candidate_blocks": {
+              "code": 96817544,
+              "ram": 38322058,
+              "tape": 8251693
+            },
+            "code_group_frontier_nodes": 40013294,
+            "dynamic_leaves": 2343946,
+            "length_histogram": {
+              "1": 1072161,
+              "10": 2200,
+              "11": 2187,
+              "12": 2007,
+              "13": 14704,
+              "14": 2048,
+              "15": 18681,
+              "17": 2,
+              "18": 18392,
+              "19": 5,
+              "2": 262202,
+              "20": 18656,
+              "21": 3,
+              "22": 6851,
+              "24": 2008,
+              "25": 1,
+              "27": 1,
+              "28": 1,
+              "3": 518282,
+              "32": 23565,
+              "4": 163587,
+              "5": 197958,
+              "6": 6338,
+              "7": 603,
+              "8": 9331,
+              "9": 2172
+            },
+            "max_candidate_blocks_per_leaf": 281,
+            "max_ram_touched_per_leaf": 12,
+            "max_tape_chunks_per_leaf": 3,
+            "microsteps": 7159616,
+            "multi_microsteps": 6087455,
+            "ram_accesses": 1153264,
+            "ram_group_dirty": 380632,
+            "ram_group_frontier_nodes": 13030797,
+            "ram_group_unique": 1129714,
+            "ram_writes": 382859,
+            "static_groups": 48210,
+            "tape_group_frontier_nodes": 3881751,
+            "tape_group_unique": 322531,
+            "tape_reads": 702643,
+            "width": 32
+          },
+          "microstep_to_leaf_ratio": 3.0545140545046685,
+          "planner_arm": "terminal_branch"
+        },
+        {
+          "authentication_sha_block_ratio": 2.245856542018675,
+          "baseline_sha_blocks_total": 318321346,
+          "candidate_sha_blocks_total": 141737168,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250586560,
+              "ram": 44547567,
+              "tape": 23187219
+            },
+            "candidate_blocks": {
+              "code": 96059170,
+              "ram": 37715636,
+              "tape": 7962362
+            },
+            "code_group_frontier_nodes": 39610542,
+            "dynamic_leaves": 2320381,
+            "length_histogram": {
+              "1": 1072161,
+              "10": 2200,
+              "11": 2187,
+              "12": 2007,
+              "13": 14704,
+              "14": 2048,
+              "15": 18678,
+              "17": 2,
+              "18": 18392,
+              "19": 5,
+              "2": 262202,
+              "20": 18656,
+              "21": 3,
+              "24": 1,
+              "25": 1,
+              "27": 1,
+              "28": 1,
+              "3": 518282,
+              "36": 14696,
+              "39": 7,
+              "4": 148891,
+              "41": 1,
+              "47": 3,
+              "5": 197958,
+              "54": 6851,
+              "56": 2007,
+              "6": 6338,
+              "7": 596,
+              "8": 9331,
+              "9": 2171
+            },
+            "max_candidate_blocks_per_leaf": 352,
+            "max_ram_touched_per_leaf": 12,
+            "max_tape_chunks_per_leaf": 4,
+            "microsteps": 7159616,
+            "multi_microsteps": 6087455,
+            "ram_accesses": 1153264,
+            "ram_group_dirty": 380632,
+            "ram_group_frontier_nodes": 12828167,
+            "ram_group_unique": 1129714,
+            "ram_writes": 382859,
+            "static_groups": 48137,
+            "tape_group_frontier_nodes": 3739864,
+            "tape_group_unique": 314766,
+            "tape_reads": 702643,
+            "width": 64
+          },
+          "microstep_to_leaf_ratio": 3.0855346600407434,
+          "planner_arm": "terminal_branch"
+        },
+        {
+          "authentication_sha_block_ratio": 2.245856542018675,
+          "baseline_sha_blocks_total": 318321346,
+          "candidate_sha_blocks_total": 141737168,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250586560,
+              "ram": 44547567,
+              "tape": 23187219
+            },
+            "candidate_blocks": {
+              "code": 96059170,
+              "ram": 37715636,
+              "tape": 7962362
+            },
+            "code_group_frontier_nodes": 39610542,
+            "dynamic_leaves": 2320381,
+            "length_histogram": {
+              "1": 1072161,
+              "10": 2200,
+              "11": 2187,
+              "12": 2007,
+              "13": 14704,
+              "14": 2048,
+              "15": 18678,
+              "17": 2,
+              "18": 18392,
+              "19": 5,
+              "2": 262202,
+              "20": 18656,
+              "21": 3,
+              "24": 1,
+              "25": 1,
+              "27": 1,
+              "28": 1,
+              "3": 518282,
+              "36": 14696,
+              "39": 7,
+              "4": 148891,
+              "41": 1,
+              "47": 3,
+              "5": 197958,
+              "54": 6851,
+              "56": 2007,
+              "6": 6338,
+              "7": 596,
+              "8": 9331,
+              "9": 2171
+            },
+            "max_candidate_blocks_per_leaf": 352,
+            "max_ram_touched_per_leaf": 12,
+            "max_tape_chunks_per_leaf": 4,
+            "microsteps": 7159616,
+            "multi_microsteps": 6087455,
+            "ram_accesses": 1153264,
+            "ram_group_dirty": 380632,
+            "ram_group_frontier_nodes": 12828167,
+            "ram_group_unique": 1129714,
+            "ram_writes": 382859,
+            "static_groups": 48137,
+            "tape_group_frontier_nodes": 3739864,
+            "tape_group_unique": 314766,
+            "tape_reads": 702643,
+            "width": 128
+          },
+          "microstep_to_leaf_ratio": 3.0855346600407434,
+          "planner_arm": "terminal_branch"
+        }
+      ]
+    },
+    {
+      "baseline_generic_nonfree_gates": 22823111325626,
+      "baseline_one_instance_ciphertext_bytes": 365169781210016,
+      "checkpoint_merkle_root": "1773e12e8a784f9220e71b5406bdc894c227e48be2917612df7eaccde5ac3094",
+      "label": "shard1_cpu",
+      "native_self_check_failures": 0,
+      "opcode_histogram": [
+        {
+          "count": 2304,
+          "kind": 0,
+          "sub_op": 0,
+          "variant": 0
+        },
+        {
+          "count": 4956,
+          "kind": 1,
+          "sub_op": 0,
+          "variant": 0
+        },
+        {
+          "count": 1895,
+          "kind": 1,
+          "sub_op": 0,
+          "variant": 1
+        },
+        {
+          "count": 1895,
+          "kind": 1,
+          "sub_op": 0,
+          "variant": 2
+        },
+        {
+          "count": 112,
+          "kind": 1,
+          "sub_op": 0,
+          "variant": 3
+        },
+        {
+          "count": 35093,
+          "kind": 2,
+          "sub_op": 0,
+          "variant": 0
+        },
+        {
+          "count": 30871,
+          "kind": 2,
+          "sub_op": 1,
+          "variant": 0
+        },
+        {
+          "count": 35287,
+          "kind": 2,
+          "sub_op": 2,
+          "variant": 0
+        },
+        {
+          "count": 27309,
+          "kind": 2,
+          "sub_op": 3,
+          "variant": 0
+        },
+        {
+          "count": 27303,
+          "kind": 2,
+          "sub_op": 4,
+          "variant": 0
+        },
+        {
+          "count": 24,
+          "kind": 2,
+          "sub_op": 5,
+          "variant": 0
+        },
+        {
+          "count": 195,
+          "kind": 2,
+          "sub_op": 6,
+          "variant": 0
+        },
+        {
+          "count": 419,
+          "kind": 2,
+          "sub_op": 7,
+          "variant": 0
+        },
+        {
+          "count": 20,
+          "kind": 2,
+          "sub_op": 8,
+          "variant": 0
+        },
+        {
+          "count": 89,
+          "kind": 2,
+          "sub_op": 9,
+          "variant": 0
+        },
+        {
+          "count": 41185,
+          "kind": 3,
+          "sub_op": 0,
+          "variant": 0
+        },
+        {
+          "count": 24224,
+          "kind": 3,
+          "sub_op": 1,
+          "variant": 0
+        },
+        {
+          "count": 2007,
+          "kind": 3,
+          "sub_op": 2,
+          "variant": 0
+        },
+        {
+          "count": 4560,
+          "kind": 3,
+          "sub_op": 3,
+          "variant": 0
+        },
+        {
+          "count": 16790,
+          "kind": 4,
+          "sub_op": 0,
+          "variant": 3
+        },
+        {
+          "count": 301619,
+          "kind": 5,
+          "sub_op": 0,
+          "variant": 0
+        },
+        {
+          "count": 401848,
+          "kind": 5,
+          "sub_op": 1,
+          "variant": 1
+        },
+        {
+          "count": 263227,
+          "kind": 5,
+          "sub_op": 2,
+          "variant": 0
+        },
+        {
+          "count": 470268,
+          "kind": 5,
+          "sub_op": 2,
+          "variant": 1
+        },
+        {
+          "count": 151904,
+          "kind": 5,
+          "sub_op": 3,
+          "variant": 0
+        },
+        {
+          "count": 232060,
+          "kind": 5,
+          "sub_op": 3,
+          "variant": 1
+        },
+        {
+          "count": 14221,
+          "kind": 5,
+          "sub_op": 4,
+          "variant": 0
+        },
+        {
+          "count": 6089,
+          "kind": 5,
+          "sub_op": 5,
+          "variant": 0
+        },
+        {
+          "count": 82,
+          "kind": 5,
+          "sub_op": 6,
+          "variant": 0
+        },
+        {
+          "count": 2140,
+          "kind": 5,
+          "sub_op": 7,
+          "variant": 0
+        },
+        {
+          "count": 3610,
+          "kind": 5,
+          "sub_op": 8,
+          "variant": 0
+        },
+        {
+          "count": 144,
+          "kind": 5,
+          "sub_op": 8,
+          "variant": 1
+        },
+        {
+          "count": 1,
+          "kind": 5,
+          "sub_op": 9,
+          "variant": 0
+        },
+        {
+          "count": 3144,
+          "kind": 5,
+          "sub_op": 10,
+          "variant": 0
+        },
+        {
+          "count": 459470,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 0
+        },
+        {
+          "count": 85678,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 1
+        },
+        {
+          "count": 109462,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 2
+        },
+        {
+          "count": 2008,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 3
+        },
+        {
+          "count": 231610,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 4
+        },
+        {
+          "count": 134087,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 5
+        },
+        {
+          "count": 59869,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 6
+        },
+        {
+          "count": 97244,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 7
+        },
+        {
+          "count": 516116,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 8
+        },
+        {
+          "count": 96852,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 9
+        },
+        {
+          "count": 1,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 0
+        },
+        {
+          "count": 1,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 1
+        },
+        {
+          "count": 1,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 2
+        },
+        {
+          "count": 1,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 3
+        },
+        {
+          "count": 1,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 4
+        },
+        {
+          "count": 2,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 16
+        },
+        {
+          "count": 2,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 17
+        },
+        {
+          "count": 2,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 18
+        },
+        {
+          "count": 2,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 19
+        },
+        {
+          "count": 2,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 20
+        },
+        {
+          "count": 37134,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 0
+        },
+        {
+          "count": 954263,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 1
+        },
+        {
+          "count": 134630,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 2
+        },
+        {
+          "count": 16790,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 4
+        },
+        {
+          "count": 18804,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 5
+        },
+        {
+          "count": 228,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 6
+        },
+        {
+          "count": 14800,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 7
+        },
+        {
+          "count": 265799,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 128
+        },
+        {
+          "count": 59677,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 129
+        },
+        {
+          "count": 136738,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 0
+        },
+        {
+          "count": 17018,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 1
+        },
+        {
+          "count": 16806,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 2
+        },
+        {
+          "count": 286860,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 3
+        },
+        {
+          "count": 14221,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 4
+        },
+        {
+          "count": 6089,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 5
+        },
+        {
+          "count": 16,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 6
+        },
+        {
+          "count": 16,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 7
+        },
+        {
+          "count": 925366,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 16
+        },
+        {
+          "count": 9291,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 17
+        },
+        {
+          "count": 132345,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 18
+        },
+        {
+          "count": 224749,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 19
+        },
+        {
+          "count": 17,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 22
+        }
+      ],
+      "proof_sha256": "7eac331fc9843f90fd27876ccff96b39e014d4119e4034163c978b3422e6f221",
+      "public_inputs_sha256": "306d8f1bf2099914609558bec86d33d3ed1c95d5dcf659a68e63c0c649ed47e2",
+      "step_counts": [
+        2304,
+        8858,
+        156610,
+        71976,
+        16790,
+        6914425
+      ],
+      "steps": 7170963,
+      "wall_seconds": 30.281486984,
+      "width_profiles": [
+        {
+          "authentication_sha_block_ratio": 1.3122898119586681,
+          "baseline_sha_blocks_total": 318848923,
+          "candidate_sha_blocks_total": 242971423,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250983705,
+              "ram": 44650807,
+              "tape": 23214411
+            },
+            "candidate_blocks": {
+              "code": 175705363,
+              "ram": 44051649,
+              "tape": 23214411
+            },
+            "code_group_frontier_nodes": 81919393,
+            "dynamic_leaves": 4823156,
+            "length_histogram": {
+              "1": 2475349,
+              "2": 2347807
+            },
+            "max_candidate_blocks_per_leaf": 137,
+            "max_ram_touched_per_leaf": 2,
+            "max_tape_chunks_per_leaf": 1,
+            "microsteps": 7170963,
+            "multi_microsteps": 4695614,
+            "ram_accesses": 1155719,
+            "ram_group_dirty": 381546,
+            "ram_group_frontier_nodes": 15759245,
+            "ram_group_unique": 1155719,
+            "ram_writes": 383964,
+            "static_groups": 69594,
+            "tape_group_frontier_nodes": 11255472,
+            "tape_group_unique": 703467,
+            "tape_reads": 703467,
+            "width": 2
+          },
+          "microstep_to_leaf_ratio": 1.4867781593628735,
+          "planner_arm": "conservative"
+        },
+        {
+          "authentication_sha_block_ratio": 1.562290111114603,
+          "baseline_sha_blocks_total": 318848923,
+          "candidate_sha_blocks_total": 204090726,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250983705,
+              "ram": 44650807,
+              "tape": 23214411
+            },
+            "candidate_blocks": {
+              "code": 145726913,
+              "ram": 40366503,
+              "tape": 17997310
+            },
+            "code_group_frontier_nodes": 65993976,
+            "dynamic_leaves": 3886964,
+            "length_histogram": {
+              "1": 2381111,
+              "2": 569661,
+              "3": 94238,
+              "4": 841954
+            },
+            "max_candidate_blocks_per_leaf": 160,
+            "max_ram_touched_per_leaf": 3,
+            "max_tape_chunks_per_leaf": 2,
+            "microsteps": 7170963,
+            "multi_microsteps": 4789852,
+            "ram_accesses": 1155719,
+            "ram_group_dirty": 381546,
+            "ram_group_frontier_nodes": 13798818,
+            "ram_group_unique": 1138855,
+            "ram_writes": 383964,
+            "static_groups": 62594,
+            "tape_group_frontier_nodes": 8703987,
+            "tape_group_unique": 559112,
+            "tape_reads": 703467,
+            "width": 4
+          },
+          "microstep_to_leaf_ratio": 1.8448750747369926,
+          "planner_arm": "conservative"
+        },
+        {
+          "authentication_sha_block_ratio": 1.707005662165205,
+          "baseline_sha_blocks_total": 318848923,
+          "candidate_sha_blocks_total": 186788439,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250983705,
+              "ram": 44650807,
+              "tape": 23214411
+            },
+            "candidate_blocks": {
+              "code": 134859701,
+              "ram": 39524572,
+              "tape": 12404166
+            },
+            "code_group_frontier_nodes": 60215356,
+            "dynamic_leaves": 3541950,
+            "length_histogram": {
+              "1": 2306793,
+              "2": 541584,
+              "3": 84496,
+              "4": 264063,
+              "5": 74318,
+              "6": 28077,
+              "7": 9742,
+              "8": 232877
+            },
+            "max_candidate_blocks_per_leaf": 189,
+            "max_ram_touched_per_leaf": 4,
+            "max_tape_chunks_per_leaf": 2,
+            "microsteps": 7170963,
+            "multi_microsteps": 4864170,
+            "ram_accesses": 1155719,
+            "ram_group_dirty": 381546,
+            "ram_group_frontier_nodes": 13423216,
+            "ram_group_unique": 1136108,
+            "ram_writes": 383964,
+            "static_groups": 59249,
+            "tape_group_frontier_nodes": 5928826,
+            "tape_group_unique": 427266,
+            "tape_reads": 703467,
+            "width": 8
+          },
+          "microstep_to_leaf_ratio": 2.024580527675433,
+          "planner_arm": "conservative"
+        },
+        {
+          "authentication_sha_block_ratio": 1.7893705128724164,
+          "baseline_sha_blocks_total": 318848923,
+          "candidate_sha_blocks_total": 178190554,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250983705,
+              "ram": 44650807,
+              "tape": 23214411
+            },
+            "candidate_blocks": {
+              "code": 130481453,
+              "ram": 38404171,
+              "tape": 9304930
+            },
+            "code_group_frontier_nodes": 57889035,
+            "dynamic_leaves": 3404753,
+            "length_histogram": {
+              "1": 2302880,
+              "10": 315,
+              "11": 4073,
+              "12": 14801,
+              "13": 2055,
+              "14": 18781,
+              "15": 3,
+              "16": 93256,
+              "2": 541269,
+              "3": 80423,
+              "4": 249262,
+              "5": 72263,
+              "6": 9296,
+              "7": 9739,
+              "8": 2424,
+              "9": 3913
+            },
+            "max_candidate_blocks_per_leaf": 222,
+            "max_ram_touched_per_leaf": 8,
+            "max_tape_chunks_per_leaf": 2,
+            "microsteps": 7170963,
+            "multi_microsteps": 4868083,
+            "ram_accesses": 1155719,
+            "ram_group_dirty": 381543,
+            "ram_group_frontier_nodes": 13060072,
+            "ram_group_unique": 1132066,
+            "ram_writes": 383964,
+            "static_groups": 58502,
+            "tape_group_frontier_nodes": 4403939,
+            "tape_group_unique": 347242,
+            "tape_reads": 703467,
+            "width": 16
+          },
+          "microstep_to_leaf_ratio": 2.1061624734598956,
+          "planner_arm": "conservative"
+        },
+        {
+          "authentication_sha_block_ratio": 1.8228871541683105,
+          "baseline_sha_blocks_total": 318848923,
+          "candidate_sha_blocks_total": 174914241,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250983705,
+              "ram": 44650807,
+              "tape": 23214411
+            },
+            "candidate_blocks": {
+              "code": 128263005,
+              "ram": 38395867,
+              "tape": 8255369
+            },
+            "code_group_frontier_nodes": 56710225,
+            "dynamic_leaves": 3335167,
+            "length_histogram": {
+              "1": 2284488,
+              "10": 315,
+              "11": 4072,
+              "12": 14800,
+              "13": 2055,
+              "14": 18781,
+              "15": 3,
+              "16": 2,
+              "17": 18392,
+              "19": 18661,
+              "2": 541269,
+              "21": 3,
+              "22": 6851,
+              "24": 2009,
+              "27": 1,
+              "28": 1,
+              "3": 61762,
+              "32": 23668,
+              "4": 249262,
+              "5": 72260,
+              "6": 2445,
+              "7": 9739,
+              "8": 415,
+              "9": 3913
+            },
+            "max_candidate_blocks_per_leaf": 281,
+            "max_ram_touched_per_leaf": 12,
+            "max_tape_chunks_per_leaf": 3,
+            "microsteps": 7170963,
+            "multi_microsteps": 4886475,
+            "ram_accesses": 1155719,
+            "ram_group_dirty": 381543,
+            "ram_group_frontier_nodes": 13053965,
+            "ram_group_unique": 1132066,
+            "ram_writes": 383964,
+            "static_groups": 58343,
+            "tape_group_frontier_nodes": 3883392,
+            "tape_group_unique": 322731,
+            "tape_reads": 703467,
+            "width": 32
+          },
+          "microstep_to_leaf_ratio": 2.1501061266197463,
+          "planner_arm": "conservative"
+        },
+        {
+          "authentication_sha_block_ratio": 1.8403345780543854,
+          "baseline_sha_blocks_total": 318848923,
+          "candidate_sha_blocks_total": 173255954,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250983705,
+              "ram": 44650807,
+              "tape": 23214411
+            },
+            "candidate_blocks": {
+              "code": 127501179,
+              "ram": 37788737,
+              "tape": 7966038
+            },
+            "code_group_frontier_nodes": 56305644,
+            "dynamic_leaves": 3311499,
+            "length_histogram": {
+              "1": 2284488,
+              "10": 315,
+              "11": 4072,
+              "12": 14800,
+              "13": 2055,
+              "14": 18781,
+              "16": 2,
+              "17": 18392,
+              "19": 18661,
+              "2": 541269,
+              "21": 3,
+              "24": 2,
+              "27": 1,
+              "28": 1,
+              "3": 61762,
+              "36": 14799,
+              "39": 7,
+              "4": 234463,
+              "41": 1,
+              "47": 3,
+              "5": 72260,
+              "54": 6851,
+              "56": 2007,
+              "6": 2445,
+              "7": 9732,
+              "8": 415,
+              "9": 3912
+            },
+            "max_candidate_blocks_per_leaf": 352,
+            "max_ram_touched_per_leaf": 12,
+            "max_tape_chunks_per_leaf": 4,
+            "microsteps": 7170963,
+            "multi_microsteps": 4886475,
+            "ram_accesses": 1155719,
+            "ram_group_dirty": 381543,
+            "ram_group_frontier_nodes": 12850878,
+            "ram_group_unique": 1132066,
+            "ram_writes": 383964,
+            "static_groups": 58270,
+            "tape_group_frontier_nodes": 3741505,
+            "tape_group_unique": 314966,
+            "tape_reads": 703467,
+            "width": 64
+          },
+          "microstep_to_leaf_ratio": 2.1654734004147365,
+          "planner_arm": "conservative"
+        },
+        {
+          "authentication_sha_block_ratio": 1.8403345780543854,
+          "baseline_sha_blocks_total": 318848923,
+          "candidate_sha_blocks_total": 173255954,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250983705,
+              "ram": 44650807,
+              "tape": 23214411
+            },
+            "candidate_blocks": {
+              "code": 127501179,
+              "ram": 37788737,
+              "tape": 7966038
+            },
+            "code_group_frontier_nodes": 56305644,
+            "dynamic_leaves": 3311499,
+            "length_histogram": {
+              "1": 2284488,
+              "10": 315,
+              "11": 4072,
+              "12": 14800,
+              "13": 2055,
+              "14": 18781,
+              "16": 2,
+              "17": 18392,
+              "19": 18661,
+              "2": 541269,
+              "21": 3,
+              "24": 2,
+              "27": 1,
+              "28": 1,
+              "3": 61762,
+              "36": 14799,
+              "39": 7,
+              "4": 234463,
+              "41": 1,
+              "47": 3,
+              "5": 72260,
+              "54": 6851,
+              "56": 2007,
+              "6": 2445,
+              "7": 9732,
+              "8": 415,
+              "9": 3912
+            },
+            "max_candidate_blocks_per_leaf": 352,
+            "max_ram_touched_per_leaf": 12,
+            "max_tape_chunks_per_leaf": 4,
+            "microsteps": 7170963,
+            "multi_microsteps": 4886475,
+            "ram_accesses": 1155719,
+            "ram_group_dirty": 381543,
+            "ram_group_frontier_nodes": 12850878,
+            "ram_group_unique": 1132066,
+            "ram_writes": 383964,
+            "static_groups": 58270,
+            "tape_group_frontier_nodes": 3741505,
+            "tape_group_unique": 314966,
+            "tape_reads": 703467,
+            "width": 128
+          },
+          "microstep_to_leaf_ratio": 2.1654734004147365,
+          "planner_arm": "conservative"
+        },
+        {
+          "authentication_sha_block_ratio": 1.3701813580921665,
+          "baseline_sha_blocks_total": 318848923,
+          "candidate_sha_blocks_total": 232705635,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250983705,
+              "ram": 44650807,
+              "tape": 23214411
+            },
+            "candidate_blocks": {
+              "code": 165439575,
+              "ram": 44051649,
+              "tape": 23214411
+            },
+            "code_group_frontier_nodes": 76463149,
+            "dynamic_leaves": 4499806,
+            "length_histogram": {
+              "1": 1828649,
+              "2": 2671157
+            },
+            "max_candidate_blocks_per_leaf": 137,
+            "max_ram_touched_per_leaf": 2,
+            "max_tape_chunks_per_leaf": 1,
+            "microsteps": 7170963,
+            "multi_microsteps": 5342314,
+            "ram_accesses": 1155719,
+            "ram_group_dirty": 381546,
+            "ram_group_frontier_nodes": 15759245,
+            "ram_group_unique": 1155719,
+            "ram_writes": 383964,
+            "static_groups": 68836,
+            "tape_group_frontier_nodes": 11255472,
+            "tape_group_unique": 703467,
+            "tape_reads": 703467,
+            "width": 2
+          },
+          "microstep_to_leaf_ratio": 1.5936160358913252,
+          "planner_arm": "terminal_branch"
+        },
+        {
+          "authentication_sha_block_ratio": 1.7986758733609218,
+          "baseline_sha_blocks_total": 318848923,
+          "candidate_sha_blocks_total": 177268694,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250983705,
+              "ram": 44650807,
+              "tape": 23214411
+            },
+            "candidate_blocks": {
+              "code": 118904881,
+              "ram": 40366503,
+              "tape": 17997310
+            },
+            "code_group_frontier_nodes": 51738957,
+            "dynamic_leaves": 3042961,
+            "length_histogram": {
+              "1": 1288465,
+              "2": 297651,
+              "3": 540184,
+              "4": 916661
+            },
+            "max_candidate_blocks_per_leaf": 160,
+            "max_ram_touched_per_leaf": 3,
+            "max_tape_chunks_per_leaf": 2,
+            "microsteps": 7170963,
+            "multi_microsteps": 5882498,
+            "ram_accesses": 1155719,
+            "ram_group_dirty": 381546,
+            "ram_group_frontier_nodes": 13798818,
+            "ram_group_unique": 1138855,
+            "ram_writes": 383964,
+            "static_groups": 53821,
+            "tape_group_frontier_nodes": 8703987,
+            "tape_group_unique": 559112,
+            "tape_reads": 703467,
+            "width": 4
+          },
+          "microstep_to_leaf_ratio": 2.356574073739361,
+          "planner_arm": "terminal_branch"
+        },
+        {
+          "authentication_sha_block_ratio": 2.0511654380550546,
+          "baseline_sha_blocks_total": 318848923,
+          "candidate_sha_blocks_total": 155447687,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250983705,
+              "ram": 44650807,
+              "tape": 23214411
+            },
+            "candidate_blocks": {
+              "code": 103518949,
+              "ram": 39524572,
+              "tape": 12404166
+            },
+            "code_group_frontier_nodes": 43555846,
+            "dynamic_leaves": 2552816,
+            "length_histogram": {
+              "1": 1075112,
+              "2": 282414,
+              "3": 520797,
+              "4": 184348,
+              "5": 213353,
+              "6": 15237,
+              "7": 19387,
+              "8": 242168
+            },
+            "max_candidate_blocks_per_leaf": 189,
+            "max_ram_touched_per_leaf": 4,
+            "max_tape_chunks_per_leaf": 2,
+            "microsteps": 7170963,
+            "multi_microsteps": 6095851,
+            "ram_accesses": 1155719,
+            "ram_group_dirty": 381546,
+            "ram_group_frontier_nodes": 13423216,
+            "ram_group_unique": 1136108,
+            "ram_writes": 383964,
+            "static_groups": 49173,
+            "tape_group_frontier_nodes": 5928826,
+            "tape_group_unique": 427266,
+            "tape_reads": 703467,
+            "width": 8
+          },
+          "microstep_to_leaf_ratio": 2.809040291192158,
+          "planner_arm": "terminal_branch"
+        },
+        {
+          "authentication_sha_block_ratio": 2.171386897042435,
+          "baseline_sha_blocks_total": 318848923,
+          "candidate_sha_blocks_total": 146841138,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250983705,
+              "ram": 44650807,
+              "tape": 23214411
+            },
+            "candidate_blocks": {
+              "code": 99132037,
+              "ram": 38404171,
+              "tape": 9304930
+            },
+            "code_group_frontier_nodes": 41224926,
+            "dynamic_leaves": 2415352,
+            "length_histogram": {
+              "1": 1072939,
+              "10": 2200,
+              "11": 2188,
+              "12": 2008,
+              "13": 14807,
+              "14": 2048,
+              "15": 18784,
+              "16": 93256,
+              "2": 280214,
+              "3": 518609,
+              "4": 182340,
+              "5": 198546,
+              "6": 13189,
+              "7": 603,
+              "8": 11448,
+              "9": 2173
+            },
+            "max_candidate_blocks_per_leaf": 222,
+            "max_ram_touched_per_leaf": 8,
+            "max_tape_chunks_per_leaf": 2,
+            "microsteps": 7170963,
+            "multi_microsteps": 6098024,
+            "ram_accesses": 1155719,
+            "ram_group_dirty": 381543,
+            "ram_group_frontier_nodes": 13060072,
+            "ram_group_unique": 1132066,
+            "ram_writes": 383964,
+            "static_groups": 48371,
+            "tape_group_frontier_nodes": 4403939,
+            "tape_group_unique": 347242,
+            "tape_reads": 703467,
+            "width": 16
+          },
+          "microstep_to_leaf_ratio": 2.968910121588903,
+          "planner_arm": "terminal_branch"
+        },
+        {
+          "authentication_sha_block_ratio": 2.220941195359377,
+          "baseline_sha_blocks_total": 318848923,
+          "candidate_sha_blocks_total": 143564775,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250983705,
+              "ram": 44650807,
+              "tape": 23214411
+            },
+            "candidate_blocks": {
+              "code": 96913539,
+              "ram": 38395867,
+              "tape": 8255369
+            },
+            "code_group_frontier_nodes": 40046089,
+            "dynamic_leaves": 2345764,
+            "length_histogram": {
+              "1": 1072937,
+              "10": 2200,
+              "11": 2187,
+              "12": 2007,
+              "13": 14807,
+              "14": 2048,
+              "15": 18784,
+              "17": 2,
+              "18": 18392,
+              "19": 5,
+              "2": 261822,
+              "20": 18656,
+              "21": 3,
+              "22": 6851,
+              "24": 2008,
+              "25": 1,
+              "27": 1,
+              "28": 1,
+              "3": 518604,
+              "32": 23668,
+              "4": 163684,
+              "5": 198543,
+              "6": 6338,
+              "7": 603,
+              "8": 9440,
+              "9": 2172
+            },
+            "max_candidate_blocks_per_leaf": 281,
+            "max_ram_touched_per_leaf": 12,
+            "max_tape_chunks_per_leaf": 3,
+            "microsteps": 7170963,
+            "multi_microsteps": 6098026,
+            "ram_accesses": 1155719,
+            "ram_group_dirty": 381543,
+            "ram_group_frontier_nodes": 13053965,
+            "ram_group_unique": 1132066,
+            "ram_writes": 383964,
+            "static_groups": 48210,
+            "tape_group_frontier_nodes": 3883392,
+            "tape_group_unique": 322731,
+            "tape_reads": 703467,
+            "width": 32
+          },
+          "microstep_to_leaf_ratio": 3.056983993274686,
+          "planner_arm": "terminal_branch"
+        },
+        {
+          "authentication_sha_block_ratio": 2.2468946099208655,
+          "baseline_sha_blocks_total": 318848923,
+          "candidate_sha_blocks_total": 141906488,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250983705,
+              "ram": 44650807,
+              "tape": 23214411
+            },
+            "candidate_blocks": {
+              "code": 96151713,
+              "ram": 37788737,
+              "tape": 7966038
+            },
+            "code_group_frontier_nodes": 39641508,
+            "dynamic_leaves": 2322096,
+            "length_histogram": {
+              "1": 1072937,
+              "10": 2200,
+              "11": 2187,
+              "12": 2007,
+              "13": 14807,
+              "14": 2048,
+              "15": 18781,
+              "17": 2,
+              "18": 18392,
+              "19": 5,
+              "2": 261822,
+              "20": 18656,
+              "21": 3,
+              "24": 1,
+              "25": 1,
+              "27": 1,
+              "28": 1,
+              "3": 518604,
+              "36": 14799,
+              "39": 7,
+              "4": 148885,
+              "41": 1,
+              "47": 3,
+              "5": 198543,
+              "54": 6851,
+              "56": 2007,
+              "6": 6338,
+              "7": 596,
+              "8": 9440,
+              "9": 2171
+            },
+            "max_candidate_blocks_per_leaf": 352,
+            "max_ram_touched_per_leaf": 12,
+            "max_tape_chunks_per_leaf": 4,
+            "microsteps": 7170963,
+            "multi_microsteps": 6098026,
+            "ram_accesses": 1155719,
+            "ram_group_dirty": 381543,
+            "ram_group_frontier_nodes": 12850878,
+            "ram_group_unique": 1132066,
+            "ram_writes": 383964,
+            "static_groups": 48137,
+            "tape_group_frontier_nodes": 3741505,
+            "tape_group_unique": 314966,
+            "tape_reads": 703467,
+            "width": 64
+          },
+          "microstep_to_leaf_ratio": 3.088142350703847,
+          "planner_arm": "terminal_branch"
+        },
+        {
+          "authentication_sha_block_ratio": 2.2468946099208655,
+          "baseline_sha_blocks_total": 318848923,
+          "candidate_sha_blocks_total": 141906488,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250983705,
+              "ram": 44650807,
+              "tape": 23214411
+            },
+            "candidate_blocks": {
+              "code": 96151713,
+              "ram": 37788737,
+              "tape": 7966038
+            },
+            "code_group_frontier_nodes": 39641508,
+            "dynamic_leaves": 2322096,
+            "length_histogram": {
+              "1": 1072937,
+              "10": 2200,
+              "11": 2187,
+              "12": 2007,
+              "13": 14807,
+              "14": 2048,
+              "15": 18781,
+              "17": 2,
+              "18": 18392,
+              "19": 5,
+              "2": 261822,
+              "20": 18656,
+              "21": 3,
+              "24": 1,
+              "25": 1,
+              "27": 1,
+              "28": 1,
+              "3": 518604,
+              "36": 14799,
+              "39": 7,
+              "4": 148885,
+              "41": 1,
+              "47": 3,
+              "5": 198543,
+              "54": 6851,
+              "56": 2007,
+              "6": 6338,
+              "7": 596,
+              "8": 9440,
+              "9": 2171
+            },
+            "max_candidate_blocks_per_leaf": 352,
+            "max_ram_touched_per_leaf": 12,
+            "max_tape_chunks_per_leaf": 4,
+            "microsteps": 7170963,
+            "multi_microsteps": 6098026,
+            "ram_accesses": 1155719,
+            "ram_group_dirty": 381543,
+            "ram_group_frontier_nodes": 12850878,
+            "ram_group_unique": 1132066,
+            "ram_writes": 383964,
+            "static_groups": 48137,
+            "tape_group_frontier_nodes": 3741505,
+            "tape_group_unique": 314966,
+            "tape_reads": 703467,
+            "width": 128
+          },
+          "microstep_to_leaf_ratio": 3.088142350703847,
+          "planner_arm": "terminal_branch"
+        }
+      ]
+    },
+    {
+      "baseline_generic_nonfree_gates": 22798728055622,
+      "baseline_one_instance_ciphertext_bytes": 364779648889952,
+      "checkpoint_merkle_root": "076daf69730100071692a97eeee825b07323e5c0201447dc05cd0a8a8f188d6c",
+      "label": "shard1_gpu",
+      "native_self_check_failures": 0,
+      "opcode_histogram": [
+        {
+          "count": 2304,
+          "kind": 0,
+          "sub_op": 0,
+          "variant": 0
+        },
+        {
+          "count": 4956,
+          "kind": 1,
+          "sub_op": 0,
+          "variant": 0
+        },
+        {
+          "count": 1895,
+          "kind": 1,
+          "sub_op": 0,
+          "variant": 1
+        },
+        {
+          "count": 1895,
+          "kind": 1,
+          "sub_op": 0,
+          "variant": 2
+        },
+        {
+          "count": 112,
+          "kind": 1,
+          "sub_op": 0,
+          "variant": 3
+        },
+        {
+          "count": 35093,
+          "kind": 2,
+          "sub_op": 0,
+          "variant": 0
+        },
+        {
+          "count": 30871,
+          "kind": 2,
+          "sub_op": 1,
+          "variant": 0
+        },
+        {
+          "count": 35287,
+          "kind": 2,
+          "sub_op": 2,
+          "variant": 0
+        },
+        {
+          "count": 27309,
+          "kind": 2,
+          "sub_op": 3,
+          "variant": 0
+        },
+        {
+          "count": 27303,
+          "kind": 2,
+          "sub_op": 4,
+          "variant": 0
+        },
+        {
+          "count": 24,
+          "kind": 2,
+          "sub_op": 5,
+          "variant": 0
+        },
+        {
+          "count": 195,
+          "kind": 2,
+          "sub_op": 6,
+          "variant": 0
+        },
+        {
+          "count": 419,
+          "kind": 2,
+          "sub_op": 7,
+          "variant": 0
+        },
+        {
+          "count": 20,
+          "kind": 2,
+          "sub_op": 8,
+          "variant": 0
+        },
+        {
+          "count": 89,
+          "kind": 2,
+          "sub_op": 9,
+          "variant": 0
+        },
+        {
+          "count": 41185,
+          "kind": 3,
+          "sub_op": 0,
+          "variant": 0
+        },
+        {
+          "count": 24224,
+          "kind": 3,
+          "sub_op": 1,
+          "variant": 0
+        },
+        {
+          "count": 2007,
+          "kind": 3,
+          "sub_op": 2,
+          "variant": 0
+        },
+        {
+          "count": 4560,
+          "kind": 3,
+          "sub_op": 3,
+          "variant": 0
+        },
+        {
+          "count": 16776,
+          "kind": 4,
+          "sub_op": 0,
+          "variant": 3
+        },
+        {
+          "count": 301619,
+          "kind": 5,
+          "sub_op": 0,
+          "variant": 0
+        },
+        {
+          "count": 401736,
+          "kind": 5,
+          "sub_op": 1,
+          "variant": 1
+        },
+        {
+          "count": 263238,
+          "kind": 5,
+          "sub_op": 2,
+          "variant": 0
+        },
+        {
+          "count": 469626,
+          "kind": 5,
+          "sub_op": 2,
+          "variant": 1
+        },
+        {
+          "count": 151848,
+          "kind": 5,
+          "sub_op": 3,
+          "variant": 0
+        },
+        {
+          "count": 231175,
+          "kind": 5,
+          "sub_op": 3,
+          "variant": 1
+        },
+        {
+          "count": 14221,
+          "kind": 5,
+          "sub_op": 4,
+          "variant": 0
+        },
+        {
+          "count": 6092,
+          "kind": 5,
+          "sub_op": 5,
+          "variant": 0
+        },
+        {
+          "count": 82,
+          "kind": 5,
+          "sub_op": 6,
+          "variant": 0
+        },
+        {
+          "count": 2140,
+          "kind": 5,
+          "sub_op": 7,
+          "variant": 0
+        },
+        {
+          "count": 3624,
+          "kind": 5,
+          "sub_op": 8,
+          "variant": 0
+        },
+        {
+          "count": 144,
+          "kind": 5,
+          "sub_op": 8,
+          "variant": 1
+        },
+        {
+          "count": 1,
+          "kind": 5,
+          "sub_op": 9,
+          "variant": 0
+        },
+        {
+          "count": 3144,
+          "kind": 5,
+          "sub_op": 10,
+          "variant": 0
+        },
+        {
+          "count": 459372,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 0
+        },
+        {
+          "count": 85664,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 1
+        },
+        {
+          "count": 109448,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 2
+        },
+        {
+          "count": 2008,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 3
+        },
+        {
+          "count": 231610,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 4
+        },
+        {
+          "count": 134087,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 5
+        },
+        {
+          "count": 59869,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 6
+        },
+        {
+          "count": 97202,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 7
+        },
+        {
+          "count": 515625,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 8
+        },
+        {
+          "count": 96810,
+          "kind": 5,
+          "sub_op": 11,
+          "variant": 9
+        },
+        {
+          "count": 1,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 0
+        },
+        {
+          "count": 1,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 1
+        },
+        {
+          "count": 1,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 2
+        },
+        {
+          "count": 1,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 3
+        },
+        {
+          "count": 1,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 4
+        },
+        {
+          "count": 2,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 16
+        },
+        {
+          "count": 2,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 17
+        },
+        {
+          "count": 2,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 18
+        },
+        {
+          "count": 2,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 19
+        },
+        {
+          "count": 2,
+          "kind": 5,
+          "sub_op": 12,
+          "variant": 20
+        },
+        {
+          "count": 37123,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 0
+        },
+        {
+          "count": 954453,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 1
+        },
+        {
+          "count": 133780,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 2
+        },
+        {
+          "count": 16776,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 4
+        },
+        {
+          "count": 18793,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 5
+        },
+        {
+          "count": 228,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 6
+        },
+        {
+          "count": 14786,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 7
+        },
+        {
+          "count": 264186,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 128
+        },
+        {
+          "count": 59758,
+          "kind": 5,
+          "sub_op": 13,
+          "variant": 129
+        },
+        {
+          "count": 135881,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 0
+        },
+        {
+          "count": 17004,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 1
+        },
+        {
+          "count": 16792,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 2
+        },
+        {
+          "count": 286869,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 3
+        },
+        {
+          "count": 14221,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 4
+        },
+        {
+          "count": 6092,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 5
+        },
+        {
+          "count": 16,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 6
+        },
+        {
+          "count": 16,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 7
+        },
+        {
+          "count": 923864,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 16
+        },
+        {
+          "count": 9414,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 17
+        },
+        {
+          "count": 131481,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 18
+        },
+        {
+          "count": 224970,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 19
+        },
+        {
+          "count": 17,
+          "kind": 5,
+          "sub_op": 14,
+          "variant": 22
+        }
+      ],
+      "proof_sha256": "8177435f82fdc62f1ecbc2e1726db01cb4b4c880650a0235fe08dab945b5d149",
+      "public_inputs_sha256": "306d8f1bf2099914609558bec86d33d3ed1c95d5dcf659a68e63c0c649ed47e2",
+      "step_counts": [
+        2304,
+        8858,
+        156610,
+        71976,
+        16776,
+        6906920
+      ],
+      "steps": 7163444,
+      "wall_seconds": 30.242982067,
+      "width_profiles": [
+        {
+          "authentication_sha_block_ratio": 1.3122986928509937,
+          "baseline_sha_blocks_total": 318509185,
+          "candidate_sha_blocks_total": 242710891,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250720540,
+              "ram": 44577930,
+              "tape": 23210715
+            },
+            "candidate_blocks": {
+              "code": 175520198,
+              "ram": 43979978,
+              "tape": 23210715
+            },
+            "code_group_frontier_nodes": 81832993,
+            "dynamic_leaves": 4818060,
+            "length_histogram": {
+              "1": 2472676,
+              "2": 2345384
+            },
+            "max_candidate_blocks_per_leaf": 137,
+            "max_ram_touched_per_leaf": 2,
+            "max_tape_chunks_per_leaf": 1,
+            "microsteps": 7163444,
+            "multi_microsteps": 4690768,
+            "ram_accesses": 1154147,
+            "ram_group_dirty": 380635,
+            "ram_group_frontier_nodes": 15737419,
+            "ram_group_unique": 1154147,
+            "ram_writes": 383023,
+            "static_groups": 69594,
+            "tape_group_frontier_nodes": 11253680,
+            "tape_group_unique": 703355,
+            "tape_reads": 703355,
+            "width": 2
+          },
+          "microstep_to_leaf_ratio": 1.4867901188445143,
+          "planner_arm": "conservative"
+        },
+        {
+          "authentication_sha_block_ratio": 1.5624051914740285,
+          "baseline_sha_blocks_total": 318509185,
+          "candidate_sha_blocks_total": 203858248,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250720540,
+              "ram": 44577930,
+              "tape": 23210715
+            },
+            "candidate_blocks": {
+              "code": 145568120,
+              "ram": 40295582,
+              "tape": 17994546
+            },
+            "code_group_frontier_nodes": 65921587,
+            "dynamic_leaves": 3882693,
+            "length_histogram": {
+              "1": 2378312,
+              "2": 569014,
+              "3": 94364,
+              "4": 841003
+            },
+            "max_candidate_blocks_per_leaf": 160,
+            "max_ram_touched_per_leaf": 3,
+            "max_tape_chunks_per_leaf": 2,
+            "microsteps": 7163444,
+            "multi_microsteps": 4785132,
+            "ram_accesses": 1154147,
+            "ram_group_dirty": 380635,
+            "ram_group_frontier_nodes": 13777320,
+            "ram_group_unique": 1137297,
+            "ram_writes": 383023,
+            "static_groups": 62594,
+            "tape_group_frontier_nodes": 8702644,
+            "tape_group_unique": 559030,
+            "tape_reads": 703355,
+            "width": 4
+          },
+          "microstep_to_leaf_ratio": 1.844967912734795,
+          "planner_arm": "conservative"
+        },
+        {
+          "authentication_sha_block_ratio": 1.7073080018264293,
+          "baseline_sha_blocks_total": 318509185,
+          "candidate_sha_blocks_total": 186556371,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250720540,
+              "ram": 44577930,
+              "tape": 23210715
+            },
+            "candidate_blocks": {
+              "code": 134699862,
+              "ram": 39454203,
+              "tape": 12402306
+            },
+            "code_group_frontier_nodes": 60142433,
+            "dynamic_leaves": 3537668,
+            "length_histogram": {
+              "1": 2304008,
+              "2": 540951,
+              "3": 84499,
+              "4": 263185,
+              "5": 74304,
+              "6": 28063,
+              "7": 9865,
+              "8": 232793
+            },
+            "max_candidate_blocks_per_leaf": 189,
+            "max_ram_touched_per_leaf": 4,
+            "max_tape_chunks_per_leaf": 2,
+            "microsteps": 7163444,
+            "multi_microsteps": 4859436,
+            "ram_accesses": 1154147,
+            "ram_group_dirty": 380635,
+            "ram_group_frontier_nodes": 13401960,
+            "ram_group_unique": 1134550,
+            "ram_writes": 383023,
+            "static_groups": 59249,
+            "tape_group_frontier_nodes": 5927936,
+            "tape_group_unique": 427202,
+            "tape_reads": 703355,
+            "width": 8
+          },
+          "microstep_to_leaf_ratio": 2.0249056723242544,
+          "planner_arm": "conservative"
+        },
+        {
+          "authentication_sha_block_ratio": 1.789759748568315,
+          "baseline_sha_blocks_total": 318509185,
+          "candidate_sha_blocks_total": 177961978,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250720540,
+              "ram": 44577930,
+              "tape": 23210715
+            },
+            "candidate_blocks": {
+              "code": 130323332,
+              "ram": 38334608,
+              "tape": 9304038
+            },
+            "code_group_frontier_nodes": 57817027,
+            "dynamic_leaves": 3400527,
+            "length_histogram": {
+              "1": 2300095,
+              "10": 315,
+              "11": 4073,
+              "12": 14787,
+              "13": 2055,
+              "14": 18767,
+              "15": 3,
+              "16": 93228,
+              "2": 540636,
+              "3": 80426,
+              "4": 248398,
+              "5": 72249,
+              "6": 9296,
+              "7": 9862,
+              "8": 2424,
+              "9": 3913
+            },
+            "max_candidate_blocks_per_leaf": 222,
+            "max_ram_touched_per_leaf": 8,
+            "max_tape_chunks_per_leaf": 2,
+            "microsteps": 7163444,
+            "multi_microsteps": 4863349,
+            "ram_accesses": 1154147,
+            "ram_group_dirty": 380632,
+            "ram_group_frontier_nodes": 13039068,
+            "ram_group_unique": 1130508,
+            "ram_writes": 383023,
+            "static_groups": 58502,
+            "tape_group_frontier_nodes": 4403498,
+            "tape_group_unique": 347220,
+            "tape_reads": 703355,
+            "width": 16
+          },
+          "microstep_to_leaf_ratio": 2.1065687759573737,
+          "planner_arm": "conservative"
+        },
+        {
+          "authentication_sha_block_ratio": 1.8233193321712207,
+          "baseline_sha_blocks_total": 318509185,
+          "candidate_sha_blocks_total": 174686452,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250720540,
+              "ram": 44577930,
+              "tape": 23210715
+            },
+            "candidate_blocks": {
+              "code": 128105276,
+              "ram": 38326304,
+              "tape": 8254872
+            },
+            "code_group_frontier_nodes": 56638427,
+            "dynamic_leaves": 3330955,
+            "length_histogram": {
+              "1": 2281703,
+              "10": 315,
+              "11": 4072,
+              "12": 14786,
+              "13": 2055,
+              "14": 18767,
+              "15": 3,
+              "16": 2,
+              "17": 18392,
+              "19": 18661,
+              "2": 540636,
+              "21": 3,
+              "22": 6851,
+              "24": 2009,
+              "27": 1,
+              "28": 1,
+              "3": 61765,
+              "32": 23654,
+              "4": 248398,
+              "5": 72246,
+              "6": 2445,
+              "7": 9862,
+              "8": 415,
+              "9": 3913
+            },
+            "max_candidate_blocks_per_leaf": 281,
+            "max_ram_touched_per_leaf": 12,
+            "max_tape_chunks_per_leaf": 3,
+            "microsteps": 7163444,
+            "multi_microsteps": 4881741,
+            "ram_accesses": 1154147,
+            "ram_group_dirty": 380632,
+            "ram_group_frontier_nodes": 13032961,
+            "ram_group_unique": 1130508,
+            "ram_writes": 383023,
+            "static_groups": 58343,
+            "tape_group_frontier_nodes": 3883176,
+            "tape_group_unique": 322700,
+            "tape_reads": 703355,
+            "width": 32
+          },
+          "microstep_to_leaf_ratio": 2.1505676300040077,
+          "planner_arm": "conservative"
+        },
+        {
+          "authentication_sha_block_ratio": 1.8407899735333244,
+          "baseline_sha_blocks_total": 318509185,
+          "candidate_sha_blocks_total": 173028531,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250720540,
+              "ram": 44577930,
+              "tape": 23210715
+            },
+            "candidate_blocks": {
+              "code": 127343784,
+              "ram": 37719206,
+              "tape": 7965541
+            },
+            "code_group_frontier_nodes": 56234027,
+            "dynamic_leaves": 3307301,
+            "length_histogram": {
+              "1": 2281703,
+              "10": 315,
+              "11": 4072,
+              "12": 14786,
+              "13": 2055,
+              "14": 18767,
+              "16": 2,
+              "17": 18392,
+              "19": 18661,
+              "2": 540636,
+              "21": 3,
+              "24": 2,
+              "27": 1,
+              "28": 1,
+              "3": 61765,
+              "36": 14785,
+              "39": 7,
+              "4": 233613,
+              "41": 1,
+              "47": 3,
+              "5": 72246,
+              "54": 6851,
+              "56": 2007,
+              "6": 2445,
+              "7": 9855,
+              "8": 415,
+              "9": 3912
+            },
+            "max_candidate_blocks_per_leaf": 352,
+            "max_ram_touched_per_leaf": 12,
+            "max_tape_chunks_per_leaf": 4,
+            "microsteps": 7163444,
+            "multi_microsteps": 4881741,
+            "ram_accesses": 1154147,
+            "ram_group_dirty": 380632,
+            "ram_group_frontier_nodes": 12829904,
+            "ram_group_unique": 1130508,
+            "ram_writes": 383023,
+            "static_groups": 58270,
+            "tape_group_frontier_nodes": 3741289,
+            "tape_group_unique": 314935,
+            "tape_reads": 703355,
+            "width": 64
+          },
+          "microstep_to_leaf_ratio": 2.16594860885054,
+          "planner_arm": "conservative"
+        },
+        {
+          "authentication_sha_block_ratio": 1.8407899735333244,
+          "baseline_sha_blocks_total": 318509185,
+          "candidate_sha_blocks_total": 173028531,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250720540,
+              "ram": 44577930,
+              "tape": 23210715
+            },
+            "candidate_blocks": {
+              "code": 127343784,
+              "ram": 37719206,
+              "tape": 7965541
+            },
+            "code_group_frontier_nodes": 56234027,
+            "dynamic_leaves": 3307301,
+            "length_histogram": {
+              "1": 2281703,
+              "10": 315,
+              "11": 4072,
+              "12": 14786,
+              "13": 2055,
+              "14": 18767,
+              "16": 2,
+              "17": 18392,
+              "19": 18661,
+              "2": 540636,
+              "21": 3,
+              "24": 2,
+              "27": 1,
+              "28": 1,
+              "3": 61765,
+              "36": 14785,
+              "39": 7,
+              "4": 233613,
+              "41": 1,
+              "47": 3,
+              "5": 72246,
+              "54": 6851,
+              "56": 2007,
+              "6": 2445,
+              "7": 9855,
+              "8": 415,
+              "9": 3912
+            },
+            "max_candidate_blocks_per_leaf": 352,
+            "max_ram_touched_per_leaf": 12,
+            "max_tape_chunks_per_leaf": 4,
+            "microsteps": 7163444,
+            "multi_microsteps": 4881741,
+            "ram_accesses": 1154147,
+            "ram_group_dirty": 380632,
+            "ram_group_frontier_nodes": 12829904,
+            "ram_group_unique": 1130508,
+            "ram_writes": 383023,
+            "static_groups": 58270,
+            "tape_group_frontier_nodes": 3741289,
+            "tape_group_unique": 314935,
+            "tape_reads": 703355,
+            "width": 128
+          },
+          "microstep_to_leaf_ratio": 2.16594860885054,
+          "planner_arm": "conservative"
+        },
+        {
+          "authentication_sha_block_ratio": 1.3703084095819853,
+          "baseline_sha_blocks_total": 318509185,
+          "candidate_sha_blocks_total": 232436131,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250720540,
+              "ram": 44577930,
+              "tape": 23210715
+            },
+            "candidate_blocks": {
+              "code": 165245438,
+              "ram": 43979978,
+              "tape": 23210715
+            },
+            "code_group_frontier_nodes": 76372027,
+            "dynamic_leaves": 4494474,
+            "length_histogram": {
+              "1": 1825504,
+              "2": 2668970
+            },
+            "max_candidate_blocks_per_leaf": 137,
+            "max_ram_touched_per_leaf": 2,
+            "max_tape_chunks_per_leaf": 1,
+            "microsteps": 7163444,
+            "multi_microsteps": 5337940,
+            "ram_accesses": 1154147,
+            "ram_group_dirty": 380635,
+            "ram_group_frontier_nodes": 15737419,
+            "ram_group_unique": 1154147,
+            "ram_writes": 383023,
+            "static_groups": 68836,
+            "tape_group_frontier_nodes": 11253680,
+            "tape_group_unique": 703355,
+            "tape_reads": 703355,
+            "width": 2
+          },
+          "microstep_to_leaf_ratio": 1.5938336721938986,
+          "planner_arm": "terminal_branch"
+        },
+        {
+          "authentication_sha_block_ratio": 1.7990063117940143,
+          "baseline_sha_blocks_total": 318509185,
+          "candidate_sha_blocks_total": 177047286,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250720540,
+              "ram": 44577930,
+              "tape": 23210715
+            },
+            "candidate_blocks": {
+              "code": 118757158,
+              "ram": 40295582,
+              "tape": 17994546
+            },
+            "code_group_frontier_nodes": 51672517,
+            "dynamic_leaves": 3039104,
+            "length_histogram": {
+              "1": 1285970,
+              "2": 297764,
+              "3": 539534,
+              "4": 915836
+            },
+            "max_candidate_blocks_per_leaf": 160,
+            "max_ram_touched_per_leaf": 3,
+            "max_tape_chunks_per_leaf": 2,
+            "microsteps": 7163444,
+            "multi_microsteps": 5877474,
+            "ram_accesses": 1154147,
+            "ram_group_dirty": 380635,
+            "ram_group_frontier_nodes": 13777320,
+            "ram_group_unique": 1137297,
+            "ram_writes": 383023,
+            "static_groups": 53821,
+            "tape_group_frontier_nodes": 8702644,
+            "tape_group_unique": 559030,
+            "tape_reads": 703355,
+            "width": 4
+          },
+          "microstep_to_leaf_ratio": 2.3570907741228995,
+          "planner_arm": "terminal_branch"
+        },
+        {
+          "authentication_sha_block_ratio": 2.051634188366034,
+          "baseline_sha_blocks_total": 318509185,
+          "candidate_sha_blocks_total": 155246577,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250720540,
+              "ram": 44577930,
+              "tape": 23210715
+            },
+            "candidate_blocks": {
+              "code": 103390068,
+              "ram": 39454203,
+              "tape": 12402306
+            },
+            "code_group_frontier_nodes": 43499680,
+            "dynamic_leaves": 2549812,
+            "length_histogram": {
+              "1": 1073495,
+              "2": 282527,
+              "3": 520161,
+              "4": 184337,
+              "5": 212475,
+              "6": 15237,
+              "7": 19373,
+              "8": 242207
+            },
+            "max_candidate_blocks_per_leaf": 189,
+            "max_ram_touched_per_leaf": 4,
+            "max_tape_chunks_per_leaf": 2,
+            "microsteps": 7163444,
+            "multi_microsteps": 6089949,
+            "ram_accesses": 1154147,
+            "ram_group_dirty": 380635,
+            "ram_group_frontier_nodes": 13401960,
+            "ram_group_unique": 1134550,
+            "ram_writes": 383023,
+            "static_groups": 49173,
+            "tape_group_frontier_nodes": 5927936,
+            "tape_group_unique": 427202,
+            "tape_reads": 703355,
+            "width": 8
+          },
+          "microstep_to_leaf_ratio": 2.8094008499450154,
+          "planner_arm": "terminal_branch"
+        },
+        {
+          "authentication_sha_block_ratio": 2.1719963146001953,
+          "baseline_sha_blocks_total": 318509185,
+          "candidate_sha_blocks_total": 146643520,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250720540,
+              "ram": 44577930,
+              "tape": 23210715
+            },
+            "candidate_blocks": {
+              "code": 99004874,
+              "ram": 38334608,
+              "tape": 9304038
+            },
+            "code_group_frontier_nodes": 41169675,
+            "dynamic_leaves": 2412404,
+            "length_histogram": {
+              "1": 1071322,
+              "10": 2200,
+              "11": 2188,
+              "12": 2008,
+              "13": 14793,
+              "14": 2048,
+              "15": 18770,
+              "16": 93228,
+              "2": 280327,
+              "3": 517973,
+              "4": 182329,
+              "5": 197682,
+              "6": 13189,
+              "7": 603,
+              "8": 11571,
+              "9": 2173
+            },
+            "max_candidate_blocks_per_leaf": 222,
+            "max_ram_touched_per_leaf": 8,
+            "max_tape_chunks_per_leaf": 2,
+            "microsteps": 7163444,
+            "multi_microsteps": 6092122,
+            "ram_accesses": 1154147,
+            "ram_group_dirty": 380632,
+            "ram_group_frontier_nodes": 13039068,
+            "ram_group_unique": 1130508,
+            "ram_writes": 383023,
+            "static_groups": 48371,
+            "tape_group_frontier_nodes": 4403498,
+            "tape_group_unique": 347220,
+            "tape_reads": 703355,
+            "width": 16
+          },
+          "microstep_to_leaf_ratio": 2.969421373866069,
+          "planner_arm": "terminal_branch"
+        },
+        {
+          "authentication_sha_block_ratio": 2.2216206504293594,
+          "baseline_sha_blocks_total": 318509185,
+          "candidate_sha_blocks_total": 143367944,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250720540,
+              "ram": 44577930,
+              "tape": 23210715
+            },
+            "candidate_blocks": {
+              "code": 96786768,
+              "ram": 38326304,
+              "tape": 8254872
+            },
+            "code_group_frontier_nodes": 39991048,
+            "dynamic_leaves": 2342830,
+            "length_histogram": {
+              "1": 1071320,
+              "10": 2200,
+              "11": 2187,
+              "12": 2007,
+              "13": 14793,
+              "14": 2048,
+              "15": 18770,
+              "17": 2,
+              "18": 18392,
+              "19": 5,
+              "2": 261935,
+              "20": 18656,
+              "21": 3,
+              "22": 6851,
+              "24": 2008,
+              "25": 1,
+              "27": 1,
+              "28": 1,
+              "3": 517968,
+              "32": 23654,
+              "4": 163673,
+              "5": 197679,
+              "6": 6338,
+              "7": 603,
+              "8": 9563,
+              "9": 2172
+            },
+            "max_candidate_blocks_per_leaf": 281,
+            "max_ram_touched_per_leaf": 12,
+            "max_tape_chunks_per_leaf": 3,
+            "microsteps": 7163444,
+            "multi_microsteps": 6092124,
+            "ram_accesses": 1154147,
+            "ram_group_dirty": 380632,
+            "ram_group_frontier_nodes": 13032961,
+            "ram_group_unique": 1130508,
+            "ram_writes": 383023,
+            "static_groups": 48210,
+            "tape_group_frontier_nodes": 3883176,
+            "tape_group_unique": 322700,
+            "tape_reads": 703355,
+            "width": 32
+          },
+          "microstep_to_leaf_ratio": 3.0576029844248196,
+          "planner_arm": "terminal_branch"
+        },
+        {
+          "authentication_sha_block_ratio": 2.2476122595788444,
+          "baseline_sha_blocks_total": 318509185,
+          "candidate_sha_blocks_total": 141710023,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250720540,
+              "ram": 44577930,
+              "tape": 23210715
+            },
+            "candidate_blocks": {
+              "code": 96025276,
+              "ram": 37719206,
+              "tape": 7965541
+            },
+            "code_group_frontier_nodes": 39586648,
+            "dynamic_leaves": 2319176,
+            "length_histogram": {
+              "1": 1071320,
+              "10": 2200,
+              "11": 2187,
+              "12": 2007,
+              "13": 14793,
+              "14": 2048,
+              "15": 18767,
+              "17": 2,
+              "18": 18392,
+              "19": 5,
+              "2": 261935,
+              "20": 18656,
+              "21": 3,
+              "24": 1,
+              "25": 1,
+              "27": 1,
+              "28": 1,
+              "3": 517968,
+              "36": 14785,
+              "39": 7,
+              "4": 148888,
+              "41": 1,
+              "47": 3,
+              "5": 197679,
+              "54": 6851,
+              "56": 2007,
+              "6": 6338,
+              "7": 596,
+              "8": 9563,
+              "9": 2171
+            },
+            "max_candidate_blocks_per_leaf": 352,
+            "max_ram_touched_per_leaf": 12,
+            "max_tape_chunks_per_leaf": 4,
+            "microsteps": 7163444,
+            "multi_microsteps": 6092124,
+            "ram_accesses": 1154147,
+            "ram_group_dirty": 380632,
+            "ram_group_frontier_nodes": 12829904,
+            "ram_group_unique": 1130508,
+            "ram_writes": 383023,
+            "static_groups": 48137,
+            "tape_group_frontier_nodes": 3741289,
+            "tape_group_unique": 314935,
+            "tape_reads": 703355,
+            "width": 64
+          },
+          "microstep_to_leaf_ratio": 3.088788431753347,
+          "planner_arm": "terminal_branch"
+        },
+        {
+          "authentication_sha_block_ratio": 2.2476122595788444,
+          "baseline_sha_blocks_total": 318509185,
+          "candidate_sha_blocks_total": 141710023,
+          "metrics": {
+            "baseline_blocks": {
+              "code": 250720540,
+              "ram": 44577930,
+              "tape": 23210715
+            },
+            "candidate_blocks": {
+              "code": 96025276,
+              "ram": 37719206,
+              "tape": 7965541
+            },
+            "code_group_frontier_nodes": 39586648,
+            "dynamic_leaves": 2319176,
+            "length_histogram": {
+              "1": 1071320,
+              "10": 2200,
+              "11": 2187,
+              "12": 2007,
+              "13": 14793,
+              "14": 2048,
+              "15": 18767,
+              "17": 2,
+              "18": 18392,
+              "19": 5,
+              "2": 261935,
+              "20": 18656,
+              "21": 3,
+              "24": 1,
+              "25": 1,
+              "27": 1,
+              "28": 1,
+              "3": 517968,
+              "36": 14785,
+              "39": 7,
+              "4": 148888,
+              "41": 1,
+              "47": 3,
+              "5": 197679,
+              "54": 6851,
+              "56": 2007,
+              "6": 6338,
+              "7": 596,
+              "8": 9563,
+              "9": 2171
+            },
+            "max_candidate_blocks_per_leaf": 352,
+            "max_ram_touched_per_leaf": 12,
+            "max_tape_chunks_per_leaf": 4,
+            "microsteps": 7163444,
+            "multi_microsteps": 6092124,
+            "ram_accesses": 1154147,
+            "ram_group_dirty": 380632,
+            "ram_group_frontier_nodes": 12829904,
+            "ram_group_unique": 1130508,
+            "ram_writes": 383023,
+            "static_groups": 48137,
+            "tape_group_frontier_nodes": 3741289,
+            "tape_group_unique": 314935,
+            "tape_reads": 703355,
+            "width": 128
+          },
+          "microstep_to_leaf_ratio": 3.088788431753347,
+          "planner_arm": "terminal_branch"
+        }
+      ]
+    }
+  ],
+  "formal_implementation_refinement": false,
+  "macro_circuit_parity": false,
+  "production_ready": false,
+  "program_id": "f1a9174352fcebe64bd0cced6a47f05d075e2c8946b7f435609fc703863985d6",
+  "schema": "whir-trace05c/terminal-branch-locality/v1",
+  "scope": "actual V2 chronology, static partition, optimistic RAM/ROM/tape authentication SHA blocks; excludes all macro circuit overhead and other state commitments",
+  "vk_sha256": "2c63be2e270271ccb9383ee405a85de095d2f6d381e964d9c54ab24316703271"
+}

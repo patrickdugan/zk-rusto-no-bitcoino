@@ -1,0 +1,100 @@
+{
+  "aggregate_baseline_nonfree": 91121447212153,
+  "aggregate_ratio": 1.7936059130862971,
+  "aggregate_specialized_nonfree": 50803493982331,
+  "distinct_family_signatures": 32,
+  "families": [
+    {
+      "dynamic_count": 7163333,
+      "generic_nonfree": 3244813,
+      "generic_total": 16776287,
+      "opcode": 11,
+      "ratio": 2.587984996000156,
+      "specialized_ciphertext_bytes": 20060784,
+      "specialized_nonfree": 1253799,
+      "specialized_total": 6489615
+    },
+    {
+      "dynamic_count": 5992798,
+      "generic_nonfree": 3244813,
+      "generic_total": 16776287,
+      "opcode": 13,
+      "ratio": 2.598775581794868,
+      "specialized_ciphertext_bytes": 19977488,
+      "specialized_nonfree": 1248593,
+      "specialized_total": 6474951
+    },
+    {
+      "dynamic_count": 7058600,
+      "generic_nonfree": 3244813,
+      "generic_total": 16776287,
+      "opcode": 14,
+      "ratio": 2.599423047035846,
+      "specialized_ciphertext_bytes": 19972512,
+      "specialized_nonfree": 1248282,
+      "specialized_total": 6474068
+    }
+  ],
+  "fixture_reports": [
+    {
+      "checkpoint_root_match": true,
+      "family_signatures_checked": 32,
+      "label": "shard0_cpu"
+    },
+    {
+      "checkpoint_root_match": true,
+      "family_signatures_checked": 32,
+      "label": "shard0_gpu"
+    },
+    {
+      "checkpoint_root_match": true,
+      "family_signatures_checked": 32,
+      "label": "shard1_cpu"
+    },
+    {
+      "checkpoint_root_match": true,
+      "family_signatures_checked": 32,
+      "label": "shard1_gpu"
+    }
+  ],
+  "formal_implementation_refinement": false,
+  "historical_generic_mem_garble_nonfree": 3244810,
+  "macro_circuit_parity": false,
+  "matched_generic_mem_execute_nonfree": 3244813,
+  "negative_checks": 286,
+  "positive_checks": 131,
+  "production_ready": false,
+  "schema": "whir-trace05c/opcode-specialization/v1",
+  "scope": "ExecuteMode exact gate measurements plus histogram-weighted one-instance projection; no fresh garbling or funded dispute",
+  "wall_seconds": 170.831522537,
+  "weighted_fixtures": [
+    {
+      "baseline_nonfree": 22713148495418,
+      "label": "shard0_cpu",
+      "one_instance_ciphertext_bytes": 202687810836784,
+      "ratio": 1.7929562435272792,
+      "specialized_nonfree": 12667988177299
+    },
+    {
+      "baseline_nonfree": 22786417871452,
+      "label": "shard0_gpu",
+      "one_instance_ciphertext_bytes": 203237436120352,
+      "ratio": 1.7938756407423655,
+      "specialized_nonfree": 12702339757522
+    },
+    {
+      "baseline_nonfree": 22823132068901,
+      "label": "shard1_cpu",
+      "one_instance_ciphertext_bytes": 203567185253840,
+      "ratio": 1.7938554912328513,
+      "specialized_nonfree": 12722949078365
+    },
+    {
+      "baseline_nonfree": 22798748776382,
+      "label": "shard1_gpu",
+      "one_instance_ciphertext_bytes": 203363471506320,
+      "ratio": 1.7937340355186433,
+      "specialized_nonfree": 12710216969145
+    }
+  ]
+}

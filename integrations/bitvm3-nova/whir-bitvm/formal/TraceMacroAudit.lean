@@ -1,0 +1,33 @@
+import WhirBitvmFormal.TraceMacroRefinement
+
+/-! Explicit axiom audit for every named theorem in the independent TRACE-05C module. -/
+
+#print axioms WhirBitvmFormal.TraceMacroRefinement.path_append
+#print axioms WhirBitvmFormal.TraceMacroRefinement.path_split
+#print axioms WhirBitvmFormal.TraceMacroRefinement.path_exposes_interior
+#print axioms WhirBitvmFormal.TraceMacroRefinement.path_rejects_invalid_interior
+#print axioms WhirBitvmFormal.TraceMacroRefinement.path_endpoint_unique
+#print axioms WhirBitvmFormal.TraceMacroRefinement.path_preserves
+#print axioms WhirBitvmFormal.TraceMacroRefinement.path_index_delta
+#print axioms WhirBitvmFormal.TraceMacroRefinement.macro_rejects_bad_count
+#print axioms WhirBitvmFormal.TraceMacroRefinement.macro_rejects_zero_count
+#print axioms WhirBitvmFormal.TraceMacroRefinement.macro_rejects_overbound
+#print axioms WhirBitvmFormal.TraceMacroRefinement.flatten_chunks_length
+#print axioms WhirBitvmFormal.TraceMacroRefinement.chunked_path_flattens
+#print axioms WhirBitvmFormal.TraceMacroRefinement.chunked_path_covers_expected
+#print axioms WhirBitvmFormal.TraceMacroRefinement.v2_macro_endpoint_unique
+#print axioms WhirBitvmFormal.TraceMacroRefinement.v2_macro_exact_step_count
+#print axioms WhirBitvmFormal.TraceMacroRefinement.v2_path_sticky_reject
+#print axioms WhirBitvmFormal.TraceMacroRefinement.v2_path_rejects_terminal_after_failure
+#print axioms WhirBitvmFormal.TraceMacroRefinement.v2_nonempty_path_requires_unhalted
+#print axioms WhirBitvmFormal.TraceMacroRefinement.write_cell_same
+#print axioms WhirBitvmFormal.TraceMacroRefinement.write_cell_other
+#print axioms WhirBitvmFormal.TraceMacroRefinement.write_cell_last_wins
+#print axioms WhirBitvmFormal.TraceMacroRefinement.writes_disjoint_commute
+#print axioms WhirBitvmFormal.TraceMacroRefinement.ram_run_append
+#print axioms WhirBitvmFormal.TraceMacroRefinement.ram_failed_prefix_rejects
+#print axioms WhirBitvmFormal.TraceMacroRefinement.ram_read_after_write
+#print axioms WhirBitvmFormal.TraceMacroRefinement.ram_read_before_write_can_fail
+#print axioms WhirBitvmFormal.TraceMacroRefinement.ram_two_writes_last_wins
+#print axioms WhirBitvmFormal.TraceMacroRefinement.ram_bad_intermediate_cannot_be_masked
+#print axioms WhirBitvmFormal.TraceMacroRefinement.ram_out_of_range_rejected
