@@ -1,0 +1,67 @@
+{
+  "schema": "pqgc01b-v7-log-audit/v1",
+  "matched_proof_arms": 12,
+  "source": "independent JS replay of compare_matrix.py predicates on archived native log rows",
+  "rows": [
+    {
+      "profile": "fast",
+      "transcript": "tree",
+      "matrix_muls": {
+        "butterfly": 49469,
+        "support-pruned": 38979,
+        "grouped-bilinear": 54862
+      },
+      "conditional_table_bytes_16": {
+        "butterfly": 2971061424,
+        "support-pruned": 2830579344,
+        "grouped-bilinear": 3043284480
+      },
+      "lowest_count": "support-pruned"
+    },
+    {
+      "profile": "fast",
+      "transcript": "chain",
+      "matrix_muls": {
+        "butterfly": 49469,
+        "support-pruned": 38979,
+        "grouped-bilinear": 54862
+      },
+      "conditional_table_bytes_16": {
+        "butterfly": 2790475696,
+        "support-pruned": 2649993616,
+        "grouped-bilinear": 2862698752
+      },
+      "lowest_count": "support-pruned"
+    },
+    {
+      "profile": "slim",
+      "transcript": "tree",
+      "matrix_muls": {
+        "butterfly": 49469,
+        "support-pruned": 38979,
+        "grouped-bilinear": 54862
+      },
+      "conditional_table_bytes_16": {
+        "butterfly": 2110151264,
+        "support-pruned": 1969669184,
+        "grouped-bilinear": 2182374320
+      },
+      "lowest_count": "support-pruned"
+    },
+    {
+      "profile": "slim",
+      "transcript": "chain",
+      "matrix_muls": {
+        "butterfly": 49469,
+        "support-pruned": 38979,
+        "grouped-bilinear": 54862
+      },
+      "conditional_table_bytes_16": {
+        "butterfly": 1942087904,
+        "support-pruned": 1801605824,
+        "grouped-bilinear": 2014310960
+      },
+      "lowest_count": "support-pruned"
+    }
+  ]
+}
