@@ -1,0 +1,9 @@
+# TRACE-08G: test-only PROOF_READ_WORD local relation comparison
+
+Parent: db73d58c377e1ef1992335fa859ce3ed5cd246fd (verified TRACE-08F abstract SET_CONST audit). Status: REGISTERED, unexecuted. Read AGENTS.md. CPU-only public fixtures. No transactions, production dispatch, or changes to cryptographic parameters.
+
+Compare the unchanged generic pinned local circuit with a test-only PROOF_READ_WORD-specific local relation on steps 34 and 39 of the pinned window 32. Preserve complete previous/successor authentication, ROM pin, input ABI, proof-tape opening at the exact in-range chunk index, selected word, canonicality check, cursor progression, sticky latch, and all unchanged-state constraints. Never treat a local sticky-false transition as an accepted full proof.
+
+For each pin, require parity with the native verifier and unchanged generic circuit, with invariant gate count in each arm. Registered positive local-transition variants: honest, coherent sticky-false, all eight offsets of the original authenticated chunk (synthetic local states), exact end, beyond end, maximum u32 cursor, unused proof opening at end, and a coherently committed synthetic noncanonical word that produces zero and clears the latch. Register the existing 14 independently rehashed successor/ROM negative classes plus in-range proof chunk/path/root mutations, end-of-tape cursor/latch/U0 mismatch and noncanonical-word latch/U0 mismatch. Synthetic states exercise local semantics only and do not establish reachability or proof acceptance.
+
+Advance if both pins save >=40% counted non-free gates with complete parity. Report isolated 16 B/count estimates, not actual ciphertext. Keep the entire original production circuit and input relation untouched; no changes to security, data availability, settlement, or deployment qualification. Archive only public receipt digests/counts, never raw witness material.
