@@ -282,6 +282,7 @@ fn evaluate_public(path:&CheckedV2MemPath,bits:&[bool],case:&Value,public:&Path)
         GateTraceEvaluateMode::new(AesCcrGateHasher::new(salt),CAP,tc,fc,rx,&[]),
         |c,w|step_circuit_v2_mem_path(path,true,c,w));
     producer.join().unwrap();
+    assert_eq!(out.ciphertext_handler_result.total_nonfree_gates as usize,ct_len/16);
     let value=out.output_value.0.value;
     let label=out.output_value.0.active_label.to_bytes();
     let committed=if value{&offer["output_commit_true"]}else{&offer["output_commit_false"]};
