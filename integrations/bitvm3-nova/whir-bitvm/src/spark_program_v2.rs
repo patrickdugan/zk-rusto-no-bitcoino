@@ -35,7 +35,7 @@ use crate::{
         MEM_SLOT_PI_BASE, MEM_SLOT_Q_ONE, MEM_SLOT_Q_ZERO, MEM_SLOT_SAVED_TR_BASE,
         MEM_SLOT_SCRATCH_0, MEM_SLOT_SCRATCH_1, MEM_SLOT_SCRATCH_2, MEM_SLOT_SCRATCH_3,
         MEM_SLOT_SCRATCH_4, MEM_SLOT_SCRATCH_5, ProgramBuilderV2, ProgramImageV2, RR_R_TO_U,
-        RR_U_TO_R, TraceRunV2, execute_program_v2,
+        RR_U_TO_R, TraceRunV2, WindowTraceRunV2, execute_program_v2, execute_program_v2_window,
     },
     verifier::WhirOpeningSpec,
 };
@@ -2675,6 +2675,28 @@ pub fn verify_pinned_spark_proof_v2(
     public_inputs_bytes: &[u8],
     policy: CapturePolicyV2,
 ) -> Result<TraceRunV2, String> {
+    let (pub_u32,tape)=decode_pinned_reference_inputs(spec,proof_bytes,public_inputs_bytes)?;
+    execute_program_v2(program, &pub_u32, &tape, policy)
+}
+
+/// Verify the same pinned proof, retaining only the requested reference window.
+pub fn verify_pinned_spark_proof_v2_window(
+    program: &ProgramImageV2,
+    spec: &SparkVerifierSpec,
+    proof_bytes: &[u8],
+    public_inputs_bytes: &[u8],
+    start: u32,
+    end: u32,
+) -> Result<WindowTraceRunV2, String> {
+    let (pub_u32,tape)=decode_pinned_reference_inputs(spec,proof_bytes,public_inputs_bytes)?;
+    execute_program_v2_window(program, &pub_u32, &tape, start, end)
+}
+
+fn decode_pinned_reference_inputs(
+    spec: &SparkVerifierSpec,
+    proof_bytes: &[u8],
+    public_inputs_bytes: &[u8],
+) -> Result<(Vec<u32>, ProofTapeTree), String> {
     let pub_u32 = decode_bincode_public_inputs_u32(public_inputs_bytes)?;
     if pub_u32.len() != spec.num_io {
         return Err(format!(
@@ -2696,7 +2718,7 @@ pub fn verify_pinned_spark_proof_v2(
     }
     let framed = frame_poseidon_spark_proof(spec, &pub_u32, &poseidon_proof)?;
     let tape = ProofTapeTree::from_framed(&framed);
-    execute_program_v2(program, &pub_u32, &tape, policy)
+    Ok((pub_u32,tape))
 }
 
 /// Helper to execute a raw `FramedSparkProofWords` (including adversarially truncated or mutated
