@@ -1,0 +1,343 @@
+{
+  "source": "GitHub Actions job log extracted JSON; not original ZIP bytes",
+  "source_commit": "5f3cb71e4438d125e36953476ab4b63593c20f1d",
+  "tested_merge": "e53f6bad58b663b9474060879ea31dc4e5741d8f",
+  "matched_blobs": [
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/src/trace_step_circuits_v2.rs",
+      "sha": "28375e977c6874c595137d5281e2676b2054c696",
+      "match": true
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/src/trace08c_rom_constant_diagnostic.rs",
+      "sha": "73c891b0070cb14e15af2ae63453438769475e7a",
+      "match": true
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/src/trace_vm_v2.rs",
+      "sha": "90495387ad5b014d8756f023aed3c2bfdb7b89ce",
+      "match": true
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/Cargo.lock",
+      "sha": "e81ffc73771ac1757f4c3595414c570707b1f343",
+      "match": true
+    },
+    {
+      "path": ".github/workflows/whir-trace08c-rom-constant-diagnostic.yml",
+      "sha": "033ea0f62764093215aa218ffa6326880ecc9e3d",
+      "match": true
+    }
+  ],
+  "run_id": 48071001870,
+  "job_id": 147493512140,
+  "artifact": {
+    "id": 16171874893,
+    "github_reported_sha256": "949285db4d4ef13cebe0d86e23569fa02d5c3957e869b932f3c7e372293783bc",
+    "receipt_sha256": "47fcc737c92a51a8a180ef9ca005840cdaa44805e689784425f3b1dd7be75a17"
+  },
+  "cases": [
+    {
+      "actual_ciphertext_measured": false,
+      "arms": [
+        {
+          "candidate": false,
+          "estimated_bytes": 164692144,
+          "honest_verdict": true,
+          "negative_controls": [
+            {
+              "gate_invariance": true,
+              "mutation": "instruction_kind",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "instruction_opcode",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "instruction_flags",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "instruction_aux",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "instruction_imm0",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "instruction_imm1",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "instruction_next_pc",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "instruction_branch_pc",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "code_path",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "interior_boundary",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "terminal_endpoint",
+              "rejected": true
+            }
+          ],
+          "nonfree": 10293259,
+          "registered_verdict": true
+        },
+        {
+          "candidate": true,
+          "estimated_bytes": 163308704,
+          "honest_verdict": true,
+          "negative_controls": [
+            {
+              "gate_invariance": true,
+              "mutation": "instruction_kind",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "instruction_opcode",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "instruction_flags",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "instruction_aux",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "instruction_imm0",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "instruction_imm1",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "instruction_next_pc",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "instruction_branch_pc",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "code_path",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "interior_boundary",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "terminal_endpoint",
+              "rejected": true
+            }
+          ],
+          "nonfree": 10206794,
+          "registered_verdict": true
+        }
+      ],
+      "case_gate_passed": false,
+      "case_id": "shard0_cpu-0",
+      "descriptor_id": "d471edaa995dc01619f28433a3b1cd3b26639b04986b533796789acecccc752e",
+      "generic_steps": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "production_relation_changed": false,
+      "reference_steps": 7137082,
+      "saved_nonfree": 86465,
+      "saving_fraction": 0.008400157812020468,
+      "schema": "whir-trace08c/rom-constant-diagnostic/v1",
+      "seconds": 29.470243416,
+      "security_promoted": false
+    },
+    {
+      "actual_ciphertext_measured": false,
+      "arms": [
+        {
+          "candidate": false,
+          "estimated_bytes": 132399536,
+          "honest_verdict": true,
+          "negative_controls": [
+            {
+              "gate_invariance": true,
+              "mutation": "instruction_kind",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "instruction_opcode",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "instruction_flags",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "instruction_aux",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "instruction_imm0",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "instruction_imm1",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "instruction_next_pc",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "instruction_branch_pc",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "code_path",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "interior_boundary",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "terminal_endpoint",
+              "rejected": true
+            }
+          ],
+          "nonfree": 8274971,
+          "registered_verdict": false
+        },
+        {
+          "candidate": true,
+          "estimated_bytes": 131483040,
+          "honest_verdict": true,
+          "negative_controls": [
+            {
+              "gate_invariance": true,
+              "mutation": "instruction_kind",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "instruction_opcode",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "instruction_flags",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "instruction_aux",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "instruction_imm0",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "instruction_imm1",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "instruction_next_pc",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "instruction_branch_pc",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "code_path",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "interior_boundary",
+              "rejected": true
+            },
+            {
+              "gate_invariance": true,
+              "mutation": "terminal_endpoint",
+              "rejected": true
+            }
+          ],
+          "nonfree": 8217690,
+          "registered_verdict": false
+        }
+      ],
+      "case_gate_passed": false,
+      "case_id": "shard0_cpu-32",
+      "descriptor_id": "c4aece94b85bef77a13ca2b8bd032ca70f86e988f86a9d42d13fb4e4fe07f7c4",
+      "generic_steps": [
+        2,
+        3,
+        7
+      ],
+      "production_relation_changed": false,
+      "reference_steps": 7137082,
+      "saved_nonfree": 57281,
+      "saving_fraction": 0.006922199485653787,
+      "schema": "whir-trace08c/rom-constant-diagnostic/v1",
+      "seconds": 25.133016567,
+      "security_promoted": false
+    }
+  ],
+  "audit": {
+    "cases": 2,
+    "mutation_rejections": 44,
+    "advancement_gate_passed": false
+  }
+}
