@@ -1,0 +1,9 @@
+# TRACE-07B: bounded streaming evaluation
+
+Parent: 213119a71dfa234db5e9a0d7ce6d038662bfbbfa (TRACE-07A). Status: REGISTERED, unexecuted. CPU only, no transactions, fresh public research fixtures, 6 GiB aggregate replay cap. Read AGENTS.md.
+
+Compare two matched evaluator roles on the same two fresh real macro instances (start 0 and 32), one full-buffer and one streaming. Both independently derive the exact fixed input, validate the pinned offer and seed, verify SHA-256, BLAKE3 and chunk Merkle root over the exact ciphertext sequence supplied to evaluation, verify count and output-label commitment, and compare against the direct reference verdict. The full-buffer arm verifies before evaluation. The streaming arm reads once, hashes the bytes as they are supplied to a bounded channel, checks final commitments and EOF before writing any output label or receipt. Intermediate evaluation of unauthenticated data is permitted only inside the isolated research process; there is no incremental external output. No new claims about malicious-garbler correctness or side-channel resistance.
+
+Measure full ciphertext bytes, evaluator-process peak RSS, wall time, internal elapsed time and output commitment agreement. Record raw values without excluding slow runs. Streaming advances if both real instances match and each saves at least 64 MiB evaluator-process peak RSS; report time penalty independently. Three streaming rejection controls on the start-32 fixture: altered ciphertext, truncation and trailing bytes. Verify absence of output files and restore exact original bytes for successful replay. Retain all failures. The release seed is supplied as a temporary off-chain fixture and no Bitcoin transaction is constructed. Never archive raw labels, seeds, private garbling state or ciphertext.
+
+Preserve full transfer/storage counts; this experiment targets working memory only. No new security flags.
