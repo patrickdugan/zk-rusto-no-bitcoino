@@ -91,8 +91,22 @@ def controls(base):
             m = compress(src, ct, codec)
             m.update(restore(ct, restored, codec, pin))
             raw = ct.read_bytes()
+            # Deflate padding may admit a distinct encoding of identical data.
+            # Record that observation rather than treating byte-level aliases as
+            # failed decoded-ciphertext integrity. The terminal checksum/footer
+            # mutation below is the registered unambiguous damage control.
+            middle = bytearray(raw)
+            middle[len(middle) // 2] ^= 1
+            ct.write_bytes(middle)
+            try:
+                restore(ct, restored, codec, pin)
+            except (AssertionError, zlib.error, lzma.LZMAError, EOFError):
+                middle_status = "rejected"
+            else:
+                require(identity(restored) == pin, "accepted alias changed data")
+                middle_status = "accepted_identical_decoded_bytes"
             changed = bytearray(raw)
-            changed[len(changed) // 2] ^= 1
+            changed[-1] ^= 1
             failures = []
             for kind, bad in (("truncated", raw[:-1]), ("corrupt", bytes(changed)), ("trailing", raw + b"x")):
                 ct.write_bytes(bad)
@@ -102,7 +116,7 @@ def controls(base):
                     failures.append(kind)
                 else:
                     raise AssertionError(f"{codec}: accepted {kind}")
-            rows.append({"case": name, "codec": codec, "raw_bytes": pin[0], **m, "rejected": failures})
+            rows.append({"case": name, "codec": codec, "raw_bytes": pin[0], **m, "rejected": failures, "middle_flip_status": middle_status})
             ct.unlink()
             restored.unlink()
     src.unlink()
