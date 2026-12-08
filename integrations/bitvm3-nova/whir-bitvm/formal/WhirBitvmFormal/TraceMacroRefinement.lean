@@ -1,0 +1,416 @@
+import WhirBitvmFormal.TraceV2Refinement
+
+/-!
+# TRACE-05C: bounded macro paths and chronological RAM
+
+This tranche gives a reference relation for an exact expansion into V2 microsteps.
+It proves properties of that relation and of an executable abstract RAM log.
+It does not establish that a fused Rust circuit or Bitcoin Script implements the
+relation. That direction is a separate refinement obligation.
+-/
+
+namespace WhirBitvmFormal.TraceMacroRefinement
+
+open WhirBitvmFormal.TraceV2Refinement
+
+variable {S W : Type}
+
+/-- Each witness must authorize the actual transition from the previous state.
+The intermediate state is shared by both adjoining transitions. -/
+def ValidPath (step : S → S → W → Prop) : S → List W → S → Prop
+  | start, [], finish => finish = start
+  | start, w :: ws, finish =>
+    ∃ mid, step start mid w ∧ ValidPath step mid ws finish
+
+theorem path_append (step : S → S → W → Prop) (xs : List W) :
+    ∀ (start mid finish : S) (ys : List W),
+      ValidPath step start xs mid →
+      ValidPath step mid ys finish →
+      ValidPath step start (xs ++ ys) finish := by
+  induction xs with
+  | nil =>
+    intro start mid finish ys hx hy
+    change mid = start at hx
+    subst mid
+    simpa using hy
+  | cons x xs ih =>
+    intro start mid finish ys hx hy
+    change (∃ a, step start a x ∧ ValidPath step a xs mid) at hx
+    rcases hx with ⟨a, ha, ht⟩
+    change ∃ a, step start a x ∧ ValidPath step a (xs ++ ys) finish
+    exact ⟨a, ha, ih a mid finish ys ht hy⟩
+
+theorem path_split (step : S → S → W → Prop) (xs : List W) :
+    ∀ (start finish : S) (ys : List W),
+      ValidPath step start (xs ++ ys) finish →
+      ∃ mid, ValidPath step start xs mid ∧ ValidPath step mid ys finish := by
+  induction xs with
+  | nil =>
+    intro start finish ys h
+    exact ⟨start, rfl, by simpa using h⟩
+  | cons x xs ih =>
+    intro start finish ys h
+    change (∃ a, step start a x ∧ ValidPath step a (xs ++ ys) finish) at h
+    rcases h with ⟨a, ha, ht⟩
+    rcases ih a finish ys ht with ⟨mid, hp, hs⟩
+    refine ⟨mid, ?_, hs⟩
+    exact ⟨a, ha, hp⟩
+
+/-- An arbitrary interior microstep of an accepted macro has a valid local
+transition, with a prefix and suffix that share its actual endpoints. -/
+theorem path_exposes_interior (step : S → S → W → Prop)
+    (xs ys : List W) (w : W) (start finish : S)
+    (h : ValidPath step start (xs ++ (w :: ys)) finish) :
+    ∃ a b, ValidPath step start xs a ∧ step a b w ∧
+      ValidPath step b ys finish := by
+  rcases path_split step xs start finish (w :: ys) h with ⟨a, ha, ht⟩
+  change (∃ b, step a b w ∧ ValidPath step b ys finish) at ht
+  rcases ht with ⟨b, hb, hs⟩
+  exact ⟨a, b, ha, hb, hs⟩
+
+theorem path_rejects_invalid_interior (step : S → S → W → Prop)
+    (xs ys : List W) (w : W) (start finish : S)
+    (hbad : ∀ a b, ValidPath step start xs a → ¬ step a b w) :
+    ¬ ValidPath step start (xs ++ (w :: ys)) finish := by
+  intro h
+  rcases path_exposes_interior step xs ys w start finish h with ⟨a, b, ha, hb, _⟩
+  exact hbad a b ha hb
+
+/-- Witnesses may differ, but locally deterministic transitions give a unique
+endpoint for paths of the same exact microstep count. -/
+theorem path_endpoint_unique (step : S → S → W → Prop)
+    (hdet : ∀ (s a b : S) (x y : W), step s a x → step s b y → a = b)
+    (xs : List W) :
+    ∀ (ys : List W) (start a b : S), xs.length = ys.length →
+      ValidPath step start xs a → ValidPath step start ys b → a = b := by
+  induction xs with
+  | nil =>
+    intro ys start a b hlen ha hb
+    cases ys with
+    | nil =>
+      change a = start at ha
+      change b = start at hb
+      exact ha.trans hb.symm
+    | cons _ _ => simp at hlen
+  | cons x xs ih =>
+    intro ys start a b hlen ha hb
+    cases ys with
+    | nil => simp at hlen
+    | cons y ys =>
+      have hlen' : xs.length = ys.length := by
+        simpa using hlen
+      change (∃ u, step start u x ∧ ValidPath step u xs a) at ha
+      change (∃ v, step start v y ∧ ValidPath step v ys b) at hb
+      rcases ha with ⟨u, hu, ht₁⟩
+      rcases hb with ⟨v, hv, ht₂⟩
+      have heq : u = v := hdet start u v x y hu hv
+      subst v
+      exact ih ys u a b hlen' ht₁ ht₂
+
+theorem path_preserves (step : S → S → W → Prop) (P : S → Prop)
+    (hstep : ∀ (a b : S) (w : W), step a b w → P a → P b)
+    (xs : List W) :
+    ∀ (start finish : S), ValidPath step start xs finish → P start → P finish := by
+  induction xs with
+  | nil =>
+    intro start finish h hp
+    change finish = start at h
+    rw [h]
+    exact hp
+  | cons x xs ih =>
+    intro start finish h hp
+    change (∃ mid, step start mid x ∧ ValidPath step mid xs finish) at h
+    rcases h with ⟨mid, hs, ht⟩
+    exact ih mid finish ht (hstep start mid x hs hp)
+
+theorem path_index_delta (step : S → S → W → Prop) (idx : S → Nat)
+    (hinc : ∀ (a b : S) (w : W), step a b w → idx b = idx a + 1)
+    (xs : List W) :
+    ∀ (start finish : S), ValidPath step start xs finish →
+      idx finish = idx start + xs.length := by
+  induction xs with
+  | nil =>
+    intro start finish h
+    change finish = start at h
+    simp [h]
+  | cons x xs ih =>
+    intro start finish h
+    change (∃ mid, step start mid x ∧ ValidPath step mid xs finish) at h
+    rcases h with ⟨mid, hs, ht⟩
+    have hi := hinc start mid x hs
+    have hj := ih mid finish ht
+    simp only [List.length_cons]
+    omega
+
+/-- The declared count is positive, bounded and exactly the length of the
+authenticated micro-witness path. The caller must independently pin the bound
+and count as part of the prescribed macro descriptor. -/
+def BoundedMacro (step : S → S → W → Prop) (bound count : Nat)
+    (start finish : S) (ws : List W) : Prop :=
+  0 < count ∧ count ≤ bound ∧ ws.length = count ∧ ValidPath step start ws finish
+
+theorem macro_rejects_bad_count (step : S → S → W → Prop) (bound count : Nat)
+    (start finish : S) (ws : List W) (hbad : ws.length ≠ count) :
+    ¬ BoundedMacro step bound count start finish ws := by
+  intro h
+  exact hbad h.2.2.1
+
+theorem macro_rejects_zero_count (step : S → S → W → Prop) (bound : Nat)
+    (start finish : S) (ws : List W) :
+    ¬ BoundedMacro step bound 0 start finish ws := by
+  intro h
+  exact Nat.not_lt_zero 0 h.1
+
+theorem macro_rejects_overbound (step : S → S → W → Prop) (bound count : Nat)
+    (start finish : S) (ws : List W) (hbad : bound < count) :
+    ¬ BoundedMacro step bound count start finish ws := by
+  intro h
+  exact Nat.not_le_of_gt hbad h.2.1
+
+def flattenChunks : List (List W) → List W
+  | [] => []
+  | ws :: rest => ws ++ flattenChunks rest
+
+def chunkLength : List (List W) → Nat
+  | [] => 0
+  | ws :: rest => ws.length + chunkLength rest
+
+theorem flatten_chunks_length (chunks : List (List W)) :
+    (flattenChunks chunks).length = chunkLength chunks := by
+  induction chunks with
+  | nil => rfl
+  | cons ws rest ih => simp [flattenChunks, chunkLength, ih]
+
+/-- A schedule is a chain of positive bounded chunks. An implementation still
+has to prove that its boundary planner chooses the canonical pinned schedule. -/
+def ValidChunked (step : S → S → W → Prop) (bound : Nat) :
+    S → List (List W) → S → Prop
+  | start, [], finish => finish = start
+  | start, ws :: rest, finish =>
+    ∃ mid, 0 < ws.length ∧ ws.length ≤ bound ∧
+      ValidPath step start ws mid ∧ ValidChunked step bound mid rest finish
+
+theorem chunked_path_flattens (step : S → S → W → Prop) (bound : Nat)
+    (chunks : List (List W)) :
+    ∀ (start finish : S), ValidChunked step bound start chunks finish →
+      ValidPath step start (flattenChunks chunks) finish := by
+  induction chunks with
+  | nil =>
+    intro start finish h
+    exact h
+  | cons ws rest ih =>
+    intro start finish h
+    change (∃ mid, 0 < ws.length ∧ ws.length ≤ bound ∧
+      ValidPath step start ws mid ∧ ValidChunked step bound mid rest finish) at h
+    rcases h with ⟨mid, _, _, hp, ht⟩
+    exact path_append step ws start mid finish (flattenChunks rest) hp (ih mid finish ht)
+
+/-- Exact expanded witness coverage against an independently pinned sequence. -/
+theorem chunked_path_covers_expected (step : S → S → W → Prop) (bound : Nat)
+    (chunks : List (List W)) (expected : List W) (start finish : S)
+    (h : ValidChunked step bound start chunks finish)
+    (hcoverage : flattenChunks chunks = expected) :
+    ValidPath step start expected finish := by
+  rw [← hcoverage]
+  exact chunked_path_flattens step bound chunks start finish h
+
+section V2
+
+variable {Node : Type}
+
+/-- Reuse the existing authenticated instruction predicate directly. -/
+abbrev V2StepRel
+    (compress : Node → Node → Node) (instrHash : InstrV2 → Node)
+    (wordHash : Nat → Node) (sem : V2IsaSemantics Node) :
+    StateV2 Node → StateV2 Node → StepWitnessV2 Node → Prop :=
+  ValidStepV2 compress instrHash wordHash sem
+
+theorem v2_macro_endpoint_unique
+    (compress : Node → Node → Node) (instrHash : InstrV2 → Node)
+    (wordHash : Nat → Node) (sem : V2IsaSemantics Node)
+    (hcomp : CompressInjective compress)
+    (hi : ∀ x y : InstrV2, instrHash x = instrHash y → x = y)
+    (hw : ∀ x y : Nat, wordHash x = wordHash y → x = y)
+    (bound count : Nat) (prev next₁ next₂ : StateV2 Node)
+    (ws₁ ws₂ : List (StepWitnessV2 Node))
+    (h₁ : BoundedMacro (V2StepRel compress instrHash wordHash sem) bound count prev next₁ ws₁)
+    (h₂ : BoundedMacro (V2StepRel compress instrHash wordHash sem) bound count prev next₂ ws₂) :
+    next₁ = next₂ := by
+  have hd : ∀ (s a b : StateV2 Node) (x y : StepWitnessV2 Node),
+      V2StepRel compress instrHash wordHash sem s a x →
+      V2StepRel compress instrHash wordHash sem s b y → a = b := by
+    intro s a b x y hx hy
+    exact (validStepV2_unique compress instrHash wordHash sem hcomp hi hw s a b x y hx hy).2.2.2
+  have hlen : ws₁.length = ws₂.length := h₁.2.2.1.trans h₂.2.2.1.symm
+  exact path_endpoint_unique (V2StepRel compress instrHash wordHash sem)
+    hd ws₁ ws₂ prev next₁ next₂ hlen h₁.2.2.2 h₂.2.2.2
+
+theorem v2_macro_exact_step_count
+    (compress : Node → Node → Node) (instrHash : InstrV2 → Node)
+    (wordHash : Nat → Node) (sem : V2IsaSemantics Node)
+    (bound count : Nat) (prev next : StateV2 Node)
+    (ws : List (StepWitnessV2 Node))
+    (h : BoundedMacro (V2StepRel compress instrHash wordHash sem) bound count prev next ws) :
+    next.stepIndex = prev.stepIndex + count := by
+  have hinc : ∀ (a b : StateV2 Node) (w : StepWitnessV2 Node),
+      V2StepRel compress instrHash wordHash sem a b w → b.stepIndex = a.stepIndex + 1 := by
+    intro a b w hs
+    rcases hs with ⟨_, _, _, _, _, _, he⟩
+    rw [he]
+    exact sem.h_step_inc a w.instr w.memWord w.tapeWord
+  have hdelta := path_index_delta (V2StepRel compress instrHash wordHash sem)
+    (fun s => s.stepIndex) hinc ws prev next h.2.2.2
+  rw [h.2.2.1] at hdelta
+  exact hdelta
+
+theorem v2_path_sticky_reject
+    (compress : Node → Node → Node) (instrHash : InstrV2 → Node)
+    (wordHash : Nat → Node) (sem : V2IsaSemantics Node)
+    (prev next : StateV2 Node) (ws : List (StepWitnessV2 Node))
+    (h : ValidPath (V2StepRel compress instrHash wordHash sem) prev ws next)
+    (hrej : prev.accOk = false) :
+    next.accOk = false := by
+  exact path_preserves (V2StepRel compress instrHash wordHash sem)
+    (fun s => s.accOk = false)
+    (fun a b w hs hp => sticky_reject_v2 compress instrHash wordHash sem a b w hs hp)
+    ws prev next h hrej
+
+theorem v2_path_rejects_terminal_after_failure
+    (compress : Node → Node → Node) (instrHash : InstrV2 → Node)
+    (wordHash : Nat → Node) (sem : V2IsaSemantics Node)
+    (prev next : StateV2 Node) (ws : List (StepWitnessV2 Node))
+    (h : ValidPath (V2StepRel compress instrHash wordHash sem) prev ws next)
+    (hrej : prev.accOk = false) :
+    ¬ TerminalAcceptV2 next :=
+  rejected_latch_rejects_terminal next
+    (v2_path_sticky_reject compress instrHash wordHash sem prev next ws h hrej)
+
+theorem v2_nonempty_path_requires_unhalted
+    (compress : Node → Node → Node) (instrHash : InstrV2 → Node)
+    (wordHash : Nat → Node) (sem : V2IsaSemantics Node)
+    (prev next : StateV2 Node) (w : StepWitnessV2 Node) (ws : List (StepWitnessV2 Node))
+    (h : ValidPath (V2StepRel compress instrHash wordHash sem) prev (w :: ws) next) :
+    prev.halted = false := by
+  rcases h with ⟨mid, hs, _⟩
+  exact hs.1
+
+end V2
+
+section RAM
+
+variable {Value : Type}
+
+/-- Extensional reference memory. Authentication of this memory by actual
+Merkle roots is an additional implementation obligation. -/
+abbrev Ram (Value : Type) := Nat → Value
+
+inductive RamOp (Value : Type) where
+  | read (addr : Nat) (expected : Value)
+  | write (addr : Nat) (value : Value)
+
+def writeCell (mem : Ram Value) (addr : Nat) (v : Value) : Ram Value :=
+  fun a => if a = addr then v else mem a
+
+def applyRamOp [DecidableEq Value] (limit : Nat) (mem : Ram Value) :
+    RamOp Value → Option (Ram Value)
+  | .read addr expected =>
+    if addr < limit then
+      if mem addr = expected then some mem else none
+    else none
+  | .write addr value =>
+    if addr < limit then some (writeCell mem addr value) else none
+
+def runRam [DecidableEq Value] (limit : Nat) :
+    Ram Value → List (RamOp Value) → Option (Ram Value)
+  | mem, [] => some mem
+  | mem, op :: ops =>
+    (applyRamOp limit mem op).bind (fun next => runRam limit next ops)
+
+theorem write_cell_same (mem : Ram Value) (addr : Nat) (v : Value) :
+    writeCell mem addr v addr = v := by simp [writeCell]
+
+theorem write_cell_other (mem : Ram Value) (addr other : Nat) (v : Value)
+    (hne : other ≠ addr) :
+    writeCell mem addr v other = mem other := by simp [writeCell, hne]
+
+theorem write_cell_last_wins (mem : Ram Value) (addr : Nat) (a b : Value) :
+    writeCell (writeCell mem addr a) addr b = writeCell mem addr b := by
+  funext i
+  by_cases h : i = addr <;> simp [writeCell, h]
+
+theorem writes_disjoint_commute (mem : Ram Value) (x y : Nat) (a b : Value)
+    (hne : x ≠ y) :
+    writeCell (writeCell mem x a) y b = writeCell (writeCell mem y b) x a := by
+  funext i
+  by_cases hx : i = x
+  · have hy : i ≠ y := by
+      intro h
+      exact hne (hx.symm.trans h)
+    simp [writeCell, hx, hy, hne]
+  · by_cases hy : i = y
+    · simp [writeCell, hx, hy, Ne.symm hne]
+    · simp [writeCell, hx, hy]
+
+theorem ram_run_append [DecidableEq Value] (limit : Nat) (xs : List (RamOp Value)) :
+    ∀ (mem : Ram Value) (ys : List (RamOp Value)),
+      runRam limit mem (xs ++ ys) =
+        (runRam limit mem xs).bind (fun next => runRam limit next ys) := by
+  induction xs with
+  | nil =>
+    intro mem ys
+    rfl
+  | cons op xs ih =>
+    intro mem ys
+    simp only [List.cons_append, runRam]
+    cases h : applyRamOp limit mem op with
+    | none => rfl
+    | some next => exact ih next ys
+
+theorem ram_failed_prefix_rejects [DecidableEq Value] (limit : Nat)
+    (mem : Ram Value) (xs ys : List (RamOp Value))
+    (hbad : runRam limit mem xs = none) :
+    runRam limit mem (xs ++ ys) = none := by
+  simpa [hbad] using ram_run_append limit xs mem ys
+
+theorem ram_read_after_write [DecidableEq Value] (limit addr : Nat)
+    (mem : Ram Value) (v : Value) (haddr : addr < limit) :
+    runRam limit mem [.write addr v, .read addr v] = some (writeCell mem addr v) := by
+  simp [runRam, applyRamOp, haddr, writeCell]
+
+theorem ram_read_before_write_can_fail [DecidableEq Value] (limit addr : Nat)
+    (mem : Ram Value) (v : Value) (haddr : addr < limit) (hneq : mem addr ≠ v) :
+    runRam limit mem [.read addr v, .write addr v] = none := by
+  simp [runRam, applyRamOp, haddr, hneq]
+
+theorem ram_two_writes_last_wins [DecidableEq Value] (limit addr : Nat)
+    (mem : Ram Value) (a b : Value) (haddr : addr < limit) :
+    runRam limit mem [.write addr a, .write addr b] = some (writeCell mem addr b) := by
+  simp [runRam, applyRamOp, haddr, write_cell_last_wins]
+
+theorem ram_bad_intermediate_cannot_be_masked [DecidableEq Value] (limit addr : Nat)
+    (mem : Ram Value) (written claimed final : Value)
+    (haddr : addr < limit) (hneq : written ≠ claimed) :
+    runRam limit mem [.write addr written, .read addr claimed, .write addr final] = none := by
+  simp [runRam, applyRamOp, haddr, writeCell, hneq]
+
+theorem ram_out_of_range_rejected [DecidableEq Value] (limit addr : Nat)
+    (mem : Ram Value) (v : Value) (haddr : limit ≤ addr) :
+    applyRamOp limit mem (.read addr v) = none ∧
+      applyRamOp limit mem (.write addr v) = none := by
+  have h : ¬ addr < limit := Nat.not_lt_of_ge haddr
+  simp [applyRamOp, h]
+
+-- Small executable regressions, with concrete addresses and values.
+example : (runRam 8 (fun _ : Nat => (0 : Nat))
+    [.write 3 7, .read 3 7]).map (fun m => m 3) = some 7 := by rfl
+
+example : runRam 8 (fun _ : Nat => (0 : Nat)) [.read 3 7, .write 3 7] = none := by rfl
+
+example : runRam 8 (fun _ : Nat => (0 : Nat))
+    [.write 3 7, .read 3 0, .write 3 7] = none := by rfl
+
+example : runRam 8 (fun _ : Nat => (0 : Nat)) [.write 8 7] = none := by rfl
+
+end RAM
+
+end WhirBitvmFormal.TraceMacroRefinement

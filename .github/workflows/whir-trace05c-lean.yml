@@ -1,0 +1,58 @@
+name: WHIR TRACE-05C Lean Macro Refinement CI
+on:
+  push:
+    branches:
+      - 'research/whir-trace05c-lean-*'
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/formal/**'
+      - '.github/workflows/whir-trace05c-lean.yml'
+  pull_request:
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/formal/**'
+      - '.github/workflows/whir-trace05c-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: whir-trace05c-lean-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  lean-macro-reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: integrations/bitvm3-nova/whir-bitvm/formal
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install SHA-256-pinned Lean 4.19.0
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/lean.tar.zst" https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst
+          echo "6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Build and audit existing reference models
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/trace05c-lean"
+          mkdir -p "$OUT"
+          lean --version | tee "$OUT/lean-version.txt"
+          lake build 2>&1 | tee "$OUT/legacy-build.log"
+          lake env lean AxiomAudit.lean 2>&1 | tee "$OUT/legacy-axioms.log"
+      - name: Compile and audit the independent macro module
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/trace05c-lean"
+          python3 audit_trace_macro.py | tee "$OUT/source-inventory.json"
+          mkdir -p .lake/build/lib/lean/WhirBitvmFormal
+          lake env lean -o .lake/build/lib/lean/WhirBitvmFormal/TraceMacroRefinement.olean WhirBitvmFormal/TraceMacroRefinement.lean 2>&1 | tee "$OUT/macro-build.log"
+          lake env lean TraceMacroAudit.lean 2>&1 | tee "$OUT/macro-axioms.log"
+          python3 audit_trace_macro.py --log "$OUT/macro-axioms.log" --version "$OUT/lean-version.txt" --out "$OUT/trace05c-lean-receipt.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: trace05c-lean-${{ github.sha }}
+          path: ${{ runner.temp }}/trace05c-lean
+          if-no-files-found: warn
