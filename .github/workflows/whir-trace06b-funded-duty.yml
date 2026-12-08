@@ -1,0 +1,134 @@
+name: WHIR TRACE-06B Bounded Funded Duty CI
+on:
+  push:
+    branches: ['research/whir-trace06b-funded-duty']
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/tests/trace06b_terminal_manifest.rs'
+      - 'integrations/bitvm3-nova/whir-bitvm/scripts/regtest_trace06b_funded_duty.py'
+      - '.github/workflows/whir-trace06b-funded-duty.yml'
+  pull_request:
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/tests/trace06b_terminal_manifest.rs'
+      - 'integrations/bitvm3-nova/whir-bitvm/scripts/regtest_trace06b_funded_duty.py'
+      - '.github/workflows/whir-trace06b-funded-duty.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: whir-trace06b-duty-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  real-reference-and-regtest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CARGO_BUILD_JOBS: '4'
+      RAYON_NUM_THREADS: '4'
+      CUDA_VISIBLE_DEVICES: ''
+      RUSTUP_TOOLCHAIN: stable
+    defaults:
+      run:
+        shell: bash
+        working-directory: integrations/bitvm3-nova/whir-bitvm
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Prepare CPU test and stock Bitcoin Core 31.1
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/trace06b"
+          mkdir -p "$OUT"
+          rustc --version | tee "$OUT/rust-version.txt"
+          sha256sum Cargo.lock | tee "$OUT/lockfile-sha256.txt"
+          cd "$RUNNER_TEMP"
+          RELEASE=https://bitcoincore.org/bin/bitcoin-core-31.1
+          TARBALL=bitcoin-31.1-x86_64-linux-gnu.tar.gz
+          curl -fsSL --retry 3 "$RELEASE/SHA256SUMS" -o "$OUT/core-release-SHA256SUMS"
+          curl -fsSL --retry 3 "$RELEASE/$TARBALL" -o "$TARBALL"
+          grep -E "^[0-9a-fA-F]{64} [ *]$TARBALL$" "$OUT/core-release-SHA256SUMS" > "$OUT/core-archive-sha256.txt"
+          test "$(wc -l < "$OUT/core-archive-sha256.txt")" -eq 1
+          sha256sum -c "$OUT/core-archive-sha256.txt"
+          tar -xzf "$TARBALL" bitcoin-31.1/bin/bitcoind
+          "$RUNNER_TEMP/bitcoin-31.1/bin/bitcoind" --version | tee "$OUT/core-version.txt"
+      - name: Locked CPU manifest build
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/trace06b"
+          python3 -m py_compile scripts/regtest_trace06b_funded_duty.py
+          cargo test --release --locked -j 4 --test trace06b_terminal_manifest --no-run 2>&1 | tee "$OUT/build.log"
+      - name: Real V2 terminal manifest under RSS guard
+        run: |
+          set -euo pipefail
+          export OUT="$RUNNER_TEMP/trace06b"
+          export TRACE06B_MANIFEST_OUT="$OUT/manifest.json"
+          python3 - <<'PY'
+          import json, os, subprocess, sys, threading
+          from pathlib import Path
+          sys.path.insert(0, str(Path("scripts").resolve()))
+          from whir_proving_shards import ProcessTreeMemoryEnforcer
+          out = Path(os.environ["OUT"])
+          cancel = threading.Event()
+          guard = ProcessTreeMemoryEnforcer(total_memory_mib=6144, cancel_event=cancel)
+          try:
+              proc = subprocess.Popen(
+                  ["cargo", "test", "--release", "--locked", "-j", "4",
+                   "--test", "trace06b_terminal_manifest", "--", "--nocapture", "--test-threads=1"],
+                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                  start_new_session=True, bufsize=1)
+              guard.register(proc, memory_mib=6144, label="trace06b-manifest")
+              with (out / "manifest.log").open("w", encoding="utf-8") as log:
+                  for line in proc.stdout:
+                      log.write(line)
+                      log.flush()
+                      print(line, end="", flush=True)
+              code = proc.wait()
+          finally:
+              telemetry = guard.stop()
+              (out / "manifest-rss.json").write_text(json.dumps(telemetry, indent=2, sort_keys=True) + "\n")
+              print("TRACE06B_MANIFEST_WATCHDOG", json.dumps(telemetry, sort_keys=True))
+          if code or cancel.is_set() or telemetry["breach_reason"] or telemetry["samples"] == 0:
+              raise SystemExit(1)
+          PY
+          test -s "$OUT/manifest.json"
+      - name: Private regtest funded graph and trust-boundary checks
+        run: |
+          set -euo pipefail
+          export OUT="$RUNNER_TEMP/trace06b"
+          export BITCOIND="$RUNNER_TEMP/bitcoin-31.1/bin/bitcoind"
+          python3 - <<'PY'
+          import json, os, subprocess, sys, threading
+          from pathlib import Path
+          sys.path.insert(0, str(Path("scripts").resolve()))
+          from whir_proving_shards import ProcessTreeMemoryEnforcer
+          out = Path(os.environ["OUT"])
+          cancel = threading.Event()
+          guard = ProcessTreeMemoryEnforcer(total_memory_mib=6144, cancel_event=cancel)
+          try:
+              proc = subprocess.Popen(
+                  ["python3", "scripts/regtest_trace06b_funded_duty.py",
+                   "--bitcoind", os.environ["BITCOIND"],
+                   "--manifest", str(out / "manifest.json"),
+                   "--out", str(out / "regtest.json")],
+                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                  start_new_session=True, bufsize=1)
+              guard.register(proc, memory_mib=6144, label="trace06b-regtest")
+              with (out / "regtest.log").open("w", encoding="utf-8") as log:
+                  for line in proc.stdout:
+                      log.write(line)
+                      log.flush()
+                      print(line, end="", flush=True)
+              code = proc.wait()
+          finally:
+              telemetry = guard.stop()
+              (out / "regtest-rss.json").write_text(json.dumps(telemetry, indent=2, sort_keys=True) + "\n")
+              print("TRACE06B_REGTEST_WATCHDOG", json.dumps(telemetry, sort_keys=True))
+          if code or cancel.is_set() or telemetry["breach_reason"] or telemetry["samples"] == 0:
+              raise SystemExit(1)
+          PY
+          test -s "$OUT/regtest.json"
+          sha256sum "$OUT/manifest.json" "$OUT/regtest.json" "$OUT/manifest-rss.json" "$OUT/regtest-rss.json" | tee "$OUT/receipt-sha256.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: trace06b-${{ github.sha }}
+          path: ${{ runner.temp }}/trace06b
+          if-no-files-found: warn
