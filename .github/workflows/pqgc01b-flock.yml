@@ -1,4 +1,4 @@
-name: PQGC-01B Flock actual CRT24 and BLAKE3 garbling
+name: PQGC-01B Flock mixed705 and matched garbling
 on:
   push:
     branches: [research/pqgc01b-flock]
@@ -85,6 +85,10 @@ jobs:
           cp gf128_subfield.bristol crt24-netlists/
           node integrations/flock-gym/subfield_crt24_bristol.mjs crt24-netlists/gf128_crt24.bristol > crt24-netlists/crt24-construction.json
           diff -u integrations/flock-gym/subfield_crt24_bristol_receipt.json crt24-netlists/crt24-construction.json
+          node integrations/flock-gym/mixed705_probe.mjs > mixed705_actual.json
+          diff -u integrations/flock-gym/mixed705_receipt.json mixed705_actual.json
+          node integrations/flock-gym/mixed705_bristol.mjs crt24-netlists/gf128_mixed705.bristol > crt24-netlists/mixed705-construction.json
+          diff -u integrations/flock-gym/mixed705_bristol_receipt.json crt24-netlists/mixed705-construction.json
           (cd crt24-netlists && sha256sum *.bristol > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
@@ -132,6 +136,7 @@ jobs:
             rank-construction.json
             byte_crt24_actual.json
             subfield_crt24_actual.json
+            mixed705_actual.json
             crt24-netlists/
             rank/
             dag/
@@ -222,12 +227,12 @@ jobs:
           path: |
             receipts/
             !receipts/**/*.ct
-      - name: Measure both GF128 multiplier circuits on matched inputs
+      - name: Measure three GF128 multiplier circuits on matched inputs
         shell: bash
         run: |
           set +e
           failed=0
-          for arm in subfield crt24; do
+          for arm in subfield crt24 mixed705; do
             mkdir -p "crt24-receipts/$arm"
             /usr/bin/time -v target-garbler/release/pqgc01b_crt24_garble "$arm" "crt24-netlists/gf128_$arm.bristol" "crt24-receipts/$arm" 2>&1 | tee "crt24-receipts/$arm/run.log"
             rc=${PIPESTATUS[0]}
@@ -238,7 +243,7 @@ jobs:
           exit "$failed"
       - name: Audit actual multiplier ciphertexts and matched label checks
         run: |
-          python3 sidecar/integrations/flock-gym/compare_crt24_garbling.py crt24-receipts crt24-netlists > crt24-receipts/comparison.json
+          python3 sidecar/integrations/flock-gym/compare_mixed705_garbling.py crt24-receipts crt24-netlists > crt24-receipts/comparison.json
           cat crt24-receipts/comparison.json
       - name: Hash multiplier reports
         if: always()
@@ -248,7 +253,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: pqgc01b-crt24-garbling-v17
+          name: pqgc01b-mixed705-garbling-v18
           path: |
             crt24-receipts/
             !crt24-receipts/**/*.ct
