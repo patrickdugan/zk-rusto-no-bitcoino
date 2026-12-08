@@ -12,7 +12,7 @@ use garbled_snark_verifier::circuit::StreamingResult;
 
 fn hex(x:&[u8])->String{x.iter().map(|b|format!("{b:02x}")).collect()}
 
-fn set_const_local<C:CircuitContext>(pin:&PinnedV2RomInstruction,c:&mut C,wires:&Vec<WireId>)->WireId{
+pub(super) fn set_const_local<C:CircuitContext>(pin:&PinnedV2RomInstruction,c:&mut C,wires:&Vec<WireId>)->WireId{
     assert_eq!(pin.opcode(),MTV2_SET_CONST_U0);
     let mut rd=WireReader::new(wires);
     let prev_sh=rd.digest256();let next_sh=rd.digest256();
@@ -61,10 +61,10 @@ fn eval(pin:&PinnedV2RomInstruction,w:&StepWitnessV2,candidate:bool)->(bool,u64)
     (r.output_value,r.gate_count.nonfree_gate_count())
 }
 
-const NEGATIVES:[&str;14]=["u0","u1","q","r","transcript","memory_root","leaf24",
+pub(super) const NEGATIVES:[&str;14]=["u0","u1","q","r","transcript","memory_root","leaf24",
     "proof_cursor","pc","step_index","latch","halted","flags","code_path"];
 
-fn variant(w:&StepWitnessV2,name:&str)->StepWitnessV2{
+pub(super) fn variant(w:&StepWitnessV2,name:&str)->StepWitnessV2{
     let mut v=w.clone();
     match name{
         "honest"=>{},
