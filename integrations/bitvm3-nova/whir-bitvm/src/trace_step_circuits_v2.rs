@@ -1845,6 +1845,143 @@ pub fn step_circuit_v2_mem_and_transcript<C: CircuitContext>(
     ff::and_all_safe(c, &checks)
 }
 
+/// A construction-time ROM opening from an independently pinned program.
+/// Fields are private: construct using the checked factory, never from witness data.
+/// This is a research circuit descriptor; it is not an on-chain circuit ID or a
+/// proof that the setup party selected the correct circuit for a funded dispute.
+#[derive(Clone, Debug)]
+pub struct PinnedV2RomInstruction {
+    program_id: [u8; 32],
+    code_root: [u8; 32],
+    pc: u32,
+    inst: InstructionV2,
+    code_path: [[u8; 32]; CODE_DEPTH_V2],
+}
+
+impl PinnedV2RomInstruction {
+    pub fn checked(
+        program: &crate::trace_vm_v2::ProgramImageV2,
+        expected_program_id: [u8; 32],
+        pc: u32,
+    ) -> Result<Self, String> {
+        use crate::trace_vm_v2::{hash_code_inst_v2, verify_indexed_sha256_path};
+        if program.program_id != expected_program_id
+            || program.descriptor.compute_program_id() != expected_program_id
+            || program.descriptor.code_depth != CODE_DEPTH_V2 as u32
+            || program.descriptor.code_len as usize != program.rom.code_len
+            || program.rom.root() != program.descriptor.code_root
+            || (pc as usize) >= program.rom.code_len
+            || (pc as usize) >= (1usize << CODE_DEPTH_V2)
+            || (pc as usize) >= program.rom.instructions.len()
+        {
+            return Err("pinned ROM descriptor / PC mismatch".into());
+        }
+        let inst = program.rom.fetch(pc as usize);
+        if inst.kind != StepKind::MemAndTranscript as u8
+            || !matches!(inst.sub_op, MTV2_REG_ROUTE | MTV2_R_ALU | MTV2_BRANCH)
+        {
+            return Err("unsupported pinned ROM instruction family".into());
+        }
+        let code_path = program.rom.merkle_path(pc as usize);
+        let code_root = program.descriptor.code_root;
+        if !verify_indexed_sha256_path::<CODE_DEPTH_V2>(
+            hash_code_inst_v2(pc, &inst), pc, &code_path, code_root,
+        ) {
+            return Err("pinned ROM opening failed native authentication".into());
+        }
+        Ok(Self { program_id: expected_program_id, code_root, pc, inst, code_path })
+    }
+
+    pub fn opcode(&self) -> u8 { self.inst.sub_op }
+
+    /// Domain-separated descriptor digest, for experiment provenance only.
+    pub fn descriptor_id(&self) -> [u8; 32] {
+        use sha2::{Digest, Sha256};
+        let mut h = Sha256::new();
+        h.update(b"WHIR-TRACE-05C/pinned-rom-local/v1");
+        h.update(self.program_id);
+        h.update(self.code_root);
+        h.update(self.pc.to_le_bytes());
+        for word in self.inst.to_words() { h.update(word.to_le_bytes()); }
+        for sibling in &self.code_path { h.update(sibling); }
+        h.finalize().into()
+    }
+}
+
+fn pinned_digest_eq<C: CircuitContext>(c: &mut C, actual: &Digest256, expected: &[u8; 32]) -> W {
+    let constant: Digest256 = std::array::from_fn(|i|
+        if (expected[i / 8] >> (i % 8)) & 1 != 0 { TRUE_WIRE } else { FALSE_WIRE });
+    bits_eq(c, actual, &constant)
+}
+
+/// Same common state checks as V2. Replace the in-circuit ROM computation by
+/// equality to an already authenticated construction-time opening. Preserve
+/// the original code-path witness ABI and explicitly check every sibling.
+/// The verifier must choose this descriptor independently of the claimant.
+fn check_common_v2_pinned_rom<C: CircuitContext>(
+    c: &mut C,
+    prev_sh: &Digest256,
+    next_sh: &Digest256,
+    prev: &HeaderV2Wires,
+    next: &HeaderV2Wires,
+    inst: &InstV2Wires,
+    code_path: &[Digest256; CODE_DEPTH_V2],
+    pinned: &PinnedV2RomInstruction,
+    checks: &mut Vec<W>,
+) {
+    let got_prev = hash_header_v2_circuit(c, prev);
+    let got_next = hash_header_v2_circuit(c, next);
+    checks.push(digest256_eq(c, &got_prev, prev_sh));
+    checks.push(digest256_eq(c, &got_next, next_sh));
+
+    // !prev.halted, step_index < u32::MAX, next.step_index == prev.step_index + 1
+    checks.push(g::not(c, prev.halted));
+    let (step_p1, step_ov) = word32_plus_one(c, &prev.step_index);
+    checks.push(g::not(c, step_ov));
+    checks.push(word32_eq(c, &next.step_index, &step_p1));
+
+    // Strict PC & proof_len bounds (zero high-bit aliasing)
+    checks.push(word32_upper_zero(c, &prev.pc, CODE_DEPTH_V2));
+    checks.push(word32_upper_zero(c, &next.pc, CODE_DEPTH_V2));
+    checks.push(word32_upper_zero(c, &inst.next_pc, CODE_DEPTH_V2));
+    checks.push(word32_upper_zero(c, &inst.branch_pc, CODE_DEPTH_V2));
+    let max_tape_w = const_word32(PROOF_TAPE_WORDS_V2 as u32);
+    checks.push(word32_le(c, &prev.proof_len, &max_tape_w));
+
+    // Immutable program/statement/tape bindings preserved across every step
+    checks.push(word32_eq(c, &next.proof_len, &prev.proof_len));
+    checks.push(digest256_eq(c, &next.program_id, &prev.program_id));
+    checks.push(digest256_eq(c, &next.code_root, &prev.code_root));
+    checks.push(digest256_eq(c, &next.proof_tape_root, &prev.proof_tape_root));
+    checks.push(digest256_eq(c, &next.statement_vk_root, &prev.statement_vk_root));
+
+    checks.push(pinned_digest_eq(c, &prev.program_id, &pinned.program_id));
+    checks.push(pinned_digest_eq(c, &prev.code_root, &pinned.code_root));
+    checks.push(word32_eq(c, &prev.pc, &const_word32(pinned.pc)));
+    checks.push(byte_eq_const(c, &inst.kind, pinned.inst.kind));
+    checks.push(byte_eq_const(c, &inst.sub_op, pinned.inst.sub_op));
+    checks.push(byte_eq_const(c, &inst.flags, pinned.inst.flags));
+    checks.push(byte_eq_const(c, &inst.aux, pinned.inst.aux));
+    checks.push(word32_eq(c, &inst.imm0, &const_word32(pinned.inst.imm0)));
+    checks.push(word32_eq(c, &inst.imm1, &const_word32(pinned.inst.imm1)));
+    checks.push(word32_eq(c, &inst.next_pc, &const_word32(pinned.inst.next_pc)));
+    checks.push(word32_eq(c, &inst.branch_pc, &const_word32(pinned.inst.branch_pc)));
+    for (actual, expected) in code_path.iter().zip(&pinned.code_path) {
+        checks.push(pinned_digest_eq(c, actual, expected));
+    }
+}
+
+/// Opt-in local circuit with the checked, proof-independent ROM descriptor.
+/// Instruction wires remain variable after equality checks: this experiment
+/// isolates ROM authentication removal, rather than constant-folding ALU logic.
+pub fn step_circuit_v2_mem_pinned_rom<C: CircuitContext>(
+    pinned: &PinnedV2RomInstruction,
+    c: &mut C,
+    wires: &Vec<WireId>,
+) -> WireId {
+    step_circuit_v2_mem_specialized_impl(pinned.opcode(), Some(pinned), c, wires)
+}
+
 /// Experimental fixed-family memory/transcript specialization (TRACE-05C-B).
 /// Preserves the full V2 witness ABI and common authentication checks. The
 /// opcode argument is a circuit-construction constant, AND the authenticated
@@ -1854,6 +1991,15 @@ pub fn step_circuit_v2_mem_and_transcript<C: CircuitContext>(
 /// explicitly bind the family before using it in a funded dispute.
 pub fn step_circuit_v2_mem_specialized<C: CircuitContext>(
     opcode: u8,
+    c: &mut C,
+    wires: &Vec<WireId>,
+) -> WireId {
+    step_circuit_v2_mem_specialized_impl(opcode, None, c, wires)
+}
+
+fn step_circuit_v2_mem_specialized_impl<C: CircuitContext>(
+    opcode: u8,
+    pinned: Option<&PinnedV2RomInstruction>,
     c: &mut C,
     wires: &Vec<WireId>,
 ) -> WireId {
@@ -1876,17 +2022,23 @@ pub fn step_circuit_v2_mem_specialized<C: CircuitContext>(
     rd.assert_exhausted();
 
     let mut checks = Vec::new();
-    check_common_v2(
-        c,
-        StepKind::MemAndTranscript,
-        &prev_sh,
-        &next_sh,
-        &prev,
-        &next,
-        &inst,
-        &code_path,
-        &mut checks,
-    );
+    if let Some(pinned) = pinned {
+        assert_eq!(pinned.opcode(), opcode);
+        check_common_v2_pinned_rom(c, &prev_sh, &next_sh, &prev, &next, &inst,
+            &code_path, pinned, &mut checks);
+    } else {
+        check_common_v2(
+            c,
+            StepKind::MemAndTranscript,
+            &prev_sh,
+            &next_sh,
+            &prev,
+            &next,
+            &inst,
+            &code_path,
+            &mut checks,
+        );
+    }
     checks.push(digest256_eq(c, &next.leaf24_hash, &prev.leaf24_hash));
 
     let got_pr = hash_regs_v2_circuit(c, &prev_regs);
