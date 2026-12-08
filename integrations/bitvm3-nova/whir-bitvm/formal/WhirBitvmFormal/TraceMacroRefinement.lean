@@ -530,4 +530,139 @@ theorem short_path_requires_boundary (n width : Nat) (exitKind terminal : Prop)
 
 end SharedAuthentication
 
+
+section PinnedRomAndSchedule
+
+/-- Within a fixed authenticated ROM root and index, replacing the Merkle
+calculation by equality to an independently checked construction-time
+opening preserves the modeled predicate. Injectivity assumptions are explicit
+and idealized; this is not an unconditional theorem about SHA-256. -/
+theorem pinned_rom_opening_equivalent {Node Instr : Type}
+    (compress : Node → Node → Node) (instrHash : Instr → Node)
+    (hc : CompressInjective compress)
+    (hi : ∀ x y : Instr, instrHash x = instrHash y → x = y)
+    (depth : Nat) (root : Node) (pc : Nat)
+    (fixed candidate : Instr) (fixedPath candidatePath : List Node)
+    (hfixed : verifyIndexedMerkle compress depth root pc (instrHash fixed) fixedPath) :
+    verifyIndexedMerkle compress depth root pc (instrHash candidate) candidatePath ↔
+      candidate = fixed ∧ candidatePath = fixedPath := by
+  constructor
+  · intro h
+    have hu := verifyIndexedMerkle_unique compress hc depth root pc
+      (instrHash candidate) (instrHash fixed) candidatePath fixedPath h hfixed
+    exact ⟨hi _ _ hu.1, hu.2⟩
+  · intro h
+    rcases h with ⟨rfl, rfl⟩
+    exact hfixed
+
+/-- Include the fixed program identity, root, and index in the checked
+descriptor relation. Program identity is independently pinned, not inferred
+from the claimant's selected circuit. -/
+def RomDescriptorAuth {Node Instr Program : Type}
+    (compress : Node → Node → Node) (instrHash : Instr → Node)
+    (depth : Nat) (expectedProgram actualProgram : Program)
+    (expectedRoot actualRoot : Node) (expectedPc actualPc : Nat)
+    (instruction : Instr) (siblings : List Node) : Prop :=
+  actualProgram = expectedProgram ∧ actualRoot = expectedRoot ∧
+    actualPc = expectedPc ∧
+    verifyIndexedMerkle compress depth actualRoot actualPc (instrHash instruction) siblings
+
+theorem pinned_descriptor_equivalent {Node Instr Program : Type}
+    (compress : Node → Node → Node) (instrHash : Instr → Node)
+    (hc : CompressInjective compress)
+    (hi : ∀ x y : Instr, instrHash x = instrHash y → x = y)
+    (depth : Nat) (expectedProgram actualProgram : Program)
+    (expectedRoot actualRoot : Node) (expectedPc actualPc : Nat)
+    (fixed candidate : Instr) (fixedPath candidatePath : List Node)
+    (hfixed : verifyIndexedMerkle compress depth expectedRoot expectedPc (instrHash fixed) fixedPath) :
+    RomDescriptorAuth compress instrHash depth expectedProgram actualProgram
+      expectedRoot actualRoot expectedPc actualPc candidate candidatePath ↔
+    actualProgram = expectedProgram ∧ actualRoot = expectedRoot ∧
+      actualPc = expectedPc ∧ candidate = fixed ∧ candidatePath = fixedPath := by
+  constructor
+  · intro h
+    rcases h with ⟨hp, hr, hiPc, hm⟩
+    rw [hr, hiPc] at hm
+    have heq := (pinned_rom_opening_equivalent compress instrHash hc hi depth
+      expectedRoot expectedPc fixed candidate fixedPath candidatePath hfixed).1 hm
+    exact ⟨hp, hr, hiPc, heq.1, heq.2⟩
+  · intro h
+    rcases h with ⟨hp, hr, hiPc, hinst, hpath⟩
+    refine ⟨hp, hr, hiPc, ?_⟩
+    rw [hr, hiPc, hinst, hpath]
+    exact hfixed
+
+theorem descriptor_rejects_wrong_program {Node Instr Program : Type}
+    (compress : Node → Node → Node) (instrHash : Instr → Node)
+    (depth : Nat) (expected actual : Program) (r1 r2 : Node)
+    (pc1 pc2 : Nat) (inst : Instr) (siblings : List Node)
+    (hbad : actual ≠ expected) :
+    ¬ RomDescriptorAuth compress instrHash depth expected actual r1 r2 pc1 pc2 inst siblings := by
+  intro h
+  exact hbad h.1
+
+theorem descriptor_rejects_wrong_pc {Node Instr Program : Type}
+    (compress : Node → Node → Node) (instrHash : Instr → Node)
+    (depth : Nat) (expected actual : Program) (r1 r2 : Node)
+    (pc1 pc2 : Nat) (inst : Instr) (siblings : List Node)
+    (hbad : pc2 ≠ pc1) :
+    ¬ RomDescriptorAuth compress instrHash depth expected actual r1 r2 pc1 pc2 inst siblings := by
+  intro h
+  exact hbad h.2.2.1
+
+/-- A canonical bounded run stops at width or the first independently
+authenticated kind/terminal boundary. Offset zero is the given entry.
+The stop predicate is determined by a reference execution, not supplied
+as arbitrary Boolean flags by the witness. -/
+def CanonicalStop (width : Nat) (stop : Nat → Prop) (n : Nat) : Prop :=
+  0 < n ∧ n ≤ width ∧ (n = width ∨ stop n) ∧
+    ∀ i : Nat, 0 < i → i < n → ¬ stop i
+
+theorem canonical_stop_unique (width : Nat) (stop : Nat → Prop) (a b : Nat)
+    (ha : CanonicalStop width stop a) (hb : CanonicalStop width stop b) :
+    a = b := by
+  rcases ha with ⟨hapos, halim, haend, haprefix⟩
+  rcases hb with ⟨hbpos, hblim, hbend, hbprefix⟩
+  by_cases hab : a < b
+  · have hstop : stop a := by
+      rcases haend with h | h
+      · omega
+      · exact h
+    exact False.elim (hbprefix a hapos hab hstop)
+  · by_cases hba : b < a
+    · have hstop : stop b := by
+        rcases hbend with h | h
+        · omega
+        · exact h
+      exact False.elim (haprefix b hbpos hba hstop)
+    · omega
+
+theorem canonical_stop_rejects_early (width : Nat) (stop : Nat → Prop) (n : Nat)
+    (hn : n < width) (hbad : ¬ stop n) :
+    ¬ CanonicalStop width stop n := by
+  intro h
+  rcases h.2.2.1 with heq | hs
+  · omega
+  · exact hbad hs
+
+theorem canonical_stop_rejects_skipped_boundary (width : Nat) (stop : Nat → Prop)
+    (n i : Nat) (hi : 0 < i) (hin : i < n) (hs : stop i) :
+    ¬ CanonicalStop width stop n := by
+  intro h
+  exact h.2.2.2 i hi hin hs
+
+/-- Given an independently fixed entry and stop predicate, any two canonical
+paths have the same length; deterministic local semantics then imply the same
+exit state. The whole macro schedule must additionally bind adjacent entries. -/
+theorem canonical_path_exit_unique (step : S → S → W → Prop)
+    (hdet : ∀ (s a b : S) (x y : W), step s a x → step s b y → a = b)
+    (width : Nat) (stop : Nat → Prop) (xs ys : List W) (start a b : S)
+    (hx : CanonicalStop width stop xs.length) (hy : CanonicalStop width stop ys.length)
+    (hp : ValidPath step start xs a) (hq : ValidPath step start ys b) :
+    a = b :=
+  path_endpoint_unique step hdet xs ys start a b
+    (canonical_stop_unique width stop xs.length ys.length hx hy) hp hq
+
+end PinnedRomAndSchedule
+
 end WhirBitvmFormal.TraceMacroRefinement
