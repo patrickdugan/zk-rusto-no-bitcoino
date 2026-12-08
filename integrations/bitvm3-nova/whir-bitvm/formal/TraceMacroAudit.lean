@@ -1,7 +1,5 @@
 import WhirBitvmFormal.TraceMacroRefinement
 
-/-! Explicit axiom audit for every named theorem in the independent TRACE-05C module. -/
-
 #print axioms WhirBitvmFormal.TraceMacroRefinement.path_append
 #print axioms WhirBitvmFormal.TraceMacroRefinement.path_split
 #print axioms WhirBitvmFormal.TraceMacroRefinement.path_exposes_interior
@@ -31,7 +29,6 @@ import WhirBitvmFormal.TraceMacroRefinement
 #print axioms WhirBitvmFormal.TraceMacroRefinement.ram_two_writes_last_wins
 #print axioms WhirBitvmFormal.TraceMacroRefinement.ram_bad_intermediate_cannot_be_masked
 #print axioms WhirBitvmFormal.TraceMacroRefinement.ram_out_of_range_rejected
-
 #print axioms WhirBitvmFormal.TraceMacroRefinement.full_records_imply_shared
 #print axioms WhirBitvmFormal.TraceMacroRefinement.shared_records_imply_full
 #print axioms WhirBitvmFormal.TraceMacroRefinement.shared_authentication_equivalent
@@ -40,7 +37,6 @@ import WhirBitvmFormal.TraceMacroRefinement
 #print axioms WhirBitvmFormal.TraceMacroRefinement.shared_records_expand
 #print axioms WhirBitvmFormal.TraceMacroRefinement.boundary_authentication_count
 #print axioms WhirBitvmFormal.TraceMacroRefinement.short_path_requires_boundary
-
 #print axioms WhirBitvmFormal.TraceMacroRefinement.pinned_rom_opening_equivalent
 #print axioms WhirBitvmFormal.TraceMacroRefinement.pinned_descriptor_equivalent
 #print axioms WhirBitvmFormal.TraceMacroRefinement.descriptor_rejects_wrong_program
@@ -49,7 +45,6 @@ import WhirBitvmFormal.TraceMacroRefinement
 #print axioms WhirBitvmFormal.TraceMacroRefinement.canonical_stop_rejects_early
 #print axioms WhirBitvmFormal.TraceMacroRefinement.canonical_stop_rejects_skipped_boundary
 #print axioms WhirBitvmFormal.TraceMacroRefinement.canonical_path_exit_unique
-
 #print axioms WhirBitvmFormal.TraceMacroRefinement.lazy_invalid_requires_verdict
 #print axioms WhirBitvmFormal.TraceMacroRefinement.lazy_withholding_requires_duty
 #print axioms WhirBitvmFormal.TraceMacroRefinement.lazy_reclaim_requires_verdict
@@ -57,3 +52,11 @@ import WhirBitvmFormal.TraceMacroRefinement
 #print axioms WhirBitvmFormal.TraceMacroRefinement.lazy_indistinguishable_impossible
 #print axioms WhirBitvmFormal.TraceMacroRefinement.lazy_common_outcome_error_bound
 #print axioms WhirBitvmFormal.TraceMacroRefinement.lazy_same_observation_randomized_bound
+#print axioms WhirBitvmFormal.TraceMacroRefinement.signer_count_monotone
+#print axioms WhirBitvmFormal.TraceMacroRefinement.incorrect_verdict_requires_two_corrupt
+#print axioms WhirBitvmFormal.TraceMacroRefinement.one_corrupt_cannot_authorize_wrong_verdict
+#print axioms WhirBitvmFormal.TraceMacroRefinement.attested_award_requires_fixed_edge
+#print axioms WhirBitvmFormal.TraceMacroRefinement.attested_award_rejects_unavailable_quorum
+#print axioms WhirBitvmFormal.TraceMacroRefinement.duty_timeout_requires_maturity
+#print axioms WhirBitvmFormal.TraceMacroRefinement.duty_late_response_race
+#print axioms WhirBitvmFormal.TraceMacroRefinement.spent_duty_disables_both
