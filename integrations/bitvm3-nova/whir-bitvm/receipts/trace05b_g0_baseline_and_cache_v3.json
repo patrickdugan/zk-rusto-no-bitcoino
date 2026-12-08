@@ -1,0 +1,68 @@
+{
+  "schema": "whir-trace05b/g0-baseline-and-cache-v3/v1",
+  "mission": "WHIR-TRACE-05B",
+  "source_pins": {
+    "zk_rusto_no_bitcoino_merge_head": "e91b53f",
+    "zk_rusto_no_bitcoino_handoff_commit": "c4273158c738240d6a07fb6e9413faac68105073",
+    "sats_hedge_zero_merge_head": "fee8b72",
+    "sats_hedge_zero_cache_v3_commit": "139334fc4d3c3c3cdb1200e24ebabc79b9f915e1"
+  },
+  "environment": {
+    "cpu_threads": 4,
+    "host_rss_budget_gib": 6,
+    "vram_budget_gib": 12,
+    "bitcoin_core_version": "v31.1.0",
+    "gpu_preflight_admitted": true,
+    "gpu_device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "gpu_vram_total_mib": 16303,
+    "gpu_vram_used_pre_mib": 0,
+    "gpu_vram_free_pre_mib": 15915
+  },
+  "baseline_reverification": {
+    "root_cargo_test_locked_passed": true,
+    "root_crate_zero_unsafe": true,
+    "whir_bitvm_lib_locked_passed": true,
+    "trace04_soundness_locked_passed": true,
+    "trace04_indexed_merkle_reference_passed": true,
+    "test_whir_proving_shards_passed": true,
+    "lean_lake_build_and_axiom_audit_passed": true,
+    "legacy_receipts_and_lockfiles_preserved": true
+  },
+  "shz_key_cache_v3_hardening": {
+    "schema_version": "shz-whir-keycache/v3",
+    "commit_sha": "139334fc4d3c3c3cdb1200e24ebabc79b9f915e1",
+    "full_canonical_r1cs_relation_sha256": true,
+    "structured_snark_config_sha256": true,
+    "streaming_pk_and_vk_sha256_verified": true,
+    "independent_expected_vk_pins": {
+      "anchor_gc1": "718d6ab098baf799f4978e296baff501283592cae2b2a9d9fba936eafa8abdce",
+      "shard_k1_gc1": "2c63be2e270271ccb9383ee405a85de095d2f6d381e964d9c54ab24316703271"
+    },
+    "failure_atomic_publish_meta_last": true,
+    "pure_cpu_zero_cuda_linkage_verified": true,
+    "pure_cpu_tests_passed": 5,
+    "gpu_feature_tests_passed": 7,
+    "gpu_vram_64mib_cap_fail_closed_rc_neg10": true,
+    "negative_tests_verified": [
+      "same_shape_altered_coefficient_changes_relation_digest",
+      "same_shape_reordered_sparse_entries_changes_relation_digest",
+      "same_shape_altered_column_changes_relation_digest",
+      "profile_config_r1_vs_r6_changes_config_digest",
+      "stale_v2_schema_rejected",
+      "self_consistent_local_meta_plus_vk_substitution_rejected_by_independent_vk_pin",
+      "tampered_pk_bytes_rejected_by_streaming_pk_sha256",
+      "tampered_vk_bytes_rejected_by_streaming_vk_sha256",
+      "crash_leftover_tmp_files_allow_clean_atomic_publish",
+      "partial_publish_missing_meta_json_fails_closed",
+      "pure_cpu_build_refuses_gpu_backend"
+    ]
+  },
+  "trace05a_baseline_classification": {
+    "trace05a_g2_real_garbled_leaves": 4,
+    "trace05a_g2_synthetic_leaves": 124,
+    "trace05a_g2_window_leaves_total": 128,
+    "trace05a_g2_label_provenance": "fixture_exported_labels_not_independent_challenger_derivation",
+    "trace05a_full_trace_binary_graph_serialized_estimate_gib": 8.734,
+    "trace05a_8_734_gib_classification": "serialized_setup_estimate_for_in_memory_path_dependent_2W_binary_graph_NOT_an_RSS_lower_bound_and_NOT_a_universal_Bitcoin_impossibility"
+  }
+}

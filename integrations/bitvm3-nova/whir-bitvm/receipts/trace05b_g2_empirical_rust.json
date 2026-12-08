@@ -1,0 +1,46 @@
+{
+  "overall_peak_rss_mib": 580.9,
+  "quintic_arith_n8_k4": {
+    "b_strict_majority": 3,
+    "eval_finalized_seconds": 1.121,
+    "input_bits": 11684,
+    "k": 4,
+    "kind": "quintic_arith_and_sumcheck",
+    "malicious_party_variants": {
+      "dishonest_garbler_opened_circuit_caught": true,
+      "inconsistent_split_inputs_rejected": true,
+      "strict_majority_b3_defeats_1_bad_circuit": true,
+      "two_bad_circuits_tie_caught_under_challenger_wins_ties": true,
+      "two_bad_circuits_tie_fails_strict_majority": true
+    },
+    "n": 8,
+    "peak_rss_mib": 580.9,
+    "regarble_opened_seconds": 0.255,
+    "setup_garble_seconds": 0.518,
+    "single_instance_ct_bytes": 23484800,
+    "single_instance_nonfree_gates": 1467800,
+    "total_finalized_ct_bytes": 93939200,
+    "total_finalized_ct_mib": 89.59,
+    "valid_reject_labels_derived": 4
+  },
+  "schema": "whir-trace05b/g2-empirical-rust-n8-k4/v1",
+  "source_proof_fixture": "fixtures/trace05a_gpu_cpu_parity/shard0_gpu_proof.bin",
+  "within_6gib_host_rss_budget": true,
+  "worst_case_mem_and_transcript_n8_k4": {
+    "b_strict_majority": 3,
+    "eval_finalized_seconds": 2.429,
+    "input_bits": 21956,
+    "k": 4,
+    "kind": "mem_access_and_transcript",
+    "malicious_party_variants": {},
+    "n": 8,
+    "peak_rss_mib": 580.9,
+    "regarble_opened_seconds": 0.553,
+    "setup_garble_seconds": 1.09,
+    "single_instance_ct_bytes": 51916960,
+    "single_instance_nonfree_gates": 3244810,
+    "total_finalized_ct_bytes": 207667840,
+    "total_finalized_ct_mib": 198.05,
+    "valid_reject_labels_derived": 4
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "schema": "whir-trace05b/status-ledger/v1",
+  "mission": "WHIR-TRACE-05B",
+  "source_pins": {
+    "zk_rusto_no_bitcoino_merge_head": "e91b53f",
+    "zk_rusto_no_bitcoino_handoff_commit": "c4273158c738240d6a07fb6e9413faac68105073",
+    "sats_hedge_zero_merge_head": "fee8b72",
+    "sats_hedge_zero_cache_v3_commit": "139334fc4d3c3c3cdb1200e24ebabc79b9f915e1"
+  },
+  "pinned_verifier_parameters": {
+    "profile_id": "r1_f6_4_p16-116b-johnson/v1",
+    "classical_security_bits": 116,
+    "program_id_v2": "f1a9174352fcebe64bd0cced6a47f05d075e2c8946b7f435609fc703863985d6",
+    "code_root_v2": "2ac9369ae9defeffdb95e43a0bed9847ffd44bf4bf1740d6ebde557567c7386d",
+    "anchor_vk_sha256": "718d6ab098baf799f4978e296baff501283592cae2b2a9d9fba936eafa8abdce",
+    "shard_k1_vk_sha256": "2c63be2e270271ccb9383ee405a85de095d2f6d381e964d9c54ab24316703271",
+    "source_gpu_proof_fixture": "fixtures/trace05a_gpu_cpu_parity/shard0_gpu_proof.bin",
+    "source_gpu_proof_sha256": "fdd95793089b347879854818652e829f5b31d960c468eb62d68854397c6a1a36"
+  },
+  "gates": {
+    "G0_baseline_and_shz_key_cache_v3": {
+      "status": "passed",
+      "receipt": "receipts/trace05b_g0_baseline_and_cache_v3.json",
+      "shz_cache_schema": "shz-whir-keycache/v3",
+      "shz_commit": "139334fc4d3c3c3cdb1200e24ebabc79b9f915e1",
+      "pure_cpu_zero_cuda_verified": true,
+      "gpu_vram_64mib_fail_closed": true
+    },
+    "G1_allreal_independent_fraud_and_32leaf_scaling": {
+      "status": "passed",
+      "receipt": "receipts/trace05b_g1_allreal_independent_fraud.json",
+      "scaling_32_receipt": "receipts/trace05b_g1_32leaf_scaling.json",
+      "all_8_positions_slashed_on_regtest": true,
+      "randomized_withheld_discovered_and_slashed": true,
+      "zero_secret_leakage_in_public_da": true,
+      "hostile_substitution_families_rejected": 11,
+      "max_peak_rss_mib": 677.4,
+      "scaling_32_all_real_slashed": true,
+      "scaling_32_within_6gib_rss": true
+    },
+    "G2_statistical_soundness_and_auth_garbling": {
+      "status": "passed_with_explicit_unqualified_flag",
+      "receipt": "receipts/trace05b_g2_statistical_soundness.json",
+      "empirical_rust_receipt": "receipts/trace05b_g2_empirical_rust.json",
+      "exact_integer_combinatorics_verified": true,
+      "n8_k4_worst_v2_peak_rss_mib": 580.9,
+      "single_dispute_128b_params": "n=408, k=204, b=103 (128.294447b; 9.86 GiB fin / 19.73 GiB all-n)",
+      "union_2pow20_128b_params": "n=472, k=236, b=119 (148.216181b; 11.41 GiB fin / 22.82 GiB all-n)"
+    },
+    "G3_matched_3arm_compact_adjudication": {
+      "status": "passed",
+      "receipt": "receipts/trace05b_g3_3arm_adjudication.json",
+      "arm_a_w8_vbytes": 1192,
+      "arm_b_w8_vbytes": 1192,
+      "arm_b_exact_onchain_equivalence_with_arm_a": true,
+      "arm_b_restartable_replay_verified": true,
+      "arm_c_w8_vbytes": 345,
+      "arm_c_w8_presignatures": 0,
+      "arm_c_depth24_live_bitcoin_core_accepted": true
+    }
+  },
+  "capability_flags": {
+    "route_coverage_verified": true,
+    "all_real_leaf_coverage": true,
+    "independently_derived_fraud_witness": true,
+    "malicious_garbler_empirical_rejection": true,
+    "malicious_challenger_empirical_rejection": true,
+    "da_witness_derivation_verified": true,
+    "arm_b_streaming_equivalent_to_arm_a": true,
+    "formal_model_verified": true,
+    "label_acquisition_qualified": false,
+    "compact_graph_equivalent_enforcement": false,
+    "statistical_garbling_qualified": false,
+    "full_trace_routing_verified": false,
+    "full_bitcoin_bisection_enforced": false,
+    "formal_implementation_refinement": false,
+    "pq_security_qualified": false,
+    "production_ready": false
+  },
+  "scrub_audit": {
+    "files_audited": 13,
+    "forbidden_hits": 0,
+    "clean": true
+  },
+  "artifact_sha256_manifest": {
+    "receipts/trace05b_g0_baseline_and_cache_v3.json": {
+      "bytes": 3052,
+      "sha256": "928118785943aeaa9043d0579ff408a0c40f3d652f12d9e4daab139d49991757"
+    },
+    "receipts/trace05b_g1_allreal_independent_fraud.json": {
+      "bytes": 12472,
+      "sha256": "1b622457f2a4a40f77f53538cf2be8b160f3b87181d11388fa6d11dd48296d4c"
+    },
+    "receipts/trace05b_g1_32leaf_scaling.json": {
+      "bytes": 948,
+      "sha256": "dfec49a46cb78df713f7b5d640f0687a5bed8d561cdfc4ea936c086535de211f"
+    },
+    "receipts/trace05b_g2_empirical_rust.json": {
+      "bytes": 1579,
+      "sha256": "b6121fd94bf5fae0a0320c987f5cb98e764cabfff29ec4cc28d5e3d9d37cb5f8"
+    },
+    "receipts/trace05b_g2_statistical_soundness.json": {
+      "bytes": 17000,
+      "sha256": "313cbe48f678d910277f3d93486503ae0f69a3d0728cafae94ac402493bf389c"
+    },
+    "receipts/trace05b_g3_3arm_adjudication.json": {
+      "bytes": 9063,
+      "sha256": "861a56017c0a03423ded9ccdf450062069bf725d3402280ed4f4ab62b029d7f8"
+    },
+    "TRACE05B_THREAT_MODEL.md": {
+      "bytes": 15130,
+      "sha256": "5a983c414ea995b5350a15dc2bcceb08bda70209abf7581d0a3c724d3135c4bb"
+    },
+    "TRACE05B.md": {
+      "bytes": 18164,
+      "sha256": "e1629e5c262448b458ca7b537f680c2c8ce57bd118ec616fd5a14ef5ca934c16"
+    },
+    "src/bin/trace05b_roles.rs": {
+      "bytes": 68876,
+      "sha256": "b0084ec2a9f7af97734f80a4cc84643d0f09467cab1edb6d23ebdad192ab4112"
+    },
+    "tests/trace05b_g2_majority_and_auth_garble.rs": {
+      "bytes": 18528,
+      "sha256": "79a4f010e2a01c290b91a8ca0d366e4b58dfff43a771460b3d3ccc8d1a1e2922"
+    },
+    "scripts/regtest_trace05b_g1_independent_fraud.py": {
+      "bytes": 58429,
+      "sha256": "ceebb56fe62a846b5652a7aa8033eab409ba3871df4df278ff7ab01bcf7a04a5"
+    },
+    "scripts/trace05b_g2_statistical_audit.py": {
+      "bytes": 15511,
+      "sha256": "d33536e549864135969504b82da635cde6f9f899a3cd5cc1647aa90c0770883a"
+    },
+    "scripts/regtest_trace05b_3arm_comparison.py": {
+      "bytes": 63048,
+      "sha256": "9de0c05752cc0c2612db3b8e1aa2b48e9bfe35c1c4435d82ebfeb69fcc00a35c"
+    },
+    "scripts/trace05b_build_status.py": {
+      "bytes": 10673,
+      "sha256": "8342ab1567dfab422f60ca63545391d3263969f7d80fcaeffaa4d7528d9f2301"
+    }
+  }
+}

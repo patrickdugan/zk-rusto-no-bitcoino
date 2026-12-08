@@ -1,0 +1,250 @@
+{
+  "schema": "whir-trace05b/g3-3arm-compact-adjudication/v1",
+  "wall_seconds": 257.818,
+  "bitcoin_core_version": "/Satoshi:31.1.0/",
+  "shared_g1_allreal_window": {
+    "window_start": 1500004,
+    "window_len": 8,
+    "all_8_leaves_real_garbled": true,
+    "zero_secret_leakage_in_public_da": true,
+    "challenged_rel_idx": 5,
+    "garbling_ciphertext_bytes_w8": 383097232,
+    "da_bundle_and_active_labels_bytes_w8": 2833244
+  },
+  "matched_w8_live_regtest_arms": {
+    "arm_a_in_memory_binary": {
+      "presignatures": 16,
+      "taproot_script_commits": 32,
+      "garbling_bytes_w8": 383097232,
+      "da_bytes_w8": 2833244,
+      "serialized_setup_tx_bytes": 6411,
+      "disk_io_bytes": 0,
+      "peak_python_heap_kib": 41.55,
+      "setup_seconds": 14.9988,
+      "onchain_tx_count": 6,
+      "onchain_total_vbytes": 1192,
+      "critical_path_confirmations": 6,
+      "slash_txid": "aff53123350538c9e8ffaf04e7c87066cee99adfe1d1a88e871c7d2e6a0912c9"
+    },
+    "arm_b_disk_streaming_binary": {
+      "presignatures": 16,
+      "taproot_script_commits": 32,
+      "garbling_bytes_w8": 383097232,
+      "da_bytes_w8": 2833244,
+      "serialized_setup_tx_bytes": 6411,
+      "disk_io_bytes": 7138,
+      "peak_python_heap_kib": 271.73,
+      "max_dfs_stack_depth": 3,
+      "setup_seconds": 6.911,
+      "streaming_root_hex": "0a98fcaa41eb64ded18455b9160b5c7bb33327041185b3d02378ec8df2d0dd25",
+      "restartable_replay_verified": true,
+      "onchain_tx_count": 6,
+      "onchain_total_vbytes": 1192,
+      "exact_onchain_equivalence_with_arm_a": true,
+      "critical_path_confirmations": 6,
+      "slash_txid": "10872ea7009fe7e45aeb80eb09d19c2c68fbd9ffc6d0f9e8a148c8b5e9d4d01e"
+    },
+    "arm_c_direct_taproot_leaves": {
+      "presignatures": 0,
+      "taproot_script_commits": 10,
+      "garbling_bytes_w8": 383097232,
+      "da_bytes_w8": 2833244,
+      "serialized_setup_tx_bytes": 0,
+      "disk_io_bytes": 0,
+      "peak_python_heap_kib": 6.5,
+      "setup_seconds": 0.2027,
+      "control_block_bytes_w8": 161,
+      "invalid_preimage_rejected_l1": true,
+      "onchain_tx_count": 2,
+      "onchain_total_vbytes": 345,
+      "critical_path_confirmations": 2,
+      "vbyte_reduction_vs_arm_a_pct": 71.06,
+      "slash_txid": "818396203ffdb652ebd19041fe6d94043210e9f25f118b38b825efd1b4606273"
+    }
+  },
+  "arm_c_depth24_live_bitcoin_core_test": {
+    "simulated_leaf_capacity": 16777216,
+    "covers_full_7_15m_trace": true,
+    "control_block_bytes": 801,
+    "within_bip341_depth_128_limit": true,
+    "slash_vsize_vbytes": 351,
+    "slash_txid": "def31d993c71a2e4e9c58fc84f35ab32c45a8fb72214af75ab2e8a7dc4789bcb"
+  },
+  "scaling_benchmark_w8_to_w4096": [
+    {
+      "W": 8,
+      "depth_d": 3,
+      "arm_a_in_memory": {
+        "W": 8,
+        "edges_signed": 16,
+        "setup_seconds": 0.9656,
+        "peak_python_heap_kib": 20.94,
+        "total_serialized_tx_bytes_est": 6411
+      },
+      "arm_b_disk_streaming": {
+        "edges_signed": 16,
+        "max_dfs_stack_depth": 3,
+        "peak_python_heap_kib": 270.28,
+        "total_disk_bytes": 7138,
+        "setup_seconds": 7.0191,
+        "streaming_root_verified_on_reopen": true
+      },
+      "arm_c_direct_taproot": {
+        "presignatures": 0,
+        "taproot_leaves": 10,
+        "control_block_bytes": 161,
+        "setup_seconds": 0.1862,
+        "peak_python_heap_kib": 5.98
+      }
+    },
+    {
+      "W": 32,
+      "depth_d": 5,
+      "arm_a_in_memory": {
+        "W": 32,
+        "edges_signed": 64,
+        "setup_seconds": 1.075,
+        "peak_python_heap_kib": 74.49,
+        "total_serialized_tx_bytes_est": 25683
+      },
+      "arm_b_disk_streaming": {
+        "edges_signed": 64,
+        "max_dfs_stack_depth": 5,
+        "peak_python_heap_kib": 270.54,
+        "total_disk_bytes": 28594,
+        "setup_seconds": 25.6408,
+        "streaming_root_verified_on_reopen": true
+      },
+      "arm_c_direct_taproot": {
+        "presignatures": 0,
+        "taproot_leaves": 34,
+        "control_block_bytes": 225,
+        "setup_seconds": 0.1855,
+        "peak_python_heap_kib": 21.05
+      }
+    },
+    {
+      "W": 128,
+      "depth_d": 7,
+      "arm_a_in_memory": {
+        "W": 128,
+        "edges_signed": 256,
+        "setup_seconds": 1.4384,
+        "peak_python_heap_kib": 290.91,
+        "total_serialized_tx_bytes_est": 102771
+      },
+      "arm_b_disk_streaming": {
+        "edges_signed": 256,
+        "max_dfs_stack_depth": 7,
+        "peak_python_heap_kib": 270.79,
+        "total_disk_bytes": 114418,
+        "setup_seconds": 99.1871,
+        "streaming_root_verified_on_reopen": true
+      },
+      "arm_c_direct_taproot": {
+        "presignatures": 0,
+        "taproot_leaves": 130,
+        "control_block_bytes": 289,
+        "setup_seconds": 0.1938,
+        "peak_python_heap_kib": 98.63
+      }
+    },
+    {
+      "W": 512,
+      "depth_d": 9,
+      "arm_a_in_memory": {
+        "W": 512,
+        "edges_signed": 1024,
+        "setup_seconds": 2.806,
+        "peak_python_heap_kib": 1178.52,
+        "total_serialized_tx_bytes_est": 411123
+      },
+      "arm_b_disk_streaming": {
+        "edges_signed": 1024,
+        "max_dfs_stack_depth": 9,
+        "peak_python_heap_kib": 270.77,
+        "total_disk_bytes": 457714,
+        "setup_seconds": 2.8107,
+        "streaming_root_verified_on_reopen": true
+      },
+      "arm_c_direct_taproot": {
+        "presignatures": 0,
+        "taproot_leaves": 514,
+        "control_block_bytes": 353,
+        "setup_seconds": 0.2404,
+        "peak_python_heap_kib": 454.98
+      }
+    },
+    {
+      "W": 2048,
+      "depth_d": 11,
+      "arm_a_in_memory": {
+        "W": 2048,
+        "edges_signed": 4096,
+        "setup_seconds": 8.7664,
+        "peak_python_heap_kib": 4745.87,
+        "total_serialized_tx_bytes_est": 1644531
+      },
+      "arm_b_disk_streaming": {
+        "edges_signed": 4096,
+        "max_dfs_stack_depth": 11,
+        "peak_python_heap_kib": 271.09,
+        "total_disk_bytes": 1830898,
+        "setup_seconds": 8.9273,
+        "streaming_root_verified_on_reopen": true
+      },
+      "arm_c_direct_taproot": {
+        "presignatures": 0,
+        "taproot_leaves": 2050,
+        "control_block_bytes": 417,
+        "setup_seconds": 0.4294,
+        "peak_python_heap_kib": 1988.2
+      }
+    },
+    {
+      "W": 4096,
+      "depth_d": 12,
+      "arm_a_in_memory": {
+        "W": 4096,
+        "edges_signed": 8192,
+        "setup_seconds": 16.7853,
+        "peak_python_heap_kib": 9613.1,
+        "total_serialized_tx_bytes_est": 3289075
+      },
+      "arm_b_disk_streaming": {
+        "edges_signed": 8192,
+        "max_dfs_stack_depth": 12,
+        "peak_python_heap_kib": 271.25,
+        "total_disk_bytes": 3661810,
+        "setup_seconds": 16.5962,
+        "streaming_root_verified_on_reopen": true
+      },
+      "arm_c_direct_taproot": {
+        "presignatures": 0,
+        "taproot_leaves": 4098,
+        "control_block_bytes": 449,
+        "setup_seconds": 0.7502,
+        "peak_python_heap_kib": 4219.28
+      }
+    }
+  ],
+  "arm_c_honest_enforcement_delta_audit": {
+    "compact_graph_equivalent_enforcement": false,
+    "arm_b_vs_arm_a_strictly_equivalent": true,
+    "arm_c_vs_arm_a_deltas": [
+      "Output/payout constraints: Arms A/B lock exact payout splits and CPFP anchors via presigned committee transactions; stock Tapscript Arm C (`<ch_pk> OP_CHECKSIG`) authorizes the challenger key without restricting destination outputs unless extra presigned connectors or covenant opcodes are added.",
+      "Interactive challenge/DA localization: Arm C eliminates interactive on-chain bisection rounds, which requires full pre-funding DA verification (or a separate 1-step kickoff/DA-challenge UTXO costing 2 presigs, still O(1)).",
+      "Remaining O(T) barrier NOT eliminated by Arm C: even with 0 bisection presignatures, committing output_commit_false(j) for every step j in [0, T) BEFORE funding still requires O(T) upfront garbling (~7.15M * 49.51 MiB = ~337 TiB at n=1) unless combined with trace compression or post-bisection / lazy garbling."
+    ],
+    "clarification_on_trace05a_8_734_gib_estimate": "Arm B empirically proves peak active heap stays flat O(log W) (`max_dfs_stack_depth = 12` at W=4096, heap nearly constant while Arm A heap grows linearly with W). Thus TRACE-05A's 8.734 GiB figure is strictly a serialized disk/bandwidth cost for the 2W presigned binary graph, NOT an RSS lower bound and NOT a universal Bitcoin impossibility (Arm C drops presigned-tx bytes to 0 B!)."
+  },
+  "cost_concentration_for_trace05c": {
+    "dominant_step_kind": "mem_access_and_transcript",
+    "step_share_pct": 96.42,
+    "step_count_in_shz_k1": 6896007,
+    "total_steps_in_shz_k1": 7152329,
+    "worst_case_nf_gates": 3244810,
+    "single_ct_mib": 49.51,
+    "recommendation": "Highest-leverage next milestone (TRACE-05C): macro-instruction / batched memory-and-transcript compression reducing T by 10x-100x AND replacing upfront O(T) per-step garbling with post-bisection or reusable garbled VM adjudication plus L1 bit-commitment label release."
+  }
+}
