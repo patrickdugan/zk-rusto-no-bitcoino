@@ -1,0 +1,135 @@
+name: WHIR TRACE-07C Memory Attribution CI
+on:
+  push:
+    branches: ['research/whir-trace07c-memory-attribution']
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/tests/trace07c_profile_roles.rs'
+      - 'integrations/bitvm3-nova/whir-bitvm/scripts/trace07c_memory_attribution.py'
+      - '.github/workflows/whir-trace07c-memory-attribution.yml'
+  pull_request:
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/tests/trace07c_profile_roles.rs'
+      - 'integrations/bitvm3-nova/whir-bitvm/scripts/trace07c_memory_attribution.py'
+      - '.github/workflows/whir-trace07c-memory-attribution.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: trace07c-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  streaming-memory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CARGO_BUILD_JOBS: '4'
+      RAYON_NUM_THREADS: '4'
+      CUDA_VISIBLE_DEVICES: ''
+      RUSTUP_TOOLCHAIN: stable
+    defaults:
+      run:
+        shell: bash
+        working-directory: integrations/bitvm3-nova/whir-bitvm
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Locked CPU build
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/trace07c"
+          mkdir -p "$OUT"
+          rustc --version | tee "$OUT/rust-version.txt"
+          python3 --version | tee "$OUT/python-version.txt"
+          sha256sum Cargo.lock | tee "$OUT/lockfile-sha256.txt"
+          python3 -m py_compile scripts/trace07c_memory_attribution.py
+          cargo test --release --locked -j4 --test trace06e_funded_seed_roles --test trace07c_profile_roles --no-run 2>&1 | tee "$OUT/build.log"
+      - name: Matched streaming roles and memory guard
+        run: |
+          set -euo pipefail
+          export OUT="$RUNNER_TEMP/trace07c"
+          python3 - <<'PY'
+          import json, os, subprocess, sys, threading
+          from pathlib import Path
+          sys.path.insert(0, str(Path("scripts").resolve()))
+          from whir_proving_shards import ProcessTreeMemoryEnforcer
+          out = Path(os.environ["OUT"])
+          cancel = threading.Event()
+          guard = ProcessTreeMemoryEnforcer(total_memory_mib=6144, cancel_event=cancel)
+          try:
+              proc = subprocess.Popen(
+                  ["python3", "scripts/trace07c_memory_attribution.py", "--out", str(out / "receipt.json")],
+                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                  start_new_session=True, bufsize=1)
+              guard.register(proc, memory_mib=6144, label="trace07c")
+              with (out / "replay.log").open("w", encoding="utf-8") as log:
+                  for line in proc.stdout:
+                      log.write(line)
+                      log.flush()
+                      print(line, end="", flush=True)
+              code = proc.wait()
+          finally:
+              telemetry = guard.stop()
+              (out / "rss-watchdog.json").write_text(json.dumps(telemetry, indent=2, sort_keys=True) + "\n")
+              print("TRACE07C_WATCHDOG", json.dumps(telemetry, sort_keys=True))
+          if code or cancel.is_set() or telemetry["breach_reason"] or telemetry["samples"] == 0:
+              raise SystemExit(1)
+          PY
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          out=Path(os.environ["OUT"])
+          r=json.loads((out/"receipt.json").read_text())
+          import statistics
+          assert r["schema"]=="whir-trace07c/memory-attribution/v1"
+          assert len(r["cases"])==2
+          assert {c["case_id"] for c in r["cases"]}=={"shard0_cpu-0","shard0_cpu-32"}
+          pairs=[]
+          stages=["entry","before_reference_trace","after_reference_trace","after_witness_path",
+                  "before_direct_execution","after_direct_execution","after_reference_preparation",
+                  "before_input_preparation","after_input_preparation","before_ciphertext_preparation",
+                  "after_ciphertext_preparation","before_garbled_evaluation","after_garbled_evaluation",
+                  "after_producer_join","after_receipt"]
+          for c in r["cases"]:
+              assert len(c["pairs"])==3
+              labels=set()
+              offers=set()
+              for i,p in enumerate(c["pairs"]):
+                  assert p["repetition"]==i and set(p["arms"])=={"evaluate","stream"}
+                  assert p["order"]==(["evaluate","stream"] if (i+(c["case_id"]=="shard0_cpu-32"))%2==0 else ["stream","evaluate"])
+                  a,b=(p["arms"][k] for k in ("evaluate","stream"))
+                  for arm in (a,b):
+                      ev=arm["evaluation"]
+                      assert ev["full_ciphertext_commitments_match"] and ev["actual_output_commitment_match"]
+                      assert ev["separate_process"] and not ev["private_path_supplied"]
+                      assert ev["ciphertext_bytes"]==c["ciphertext_bytes"]
+                      assert ev["verdict_valid"]==(c["case_id"]=="shard0_cpu-0")
+                      labels.add(ev["output_label_sha256"])
+                      offers.add(ev["offer_sha256"])
+                      ss=arm["stages"]
+                      assert [s["stage"] for s in ss]==stages
+                      assert all(s["rss_kib"]>0 and s["hwm_kib"]>0 for s in ss)
+                      peak=max(s["hwm_kib"] for s in ss)
+                      first=next(s["stage"] for s in ss if peak-s["hwm_kib"]<=16*1024)
+                      assert arm["observed_hwm_kib"]==peak and arm["first_near_peak"]==first
+                      assert arm["pre_evaluator_near_peak"]==(stages.index(first)<=stages.index("after_reference_preparation"))
+                  assert p["internal_reduction"]==1-b["evaluation"]["seconds"]/a["evaluation"]["seconds"]
+                  pairs.append(p)
+              assert len(labels)==len(offers)==1
+              med=1-statistics.median(p["arms"]["stream"]["evaluation"]["seconds"] for p in c["pairs"])/statistics.median(p["arms"]["evaluate"]["evaluation"]["seconds"] for p in c["pairs"])
+              assert c["median_internal_reduction"]==med
+          neg=r["negative_controls"]
+          for k in ("altered","truncated","trailing"):
+              assert neg[k]["returncode"]!=0 and not neg[k]["output_emitted"]
+          assert neg["restored_replay"]["evaluation"]["full_ciphertext_commitments_match"]
+          assert r["pre_evaluator_peak_supported"]==all(a["pre_evaluator_near_peak"] for p in pairs for a in p["arms"].values())
+          assert r["faster_pairs"]==sum(p["internal_reduction"]>0 for p in pairs)
+          assert r["timing_gate_passed"]==(r["faster_pairs"]>=5 and all(c["median_internal_reduction"]>=.15 for c in r["cases"]))
+          assert not any(r[k] for k in ("ciphertext_transfer_reduced","malicious_garbler_qualified","trustless_funded_verdict_binding","production_ready"))
+          print("TRACE07C_AUDIT",json.dumps({"real_cases":2,"matched_pairs":6,"negative_controls":3,"timing_gate_passed":r["timing_gate_passed"],"pre_evaluator_peak_supported":r["pre_evaluator_peak_supported"]}))
+          PY
+          sha256sum "$OUT/receipt.json" "$OUT/rss-watchdog.json" | tee "$OUT/sha256.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: trace07c-${{ github.sha }}
+          path: ${{ runner.temp }}/trace07c
+          if-no-files-found: warn
