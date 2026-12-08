@@ -10,6 +10,7 @@ import subprocess
 import tempfile
 import time
 from pathlib import Path
+from decimal import Decimal
 
 from regtest_trace06e_funded_seed import (
     BASE, TEST_CMD, MAX_CT, hash_file, prepare, recover_seed, role,
@@ -145,6 +146,7 @@ def run(binary, manifest, work, out):
             reports = []
             previous_label = None
             previous_gate_sig = None
+            previous_seed = None
             for name, start in (("early_reject_reorg", 32), ("honest_maturity", 0),
                                 ("late_challenge_race", 32), ("missing_ciphertext", 32)):
                 row = rows[f"shard0_cpu-{start}"]
@@ -154,6 +156,10 @@ def run(binary, manifest, work, out):
                 g = graph(chain, row, o, digest, op, ch, key(), change, op_dest, ch_dest)
                 txs = [chain.fund(g), chain.accept(spend(g["activation"], ch), "activate")]
                 chain.reject(name + ":early_timeout", spend(g["timeout"], ch))
+                wrong_seed = bytes([seed[0] ^ 1]) + seed[1:]
+                chain.reject(name + ":wrong_seed", spend(g["release"], op, chunk=wrong_seed))
+                if previous_seed is not None:
+                    chain.reject(name + ":cross_scope_seed", spend(g["release"], op, chunk=previous_seed))
                 txs.append(chain.accept(spend(g["release"], op, chunk=seed), "seed_release"))
                 release = txs[-1]
                 h = release["block_height"]
@@ -242,12 +248,25 @@ def run(binary, manifest, work, out):
                         "same_reject_reconfirmed": True, "reconfirmed_height": reconfirmed["block_height"],
                         "post_maturity_tip": height(chain), "post_maturity_reclaim_rejected": True}
                 chain.reject(name + ":spent_replay", spend(win, party, chunk=label))
+                terminal = chain.rpc.call("getrawtransaction", [txs[-1]["txid"], True])
+                require(terminal["confirmations"] >= 1 and len(terminal["vin"]) == len(terminal["vout"]) == 1,
+                        "exact confirmed terminal shape")
+                vin, vout = terminal["vin"][0], terminal["vout"][0]
+                require(vin["txid"] == release["txid"] and vin["vout"] == 0, "exact release parent")
+                payout = int(Decimal(str(vout["value"])) * 100_000_000)
+                dest = op_dest if valid else ch_dest
+                require(payout == BOND - 3 * FEE and vout["scriptPubKey"]["hex"] == dest.hex(),
+                        "exact terminal award")
+                report["payout_sats"] = payout
+                report["payout_recipient"] = "operator" if valid else "challenger"
+                report["confirmed_terminal_parent_match"] = True
                 report["transactions"] = txs
                 report["total_vbytes"] = sum(t["vsize_vbytes"] for t in txs)
                 report["presignatures"] = 6
                 reports.append(report)
                 previous_label = label
                 previous_gate_sig = win["gate_sig"]
+                previous_seed = seed
                 shutil.rmtree(base)
                 print("TRACE06F_CASE", json.dumps(report, sort_keys=True), flush=True)
             result = {"schema": "whir-trace06f/conditional-window/v1", "network": "regtest",
