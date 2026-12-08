@@ -1,0 +1,71 @@
+{
+  "schema": "pqgc01b-v11-archived-log/v1",
+  "head": "4d1f3e1bb3d25c37a0a4aad8055c3f132393ea0a",
+  "run": 48061854445,
+  "job": 147461692429,
+  "conclusion": "success",
+  "native_exit": 0,
+  "artifact": 16168566406,
+  "github_reported_zip_digest": "sha256:163229fd2513cb1663673b5f86ff19908d7628fa11fd5c52ac77002b18e29e30",
+  "independent_zip_rehash": false,
+  "comparison": {
+    "schema": "pqgc01b-expression-transpose-comparison/v1",
+    "file_log_parity": true,
+    "actual_support_parity": true,
+    "native": {
+      "schema": "pqgc01b-native-expression-transpose/v11",
+      "matrix_width": 16384,
+      "matrix_nnz": 44442498,
+      "forward_word_xors": 58810,
+      "forward_depth": 261,
+      "transpose_word_xors": 97679,
+      "transpose_bit_xors": 12502912,
+      "transpose_depth": 1481,
+      "nonfree_gates": 0,
+      "forward_symbolic_rows": 32768,
+      "transpose_symbolic_columns": 32768,
+      "numeric_cases": 8,
+      "complete_support_parity": true,
+      "matrix_build_us": 1002656,
+      "forward_symbol_verify_us": 146653,
+      "transpose_symbol_verify_us": 369855,
+      "direct_transpose_us_eight_cases": 350387,
+      "dag_transpose_us_eight_cases": 3071,
+      "complete_verifier_garbled": false
+    },
+    "forward_program": {
+      "word_xors": 58810,
+      "bit_xors": 7527680,
+      "depth": 261,
+      "nonfree_gates": 0,
+      "serialized_bytes": 601592,
+      "sha256": "637fad2439ed52ce9309361d2de1d42be211829642fad8bb5dcb0a65b65314f6"
+    },
+    "transpose_program": {
+      "word_xors": 97679,
+      "bit_xors": 12502912,
+      "depth": 1481,
+      "nonfree_gates": 0,
+      "serialized_bytes": 912544,
+      "sha256": "0ded98d206aed193d6baa6161fe014afa1b069fa10137b692f61ef9f593b8d37"
+    },
+    "v10_program": {
+      "width": 12,
+      "neighbor_delta": true,
+      "input_words": 16384,
+      "shared_subset_word_xors": 2330503,
+      "ref_count": 8151108,
+      "verified_symbolic_groups": 22158,
+      "delta_outputs": 12107,
+      "max_delta_chain": 16,
+      "output_word_xors": 8141057,
+      "total_word_xors": 10471560,
+      "total_bit_xors": 1340359680,
+      "serialized_bytes": 51579030,
+      "sha256": "2631c05c9a681ef0b691797354cbb19a21d3e1fb212f604069a11b8b4a0b5c20"
+    },
+    "xor_reduction_vs_v10": 0.9906719724663756,
+    "program_reduction_vs_v10": 0.9823078487517117,
+    "scope": "Exact fixed linear map equivalence against pinned matrices; no complete matrix contraction or full verifier garbling."
+  }
+}
