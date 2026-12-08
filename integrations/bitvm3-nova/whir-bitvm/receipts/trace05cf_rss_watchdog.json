@@ -1,0 +1,10 @@
+{
+  "breach_reason": null,
+  "enforcer": "linux-proc-tree-aggregate-watchdog",
+  "max_concurrent_tree_pids": 2,
+  "peak_aggregate_tree_rss_mib": 662.7,
+  "peak_worker_tree_hwm_mib": 667.9,
+  "peak_worker_tree_rss_mib": 662.7,
+  "samples": 243,
+  "total_memory_limit_mib": 6144
+}
