@@ -1,0 +1,1859 @@
+{
+  "distinct_real_pcs": 32,
+  "distinct_real_signatures": 32,
+  "families": [
+    {
+      "distinct_gate_count_pairs": 10,
+      "opcode": 11,
+      "sampled_max_nonfree": 498366,
+      "sampled_min_nonfree": 498366,
+      "static_rom_pcs": 26969
+    },
+    {
+      "distinct_gate_count_pairs": 9,
+      "opcode": 13,
+      "sampled_max_nonfree": 493160,
+      "sampled_min_nonfree": 493160,
+      "static_rom_pcs": 3142
+    },
+    {
+      "distinct_gate_count_pairs": 12,
+      "opcode": 14,
+      "sampled_max_nonfree": 492849,
+      "sampled_min_nonfree": 492849,
+      "static_rom_pcs": 20767
+    }
+  ],
+  "formal_implementation_refinement": false,
+  "macro_circuit_parity": false,
+  "matched_aggregate_baseline_nonfree": 91121447212153,
+  "negative_checks": 174,
+  "positive_checks": 131,
+  "production_ready": false,
+  "sampled_max_aggregate_projection_nonfree": 35532619098808,
+  "sampled_max_aggregate_ratio": 2.5644449951399677,
+  "samples": [
+    {
+      "descriptor_id": "d16ad797662cf8b45ef48df227505eba42f97953aa766e03dcacb87b88e9d82f",
+      "family_nonfree": 1253799,
+      "fixture": "shard0_cpu",
+      "opcode": 11,
+      "pc": 0,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562228,
+      "signature": [
+        5,
+        11,
+        7
+      ]
+    },
+    {
+      "descriptor_id": "da0678ec97dbe4d52ab12a36d7f261a6b8e72d284d19a63db86cb59284383002",
+      "family_nonfree": 1253799,
+      "fixture": "shard0_cpu",
+      "opcode": 11,
+      "pc": 2,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562240,
+      "signature": [
+        5,
+        11,
+        0
+      ]
+    },
+    {
+      "descriptor_id": "beddfdb68061414b553af295bffbec11f946af59496d08f21f3e5e66de98a2c1",
+      "family_nonfree": 1248593,
+      "fixture": "shard0_cpu",
+      "opcode": 13,
+      "pc": 27,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547583,
+      "signature": [
+        5,
+        13,
+        0
+      ]
+    },
+    {
+      "descriptor_id": "87df0d794a284944d359fb5fc9b72bc8593b4738397468fca74c8deae455769d",
+      "family_nonfree": 1248282,
+      "fixture": "shard0_cpu",
+      "opcode": 14,
+      "pc": 28,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546718,
+      "signature": [
+        5,
+        14,
+        3
+      ]
+    },
+    {
+      "descriptor_id": "b9150b90c5bdaf88e020ca0b19802d5fd9fe82c6a1aadc64d14cc99db160bcfa",
+      "family_nonfree": 1248593,
+      "fixture": "shard0_cpu",
+      "opcode": 13,
+      "pc": 31,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547573,
+      "signature": [
+        5,
+        13,
+        1
+      ]
+    },
+    {
+      "descriptor_id": "b0d88186a795f4a86580c7c73c24db1abc2d9306be892912bbd06410c4f40b0a",
+      "family_nonfree": 1248282,
+      "fixture": "shard0_cpu",
+      "opcode": 14,
+      "pc": 32,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546703,
+      "signature": [
+        5,
+        14,
+        16
+      ]
+    },
+    {
+      "descriptor_id": "94c371b2d7fdc64906502b3d77788ae5d91f8bd97a03dcb4249f9ba41dc2e397",
+      "family_nonfree": 1253799,
+      "fixture": "shard0_cpu",
+      "opcode": 11,
+      "pc": 34,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562263,
+      "signature": [
+        5,
+        11,
+        1
+      ]
+    },
+    {
+      "descriptor_id": "411e44eb4ce600e9e8a70665b8385f64e28bfa13b6bddcdca028b12d44770343",
+      "family_nonfree": 1253799,
+      "fixture": "shard0_cpu",
+      "opcode": 11,
+      "pc": 49,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562243,
+      "signature": [
+        5,
+        11,
+        2
+      ]
+    },
+    {
+      "descriptor_id": "ae1990374d3b04523b0a05a268e97ba6ebd3c88d7dc1f58aa2492fa0b3019b77",
+      "family_nonfree": 1253799,
+      "fixture": "shard0_cpu",
+      "opcode": 11,
+      "pc": 63,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562238,
+      "signature": [
+        5,
+        11,
+        5
+      ]
+    },
+    {
+      "descriptor_id": "260061b21eb7ac3fbbc8fce5736853d9d78f996b639ab47ea73870af1b555fe1",
+      "family_nonfree": 1253799,
+      "fixture": "shard0_cpu",
+      "opcode": 11,
+      "pc": 2298,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562283,
+      "signature": [
+        5,
+        11,
+        8
+      ]
+    },
+    {
+      "descriptor_id": "9ce7c2e66c34992aafac60b16ebbc0fec425632fcf8fe6ecb6469c2482f03886",
+      "family_nonfree": 1248282,
+      "fixture": "shard0_cpu",
+      "opcode": 14,
+      "pc": 2299,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546742,
+      "signature": [
+        5,
+        14,
+        7
+      ]
+    },
+    {
+      "descriptor_id": "f08a5be714f1afe350d200afe6b2589789a322f7f760a86bf474cb7061db6a40",
+      "family_nonfree": 1248282,
+      "fixture": "shard0_cpu",
+      "opcode": 14,
+      "pc": 2300,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546738,
+      "signature": [
+        5,
+        14,
+        2
+      ]
+    },
+    {
+      "descriptor_id": "3b3fa5e70adce685cc8b7af42f403512bc366df61708196fcc3db9f6c8dabcd8",
+      "family_nonfree": 1248593,
+      "fixture": "shard0_cpu",
+      "opcode": 13,
+      "pc": 2303,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547615,
+      "signature": [
+        5,
+        13,
+        128
+      ]
+    },
+    {
+      "descriptor_id": "dc647a10dacc8edd4b33a9a0590089cd7bb971737018c1a7163301e1971ba7ad",
+      "family_nonfree": 1248593,
+      "fixture": "shard0_cpu",
+      "opcode": 13,
+      "pc": 2306,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547549,
+      "signature": [
+        5,
+        13,
+        129
+      ]
+    },
+    {
+      "descriptor_id": "3bd0f51ff8b0030fbb6c5042d8a37fc1e73772c615ed812c252cd7510959020e",
+      "family_nonfree": 1253799,
+      "fixture": "shard0_cpu",
+      "opcode": 11,
+      "pc": 2308,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562234,
+      "signature": [
+        5,
+        11,
+        9
+      ]
+    },
+    {
+      "descriptor_id": "1bca25f475265601858194ce5dd05ac6f30f293dc33a1335119f701d10a2b5d4",
+      "family_nonfree": 1248282,
+      "fixture": "shard0_cpu",
+      "opcode": 14,
+      "pc": 2329,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546699,
+      "signature": [
+        5,
+        14,
+        18
+      ]
+    },
+    {
+      "descriptor_id": "22e3a6a5604901bd24482178322279e6496781449ad74a46919cdfc41742d84e",
+      "family_nonfree": 1248593,
+      "fixture": "shard0_cpu",
+      "opcode": 13,
+      "pc": 4503,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547562,
+      "signature": [
+        5,
+        13,
+        7
+      ]
+    },
+    {
+      "descriptor_id": "8b88407e3b364cb5d59a28658f20bcd3d0ce2edf5db29c5ff6c57f2bfdc85f15",
+      "family_nonfree": 1248282,
+      "fixture": "shard0_cpu",
+      "opcode": 14,
+      "pc": 4507,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546715,
+      "signature": [
+        5,
+        14,
+        22
+      ]
+    },
+    {
+      "descriptor_id": "f56ba23a3fae0b1d2fe271740ab287a96c051984ef8cd4e1e7ed5bbdf026049a",
+      "family_nonfree": 1248282,
+      "fixture": "shard0_cpu",
+      "opcode": 14,
+      "pc": 4510,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546704,
+      "signature": [
+        5,
+        14,
+        4
+      ]
+    },
+    {
+      "descriptor_id": "fe45c0b7a7f9ce17208a5e655289c472a3e5d4406c20468c5dd4df3a21161e81",
+      "family_nonfree": 1248282,
+      "fixture": "shard0_cpu",
+      "opcode": 14,
+      "pc": 6794,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546693,
+      "signature": [
+        5,
+        14,
+        5
+      ]
+    },
+    {
+      "descriptor_id": "00da11afc624fc5fdeea210c850b66334e0d4c37cf860a763f8ea38daea1f74b",
+      "family_nonfree": 1253799,
+      "fixture": "shard0_cpu",
+      "opcode": 11,
+      "pc": 6876,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562246,
+      "signature": [
+        5,
+        11,
+        4
+      ]
+    },
+    {
+      "descriptor_id": "cc27e0b329d81372cd1a8108bebda7db0e3d80bc311b26958e93b2dee1fb31e5",
+      "family_nonfree": 1253799,
+      "fixture": "shard0_cpu",
+      "opcode": 11,
+      "pc": 6933,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562254,
+      "signature": [
+        5,
+        11,
+        6
+      ]
+    },
+    {
+      "descriptor_id": "632a47cd18b67c54af890787224f2c1561cc8c0c9adca9d4f7fc6a499d9087f5",
+      "family_nonfree": 1253799,
+      "fixture": "shard0_cpu",
+      "opcode": 11,
+      "pc": 7091,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562213,
+      "signature": [
+        5,
+        11,
+        3
+      ]
+    },
+    {
+      "descriptor_id": "213e65ca284eb8d441cfa39edfe55f59280347aa5a0295f203deb0e74cff5195",
+      "family_nonfree": 1248593,
+      "fixture": "shard0_cpu",
+      "opcode": 13,
+      "pc": 52524,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547639,
+      "signature": [
+        5,
+        13,
+        5
+      ]
+    },
+    {
+      "descriptor_id": "23912010c5b3be319e0f0f2f385c9dfd4fad607e82bf411b22a6b3a12a38231c",
+      "family_nonfree": 1248282,
+      "fixture": "shard0_cpu",
+      "opcode": 14,
+      "pc": 52526,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546745,
+      "signature": [
+        5,
+        14,
+        19
+      ]
+    },
+    {
+      "descriptor_id": "784e90ebf53a0f78c6247e7cac568d8a3bdc8d43bfe30d7df7cc3465ea2b313c",
+      "family_nonfree": 1248282,
+      "fixture": "shard0_cpu",
+      "opcode": 14,
+      "pc": 52537,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546753,
+      "signature": [
+        5,
+        14,
+        6
+      ]
+    },
+    {
+      "descriptor_id": "9bf9c7c29ff501175124b13f1dcf3325b5a78c74499028c571b02920ae4199bc",
+      "family_nonfree": 1248282,
+      "fixture": "shard0_cpu",
+      "opcode": 14,
+      "pc": 52548,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546747,
+      "signature": [
+        5,
+        14,
+        0
+      ]
+    },
+    {
+      "descriptor_id": "e3b852b68271ce754043c45df7455469adf9ad6122c01797b4f86fcda0e921a4",
+      "family_nonfree": 1248593,
+      "fixture": "shard0_cpu",
+      "opcode": 13,
+      "pc": 52550,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547631,
+      "signature": [
+        5,
+        13,
+        2
+      ]
+    },
+    {
+      "descriptor_id": "c87a5faa348d77bfa1e867758d313a0dcf745220d4535484db07b1546ca1c449",
+      "family_nonfree": 1248282,
+      "fixture": "shard0_cpu",
+      "opcode": 14,
+      "pc": 52884,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546722,
+      "signature": [
+        5,
+        14,
+        1
+      ]
+    },
+    {
+      "descriptor_id": "0bb3f296d53f56c4a08239de2a1871753b2134c50bd59b2e6b463efed0b6fd9c",
+      "family_nonfree": 1248282,
+      "fixture": "shard0_cpu",
+      "opcode": 14,
+      "pc": 52934,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546718,
+      "signature": [
+        5,
+        14,
+        17
+      ]
+    },
+    {
+      "descriptor_id": "687d85feb9f4b49b44ec55aae332356077a4c5018f4e0a35cb36fe1cee05cac8",
+      "family_nonfree": 1248593,
+      "fixture": "shard0_cpu",
+      "opcode": 13,
+      "pc": 53020,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547593,
+      "signature": [
+        5,
+        13,
+        4
+      ]
+    },
+    {
+      "descriptor_id": "5d327fba552b827e25c7761548f37a7eef0b052291892ba2fc5add5060b54961",
+      "family_nonfree": 1248593,
+      "fixture": "shard0_cpu",
+      "opcode": 13,
+      "pc": 53035,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547578,
+      "signature": [
+        5,
+        13,
+        6
+      ]
+    },
+    {
+      "descriptor_id": "d16ad797662cf8b45ef48df227505eba42f97953aa766e03dcacb87b88e9d82f",
+      "family_nonfree": 1253799,
+      "fixture": "shard0_gpu",
+      "opcode": 11,
+      "pc": 0,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562228,
+      "signature": [
+        5,
+        11,
+        7
+      ]
+    },
+    {
+      "descriptor_id": "da0678ec97dbe4d52ab12a36d7f261a6b8e72d284d19a63db86cb59284383002",
+      "family_nonfree": 1253799,
+      "fixture": "shard0_gpu",
+      "opcode": 11,
+      "pc": 2,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562240,
+      "signature": [
+        5,
+        11,
+        0
+      ]
+    },
+    {
+      "descriptor_id": "beddfdb68061414b553af295bffbec11f946af59496d08f21f3e5e66de98a2c1",
+      "family_nonfree": 1248593,
+      "fixture": "shard0_gpu",
+      "opcode": 13,
+      "pc": 27,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547583,
+      "signature": [
+        5,
+        13,
+        0
+      ]
+    },
+    {
+      "descriptor_id": "87df0d794a284944d359fb5fc9b72bc8593b4738397468fca74c8deae455769d",
+      "family_nonfree": 1248282,
+      "fixture": "shard0_gpu",
+      "opcode": 14,
+      "pc": 28,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546718,
+      "signature": [
+        5,
+        14,
+        3
+      ]
+    },
+    {
+      "descriptor_id": "b9150b90c5bdaf88e020ca0b19802d5fd9fe82c6a1aadc64d14cc99db160bcfa",
+      "family_nonfree": 1248593,
+      "fixture": "shard0_gpu",
+      "opcode": 13,
+      "pc": 31,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547573,
+      "signature": [
+        5,
+        13,
+        1
+      ]
+    },
+    {
+      "descriptor_id": "b0d88186a795f4a86580c7c73c24db1abc2d9306be892912bbd06410c4f40b0a",
+      "family_nonfree": 1248282,
+      "fixture": "shard0_gpu",
+      "opcode": 14,
+      "pc": 32,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546703,
+      "signature": [
+        5,
+        14,
+        16
+      ]
+    },
+    {
+      "descriptor_id": "94c371b2d7fdc64906502b3d77788ae5d91f8bd97a03dcb4249f9ba41dc2e397",
+      "family_nonfree": 1253799,
+      "fixture": "shard0_gpu",
+      "opcode": 11,
+      "pc": 34,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562263,
+      "signature": [
+        5,
+        11,
+        1
+      ]
+    },
+    {
+      "descriptor_id": "411e44eb4ce600e9e8a70665b8385f64e28bfa13b6bddcdca028b12d44770343",
+      "family_nonfree": 1253799,
+      "fixture": "shard0_gpu",
+      "opcode": 11,
+      "pc": 49,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562243,
+      "signature": [
+        5,
+        11,
+        2
+      ]
+    },
+    {
+      "descriptor_id": "ae1990374d3b04523b0a05a268e97ba6ebd3c88d7dc1f58aa2492fa0b3019b77",
+      "family_nonfree": 1253799,
+      "fixture": "shard0_gpu",
+      "opcode": 11,
+      "pc": 63,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562238,
+      "signature": [
+        5,
+        11,
+        5
+      ]
+    },
+    {
+      "descriptor_id": "260061b21eb7ac3fbbc8fce5736853d9d78f996b639ab47ea73870af1b555fe1",
+      "family_nonfree": 1253799,
+      "fixture": "shard0_gpu",
+      "opcode": 11,
+      "pc": 2298,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562283,
+      "signature": [
+        5,
+        11,
+        8
+      ]
+    },
+    {
+      "descriptor_id": "9ce7c2e66c34992aafac60b16ebbc0fec425632fcf8fe6ecb6469c2482f03886",
+      "family_nonfree": 1248282,
+      "fixture": "shard0_gpu",
+      "opcode": 14,
+      "pc": 2299,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546742,
+      "signature": [
+        5,
+        14,
+        7
+      ]
+    },
+    {
+      "descriptor_id": "f08a5be714f1afe350d200afe6b2589789a322f7f760a86bf474cb7061db6a40",
+      "family_nonfree": 1248282,
+      "fixture": "shard0_gpu",
+      "opcode": 14,
+      "pc": 2300,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546738,
+      "signature": [
+        5,
+        14,
+        2
+      ]
+    },
+    {
+      "descriptor_id": "3b3fa5e70adce685cc8b7af42f403512bc366df61708196fcc3db9f6c8dabcd8",
+      "family_nonfree": 1248593,
+      "fixture": "shard0_gpu",
+      "opcode": 13,
+      "pc": 2303,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547615,
+      "signature": [
+        5,
+        13,
+        128
+      ]
+    },
+    {
+      "descriptor_id": "dc647a10dacc8edd4b33a9a0590089cd7bb971737018c1a7163301e1971ba7ad",
+      "family_nonfree": 1248593,
+      "fixture": "shard0_gpu",
+      "opcode": 13,
+      "pc": 2306,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547549,
+      "signature": [
+        5,
+        13,
+        129
+      ]
+    },
+    {
+      "descriptor_id": "3bd0f51ff8b0030fbb6c5042d8a37fc1e73772c615ed812c252cd7510959020e",
+      "family_nonfree": 1253799,
+      "fixture": "shard0_gpu",
+      "opcode": 11,
+      "pc": 2308,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562234,
+      "signature": [
+        5,
+        11,
+        9
+      ]
+    },
+    {
+      "descriptor_id": "1bca25f475265601858194ce5dd05ac6f30f293dc33a1335119f701d10a2b5d4",
+      "family_nonfree": 1248282,
+      "fixture": "shard0_gpu",
+      "opcode": 14,
+      "pc": 2329,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546699,
+      "signature": [
+        5,
+        14,
+        18
+      ]
+    },
+    {
+      "descriptor_id": "22e3a6a5604901bd24482178322279e6496781449ad74a46919cdfc41742d84e",
+      "family_nonfree": 1248593,
+      "fixture": "shard0_gpu",
+      "opcode": 13,
+      "pc": 4503,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547562,
+      "signature": [
+        5,
+        13,
+        7
+      ]
+    },
+    {
+      "descriptor_id": "8b88407e3b364cb5d59a28658f20bcd3d0ce2edf5db29c5ff6c57f2bfdc85f15",
+      "family_nonfree": 1248282,
+      "fixture": "shard0_gpu",
+      "opcode": 14,
+      "pc": 4507,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546715,
+      "signature": [
+        5,
+        14,
+        22
+      ]
+    },
+    {
+      "descriptor_id": "f56ba23a3fae0b1d2fe271740ab287a96c051984ef8cd4e1e7ed5bbdf026049a",
+      "family_nonfree": 1248282,
+      "fixture": "shard0_gpu",
+      "opcode": 14,
+      "pc": 4510,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546704,
+      "signature": [
+        5,
+        14,
+        4
+      ]
+    },
+    {
+      "descriptor_id": "fe45c0b7a7f9ce17208a5e655289c472a3e5d4406c20468c5dd4df3a21161e81",
+      "family_nonfree": 1248282,
+      "fixture": "shard0_gpu",
+      "opcode": 14,
+      "pc": 6794,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546693,
+      "signature": [
+        5,
+        14,
+        5
+      ]
+    },
+    {
+      "descriptor_id": "00da11afc624fc5fdeea210c850b66334e0d4c37cf860a763f8ea38daea1f74b",
+      "family_nonfree": 1253799,
+      "fixture": "shard0_gpu",
+      "opcode": 11,
+      "pc": 6876,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562246,
+      "signature": [
+        5,
+        11,
+        4
+      ]
+    },
+    {
+      "descriptor_id": "cc27e0b329d81372cd1a8108bebda7db0e3d80bc311b26958e93b2dee1fb31e5",
+      "family_nonfree": 1253799,
+      "fixture": "shard0_gpu",
+      "opcode": 11,
+      "pc": 6933,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562254,
+      "signature": [
+        5,
+        11,
+        6
+      ]
+    },
+    {
+      "descriptor_id": "632a47cd18b67c54af890787224f2c1561cc8c0c9adca9d4f7fc6a499d9087f5",
+      "family_nonfree": 1253799,
+      "fixture": "shard0_gpu",
+      "opcode": 11,
+      "pc": 7091,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562213,
+      "signature": [
+        5,
+        11,
+        3
+      ]
+    },
+    {
+      "descriptor_id": "213e65ca284eb8d441cfa39edfe55f59280347aa5a0295f203deb0e74cff5195",
+      "family_nonfree": 1248593,
+      "fixture": "shard0_gpu",
+      "opcode": 13,
+      "pc": 52524,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547639,
+      "signature": [
+        5,
+        13,
+        5
+      ]
+    },
+    {
+      "descriptor_id": "23912010c5b3be319e0f0f2f385c9dfd4fad607e82bf411b22a6b3a12a38231c",
+      "family_nonfree": 1248282,
+      "fixture": "shard0_gpu",
+      "opcode": 14,
+      "pc": 52526,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546745,
+      "signature": [
+        5,
+        14,
+        19
+      ]
+    },
+    {
+      "descriptor_id": "784e90ebf53a0f78c6247e7cac568d8a3bdc8d43bfe30d7df7cc3465ea2b313c",
+      "family_nonfree": 1248282,
+      "fixture": "shard0_gpu",
+      "opcode": 14,
+      "pc": 52537,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546753,
+      "signature": [
+        5,
+        14,
+        6
+      ]
+    },
+    {
+      "descriptor_id": "9bf9c7c29ff501175124b13f1dcf3325b5a78c74499028c571b02920ae4199bc",
+      "family_nonfree": 1248282,
+      "fixture": "shard0_gpu",
+      "opcode": 14,
+      "pc": 52548,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546747,
+      "signature": [
+        5,
+        14,
+        0
+      ]
+    },
+    {
+      "descriptor_id": "e3b852b68271ce754043c45df7455469adf9ad6122c01797b4f86fcda0e921a4",
+      "family_nonfree": 1248593,
+      "fixture": "shard0_gpu",
+      "opcode": 13,
+      "pc": 52550,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547631,
+      "signature": [
+        5,
+        13,
+        2
+      ]
+    },
+    {
+      "descriptor_id": "c87a5faa348d77bfa1e867758d313a0dcf745220d4535484db07b1546ca1c449",
+      "family_nonfree": 1248282,
+      "fixture": "shard0_gpu",
+      "opcode": 14,
+      "pc": 52884,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546722,
+      "signature": [
+        5,
+        14,
+        1
+      ]
+    },
+    {
+      "descriptor_id": "0bb3f296d53f56c4a08239de2a1871753b2134c50bd59b2e6b463efed0b6fd9c",
+      "family_nonfree": 1248282,
+      "fixture": "shard0_gpu",
+      "opcode": 14,
+      "pc": 52934,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546718,
+      "signature": [
+        5,
+        14,
+        17
+      ]
+    },
+    {
+      "descriptor_id": "687d85feb9f4b49b44ec55aae332356077a4c5018f4e0a35cb36fe1cee05cac8",
+      "family_nonfree": 1248593,
+      "fixture": "shard0_gpu",
+      "opcode": 13,
+      "pc": 53020,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547593,
+      "signature": [
+        5,
+        13,
+        4
+      ]
+    },
+    {
+      "descriptor_id": "5d327fba552b827e25c7761548f37a7eef0b052291892ba2fc5add5060b54961",
+      "family_nonfree": 1248593,
+      "fixture": "shard0_gpu",
+      "opcode": 13,
+      "pc": 53035,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547578,
+      "signature": [
+        5,
+        13,
+        6
+      ]
+    },
+    {
+      "descriptor_id": "d16ad797662cf8b45ef48df227505eba42f97953aa766e03dcacb87b88e9d82f",
+      "family_nonfree": 1253799,
+      "fixture": "shard1_cpu",
+      "opcode": 11,
+      "pc": 0,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562228,
+      "signature": [
+        5,
+        11,
+        7
+      ]
+    },
+    {
+      "descriptor_id": "da0678ec97dbe4d52ab12a36d7f261a6b8e72d284d19a63db86cb59284383002",
+      "family_nonfree": 1253799,
+      "fixture": "shard1_cpu",
+      "opcode": 11,
+      "pc": 2,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562240,
+      "signature": [
+        5,
+        11,
+        0
+      ]
+    },
+    {
+      "descriptor_id": "beddfdb68061414b553af295bffbec11f946af59496d08f21f3e5e66de98a2c1",
+      "family_nonfree": 1248593,
+      "fixture": "shard1_cpu",
+      "opcode": 13,
+      "pc": 27,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547583,
+      "signature": [
+        5,
+        13,
+        0
+      ]
+    },
+    {
+      "descriptor_id": "87df0d794a284944d359fb5fc9b72bc8593b4738397468fca74c8deae455769d",
+      "family_nonfree": 1248282,
+      "fixture": "shard1_cpu",
+      "opcode": 14,
+      "pc": 28,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546718,
+      "signature": [
+        5,
+        14,
+        3
+      ]
+    },
+    {
+      "descriptor_id": "b9150b90c5bdaf88e020ca0b19802d5fd9fe82c6a1aadc64d14cc99db160bcfa",
+      "family_nonfree": 1248593,
+      "fixture": "shard1_cpu",
+      "opcode": 13,
+      "pc": 31,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547573,
+      "signature": [
+        5,
+        13,
+        1
+      ]
+    },
+    {
+      "descriptor_id": "b0d88186a795f4a86580c7c73c24db1abc2d9306be892912bbd06410c4f40b0a",
+      "family_nonfree": 1248282,
+      "fixture": "shard1_cpu",
+      "opcode": 14,
+      "pc": 32,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546703,
+      "signature": [
+        5,
+        14,
+        16
+      ]
+    },
+    {
+      "descriptor_id": "94c371b2d7fdc64906502b3d77788ae5d91f8bd97a03dcb4249f9ba41dc2e397",
+      "family_nonfree": 1253799,
+      "fixture": "shard1_cpu",
+      "opcode": 11,
+      "pc": 34,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562263,
+      "signature": [
+        5,
+        11,
+        1
+      ]
+    },
+    {
+      "descriptor_id": "411e44eb4ce600e9e8a70665b8385f64e28bfa13b6bddcdca028b12d44770343",
+      "family_nonfree": 1253799,
+      "fixture": "shard1_cpu",
+      "opcode": 11,
+      "pc": 49,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562243,
+      "signature": [
+        5,
+        11,
+        2
+      ]
+    },
+    {
+      "descriptor_id": "ae1990374d3b04523b0a05a268e97ba6ebd3c88d7dc1f58aa2492fa0b3019b77",
+      "family_nonfree": 1253799,
+      "fixture": "shard1_cpu",
+      "opcode": 11,
+      "pc": 63,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562238,
+      "signature": [
+        5,
+        11,
+        5
+      ]
+    },
+    {
+      "descriptor_id": "260061b21eb7ac3fbbc8fce5736853d9d78f996b639ab47ea73870af1b555fe1",
+      "family_nonfree": 1253799,
+      "fixture": "shard1_cpu",
+      "opcode": 11,
+      "pc": 2298,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562283,
+      "signature": [
+        5,
+        11,
+        8
+      ]
+    },
+    {
+      "descriptor_id": "9ce7c2e66c34992aafac60b16ebbc0fec425632fcf8fe6ecb6469c2482f03886",
+      "family_nonfree": 1248282,
+      "fixture": "shard1_cpu",
+      "opcode": 14,
+      "pc": 2299,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546742,
+      "signature": [
+        5,
+        14,
+        7
+      ]
+    },
+    {
+      "descriptor_id": "f08a5be714f1afe350d200afe6b2589789a322f7f760a86bf474cb7061db6a40",
+      "family_nonfree": 1248282,
+      "fixture": "shard1_cpu",
+      "opcode": 14,
+      "pc": 2300,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546738,
+      "signature": [
+        5,
+        14,
+        2
+      ]
+    },
+    {
+      "descriptor_id": "3b3fa5e70adce685cc8b7af42f403512bc366df61708196fcc3db9f6c8dabcd8",
+      "family_nonfree": 1248593,
+      "fixture": "shard1_cpu",
+      "opcode": 13,
+      "pc": 2303,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547615,
+      "signature": [
+        5,
+        13,
+        128
+      ]
+    },
+    {
+      "descriptor_id": "dc647a10dacc8edd4b33a9a0590089cd7bb971737018c1a7163301e1971ba7ad",
+      "family_nonfree": 1248593,
+      "fixture": "shard1_cpu",
+      "opcode": 13,
+      "pc": 2306,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547549,
+      "signature": [
+        5,
+        13,
+        129
+      ]
+    },
+    {
+      "descriptor_id": "3bd0f51ff8b0030fbb6c5042d8a37fc1e73772c615ed812c252cd7510959020e",
+      "family_nonfree": 1253799,
+      "fixture": "shard1_cpu",
+      "opcode": 11,
+      "pc": 2308,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562234,
+      "signature": [
+        5,
+        11,
+        9
+      ]
+    },
+    {
+      "descriptor_id": "1bca25f475265601858194ce5dd05ac6f30f293dc33a1335119f701d10a2b5d4",
+      "family_nonfree": 1248282,
+      "fixture": "shard1_cpu",
+      "opcode": 14,
+      "pc": 2329,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546699,
+      "signature": [
+        5,
+        14,
+        18
+      ]
+    },
+    {
+      "descriptor_id": "22e3a6a5604901bd24482178322279e6496781449ad74a46919cdfc41742d84e",
+      "family_nonfree": 1248593,
+      "fixture": "shard1_cpu",
+      "opcode": 13,
+      "pc": 4503,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547562,
+      "signature": [
+        5,
+        13,
+        7
+      ]
+    },
+    {
+      "descriptor_id": "8b88407e3b364cb5d59a28658f20bcd3d0ce2edf5db29c5ff6c57f2bfdc85f15",
+      "family_nonfree": 1248282,
+      "fixture": "shard1_cpu",
+      "opcode": 14,
+      "pc": 4507,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546715,
+      "signature": [
+        5,
+        14,
+        22
+      ]
+    },
+    {
+      "descriptor_id": "f56ba23a3fae0b1d2fe271740ab287a96c051984ef8cd4e1e7ed5bbdf026049a",
+      "family_nonfree": 1248282,
+      "fixture": "shard1_cpu",
+      "opcode": 14,
+      "pc": 4510,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546704,
+      "signature": [
+        5,
+        14,
+        4
+      ]
+    },
+    {
+      "descriptor_id": "fe45c0b7a7f9ce17208a5e655289c472a3e5d4406c20468c5dd4df3a21161e81",
+      "family_nonfree": 1248282,
+      "fixture": "shard1_cpu",
+      "opcode": 14,
+      "pc": 6794,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546693,
+      "signature": [
+        5,
+        14,
+        5
+      ]
+    },
+    {
+      "descriptor_id": "00da11afc624fc5fdeea210c850b66334e0d4c37cf860a763f8ea38daea1f74b",
+      "family_nonfree": 1253799,
+      "fixture": "shard1_cpu",
+      "opcode": 11,
+      "pc": 6876,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562246,
+      "signature": [
+        5,
+        11,
+        4
+      ]
+    },
+    {
+      "descriptor_id": "cc27e0b329d81372cd1a8108bebda7db0e3d80bc311b26958e93b2dee1fb31e5",
+      "family_nonfree": 1253799,
+      "fixture": "shard1_cpu",
+      "opcode": 11,
+      "pc": 6933,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562254,
+      "signature": [
+        5,
+        11,
+        6
+      ]
+    },
+    {
+      "descriptor_id": "632a47cd18b67c54af890787224f2c1561cc8c0c9adca9d4f7fc6a499d9087f5",
+      "family_nonfree": 1253799,
+      "fixture": "shard1_cpu",
+      "opcode": 11,
+      "pc": 7091,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562213,
+      "signature": [
+        5,
+        11,
+        3
+      ]
+    },
+    {
+      "descriptor_id": "213e65ca284eb8d441cfa39edfe55f59280347aa5a0295f203deb0e74cff5195",
+      "family_nonfree": 1248593,
+      "fixture": "shard1_cpu",
+      "opcode": 13,
+      "pc": 52524,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547639,
+      "signature": [
+        5,
+        13,
+        5
+      ]
+    },
+    {
+      "descriptor_id": "23912010c5b3be319e0f0f2f385c9dfd4fad607e82bf411b22a6b3a12a38231c",
+      "family_nonfree": 1248282,
+      "fixture": "shard1_cpu",
+      "opcode": 14,
+      "pc": 52526,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546745,
+      "signature": [
+        5,
+        14,
+        19
+      ]
+    },
+    {
+      "descriptor_id": "784e90ebf53a0f78c6247e7cac568d8a3bdc8d43bfe30d7df7cc3465ea2b313c",
+      "family_nonfree": 1248282,
+      "fixture": "shard1_cpu",
+      "opcode": 14,
+      "pc": 52537,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546753,
+      "signature": [
+        5,
+        14,
+        6
+      ]
+    },
+    {
+      "descriptor_id": "9bf9c7c29ff501175124b13f1dcf3325b5a78c74499028c571b02920ae4199bc",
+      "family_nonfree": 1248282,
+      "fixture": "shard1_cpu",
+      "opcode": 14,
+      "pc": 52548,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546747,
+      "signature": [
+        5,
+        14,
+        0
+      ]
+    },
+    {
+      "descriptor_id": "e3b852b68271ce754043c45df7455469adf9ad6122c01797b4f86fcda0e921a4",
+      "family_nonfree": 1248593,
+      "fixture": "shard1_cpu",
+      "opcode": 13,
+      "pc": 52550,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547631,
+      "signature": [
+        5,
+        13,
+        2
+      ]
+    },
+    {
+      "descriptor_id": "c87a5faa348d77bfa1e867758d313a0dcf745220d4535484db07b1546ca1c449",
+      "family_nonfree": 1248282,
+      "fixture": "shard1_cpu",
+      "opcode": 14,
+      "pc": 52884,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546722,
+      "signature": [
+        5,
+        14,
+        1
+      ]
+    },
+    {
+      "descriptor_id": "0bb3f296d53f56c4a08239de2a1871753b2134c50bd59b2e6b463efed0b6fd9c",
+      "family_nonfree": 1248282,
+      "fixture": "shard1_cpu",
+      "opcode": 14,
+      "pc": 52934,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546718,
+      "signature": [
+        5,
+        14,
+        17
+      ]
+    },
+    {
+      "descriptor_id": "687d85feb9f4b49b44ec55aae332356077a4c5018f4e0a35cb36fe1cee05cac8",
+      "family_nonfree": 1248593,
+      "fixture": "shard1_cpu",
+      "opcode": 13,
+      "pc": 53020,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547593,
+      "signature": [
+        5,
+        13,
+        4
+      ]
+    },
+    {
+      "descriptor_id": "5d327fba552b827e25c7761548f37a7eef0b052291892ba2fc5add5060b54961",
+      "family_nonfree": 1248593,
+      "fixture": "shard1_cpu",
+      "opcode": 13,
+      "pc": 53035,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547578,
+      "signature": [
+        5,
+        13,
+        6
+      ]
+    },
+    {
+      "descriptor_id": "d16ad797662cf8b45ef48df227505eba42f97953aa766e03dcacb87b88e9d82f",
+      "family_nonfree": 1253799,
+      "fixture": "shard1_gpu",
+      "opcode": 11,
+      "pc": 0,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562228,
+      "signature": [
+        5,
+        11,
+        7
+      ]
+    },
+    {
+      "descriptor_id": "da0678ec97dbe4d52ab12a36d7f261a6b8e72d284d19a63db86cb59284383002",
+      "family_nonfree": 1253799,
+      "fixture": "shard1_gpu",
+      "opcode": 11,
+      "pc": 2,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562240,
+      "signature": [
+        5,
+        11,
+        0
+      ]
+    },
+    {
+      "descriptor_id": "beddfdb68061414b553af295bffbec11f946af59496d08f21f3e5e66de98a2c1",
+      "family_nonfree": 1248593,
+      "fixture": "shard1_gpu",
+      "opcode": 13,
+      "pc": 27,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547583,
+      "signature": [
+        5,
+        13,
+        0
+      ]
+    },
+    {
+      "descriptor_id": "87df0d794a284944d359fb5fc9b72bc8593b4738397468fca74c8deae455769d",
+      "family_nonfree": 1248282,
+      "fixture": "shard1_gpu",
+      "opcode": 14,
+      "pc": 28,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546718,
+      "signature": [
+        5,
+        14,
+        3
+      ]
+    },
+    {
+      "descriptor_id": "b9150b90c5bdaf88e020ca0b19802d5fd9fe82c6a1aadc64d14cc99db160bcfa",
+      "family_nonfree": 1248593,
+      "fixture": "shard1_gpu",
+      "opcode": 13,
+      "pc": 31,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547573,
+      "signature": [
+        5,
+        13,
+        1
+      ]
+    },
+    {
+      "descriptor_id": "b0d88186a795f4a86580c7c73c24db1abc2d9306be892912bbd06410c4f40b0a",
+      "family_nonfree": 1248282,
+      "fixture": "shard1_gpu",
+      "opcode": 14,
+      "pc": 32,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546703,
+      "signature": [
+        5,
+        14,
+        16
+      ]
+    },
+    {
+      "descriptor_id": "94c371b2d7fdc64906502b3d77788ae5d91f8bd97a03dcb4249f9ba41dc2e397",
+      "family_nonfree": 1253799,
+      "fixture": "shard1_gpu",
+      "opcode": 11,
+      "pc": 34,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562263,
+      "signature": [
+        5,
+        11,
+        1
+      ]
+    },
+    {
+      "descriptor_id": "411e44eb4ce600e9e8a70665b8385f64e28bfa13b6bddcdca028b12d44770343",
+      "family_nonfree": 1253799,
+      "fixture": "shard1_gpu",
+      "opcode": 11,
+      "pc": 49,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562243,
+      "signature": [
+        5,
+        11,
+        2
+      ]
+    },
+    {
+      "descriptor_id": "ae1990374d3b04523b0a05a268e97ba6ebd3c88d7dc1f58aa2492fa0b3019b77",
+      "family_nonfree": 1253799,
+      "fixture": "shard1_gpu",
+      "opcode": 11,
+      "pc": 63,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562238,
+      "signature": [
+        5,
+        11,
+        5
+      ]
+    },
+    {
+      "descriptor_id": "260061b21eb7ac3fbbc8fce5736853d9d78f996b639ab47ea73870af1b555fe1",
+      "family_nonfree": 1253799,
+      "fixture": "shard1_gpu",
+      "opcode": 11,
+      "pc": 2298,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562283,
+      "signature": [
+        5,
+        11,
+        8
+      ]
+    },
+    {
+      "descriptor_id": "9ce7c2e66c34992aafac60b16ebbc0fec425632fcf8fe6ecb6469c2482f03886",
+      "family_nonfree": 1248282,
+      "fixture": "shard1_gpu",
+      "opcode": 14,
+      "pc": 2299,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546742,
+      "signature": [
+        5,
+        14,
+        7
+      ]
+    },
+    {
+      "descriptor_id": "f08a5be714f1afe350d200afe6b2589789a322f7f760a86bf474cb7061db6a40",
+      "family_nonfree": 1248282,
+      "fixture": "shard1_gpu",
+      "opcode": 14,
+      "pc": 2300,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546738,
+      "signature": [
+        5,
+        14,
+        2
+      ]
+    },
+    {
+      "descriptor_id": "3b3fa5e70adce685cc8b7af42f403512bc366df61708196fcc3db9f6c8dabcd8",
+      "family_nonfree": 1248593,
+      "fixture": "shard1_gpu",
+      "opcode": 13,
+      "pc": 2303,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547615,
+      "signature": [
+        5,
+        13,
+        128
+      ]
+    },
+    {
+      "descriptor_id": "dc647a10dacc8edd4b33a9a0590089cd7bb971737018c1a7163301e1971ba7ad",
+      "family_nonfree": 1248593,
+      "fixture": "shard1_gpu",
+      "opcode": 13,
+      "pc": 2306,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547549,
+      "signature": [
+        5,
+        13,
+        129
+      ]
+    },
+    {
+      "descriptor_id": "3bd0f51ff8b0030fbb6c5042d8a37fc1e73772c615ed812c252cd7510959020e",
+      "family_nonfree": 1253799,
+      "fixture": "shard1_gpu",
+      "opcode": 11,
+      "pc": 2308,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562234,
+      "signature": [
+        5,
+        11,
+        9
+      ]
+    },
+    {
+      "descriptor_id": "1bca25f475265601858194ce5dd05ac6f30f293dc33a1335119f701d10a2b5d4",
+      "family_nonfree": 1248282,
+      "fixture": "shard1_gpu",
+      "opcode": 14,
+      "pc": 2329,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546699,
+      "signature": [
+        5,
+        14,
+        18
+      ]
+    },
+    {
+      "descriptor_id": "22e3a6a5604901bd24482178322279e6496781449ad74a46919cdfc41742d84e",
+      "family_nonfree": 1248593,
+      "fixture": "shard1_gpu",
+      "opcode": 13,
+      "pc": 4503,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547562,
+      "signature": [
+        5,
+        13,
+        7
+      ]
+    },
+    {
+      "descriptor_id": "8b88407e3b364cb5d59a28658f20bcd3d0ce2edf5db29c5ff6c57f2bfdc85f15",
+      "family_nonfree": 1248282,
+      "fixture": "shard1_gpu",
+      "opcode": 14,
+      "pc": 4507,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546715,
+      "signature": [
+        5,
+        14,
+        22
+      ]
+    },
+    {
+      "descriptor_id": "f56ba23a3fae0b1d2fe271740ab287a96c051984ef8cd4e1e7ed5bbdf026049a",
+      "family_nonfree": 1248282,
+      "fixture": "shard1_gpu",
+      "opcode": 14,
+      "pc": 4510,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546704,
+      "signature": [
+        5,
+        14,
+        4
+      ]
+    },
+    {
+      "descriptor_id": "fe45c0b7a7f9ce17208a5e655289c472a3e5d4406c20468c5dd4df3a21161e81",
+      "family_nonfree": 1248282,
+      "fixture": "shard1_gpu",
+      "opcode": 14,
+      "pc": 6794,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546693,
+      "signature": [
+        5,
+        14,
+        5
+      ]
+    },
+    {
+      "descriptor_id": "00da11afc624fc5fdeea210c850b66334e0d4c37cf860a763f8ea38daea1f74b",
+      "family_nonfree": 1253799,
+      "fixture": "shard1_gpu",
+      "opcode": 11,
+      "pc": 6876,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562246,
+      "signature": [
+        5,
+        11,
+        4
+      ]
+    },
+    {
+      "descriptor_id": "cc27e0b329d81372cd1a8108bebda7db0e3d80bc311b26958e93b2dee1fb31e5",
+      "family_nonfree": 1253799,
+      "fixture": "shard1_gpu",
+      "opcode": 11,
+      "pc": 6933,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562254,
+      "signature": [
+        5,
+        11,
+        6
+      ]
+    },
+    {
+      "descriptor_id": "632a47cd18b67c54af890787224f2c1561cc8c0c9adca9d4f7fc6a499d9087f5",
+      "family_nonfree": 1253799,
+      "fixture": "shard1_gpu",
+      "opcode": 11,
+      "pc": 7091,
+      "pinned_nonfree": 498366,
+      "pinned_total": 2562213,
+      "signature": [
+        5,
+        11,
+        3
+      ]
+    },
+    {
+      "descriptor_id": "213e65ca284eb8d441cfa39edfe55f59280347aa5a0295f203deb0e74cff5195",
+      "family_nonfree": 1248593,
+      "fixture": "shard1_gpu",
+      "opcode": 13,
+      "pc": 52524,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547639,
+      "signature": [
+        5,
+        13,
+        5
+      ]
+    },
+    {
+      "descriptor_id": "23912010c5b3be319e0f0f2f385c9dfd4fad607e82bf411b22a6b3a12a38231c",
+      "family_nonfree": 1248282,
+      "fixture": "shard1_gpu",
+      "opcode": 14,
+      "pc": 52526,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546745,
+      "signature": [
+        5,
+        14,
+        19
+      ]
+    },
+    {
+      "descriptor_id": "784e90ebf53a0f78c6247e7cac568d8a3bdc8d43bfe30d7df7cc3465ea2b313c",
+      "family_nonfree": 1248282,
+      "fixture": "shard1_gpu",
+      "opcode": 14,
+      "pc": 52537,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546753,
+      "signature": [
+        5,
+        14,
+        6
+      ]
+    },
+    {
+      "descriptor_id": "9bf9c7c29ff501175124b13f1dcf3325b5a78c74499028c571b02920ae4199bc",
+      "family_nonfree": 1248282,
+      "fixture": "shard1_gpu",
+      "opcode": 14,
+      "pc": 52548,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546747,
+      "signature": [
+        5,
+        14,
+        0
+      ]
+    },
+    {
+      "descriptor_id": "e3b852b68271ce754043c45df7455469adf9ad6122c01797b4f86fcda0e921a4",
+      "family_nonfree": 1248593,
+      "fixture": "shard1_gpu",
+      "opcode": 13,
+      "pc": 52550,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547631,
+      "signature": [
+        5,
+        13,
+        2
+      ]
+    },
+    {
+      "descriptor_id": "c87a5faa348d77bfa1e867758d313a0dcf745220d4535484db07b1546ca1c449",
+      "family_nonfree": 1248282,
+      "fixture": "shard1_gpu",
+      "opcode": 14,
+      "pc": 52884,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546722,
+      "signature": [
+        5,
+        14,
+        1
+      ]
+    },
+    {
+      "descriptor_id": "687d85feb9f4b49b44ec55aae332356077a4c5018f4e0a35cb36fe1cee05cac8",
+      "family_nonfree": 1248593,
+      "fixture": "shard1_gpu",
+      "opcode": 13,
+      "pc": 53020,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547593,
+      "signature": [
+        5,
+        13,
+        4
+      ]
+    },
+    {
+      "descriptor_id": "0bb3f296d53f56c4a08239de2a1871753b2134c50bd59b2e6b463efed0b6fd9c",
+      "family_nonfree": 1248282,
+      "fixture": "shard1_gpu",
+      "opcode": 14,
+      "pc": 52934,
+      "pinned_nonfree": 492849,
+      "pinned_total": 2546718,
+      "signature": [
+        5,
+        14,
+        17
+      ]
+    },
+    {
+      "descriptor_id": "5d327fba552b827e25c7761548f37a7eef0b052291892ba2fc5add5060b54961",
+      "family_nonfree": 1248593,
+      "fixture": "shard1_gpu",
+      "opcode": 13,
+      "pc": 53035,
+      "pinned_nonfree": 493160,
+      "pinned_total": 2547578,
+      "signature": [
+        5,
+        13,
+        6
+      ]
+    }
+  ],
+  "schema": "whir-trace05c/pinned-rom-local/v1",
+  "scope": "exact ExecuteMode sampled gate counts, fixed-program/PC witness parity; projection uses sample maxima, not an exhaustive all-PC gate bound; no funded circuit-selection enforcement",
+  "static_descriptors_checked": 50878,
+  "wall_seconds": 62.584516247,
+  "weighted_fixtures": [
+    {
+      "label": "shard0_cpu",
+      "matched_baseline_nonfree": 22713148495418,
+      "ratio": 2.562617525523689,
+      "sampled_max_pinned_projection_nonfree": 8863261204294
+    },
+    {
+      "label": "shard0_gpu",
+      "matched_baseline_nonfree": 22786417871452,
+      "ratio": 2.5652040311238395,
+      "sampled_max_pinned_projection_nonfree": 8882887129048
+    },
+    {
+      "label": "shard1_cpu",
+      "matched_baseline_nonfree": 22823132068901,
+      "ratio": 2.5651472887646665,
+      "sampled_max_pinned_projection_nonfree": 8897396328416
+    },
+    {
+      "label": "shard1_gpu",
+      "matched_baseline_nonfree": 22798748776382,
+      "ratio": 2.5648056991576027,
+      "sampled_max_pinned_projection_nonfree": 8889074437050
+    }
+  ]
+}
