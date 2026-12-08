@@ -1,4 +1,4 @@
-//! PQGC-01B V18: matched GF128 multiplication garbling, three circuits.
+//! PQGC-01B V19: matched GF128 multiplication garbling, four circuits.
 //! No production keys, Bitcoin transactions, or security qualification.
 use std::{
     fs::{self, File},
@@ -195,7 +195,7 @@ fn main(){
     let args:Vec<_>=std::env::args().collect();assert_eq!(args.len(),4,"usage: pqgc01b_garble ARM NETLIST OUT_DIR");
     let arm=&args[1];let netpath=PathBuf::from(&args[2]);let dir=PathBuf::from(&args[3]);fs::create_dir_all(&dir).unwrap();
     let net=read_net(&netpath);
-    match arm.as_str(){"karatsuba"=>assert_eq!((net.ands,net.rows.len()),(2187,14924)),"subfield"=>assert_eq!((net.ands,net.rows.len()),(837,24679)),"crt24"=>assert_eq!((net.ands,net.rows.len()),(744,24586)),"mixed705"=>assert_eq!((net.ands,net.rows.len()),(705,24080)),_=>panic!("arm")}
+    match arm.as_str(){"karatsuba"=>assert_eq!((net.ands,net.rows.len()),(2187,14924)),"subfield"=>assert_eq!((net.ands,net.rows.len()),(837,24679)),"crt24"=>assert_eq!((net.ands,net.rows.len()),(744,24586)),"mixed705"=>assert_eq!((net.ands,net.rows.len()),(705,24080)),"mixed675"=>assert_eq!((net.ands,net.rows.len()),(675,24024)),_=>panic!("arm")}
     // Malformed fixture parser checks: no unbounded allocation or accepted trailing wire.
     let raw=fs::read_to_string(&netpath).unwrap();
     for bad in [raw.replacen("2 128 128","2 129 127",1),raw.replacen("1 128","1 127",1),raw.replacen("2 1 ","1 1 ",1),raw.replacen(" XOR"," OR",1),format!("{raw}2 1 0 0 999999 XOR\n"),"999999999 1\n".into()] {
