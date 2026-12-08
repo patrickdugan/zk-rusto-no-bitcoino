@@ -1,0 +1,19 @@
+{
+  "schema": "pqgc01b-balanced-transpose/v1",
+  "matrix_width": 16384,
+  "baseline": {
+    "word_xors": 97679,
+    "bit_xors": 12502912,
+    "depth": 1481,
+    "serialized_bytes": 912544
+  },
+  "balanced": {
+    "word_xors": 88095,
+    "bit_xors": 11276160,
+    "depth": 182,
+    "serialized_bytes": 835872
+  },
+  "numeric_cases": 16,
+  "output_assertions": 524288,
+  "scope": "Exact static reverse accumulation using depth-aware XOR reductions; complete upstream symbolic parity is a separate hosted gate."
+}
