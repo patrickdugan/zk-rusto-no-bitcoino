@@ -36,7 +36,7 @@ jobs:
           test -f integrations/bitvm3-nova/whir-bitvm/Cargo.lock
           sha256sum integrations/bitvm3-nova/whir-bitvm/Cargo.lock
           ! grep -rn '\bunsafe\b' src/
-          cargo test --release --locked -j 4
+          cargo test
       - name: Verify TRACE-05B G2 exact integer combinatorics & status ledger
         run: |
           python3 integrations/bitvm3-nova/whir-bitvm/scripts/trace05b_g2_statistical_audit.py \
