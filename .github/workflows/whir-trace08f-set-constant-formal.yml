@@ -1,0 +1,67 @@
+name: WHIR TRACE-08F Abstract SET_CONST Formal CI
+on:
+  push:
+    branches: ['research/whir-trace08f-set-constant-formal']
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/formal/Trace08FSetConstant.lean'
+      - '.github/workflows/whir-trace08f-set-constant-formal.yml'
+  pull_request:
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/formal/Trace08FSetConstant.lean'
+      - '.github/workflows/whir-trace08f-set-constant-formal.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: trace08f-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  abstract-local-equivalence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: integrations/bitvm3-nova/whir-bitvm/formal
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install SHA-256-pinned Lean 4.19.0
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/lean.tar.zst" https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst
+          echo "6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile model and check exact axiom inventory
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/trace08f"
+          mkdir -p "$OUT"
+          lean --version | tee "$OUT/lean-version.txt"
+          lean Trace08FSetConstant.lean 2>&1 | tee "$OUT/axioms.log"
+          export OUT
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          out=Path(os.environ["OUT"])
+          expected={"fields_iff_update","local_equivalence","pinned_dispatch_equivalence","sticky_preserved","other_state_preserved","mismatched_successor_rejected","wrong_immediate_rejected","noncanonical_rejected"}
+          log=(out/"axioms.log").read_text()
+          assert "sorry" not in log.lower() and "error:" not in log.lower()
+          got={}
+          for name, axioms in re.findall(r"'Trace08F\.([a-z_]+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",log):
+              assert name not in got
+              got[name]=[a.strip() for a in axioms.split(",") if a.strip()]
+          assert set(got)==expected,(set(got),expected)
+          allowed={"propext","Quot.sound","Classical.choice"}
+          assert all(set(a)<=allowed for a in got.values()),got
+          result={"schema":"whir-trace08f/abstract-equivalence/v1","theorems":got,"model_only":True,"rust_refinement_proved":False,"security_promoted":False}
+          (out/"receipt.json").write_text(json.dumps(result,indent=2,sort_keys=True)+"\n")
+          print("TRACE08F_RECEIPT",json.dumps(result,sort_keys=True))
+          PY
+          sha256sum "$OUT/receipt.json" | tee "$OUT/sha256.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: trace08f-${{ github.sha }}
+          path: ${{ runner.temp }}/trace08f
+          if-no-files-found: warn
