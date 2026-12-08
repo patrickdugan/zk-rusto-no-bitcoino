@@ -799,6 +799,7 @@ def coveredBy (s t : ThreeSigners) : Prop :=
 theorem signer_count_monotone (s t : ThreeSigners) (h : coveredBy s t) :
     signerCount s ≤ signerCount t := by
   revert h
+  unfold coveredBy signerCount
   cases s with
   | mk a b c =>
     cases t with
