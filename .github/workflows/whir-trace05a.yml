@@ -49,3 +49,4 @@ jobs:
           cargo test --release --locked -j 4 --test trace04b_g1_isa_and_parity -- --nocapture
           cargo test --release --locked -j 4 --test trace04b_g2_auth_dispute -- --nocapture
           cargo test --release --locked -j 4 --test trace04b_g3_g5_garbled_v2_circuits -- --nocapture
+          cargo test --release --locked -j 4 --test trace05a_g1_g2_v2_parity -- --nocapture

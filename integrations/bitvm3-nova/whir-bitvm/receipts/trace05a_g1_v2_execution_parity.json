@@ -1,0 +1,77 @@
+{
+  "coordinator_batch_gpu_samples_v2": [],
+  "mutation_rejection_matrix": {
+    "batch_id_mutation_rejected": true,
+    "committed_root_mutation_rejected": true,
+    "cross_shard_pi_swap_rejected": true,
+    "funding_outpoint_mutation_rejected": true,
+    "payout_or_pi_mutation_rejected": true,
+    "profile_mutation_rejected": true,
+    "program_id_mutation_rejected": true,
+    "proof_byte_mutation_rejected": true,
+    "shard_range_index_mutation_rejected": true,
+    "trailing_proof_bytes_rejected": true,
+    "truncated_proof_tape_rejected": true,
+    "vk_mutation_rejected": true
+  },
+  "paired_cpu_gpu_v2_executions": [
+    {
+      "accepted": true,
+      "backend": "cpu",
+      "checkpoint_merkle_root_hex": "e6192b54fcae14d318aa581a34cc997f58349b5ce3b7e004066970389b84879d",
+      "distinct_op_sigs_circuit_verified": 0,
+      "label": "shard0_cpu",
+      "native_self_check_failures": 0,
+      "proof_sha256": "28bee7ebc5e4ba22a8dda2e6efe4158d7ce792e88de815577c404a91f0306ada",
+      "public_inputs_sha256": "1d1a4462202a991005d89c2d439bf5bd7855b1af453c08cc0034e0aa7cd6ee4f",
+      "total_steps": 7137082,
+      "v2_wall_seconds": 25.021
+    },
+    {
+      "accepted": true,
+      "backend": "gpu",
+      "checkpoint_merkle_root_hex": "d20ae874239521b95011f2f98281e4e7cd8d72bb03dee6154f633e35bbe8424d",
+      "distinct_op_sigs_circuit_verified": 76,
+      "label": "shard0_gpu",
+      "native_self_check_failures": 0,
+      "proof_sha256": "fdd95793089b347879854818652e829f5b31d960c468eb62d68854397c6a1a36",
+      "public_inputs_sha256": "1d1a4462202a991005d89c2d439bf5bd7855b1af453c08cc0034e0aa7cd6ee4f",
+      "total_steps": 7159616,
+      "v2_wall_seconds": 3.797
+    },
+    {
+      "accepted": true,
+      "backend": "cpu",
+      "checkpoint_merkle_root_hex": "1773e12e8a784f9220e71b5406bdc894c227e48be2917612df7eaccde5ac3094",
+      "distinct_op_sigs_circuit_verified": 0,
+      "label": "shard1_cpu",
+      "native_self_check_failures": 0,
+      "proof_sha256": "7eac331fc9843f90fd27876ccff96b39e014d4119e4034163c978b3422e6f221",
+      "public_inputs_sha256": "306d8f1bf2099914609558bec86d33d3ed1c95d5dcf659a68e63c0c649ed47e2",
+      "total_steps": 7170963,
+      "v2_wall_seconds": 24.186
+    },
+    {
+      "accepted": true,
+      "backend": "gpu",
+      "checkpoint_merkle_root_hex": "076daf69730100071692a97eeee825b07323e5c0201447dc05cd0a8a8f188d6c",
+      "distinct_op_sigs_circuit_verified": 76,
+      "label": "shard1_gpu",
+      "native_self_check_failures": 0,
+      "proof_sha256": "8177435f82fdc62f1ecbc2e1726db01cb4b4c880650a0235fe08dab945b5d149",
+      "public_inputs_sha256": "306d8f1bf2099914609558bec86d33d3ed1c95d5dcf659a68e63c0c649ed47e2",
+      "total_steps": 7163444,
+      "v2_wall_seconds": 3.825
+    }
+  ],
+  "passed": true,
+  "pinned_parameters": {
+    "code_len_v2": 96602,
+    "code_root_v2": "2ac9369ae9defeffdb95e43a0bed9847ffd44bf4bf1740d6ebde557567c7386d",
+    "profile_id": "r1_f6_4_p16-116b-johnson/v1",
+    "program_id_v2": "f1a9174352fcebe64bd0cced6a47f05d075e2c8946b7f435609fc703863985d6",
+    "vk_sha256": "2c63be2e270271ccb9383ee405a85de095d2f6d381e964d9c54ab24316703271"
+  },
+  "schema": "whir-trace05a/g1-v2-execution-and-mutation-parity/v1",
+  "wall_seconds": 348.939
+}

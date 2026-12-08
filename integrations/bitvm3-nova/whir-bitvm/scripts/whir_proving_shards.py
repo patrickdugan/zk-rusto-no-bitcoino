@@ -1527,7 +1527,14 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
             raise ValueError("GPU prover backend requested, but nvidia-smi GPU telemetry is unavailable")
         if vram_cap_mib <= 0:
             raise ValueError("positive --vram-cap-mib required for GPU backend")
-    per_worker_vram_est = min(vram_cap_mib, max(1024, vram_cap_mib // max(1, plan.parallel))) if prover_backend == "gpu" else 0
+    per_worker_vram_est = min(vram_cap_mib, 2048) if prover_backend == "gpu" else 0
+    if prover_backend == "gpu" and gpu_info is not None:
+        projected_total_vram = int(gpu_info["used_vram_mib"]) + per_worker_vram_est * max(1, plan.parallel)
+        if projected_total_vram > vram_cap_mib:
+            raise ValueError(
+                f"projected total GPU VRAM ({projected_total_vram} MiB = used {gpu_info['used_vram_mib']} + "
+                f"{plan.parallel}*{per_worker_vram_est}) exceeds hard cap ({vram_cap_mib} MiB)"
+            )
     budget = admit_whir_budget(
         memory_mib=plan.memory_mib,
         parallel=plan.parallel,

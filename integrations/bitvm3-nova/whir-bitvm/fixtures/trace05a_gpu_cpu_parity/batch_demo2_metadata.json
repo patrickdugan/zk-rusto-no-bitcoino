@@ -1,0 +1,54 @@
+{
+  "schema": "whir-trace05a/gpu-cpu-parity-fixtures/v1",
+  "batch_label": "shz-demo-batch-2rows",
+  "batch_sha256": "c411f05f175033228d06cd5327748df63a41bfe570f6fe849cddbf1ade75acf6",
+  "journal_sha256_hex": "492c7f9631bed7a9be3ae5273fa562b3888674f9ce14abc22e91a733ff21b555",
+  "initial_chain_hex": "a51334555b195d71f505d9e6b386076956c2688b12fee727c72a87d2a9efb8f7",
+  "final_chain_hex": "b892feace5ca80c635684def045c84d59e23b74224c5cbde02058712493e4e45",
+  "final_totals": [
+    802660,
+    800660,
+    2000
+  ],
+  "vk_sha256": "2c63be2e270271ccb9383ee405a85de095d2f6d381e964d9c54ab24316703271",
+  "shard0_cpu_proof_sha256": "28bee7ebc5e4ba22a8dda2e6efe4158d7ce792e88de815577c404a91f0306ada",
+  "shard0_gpu_proof_sha256": "fdd95793089b347879854818652e829f5b31d960c468eb62d68854397c6a1a36",
+  "shard0_public_inputs_sha256": "1d1a4462202a991005d89c2d439bf5bd7855b1af453c08cc0034e0aa7cd6ee4f",
+  "shard1_cpu_proof_sha256": "7eac331fc9843f90fd27876ccff96b39e014d4119e4034163c978b3422e6f221",
+  "shard1_gpu_proof_sha256": "8177435f82fdc62f1ecbc2e1726db01cb4b4c880650a0235fe08dab945b5d149",
+  "shard1_public_inputs_sha256": "306d8f1bf2099914609558bec86d33d3ed1c95d5dcf659a68e63c0c649ed47e2",
+  "row_boundaries": [
+    {
+      "row_index": 0,
+      "chain_before_hex": "a51334555b195d71f505d9e6b386076956c2688b12fee727c72a87d2a9efb8f7",
+      "chain_after_hex": "7e724261f9926bf0566e95cd625936561354d2ee0b899d6e51bfc943d7196c10",
+      "totals_before": [
+        0,
+        0,
+        0
+      ],
+      "totals_after": [
+        401330,
+        400330,
+        1000
+      ],
+      "transcript_sha256_hex": "f483e4b8809531d959bc33e33b02df7f5fedb7fefbc3984980bd7ad7e9fe8c2a"
+    },
+    {
+      "row_index": 1,
+      "chain_before_hex": "7e724261f9926bf0566e95cd625936561354d2ee0b899d6e51bfc943d7196c10",
+      "chain_after_hex": "b892feace5ca80c635684def045c84d59e23b74224c5cbde02058712493e4e45",
+      "totals_before": [
+        401330,
+        400330,
+        1000
+      ],
+      "totals_after": [
+        802660,
+        800660,
+        2000
+      ],
+      "transcript_sha256_hex": "b534ddda6021474e2e796ba0e39e09dc37edb6117933f102f336f1162a6bef6b"
+    }
+  ]
+}
