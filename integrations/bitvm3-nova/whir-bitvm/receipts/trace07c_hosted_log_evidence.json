@@ -1,0 +1,1448 @@
+{
+  "source": "GitHub Actions job log extracted JSON; not original ZIP bytes",
+  "source_commit": "cf8668ae15b804e85e38d91b99b9684fdfc33924",
+  "tested_merge": "7e7c6cd2c89ff97c22c84c7ca1c0b88cb3fd1c21",
+  "matched_blobs": [
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/scripts/trace07c_memory_attribution.py",
+      "sha": "120865370d7fa5cd4b198e21a12224751b5360c2",
+      "match": true
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/tests/trace07c_profile_roles.rs",
+      "sha": "ed110a42148b8811c158f2cccfe6f5788e0ec24c",
+      "match": true
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/scripts/regtest_trace06e_funded_seed.py",
+      "sha": "05c9cf1aaadf82d580dc8aaa4716904c86bfd1be",
+      "match": true
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/tests/trace06e_funded_seed_roles.rs",
+      "sha": "b195ab5fbe3af8fdf65f898e030799e2f900283c",
+      "match": true
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/Cargo.lock",
+      "sha": "e81ffc73771ac1757f4c3595414c570707b1f343",
+      "match": true
+    },
+    {
+      "path": ".github/workflows/whir-trace07c-memory-attribution.yml",
+      "sha": "62efc0c7b8fbc89df0ac0d79561e59dae45dfb41",
+      "match": true
+    }
+  ],
+  "run_id": 48059539050,
+  "job_id": 147453869096,
+  "artifact": {
+    "id": 16167877073,
+    "github_reported_sha256": "11d3d32a39a6ed495809467c95182ccfc4a58088751fb5a71cca9acdfd05bc8d",
+    "receipt_sha256": "4eabcd6143cd983bedd66ac1bb37cea58083b12288941ece9e77fc63dde30106",
+    "watchdog_sha256": "c758d103be65668791824952e0b9fa04c024b9b5a4798931289271e2340ce173"
+  },
+  "receipt": {
+    "cases": [
+      {
+        "case_id": "shard0_cpu-0",
+        "ciphertext_bytes": 164691888,
+        "median_internal_reduction": 0.36971049608235185,
+        "median_wall_reduction": 0.15934107274045795,
+        "pairs": [
+          {
+            "arms": {
+              "evaluate": {
+                "evaluation": {
+                  "actual_output_commitment_match": true,
+                  "case_id": "shard0_cpu-0",
+                  "ciphertext_bytes": 164691888,
+                  "full_ciphertext_commitments_match": true,
+                  "offer_sha256": "ca31809565fe2e13835a3db5fd43d1385cc823249c70c33c7bbd3f0f9b6c5bee",
+                  "output_label_sha256": "4f5b47784c8679c8e173ef27a5e9862eccf82da969b52ec305ba1605738e3ed1",
+                  "private_path_supplied": false,
+                  "same_uid_isolation_only": true,
+                  "seconds": 3.705509925,
+                  "separate_process": true,
+                  "streaming": false,
+                  "verdict_valid": true
+                },
+                "first_near_peak": "after_reference_trace",
+                "observed_hwm_kib": 592576,
+                "peak_rss_kib": 592576,
+                "pre_evaluator_near_peak": true,
+                "stages": [
+                  {
+                    "hwm_kib": 3536,
+                    "rss_kib": 3536,
+                    "stage": "entry"
+                  },
+                  {
+                    "hwm_kib": 17396,
+                    "rss_kib": 15992,
+                    "stage": "before_reference_trace"
+                  },
+                  {
+                    "hwm_kib": 592576,
+                    "rss_kib": 264580,
+                    "stage": "after_reference_trace"
+                  },
+                  {
+                    "hwm_kib": 592576,
+                    "rss_kib": 264580,
+                    "stage": "after_witness_path"
+                  },
+                  {
+                    "hwm_kib": 592576,
+                    "rss_kib": 264580,
+                    "stage": "before_direct_execution"
+                  },
+                  {
+                    "hwm_kib": 592576,
+                    "rss_kib": 298792,
+                    "stage": "after_direct_execution"
+                  },
+                  {
+                    "hwm_kib": 592576,
+                    "rss_kib": 75756,
+                    "stage": "after_reference_preparation"
+                  },
+                  {
+                    "hwm_kib": 592576,
+                    "rss_kib": 75756,
+                    "stage": "before_input_preparation"
+                  },
+                  {
+                    "hwm_kib": 592576,
+                    "rss_kib": 75756,
+                    "stage": "after_input_preparation"
+                  },
+                  {
+                    "hwm_kib": 592576,
+                    "rss_kib": 75756,
+                    "stage": "before_ciphertext_preparation"
+                  },
+                  {
+                    "hwm_kib": 592576,
+                    "rss_kib": 240388,
+                    "stage": "after_ciphertext_preparation"
+                  },
+                  {
+                    "hwm_kib": 592576,
+                    "rss_kib": 240392,
+                    "stage": "before_garbled_evaluation"
+                  },
+                  {
+                    "hwm_kib": 592576,
+                    "rss_kib": 96152,
+                    "stage": "after_garbled_evaluation"
+                  },
+                  {
+                    "hwm_kib": 592576,
+                    "rss_kib": 96152,
+                    "stage": "after_producer_join"
+                  },
+                  {
+                    "hwm_kib": 592576,
+                    "rss_kib": 96152,
+                    "stage": "after_receipt"
+                  }
+                ],
+                "wall_seconds": 8.912822870000014
+              },
+              "stream": {
+                "evaluation": {
+                  "actual_output_commitment_match": true,
+                  "case_id": "shard0_cpu-0",
+                  "ciphertext_bytes": 164691888,
+                  "full_ciphertext_commitments_match": true,
+                  "offer_sha256": "ca31809565fe2e13835a3db5fd43d1385cc823249c70c33c7bbd3f0f9b6c5bee",
+                  "output_label_sha256": "4f5b47784c8679c8e173ef27a5e9862eccf82da969b52ec305ba1605738e3ed1",
+                  "private_path_supplied": false,
+                  "same_uid_isolation_only": true,
+                  "seconds": 2.398716966,
+                  "separate_process": true,
+                  "streaming": true,
+                  "verdict_valid": true
+                },
+                "first_near_peak": "after_reference_trace",
+                "observed_hwm_kib": 592612,
+                "peak_rss_kib": 592612,
+                "pre_evaluator_near_peak": true,
+                "stages": [
+                  {
+                    "hwm_kib": 3588,
+                    "rss_kib": 3588,
+                    "stage": "entry"
+                  },
+                  {
+                    "hwm_kib": 17432,
+                    "rss_kib": 15988,
+                    "stage": "before_reference_trace"
+                  },
+                  {
+                    "hwm_kib": 592612,
+                    "rss_kib": 264576,
+                    "stage": "after_reference_trace"
+                  },
+                  {
+                    "hwm_kib": 592612,
+                    "rss_kib": 264576,
+                    "stage": "after_witness_path"
+                  },
+                  {
+                    "hwm_kib": 592612,
+                    "rss_kib": 264576,
+                    "stage": "before_direct_execution"
+                  },
+                  {
+                    "hwm_kib": 592612,
+                    "rss_kib": 298788,
+                    "stage": "after_direct_execution"
+                  },
+                  {
+                    "hwm_kib": 592612,
+                    "rss_kib": 75752,
+                    "stage": "after_reference_preparation"
+                  },
+                  {
+                    "hwm_kib": 592612,
+                    "rss_kib": 75752,
+                    "stage": "before_input_preparation"
+                  },
+                  {
+                    "hwm_kib": 592612,
+                    "rss_kib": 75752,
+                    "stage": "after_input_preparation"
+                  },
+                  {
+                    "hwm_kib": 592612,
+                    "rss_kib": 75752,
+                    "stage": "before_ciphertext_preparation"
+                  },
+                  {
+                    "hwm_kib": 592612,
+                    "rss_kib": 75752,
+                    "stage": "after_ciphertext_preparation"
+                  },
+                  {
+                    "hwm_kib": 592612,
+                    "rss_kib": 75756,
+                    "stage": "before_garbled_evaluation"
+                  },
+                  {
+                    "hwm_kib": 592612,
+                    "rss_kib": 100000,
+                    "stage": "after_garbled_evaluation"
+                  },
+                  {
+                    "hwm_kib": 592612,
+                    "rss_kib": 100400,
+                    "stage": "after_producer_join"
+                  },
+                  {
+                    "hwm_kib": 592612,
+                    "rss_kib": 100400,
+                    "stage": "after_receipt"
+                  }
+                ],
+                "wall_seconds": 7.599329901999994
+              }
+            },
+            "internal_reduction": 0.35266211275901527,
+            "order": [
+              "evaluate",
+              "stream"
+            ],
+            "repetition": 0,
+            "saved_mib": -0.03515625
+          },
+          {
+            "arms": {
+              "evaluate": {
+                "evaluation": {
+                  "actual_output_commitment_match": true,
+                  "case_id": "shard0_cpu-0",
+                  "ciphertext_bytes": 164691888,
+                  "full_ciphertext_commitments_match": true,
+                  "offer_sha256": "ca31809565fe2e13835a3db5fd43d1385cc823249c70c33c7bbd3f0f9b6c5bee",
+                  "output_label_sha256": "4f5b47784c8679c8e173ef27a5e9862eccf82da969b52ec305ba1605738e3ed1",
+                  "private_path_supplied": false,
+                  "same_uid_isolation_only": true,
+                  "seconds": 3.971516791,
+                  "separate_process": true,
+                  "streaming": false,
+                  "verdict_valid": true
+                },
+                "first_near_peak": "after_reference_trace",
+                "observed_hwm_kib": 592640,
+                "peak_rss_kib": 592640,
+                "pre_evaluator_near_peak": true,
+                "stages": [
+                  {
+                    "hwm_kib": 3556,
+                    "rss_kib": 3556,
+                    "stage": "entry"
+                  },
+                  {
+                    "hwm_kib": 17460,
+                    "rss_kib": 16020,
+                    "stage": "before_reference_trace"
+                  },
+                  {
+                    "hwm_kib": 592640,
+                    "rss_kib": 264608,
+                    "stage": "after_reference_trace"
+                  },
+                  {
+                    "hwm_kib": 592640,
+                    "rss_kib": 264608,
+                    "stage": "after_witness_path"
+                  },
+                  {
+                    "hwm_kib": 592640,
+                    "rss_kib": 264608,
+                    "stage": "before_direct_execution"
+                  },
+                  {
+                    "hwm_kib": 592640,
+                    "rss_kib": 298820,
+                    "stage": "after_direct_execution"
+                  },
+                  {
+                    "hwm_kib": 592640,
+                    "rss_kib": 75784,
+                    "stage": "after_reference_preparation"
+                  },
+                  {
+                    "hwm_kib": 592640,
+                    "rss_kib": 75784,
+                    "stage": "before_input_preparation"
+                  },
+                  {
+                    "hwm_kib": 592640,
+                    "rss_kib": 75784,
+                    "stage": "after_input_preparation"
+                  },
+                  {
+                    "hwm_kib": 592640,
+                    "rss_kib": 75784,
+                    "stage": "before_ciphertext_preparation"
+                  },
+                  {
+                    "hwm_kib": 592640,
+                    "rss_kib": 240416,
+                    "stage": "after_ciphertext_preparation"
+                  },
+                  {
+                    "hwm_kib": 592640,
+                    "rss_kib": 240420,
+                    "stage": "before_garbled_evaluation"
+                  },
+                  {
+                    "hwm_kib": 592640,
+                    "rss_kib": 96180,
+                    "stage": "after_garbled_evaluation"
+                  },
+                  {
+                    "hwm_kib": 592640,
+                    "rss_kib": 96180,
+                    "stage": "after_producer_join"
+                  },
+                  {
+                    "hwm_kib": 592640,
+                    "rss_kib": 96180,
+                    "stage": "after_receipt"
+                  }
+                ],
+                "wall_seconds": 9.163428091000014
+              },
+              "stream": {
+                "evaluation": {
+                  "actual_output_commitment_match": true,
+                  "case_id": "shard0_cpu-0",
+                  "ciphertext_bytes": 164691888,
+                  "full_ciphertext_commitments_match": true,
+                  "offer_sha256": "ca31809565fe2e13835a3db5fd43d1385cc823249c70c33c7bbd3f0f9b6c5bee",
+                  "output_label_sha256": "4f5b47784c8679c8e173ef27a5e9862eccf82da969b52ec305ba1605738e3ed1",
+                  "private_path_supplied": false,
+                  "same_uid_isolation_only": true,
+                  "seconds": 2.648571291,
+                  "separate_process": true,
+                  "streaming": true,
+                  "verdict_valid": true
+                },
+                "first_near_peak": "after_reference_trace",
+                "observed_hwm_kib": 592628,
+                "peak_rss_kib": 592628,
+                "pre_evaluator_near_peak": true,
+                "stages": [
+                  {
+                    "hwm_kib": 3588,
+                    "rss_kib": 3588,
+                    "stage": "entry"
+                  },
+                  {
+                    "hwm_kib": 17448,
+                    "rss_kib": 15988,
+                    "stage": "before_reference_trace"
+                  },
+                  {
+                    "hwm_kib": 592628,
+                    "rss_kib": 264576,
+                    "stage": "after_reference_trace"
+                  },
+                  {
+                    "hwm_kib": 592628,
+                    "rss_kib": 264576,
+                    "stage": "after_witness_path"
+                  },
+                  {
+                    "hwm_kib": 592628,
+                    "rss_kib": 264576,
+                    "stage": "before_direct_execution"
+                  },
+                  {
+                    "hwm_kib": 592628,
+                    "rss_kib": 298720,
+                    "stage": "after_direct_execution"
+                  },
+                  {
+                    "hwm_kib": 592628,
+                    "rss_kib": 75684,
+                    "stage": "after_reference_preparation"
+                  },
+                  {
+                    "hwm_kib": 592628,
+                    "rss_kib": 75684,
+                    "stage": "before_input_preparation"
+                  },
+                  {
+                    "hwm_kib": 592628,
+                    "rss_kib": 75684,
+                    "stage": "after_input_preparation"
+                  },
+                  {
+                    "hwm_kib": 592628,
+                    "rss_kib": 75684,
+                    "stage": "before_ciphertext_preparation"
+                  },
+                  {
+                    "hwm_kib": 592628,
+                    "rss_kib": 75684,
+                    "stage": "after_ciphertext_preparation"
+                  },
+                  {
+                    "hwm_kib": 592628,
+                    "rss_kib": 75688,
+                    "stage": "before_garbled_evaluation"
+                  },
+                  {
+                    "hwm_kib": 592628,
+                    "rss_kib": 99936,
+                    "stage": "after_garbled_evaluation"
+                  },
+                  {
+                    "hwm_kib": 592628,
+                    "rss_kib": 100400,
+                    "stage": "after_producer_join"
+                  },
+                  {
+                    "hwm_kib": 592628,
+                    "rss_kib": 100400,
+                    "stage": "after_receipt"
+                  }
+                ],
+                "wall_seconds": 7.847019988
+              }
+            },
+            "internal_reduction": 0.33310837385806236,
+            "order": [
+              "stream",
+              "evaluate"
+            ],
+            "repetition": 1,
+            "saved_mib": 0.01171875
+          },
+          {
+            "arms": {
+              "evaluate": {
+                "evaluation": {
+                  "actual_output_commitment_match": true,
+                  "case_id": "shard0_cpu-0",
+                  "ciphertext_bytes": 164691888,
+                  "full_ciphertext_commitments_match": true,
+                  "offer_sha256": "ca31809565fe2e13835a3db5fd43d1385cc823249c70c33c7bbd3f0f9b6c5bee",
+                  "output_label_sha256": "4f5b47784c8679c8e173ef27a5e9862eccf82da969b52ec305ba1605738e3ed1",
+                  "private_path_supplied": false,
+                  "same_uid_isolation_only": true,
+                  "seconds": 4.118007442,
+                  "separate_process": true,
+                  "streaming": false,
+                  "verdict_valid": true
+                },
+                "first_near_peak": "after_reference_trace",
+                "observed_hwm_kib": 592640,
+                "peak_rss_kib": 592640,
+                "pre_evaluator_near_peak": true,
+                "stages": [
+                  {
+                    "hwm_kib": 3600,
+                    "rss_kib": 3600,
+                    "stage": "entry"
+                  },
+                  {
+                    "hwm_kib": 17460,
+                    "rss_kib": 16000,
+                    "stage": "before_reference_trace"
+                  },
+                  {
+                    "hwm_kib": 592640,
+                    "rss_kib": 264588,
+                    "stage": "after_reference_trace"
+                  },
+                  {
+                    "hwm_kib": 592640,
+                    "rss_kib": 264588,
+                    "stage": "after_witness_path"
+                  },
+                  {
+                    "hwm_kib": 592640,
+                    "rss_kib": 264588,
+                    "stage": "before_direct_execution"
+                  },
+                  {
+                    "hwm_kib": 592640,
+                    "rss_kib": 298800,
+                    "stage": "after_direct_execution"
+                  },
+                  {
+                    "hwm_kib": 592640,
+                    "rss_kib": 75764,
+                    "stage": "after_reference_preparation"
+                  },
+                  {
+                    "hwm_kib": 592640,
+                    "rss_kib": 75764,
+                    "stage": "before_input_preparation"
+                  },
+                  {
+                    "hwm_kib": 592640,
+                    "rss_kib": 75764,
+                    "stage": "after_input_preparation"
+                  },
+                  {
+                    "hwm_kib": 592640,
+                    "rss_kib": 75764,
+                    "stage": "before_ciphertext_preparation"
+                  },
+                  {
+                    "hwm_kib": 592640,
+                    "rss_kib": 240396,
+                    "stage": "after_ciphertext_preparation"
+                  },
+                  {
+                    "hwm_kib": 592640,
+                    "rss_kib": 240400,
+                    "stage": "before_garbled_evaluation"
+                  },
+                  {
+                    "hwm_kib": 592640,
+                    "rss_kib": 96180,
+                    "stage": "after_garbled_evaluation"
+                  },
+                  {
+                    "hwm_kib": 592640,
+                    "rss_kib": 96180,
+                    "stage": "after_producer_join"
+                  },
+                  {
+                    "hwm_kib": 592640,
+                    "rss_kib": 96180,
+                    "stage": "after_receipt"
+                  }
+                ],
+                "wall_seconds": 9.306668704999993
+              },
+              "stream": {
+                "evaluation": {
+                  "actual_output_commitment_match": true,
+                  "case_id": "shard0_cpu-0",
+                  "ciphertext_bytes": 164691888,
+                  "full_ciphertext_commitments_match": true,
+                  "offer_sha256": "ca31809565fe2e13835a3db5fd43d1385cc823249c70c33c7bbd3f0f9b6c5bee",
+                  "output_label_sha256": "4f5b47784c8679c8e173ef27a5e9862eccf82da969b52ec305ba1605738e3ed1",
+                  "private_path_supplied": false,
+                  "same_uid_isolation_only": true,
+                  "seconds": 2.503205348,
+                  "separate_process": true,
+                  "streaming": true,
+                  "verdict_valid": true
+                },
+                "first_near_peak": "after_reference_trace",
+                "observed_hwm_kib": 592580,
+                "peak_rss_kib": 592580,
+                "pre_evaluator_near_peak": true,
+                "stages": [
+                  {
+                    "hwm_kib": 3540,
+                    "rss_kib": 3540,
+                    "stage": "entry"
+                  },
+                  {
+                    "hwm_kib": 17400,
+                    "rss_kib": 15988,
+                    "stage": "before_reference_trace"
+                  },
+                  {
+                    "hwm_kib": 592580,
+                    "rss_kib": 264576,
+                    "stage": "after_reference_trace"
+                  },
+                  {
+                    "hwm_kib": 592580,
+                    "rss_kib": 264576,
+                    "stage": "after_witness_path"
+                  },
+                  {
+                    "hwm_kib": 592580,
+                    "rss_kib": 264576,
+                    "stage": "before_direct_execution"
+                  },
+                  {
+                    "hwm_kib": 592580,
+                    "rss_kib": 298788,
+                    "stage": "after_direct_execution"
+                  },
+                  {
+                    "hwm_kib": 592580,
+                    "rss_kib": 75752,
+                    "stage": "after_reference_preparation"
+                  },
+                  {
+                    "hwm_kib": 592580,
+                    "rss_kib": 75752,
+                    "stage": "before_input_preparation"
+                  },
+                  {
+                    "hwm_kib": 592580,
+                    "rss_kib": 75752,
+                    "stage": "after_input_preparation"
+                  },
+                  {
+                    "hwm_kib": 592580,
+                    "rss_kib": 75752,
+                    "stage": "before_ciphertext_preparation"
+                  },
+                  {
+                    "hwm_kib": 592580,
+                    "rss_kib": 75752,
+                    "stage": "after_ciphertext_preparation"
+                  },
+                  {
+                    "hwm_kib": 592580,
+                    "rss_kib": 75756,
+                    "stage": "before_garbled_evaluation"
+                  },
+                  {
+                    "hwm_kib": 592580,
+                    "rss_kib": 100020,
+                    "stage": "after_garbled_evaluation"
+                  },
+                  {
+                    "hwm_kib": 592580,
+                    "rss_kib": 100400,
+                    "stage": "after_producer_join"
+                  },
+                  {
+                    "hwm_kib": 592580,
+                    "rss_kib": 100400,
+                    "stage": "after_receipt"
+                  }
+                ],
+                "wall_seconds": 7.703317629000026
+              }
+            },
+            "internal_reduction": 0.392131902805823,
+            "order": [
+              "evaluate",
+              "stream"
+            ],
+            "repetition": 2,
+            "saved_mib": 0.05859375
+          }
+        ]
+      },
+      {
+        "case_id": "shard0_cpu-32",
+        "ciphertext_bytes": 132399392,
+        "median_internal_reduction": 0.38940033761689063,
+        "median_wall_reduction": 0.14955657260434718,
+        "pairs": [
+          {
+            "arms": {
+              "evaluate": {
+                "evaluation": {
+                  "actual_output_commitment_match": true,
+                  "case_id": "shard0_cpu-32",
+                  "ciphertext_bytes": 132399392,
+                  "full_ciphertext_commitments_match": true,
+                  "offer_sha256": "edf0f59fe8dfff712b0b2787be5a45ccc46036ff645bfdb044cebe631ea8789b",
+                  "output_label_sha256": "00a6dbaec8061f04466721df82ab511ca29e7a7b7c60b1a41d19c1d86105a2c7",
+                  "private_path_supplied": false,
+                  "same_uid_isolation_only": true,
+                  "seconds": 3.143139545,
+                  "separate_process": true,
+                  "streaming": false,
+                  "verdict_valid": false
+                },
+                "first_near_peak": "after_reference_trace",
+                "observed_hwm_kib": 592632,
+                "peak_rss_kib": 592632,
+                "pre_evaluator_near_peak": true,
+                "stages": [
+                  {
+                    "hwm_kib": 3592,
+                    "rss_kib": 3592,
+                    "stage": "entry"
+                  },
+                  {
+                    "hwm_kib": 17452,
+                    "rss_kib": 15992,
+                    "stage": "before_reference_trace"
+                  },
+                  {
+                    "hwm_kib": 592632,
+                    "rss_kib": 264580,
+                    "stage": "after_reference_trace"
+                  },
+                  {
+                    "hwm_kib": 592632,
+                    "rss_kib": 264580,
+                    "stage": "after_witness_path"
+                  },
+                  {
+                    "hwm_kib": 592632,
+                    "rss_kib": 264580,
+                    "stage": "before_direct_execution"
+                  },
+                  {
+                    "hwm_kib": 592632,
+                    "rss_kib": 296796,
+                    "stage": "after_direct_execution"
+                  },
+                  {
+                    "hwm_kib": 592632,
+                    "rss_kib": 73760,
+                    "stage": "after_reference_preparation"
+                  },
+                  {
+                    "hwm_kib": 592632,
+                    "rss_kib": 73760,
+                    "stage": "before_input_preparation"
+                  },
+                  {
+                    "hwm_kib": 592632,
+                    "rss_kib": 73760,
+                    "stage": "after_input_preparation"
+                  },
+                  {
+                    "hwm_kib": 592632,
+                    "rss_kib": 73760,
+                    "stage": "before_ciphertext_preparation"
+                  },
+                  {
+                    "hwm_kib": 592632,
+                    "rss_kib": 207856,
+                    "stage": "after_ciphertext_preparation"
+                  },
+                  {
+                    "hwm_kib": 592632,
+                    "rss_kib": 207860,
+                    "stage": "before_garbled_evaluation"
+                  },
+                  {
+                    "hwm_kib": 592632,
+                    "rss_kib": 94152,
+                    "stage": "after_garbled_evaluation"
+                  },
+                  {
+                    "hwm_kib": 592632,
+                    "rss_kib": 94152,
+                    "stage": "after_producer_join"
+                  },
+                  {
+                    "hwm_kib": 592632,
+                    "rss_kib": 94152,
+                    "stage": "after_receipt"
+                  }
+                ],
+                "wall_seconds": 8.189132732000019
+              },
+              "stream": {
+                "evaluation": {
+                  "actual_output_commitment_match": true,
+                  "case_id": "shard0_cpu-32",
+                  "ciphertext_bytes": 132399392,
+                  "full_ciphertext_commitments_match": true,
+                  "offer_sha256": "edf0f59fe8dfff712b0b2787be5a45ccc46036ff645bfdb044cebe631ea8789b",
+                  "output_label_sha256": "00a6dbaec8061f04466721df82ab511ca29e7a7b7c60b1a41d19c1d86105a2c7",
+                  "private_path_supplied": false,
+                  "same_uid_isolation_only": true,
+                  "seconds": 1.907044875,
+                  "separate_process": true,
+                  "streaming": true,
+                  "verdict_valid": false
+                },
+                "first_near_peak": "after_reference_trace",
+                "observed_hwm_kib": 592600,
+                "peak_rss_kib": 592600,
+                "pre_evaluator_near_peak": true,
+                "stages": [
+                  {
+                    "hwm_kib": 3564,
+                    "rss_kib": 3564,
+                    "stage": "entry"
+                  },
+                  {
+                    "hwm_kib": 17420,
+                    "rss_kib": 15964,
+                    "stage": "before_reference_trace"
+                  },
+                  {
+                    "hwm_kib": 592600,
+                    "rss_kib": 264552,
+                    "stage": "after_reference_trace"
+                  },
+                  {
+                    "hwm_kib": 592600,
+                    "rss_kib": 264552,
+                    "stage": "after_witness_path"
+                  },
+                  {
+                    "hwm_kib": 592600,
+                    "rss_kib": 264552,
+                    "stage": "before_direct_execution"
+                  },
+                  {
+                    "hwm_kib": 592600,
+                    "rss_kib": 296768,
+                    "stage": "after_direct_execution"
+                  },
+                  {
+                    "hwm_kib": 592600,
+                    "rss_kib": 73732,
+                    "stage": "after_reference_preparation"
+                  },
+                  {
+                    "hwm_kib": 592600,
+                    "rss_kib": 73732,
+                    "stage": "before_input_preparation"
+                  },
+                  {
+                    "hwm_kib": 592600,
+                    "rss_kib": 73732,
+                    "stage": "after_input_preparation"
+                  },
+                  {
+                    "hwm_kib": 592600,
+                    "rss_kib": 73732,
+                    "stage": "before_ciphertext_preparation"
+                  },
+                  {
+                    "hwm_kib": 592600,
+                    "rss_kib": 73732,
+                    "stage": "after_ciphertext_preparation"
+                  },
+                  {
+                    "hwm_kib": 592600,
+                    "rss_kib": 73736,
+                    "stage": "before_garbled_evaluation"
+                  },
+                  {
+                    "hwm_kib": 592600,
+                    "rss_kib": 97680,
+                    "stage": "after_garbled_evaluation"
+                  },
+                  {
+                    "hwm_kib": 592600,
+                    "rss_kib": 97968,
+                    "stage": "after_producer_join"
+                  },
+                  {
+                    "hwm_kib": 592600,
+                    "rss_kib": 97968,
+                    "stage": "after_receipt"
+                  }
+                ],
+                "wall_seconds": 6.964394108000022
+              }
+            },
+            "internal_reduction": 0.3932675124037486,
+            "order": [
+              "stream",
+              "evaluate"
+            ],
+            "repetition": 0,
+            "saved_mib": 0.03125
+          },
+          {
+            "arms": {
+              "evaluate": {
+                "evaluation": {
+                  "actual_output_commitment_match": true,
+                  "case_id": "shard0_cpu-32",
+                  "ciphertext_bytes": 132399392,
+                  "full_ciphertext_commitments_match": true,
+                  "offer_sha256": "edf0f59fe8dfff712b0b2787be5a45ccc46036ff645bfdb044cebe631ea8789b",
+                  "output_label_sha256": "00a6dbaec8061f04466721df82ab511ca29e7a7b7c60b1a41d19c1d86105a2c7",
+                  "private_path_supplied": false,
+                  "same_uid_isolation_only": true,
+                  "seconds": 3.078865495,
+                  "separate_process": true,
+                  "streaming": false,
+                  "verdict_valid": false
+                },
+                "first_near_peak": "after_reference_trace",
+                "observed_hwm_kib": 592600,
+                "peak_rss_kib": 592600,
+                "pre_evaluator_near_peak": true,
+                "stages": [
+                  {
+                    "hwm_kib": 3496,
+                    "rss_kib": 3496,
+                    "stage": "entry"
+                  },
+                  {
+                    "hwm_kib": 17420,
+                    "rss_kib": 15964,
+                    "stage": "before_reference_trace"
+                  },
+                  {
+                    "hwm_kib": 592600,
+                    "rss_kib": 264552,
+                    "stage": "after_reference_trace"
+                  },
+                  {
+                    "hwm_kib": 592600,
+                    "rss_kib": 264552,
+                    "stage": "after_witness_path"
+                  },
+                  {
+                    "hwm_kib": 592600,
+                    "rss_kib": 264552,
+                    "stage": "before_direct_execution"
+                  },
+                  {
+                    "hwm_kib": 592600,
+                    "rss_kib": 296768,
+                    "stage": "after_direct_execution"
+                  },
+                  {
+                    "hwm_kib": 592600,
+                    "rss_kib": 73732,
+                    "stage": "after_reference_preparation"
+                  },
+                  {
+                    "hwm_kib": 592600,
+                    "rss_kib": 73732,
+                    "stage": "before_input_preparation"
+                  },
+                  {
+                    "hwm_kib": 592600,
+                    "rss_kib": 73732,
+                    "stage": "after_input_preparation"
+                  },
+                  {
+                    "hwm_kib": 592600,
+                    "rss_kib": 73732,
+                    "stage": "before_ciphertext_preparation"
+                  },
+                  {
+                    "hwm_kib": 592600,
+                    "rss_kib": 207828,
+                    "stage": "after_ciphertext_preparation"
+                  },
+                  {
+                    "hwm_kib": 592600,
+                    "rss_kib": 207832,
+                    "stage": "before_garbled_evaluation"
+                  },
+                  {
+                    "hwm_kib": 592600,
+                    "rss_kib": 94124,
+                    "stage": "after_garbled_evaluation"
+                  },
+                  {
+                    "hwm_kib": 592600,
+                    "rss_kib": 94124,
+                    "stage": "after_producer_join"
+                  },
+                  {
+                    "hwm_kib": 592600,
+                    "rss_kib": 94124,
+                    "stage": "after_receipt"
+                  }
+                ],
+                "wall_seconds": 8.127291884999977
+              },
+              "stream": {
+                "evaluation": {
+                  "actual_output_commitment_match": true,
+                  "case_id": "shard0_cpu-32",
+                  "ciphertext_bytes": 132399392,
+                  "full_ciphertext_commitments_match": true,
+                  "offer_sha256": "edf0f59fe8dfff712b0b2787be5a45ccc46036ff645bfdb044cebe631ea8789b",
+                  "output_label_sha256": "00a6dbaec8061f04466721df82ab511ca29e7a7b7c60b1a41d19c1d86105a2c7",
+                  "private_path_supplied": false,
+                  "same_uid_isolation_only": true,
+                  "seconds": 2.151814249,
+                  "separate_process": true,
+                  "streaming": true,
+                  "verdict_valid": false
+                },
+                "first_near_peak": "after_reference_trace",
+                "observed_hwm_kib": 592604,
+                "peak_rss_kib": 592604,
+                "pre_evaluator_near_peak": true,
+                "stages": [
+                  {
+                    "hwm_kib": 3564,
+                    "rss_kib": 3564,
+                    "stage": "entry"
+                  },
+                  {
+                    "hwm_kib": 17424,
+                    "rss_kib": 15988,
+                    "stage": "before_reference_trace"
+                  },
+                  {
+                    "hwm_kib": 592604,
+                    "rss_kib": 264576,
+                    "stage": "after_reference_trace"
+                  },
+                  {
+                    "hwm_kib": 592604,
+                    "rss_kib": 264576,
+                    "stage": "after_witness_path"
+                  },
+                  {
+                    "hwm_kib": 592604,
+                    "rss_kib": 264576,
+                    "stage": "before_direct_execution"
+                  },
+                  {
+                    "hwm_kib": 592604,
+                    "rss_kib": 296792,
+                    "stage": "after_direct_execution"
+                  },
+                  {
+                    "hwm_kib": 592604,
+                    "rss_kib": 73756,
+                    "stage": "after_reference_preparation"
+                  },
+                  {
+                    "hwm_kib": 592604,
+                    "rss_kib": 73756,
+                    "stage": "before_input_preparation"
+                  },
+                  {
+                    "hwm_kib": 592604,
+                    "rss_kib": 73756,
+                    "stage": "after_input_preparation"
+                  },
+                  {
+                    "hwm_kib": 592604,
+                    "rss_kib": 73756,
+                    "stage": "before_ciphertext_preparation"
+                  },
+                  {
+                    "hwm_kib": 592604,
+                    "rss_kib": 73756,
+                    "stage": "after_ciphertext_preparation"
+                  },
+                  {
+                    "hwm_kib": 592604,
+                    "rss_kib": 73760,
+                    "stage": "before_garbled_evaluation"
+                  },
+                  {
+                    "hwm_kib": 592604,
+                    "rss_kib": 97712,
+                    "stage": "after_garbled_evaluation"
+                  },
+                  {
+                    "hwm_kib": 592604,
+                    "rss_kib": 97992,
+                    "stage": "after_producer_join"
+                  },
+                  {
+                    "hwm_kib": 592604,
+                    "rss_kib": 97992,
+                    "stage": "after_receipt"
+                  }
+                ],
+                "wall_seconds": 7.201171670000008
+              }
+            },
+            "internal_reduction": 0.3011015737795327,
+            "order": [
+              "evaluate",
+              "stream"
+            ],
+            "repetition": 1,
+            "saved_mib": -0.00390625
+          },
+          {
+            "arms": {
+              "evaluate": {
+                "evaluation": {
+                  "actual_output_commitment_match": true,
+                  "case_id": "shard0_cpu-32",
+                  "ciphertext_bytes": 132399392,
+                  "full_ciphertext_commitments_match": true,
+                  "offer_sha256": "edf0f59fe8dfff712b0b2787be5a45ccc46036ff645bfdb044cebe631ea8789b",
+                  "output_label_sha256": "00a6dbaec8061f04466721df82ab511ca29e7a7b7c60b1a41d19c1d86105a2c7",
+                  "private_path_supplied": false,
+                  "same_uid_isolation_only": true,
+                  "seconds": 3.317239599,
+                  "separate_process": true,
+                  "streaming": false,
+                  "verdict_valid": false
+                },
+                "first_near_peak": "after_reference_trace",
+                "observed_hwm_kib": 592628,
+                "peak_rss_kib": 592628,
+                "pre_evaluator_near_peak": true,
+                "stages": [
+                  {
+                    "hwm_kib": 3588,
+                    "rss_kib": 3588,
+                    "stage": "entry"
+                  },
+                  {
+                    "hwm_kib": 17448,
+                    "rss_kib": 15988,
+                    "stage": "before_reference_trace"
+                  },
+                  {
+                    "hwm_kib": 592628,
+                    "rss_kib": 264576,
+                    "stage": "after_reference_trace"
+                  },
+                  {
+                    "hwm_kib": 592628,
+                    "rss_kib": 264576,
+                    "stage": "after_witness_path"
+                  },
+                  {
+                    "hwm_kib": 592628,
+                    "rss_kib": 264576,
+                    "stage": "before_direct_execution"
+                  },
+                  {
+                    "hwm_kib": 592628,
+                    "rss_kib": 296792,
+                    "stage": "after_direct_execution"
+                  },
+                  {
+                    "hwm_kib": 592628,
+                    "rss_kib": 73756,
+                    "stage": "after_reference_preparation"
+                  },
+                  {
+                    "hwm_kib": 592628,
+                    "rss_kib": 73756,
+                    "stage": "before_input_preparation"
+                  },
+                  {
+                    "hwm_kib": 592628,
+                    "rss_kib": 73756,
+                    "stage": "after_input_preparation"
+                  },
+                  {
+                    "hwm_kib": 592628,
+                    "rss_kib": 73756,
+                    "stage": "before_ciphertext_preparation"
+                  },
+                  {
+                    "hwm_kib": 592628,
+                    "rss_kib": 207852,
+                    "stage": "after_ciphertext_preparation"
+                  },
+                  {
+                    "hwm_kib": 592628,
+                    "rss_kib": 207856,
+                    "stage": "before_garbled_evaluation"
+                  },
+                  {
+                    "hwm_kib": 592628,
+                    "rss_kib": 94148,
+                    "stage": "after_garbled_evaluation"
+                  },
+                  {
+                    "hwm_kib": 592628,
+                    "rss_kib": 94148,
+                    "stage": "after_producer_join"
+                  },
+                  {
+                    "hwm_kib": 592628,
+                    "rss_kib": 94148,
+                    "stage": "after_receipt"
+                  }
+                ],
+                "wall_seconds": 8.368480050000016
+              },
+              "stream": {
+                "evaluation": {
+                  "actual_output_commitment_match": true,
+                  "case_id": "shard0_cpu-32",
+                  "ciphertext_bytes": 132399392,
+                  "full_ciphertext_commitments_match": true,
+                  "offer_sha256": "edf0f59fe8dfff712b0b2787be5a45ccc46036ff645bfdb044cebe631ea8789b",
+                  "output_label_sha256": "00a6dbaec8061f04466721df82ab511ca29e7a7b7c60b1a41d19c1d86105a2c7",
+                  "private_path_supplied": false,
+                  "same_uid_isolation_only": true,
+                  "seconds": 1.919199945,
+                  "separate_process": true,
+                  "streaming": true,
+                  "verdict_valid": false
+                },
+                "first_near_peak": "after_reference_trace",
+                "observed_hwm_kib": 592604,
+                "peak_rss_kib": 592604,
+                "pre_evaluator_near_peak": true,
+                "stages": [
+                  {
+                    "hwm_kib": 3564,
+                    "rss_kib": 3564,
+                    "stage": "entry"
+                  },
+                  {
+                    "hwm_kib": 17424,
+                    "rss_kib": 15964,
+                    "stage": "before_reference_trace"
+                  },
+                  {
+                    "hwm_kib": 592604,
+                    "rss_kib": 264552,
+                    "stage": "after_reference_trace"
+                  },
+                  {
+                    "hwm_kib": 592604,
+                    "rss_kib": 264552,
+                    "stage": "after_witness_path"
+                  },
+                  {
+                    "hwm_kib": 592604,
+                    "rss_kib": 264552,
+                    "stage": "before_direct_execution"
+                  },
+                  {
+                    "hwm_kib": 592604,
+                    "rss_kib": 296764,
+                    "stage": "after_direct_execution"
+                  },
+                  {
+                    "hwm_kib": 592604,
+                    "rss_kib": 73728,
+                    "stage": "after_reference_preparation"
+                  },
+                  {
+                    "hwm_kib": 592604,
+                    "rss_kib": 73728,
+                    "stage": "before_input_preparation"
+                  },
+                  {
+                    "hwm_kib": 592604,
+                    "rss_kib": 73728,
+                    "stage": "after_input_preparation"
+                  },
+                  {
+                    "hwm_kib": 592604,
+                    "rss_kib": 73728,
+                    "stage": "before_ciphertext_preparation"
+                  },
+                  {
+                    "hwm_kib": 592604,
+                    "rss_kib": 73728,
+                    "stage": "after_ciphertext_preparation"
+                  },
+                  {
+                    "hwm_kib": 592604,
+                    "rss_kib": 73732,
+                    "stage": "before_garbled_evaluation"
+                  },
+                  {
+                    "hwm_kib": 592604,
+                    "rss_kib": 97724,
+                    "stage": "after_garbled_evaluation"
+                  },
+                  {
+                    "hwm_kib": 592604,
+                    "rss_kib": 97964,
+                    "stage": "after_producer_join"
+                  },
+                  {
+                    "hwm_kib": 592604,
+                    "rss_kib": 97964,
+                    "stage": "after_receipt"
+                  }
+                ],
+                "wall_seconds": 6.96176011
+              }
+            },
+            "internal_reduction": 0.4214466915267281,
+            "order": [
+              "stream",
+              "evaluate"
+            ],
+            "repetition": 2,
+            "saved_mib": 0.0234375
+          }
+        ]
+      }
+    ],
+    "ciphertext_transfer_reduced": false,
+    "faster_pairs": 6,
+    "malicious_garbler_qualified": false,
+    "negative_controls": {
+      "altered": {
+        "output_emitted": false,
+        "reason": "stream commitment mismatch",
+        "returncode": 101
+      },
+      "restored_replay": {
+        "evaluation": {
+          "actual_output_commitment_match": true,
+          "case_id": "shard0_cpu-32",
+          "ciphertext_bytes": 132399392,
+          "full_ciphertext_commitments_match": true,
+          "offer_sha256": "edf0f59fe8dfff712b0b2787be5a45ccc46036ff645bfdb044cebe631ea8789b",
+          "output_label_sha256": "00a6dbaec8061f04466721df82ab511ca29e7a7b7c60b1a41d19c1d86105a2c7",
+          "private_path_supplied": false,
+          "same_uid_isolation_only": true,
+          "seconds": 2.241836549,
+          "separate_process": true,
+          "streaming": true,
+          "verdict_valid": false
+        },
+        "first_near_peak": "after_reference_trace",
+        "observed_hwm_kib": 592644,
+        "peak_rss_kib": 592644,
+        "pre_evaluator_near_peak": true,
+        "stages": [
+          {
+            "hwm_kib": 3596,
+            "rss_kib": 3596,
+            "stage": "entry"
+          },
+          {
+            "hwm_kib": 17456,
+            "rss_kib": 15996,
+            "stage": "before_reference_trace"
+          },
+          {
+            "hwm_kib": 592644,
+            "rss_kib": 264584,
+            "stage": "after_reference_trace"
+          },
+          {
+            "hwm_kib": 592644,
+            "rss_kib": 264584,
+            "stage": "after_witness_path"
+          },
+          {
+            "hwm_kib": 592644,
+            "rss_kib": 264584,
+            "stage": "before_direct_execution"
+          },
+          {
+            "hwm_kib": 592644,
+            "rss_kib": 296748,
+            "stage": "after_direct_execution"
+          },
+          {
+            "hwm_kib": 592644,
+            "rss_kib": 73712,
+            "stage": "after_reference_preparation"
+          },
+          {
+            "hwm_kib": 592644,
+            "rss_kib": 73712,
+            "stage": "before_input_preparation"
+          },
+          {
+            "hwm_kib": 592644,
+            "rss_kib": 73712,
+            "stage": "after_input_preparation"
+          },
+          {
+            "hwm_kib": 592644,
+            "rss_kib": 73712,
+            "stage": "before_ciphertext_preparation"
+          },
+          {
+            "hwm_kib": 592644,
+            "rss_kib": 73712,
+            "stage": "after_ciphertext_preparation"
+          },
+          {
+            "hwm_kib": 592644,
+            "rss_kib": 73716,
+            "stage": "before_garbled_evaluation"
+          },
+          {
+            "hwm_kib": 592644,
+            "rss_kib": 97772,
+            "stage": "after_garbled_evaluation"
+          },
+          {
+            "hwm_kib": 592644,
+            "rss_kib": 98000,
+            "stage": "after_producer_join"
+          },
+          {
+            "hwm_kib": 592644,
+            "rss_kib": 98000,
+            "stage": "after_receipt"
+          }
+        ],
+        "wall_seconds": 7.289071852000006
+      },
+      "trailing": {
+        "output_emitted": false,
+        "reason": "stream length",
+        "returncode": 101
+      },
+      "truncated": {
+        "output_emitted": false,
+        "reason": "stream length",
+        "returncode": 101
+      }
+    },
+    "pre_evaluator_peak_supported": true,
+    "production_ready": false,
+    "schema": "whir-trace07c/memory-attribution/v1",
+    "seconds": 135.35603945,
+    "timing_gate_passed": true,
+    "trustless_funded_verdict_binding": false
+  },
+  "watchdog": {
+    "breach_reason": null,
+    "enforcer": "linux-proc-tree-aggregate-watchdog",
+    "max_concurrent_tree_pids": 4,
+    "peak_aggregate_tree_rss_mib": 650.4,
+    "peak_worker_tree_hwm_mib": 653.8,
+    "peak_worker_tree_rss_mib": 650.4,
+    "samples": 2568,
+    "total_memory_limit_mib": 6144
+  },
+  "audit": {
+    "real_cases": 2,
+    "matched_pairs": 6,
+    "negative_controls": 3,
+    "timing_gate_passed": true,
+    "pre_evaluator_peak_supported": true
+  }
+}
