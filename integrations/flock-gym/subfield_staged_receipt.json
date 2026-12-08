@@ -1,0 +1,32 @@
+{
+  "schema": "pqgc01b-subfield-staged/v1",
+  "nonfree_ands": 837,
+  "eval_map": {
+    "width": 6,
+    "xor_gates": 6213,
+    "depth": 10,
+    "symbolic_outputs": 248
+  },
+  "byte_input_map": {
+    "width": 4,
+    "xor_gates": 21,
+    "depth": 4,
+    "symbolic_outputs": 27
+  },
+  "byte_output_map": {
+    "width": 3,
+    "xor_gates": 87,
+    "depth": 6,
+    "symbolic_outputs": 8
+  },
+  "interpolation_map": {
+    "width": 6,
+    "xor_gates": 7288,
+    "depth": 11,
+    "symbolic_outputs": 128
+  },
+  "total_xors": 23713,
+  "logic_depth_upper": 32,
+  "composed_bilinear_terms_verified": 837,
+  "scope": "Staged linear maps independently checked by symbolic parity and composition compared to all certified bilinear terms; exact XOR/AND counts for this construction."
+}
