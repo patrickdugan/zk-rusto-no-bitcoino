@@ -140,7 +140,7 @@ fn run(profile: LigeritoProfile, name: &str, chain: bool, blocks: &[Compression]
     hash_count::PQGC_B3_PAIR_CALLS.store(0, Relaxed);
     fs_count::reset();
     op_count::reset();
-    for c in [&op_count::PQGC_EXT_FULL,&op_count::PQGC_EXT_SCALAR,&op_count::PQGC_EXT_SQUARE,&op_count::PQGC_EXT_FIXED]{c.store(0,Relaxed);}
+    for c in [&op_count::PQGC_EXT_FULL,&op_count::PQGC_EXT_SCALAR,&op_count::PQGC_EXT_SQUARE,&op_count::PQGC_EXT_FIXED,&op_count::PQGC_EXT_FULL_BEFORE_TAIL,&op_count::PQGC_EXT_SCALAR_BEFORE_TAIL]{c.store(0,Relaxed);}
     op_count::PQGC_INV_PAIRS.lock().unwrap().clear();
     fs_count::PQGC_TREE_ROWS.store(0, Relaxed);
     fs_count::PQGC_CHAIN_ROWS.store(0, Relaxed);
@@ -168,6 +168,8 @@ fn run(profile: LigeritoProfile, name: &str, chain: bool, blocks: &[Compression]
     let ext_scalar=op_count::PQGC_EXT_SCALAR.load(Relaxed);
     let ext_square=op_count::PQGC_EXT_SQUARE.load(Relaxed);
     let ext_fixed=op_count::PQGC_EXT_FIXED.load(Relaxed);
+    let ext_full_before=op_count::PQGC_EXT_FULL_BEFORE_TAIL.load(Relaxed);
+    let ext_scalar_before=op_count::PQGC_EXT_SCALAR_BEFORE_TAIL.load(Relaxed);
     let ext_generic=ext_full.checked_sub(ext_square+ext_fixed).expect("disjoint source tags");
     let inv_pairs=std::mem::take(&mut *op_count::PQGC_INV_PAIRS.lock().unwrap());
     assert_eq!(inv_pairs.len() as u64,mul.invs);
@@ -257,7 +259,10 @@ fn run(profile: LigeritoProfile, name: &str, chain: bool, blocks: &[Compression]
     let conditional_reciprocal_proxy = (known_nonlinear_products + mul.invs) * 2187;
     assert!(ext_full>0&&ext_scalar>0);
     let ext_base=3*ext_full+2*ext_scalar;
-    assert!(ext_base<=mul.native_muls-a,"extension category must fit tail ledger");
+    assert!(ext_full_before<=ext_full&&ext_scalar_before<=ext_scalar);
+    let ext_tail_base=3*(ext_full-ext_full_before)+2*(ext_scalar-ext_scalar_before);
+    assert!(ext_tail_base<=mul.native_muls-a,"extension tail category must fit tail ledger");
+    assert!(3*ext_full_before+2*ext_scalar_before<=a,"pre-tail extension category must fit ledger");
     let remaining_base=known_nonlinear_products.checked_sub(ext_base).expect("disjoint extension and previous linear tags");
     let reweighted_ext_ands=remaining_base*675+ext_generic*1443+ext_scalar*1350+mul.invs*1057;
     assert!(leaf_calls > 0 && leaf_compr > 0 && pairs > 0);
@@ -343,6 +348,9 @@ fn run(profile: LigeritoProfile, name: &str, chain: bool, blocks: &[Compression]
         format!("\"extension_fixed_tags\":{}",ext_fixed),
         format!("\"extension_generic_calls\":{}",ext_generic),
         format!("\"extension_charged_base_products\":{}",ext_base),
+        format!("\"extension_full_before_tail\":{}",ext_full_before),
+        format!("\"extension_scalar_before_tail\":{}",ext_scalar_before),
+        format!("\"extension_tail_base_products\":{}",ext_tail_base),
         format!("\"remaining_base_products\":{}",remaining_base),
         format!("\"captured_inverse_pairs\":{}",mul.invs),
         format!("\"zero_inverse_inputs\":{}",zero_invs),
