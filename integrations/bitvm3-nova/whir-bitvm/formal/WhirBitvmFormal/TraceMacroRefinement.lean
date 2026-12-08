@@ -60,7 +60,7 @@ theorem path_split (step : S → S → W → Prop) (xs : List W) :
 transition, with a prefix and suffix that share its actual endpoints. -/
 theorem path_exposes_interior (step : S → S → W → Prop)
     (xs ys : List W) (w : W) (start finish : S)
-    (h : ValidPath step start (xs ++ w :: ys) finish) :
+    (h : ValidPath step start (xs ++ (w :: ys)) finish) :
     ∃ a b, ValidPath step start xs a ∧ step a b w ∧
       ValidPath step b ys finish := by
   rcases path_split step xs start finish (w :: ys) h with ⟨a, ha, ht⟩
@@ -71,7 +71,7 @@ theorem path_exposes_interior (step : S → S → W → Prop)
 theorem path_rejects_invalid_interior (step : S → S → W → Prop)
     (xs ys : List W) (w : W) (start finish : S)
     (hbad : ∀ a b, ValidPath step start xs a → ¬ step a b w) :
-    ¬ ValidPath step start (xs ++ w :: ys) finish := by
+    ¬ ValidPath step start (xs ++ (w :: ys)) finish := by
   intro h
   rcases path_exposes_interior step xs ys w start finish h with ⟨a, b, ha, hb, _⟩
   exact hbad a b ha hb
@@ -368,8 +368,7 @@ theorem ram_failed_prefix_rejects [DecidableEq Value] (limit : Nat)
     (mem : Ram Value) (xs ys : List (RamOp Value))
     (hbad : runRam limit mem xs = none) :
     runRam limit mem (xs ++ ys) = none := by
-  rw [ram_run_append limit xs mem ys, hbad]
-  rfl
+  simpa [hbad] using ram_run_append limit xs mem ys
 
 theorem ram_read_after_write [DecidableEq Value] (limit addr : Nat)
     (mem : Ram Value) (v : Value) (haddr : addr < limit) :
