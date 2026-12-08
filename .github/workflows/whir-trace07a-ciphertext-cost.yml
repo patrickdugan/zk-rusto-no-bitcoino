@@ -1,0 +1,105 @@
+name: WHIR TRACE-07A Ciphertext Cost CI
+on:
+  push:
+    branches: ['research/whir-trace07a-ciphertext-cost']
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/scripts/trace07a_ciphertext_cost.py'
+      - '.github/workflows/whir-trace07a-ciphertext-cost.yml'
+  pull_request:
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/scripts/trace07a_ciphertext_cost.py'
+      - '.github/workflows/whir-trace07a-ciphertext-cost.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: whir-trace07a-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  ciphertext-cost:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CARGO_BUILD_JOBS: '4'
+      RAYON_NUM_THREADS: '4'
+      CUDA_VISIBLE_DEVICES: ''
+      RUSTUP_TOOLCHAIN: stable
+    defaults:
+      run:
+        shell: bash
+        working-directory: integrations/bitvm3-nova/whir-bitvm
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Codec controls and locked CPU roles
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/trace07a"
+          mkdir -p "$OUT"
+          rustc --version | tee "$OUT/rust-version.txt"
+          python3 --version | tee "$OUT/python-version.txt"
+          sha256sum Cargo.lock | tee "$OUT/lockfile-sha256.txt"
+          python3 -m py_compile scripts/trace07a_ciphertext_cost.py
+          python3 scripts/trace07a_ciphertext_cost.py --controls-only --out "$OUT/controls.json" | tee "$OUT/controls.log"
+          cargo test --release --locked -j4 --test trace06e_funded_seed_roles --no-run 2>&1 | tee "$OUT/build.log"
+      - name: Real ciphertext cost and public evaluation
+        run: |
+          set -euo pipefail
+          export OUT="$RUNNER_TEMP/trace07a"
+          python3 - <<'PY'
+          import json, os, subprocess, sys, threading
+          from pathlib import Path
+          sys.path.insert(0, str(Path("scripts").resolve()))
+          from whir_proving_shards import ProcessTreeMemoryEnforcer
+          out = Path(os.environ["OUT"])
+          cancel = threading.Event()
+          guard = ProcessTreeMemoryEnforcer(total_memory_mib=6144, cancel_event=cancel)
+          try:
+              proc = subprocess.Popen(
+                  ["python3", "scripts/trace07a_ciphertext_cost.py", "--out", str(out / "receipt.json")],
+                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                  start_new_session=True, bufsize=1)
+              guard.register(proc, memory_mib=6144, label="trace07a")
+              with (out / "replay.log").open("w", encoding="utf-8") as log:
+                  for line in proc.stdout:
+                      log.write(line)
+                      log.flush()
+                      print(line, end="", flush=True)
+              code = proc.wait()
+          finally:
+              telemetry = guard.stop()
+              (out / "rss-watchdog.json").write_text(json.dumps(telemetry, indent=2, sort_keys=True) + "\n")
+              print("TRACE07A_WATCHDOG", json.dumps(telemetry, sort_keys=True))
+          if code or cancel.is_set() or telemetry["breach_reason"] or telemetry["samples"] == 0:
+              raise SystemExit(1)
+          PY
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          out = Path(os.environ["OUT"])
+          r = json.loads((out / "receipt.json").read_text())
+          assert len(r["cases"]) == 2 and len(r["controls"]) == 4
+          assert {c["case_id"] for c in r["cases"]} == {"shard0_cpu-0", "shard0_cpu-32"}
+          assert not r["controls_only"]
+          assert not any(r[k] for k in ("malicious_garbler_qualified", "trustless_funded_verdict_binding", "production_ready"))
+          for c in r["cases"]:
+              assert {m["codec"] for m in c["codecs"]} == {"zlib1", "lzma0"}
+              for m in c["codecs"]:
+                  assert m["restored_bytes"] == c["raw_bytes"] and m["sha256"] == c["raw_sha256"]
+                  assert m["evaluation"]["actual_output_commitment_match"]
+                  assert m["evaluation"]["separate_process"]
+                  assert m["evaluation"]["verdict_valid"] == (c["case_id"] == "shard0_cpu-0")
+                  assert m["evaluation"]["ciphertext_bytes"] == c["raw_bytes"]
+          assert all(set(c["rejected"]) == {"corrupt", "truncated", "trailing"} for c in r["controls"])
+          expected = any(all(next(m["saved_fraction"] for m in c["codecs"] if m["codec"] == k) >= .05
+                             for c in r["cases"]) for k in ("zlib1", "lzma0"))
+          assert r["codec_gate_passed"] == expected
+          print("TRACE07A_AUDIT", json.dumps({"real_cases": 2, "restored_evaluations": 4,
+                "negative_codec_controls": 12, "codec_gate_passed": expected}))
+          PY
+          sha256sum "$OUT/receipt.json" "$OUT/rss-watchdog.json" "$OUT/controls.json" | tee "$OUT/sha256.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: trace07a-${{ github.sha }}
+          path: ${{ runner.temp }}/trace07a
+          if-no-files-found: warn
