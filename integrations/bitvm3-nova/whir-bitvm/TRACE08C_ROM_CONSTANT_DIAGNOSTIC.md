@@ -1,0 +1,9 @@
+# TRACE-08C: authenticated ROM constant propagation diagnostic
+
+Parent: dd2199c5fe1e0613596914f07fedbaad07e7930b (TRACE-08B). Status: REGISTERED, unexecuted. Read AGENTS.md. CPU-only public pinned fixtures. Test-only circuit construction, no transactions or live deployment.
+
+Compare the unchanged shared-authentication macro with a test-only wrapper using the existing macro implementation. In the wrapper, for each generic-fallback instruction, constrain every original instruction bit to the independently authenticated ROM constant, then substitute the corresponding constants into the unchanged macro. Combine the original macro result and all added equality checks. Preserve the full original witness ABI, code-path inputs, dynamic state, boundary equalities and existing verification relation. Do not change the specialized instructions. No host-side input filtering in either circuit arm.
+
+Use the two pinned real windows. Require native honest verification, original macro gate-count pins, registered altered terminal parity, and rejection in both arms for one flipped bit in each of the eight instruction fields on the first generic-fallback step, a changed code-path bit and an interior boundary digest bit. Require invariant counted gates within each arm. Record measured non-free gates and 16-byte/count estimate separately from actual garbled ciphertext. Advancement gate: at least 10% lower non-free gate count on both windows with every parity check passed. This measures the circuit builder's ability to simplify public ROM constants, not a production circuit replacement, malicious-garbler security or a proof of equivalence for arbitrary witnesses.
+
+No new hash, proof parameter, security level, output-label, settlement or availability claims. Archive public count receipts and failures; do not archive raw witness files or secrets.
