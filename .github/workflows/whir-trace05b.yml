@@ -1,0 +1,50 @@
+name: WHIR TRACE-05B Independent Fraud & Statistical Soundness CI
+on:
+  push:
+    branches:
+      - 'research/whir-trace05b-*'
+      - 'feat/whir-bitvm3-*'
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/**'
+      - '.github/workflows/whir-trace05b.yml'
+  pull_request:
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/**'
+      - '.github/workflows/whir-trace05b.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: whir-trace05b-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+jobs:
+  whir-trace05b-locked:
+    name: TRACE-05B Locked Roles, G2 Combinatorics & Majority-of-k CI
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      CARGO_BUILD_JOBS: '4'
+      RAYON_NUM_THREADS: '4'
+      CUDA_VISIBLE_DEVICES: ''
+      RUSTUP_TOOLCHAIN: stable
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update stable toolchain
+        run: rustup update stable && rustup default stable
+      - name: Verify committed lockfile & zero unsafe in root crate
+        run: |
+          test -f integrations/bitvm3-nova/whir-bitvm/Cargo.lock
+          sha256sum integrations/bitvm3-nova/whir-bitvm/Cargo.lock
+          ! grep -rn '\bunsafe\b' src/
+          cargo test --release --locked -j 4
+      - name: Verify TRACE-05B G2 exact integer combinatorics & status ledger
+        run: |
+          python3 integrations/bitvm3-nova/whir-bitvm/scripts/trace05b_g2_statistical_audit.py \
+            --out-receipt /tmp/ci_g2_audit.json
+          python3 integrations/bitvm3-nova/whir-bitvm/scripts/trace05b_build_status.py --check
+      - name: Build locked trace05b_roles & run G2 majority-of-k malicious-party test
+        run: |
+          cd integrations/bitvm3-nova/whir-bitvm
+          cargo build --release --locked -j 4 --bin trace05b_roles
+          cargo test --release --locked -j 4 --test trace04_soundness -- --nocapture
+          cargo test --release --locked -j 4 --test trace05b_g2_majority_and_auth_garble -- --nocapture
