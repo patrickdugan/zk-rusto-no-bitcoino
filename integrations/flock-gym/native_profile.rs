@@ -28,6 +28,8 @@ fn run(profile: LigeritoProfile, name: &str, chain: bool, blocks: &[Compression]
     fs::write(format!("receipts/{label}.proof.bin"), &bytes).unwrap();
     let decoded = R1csProofBundleLigerito::from_bytes(&bytes).expect("proof roundtrip");
     hash_count::reset();
+    hash_count::PQGC_B3_LEAF_CALLS.store(0, Relaxed);
+    hash_count::PQGC_B3_PAIR_CALLS.store(0, Relaxed);
     fs_count::reset();
     op_count::reset();
     fs_count::PQGC_TREE_ROWS.store(0, Relaxed);
@@ -39,6 +41,8 @@ fn run(profile: LigeritoProfile, name: &str, chain: bool, blocks: &[Compression]
     setup.verify(&decoded.commitment, &decoded.proof, &mut ch_v).expect("honest verification");
     let verify_ms = t.elapsed().as_millis();
     let (leaf_calls, leaf_compr, pairs) = hash_count::snapshot();
+    assert_eq!(hash_count::PQGC_B3_LEAF_CALLS.load(Relaxed), leaf_calls, "all counted leaves must be scalar BLAKE3 calls");
+    assert_eq!(hash_count::PQGC_B3_PAIR_CALLS.load(Relaxed), pairs, "all counted pairs must be scalar BLAKE3 calls");
     let (squeezes, squeezed_bytes, pow) = fs_count::snapshot();
     let tree_rows = fs_count::PQGC_TREE_ROWS.load(Relaxed);
     let chain_rows = fs_count::PQGC_CHAIN_ROWS.load(Relaxed);
@@ -64,25 +68,43 @@ fn run(profile: LigeritoProfile, name: &str, chain: bool, blocks: &[Compression]
     let mut trailing = bytes.clone();
     trailing.push(0);
     assert!(R1csProofBundleLigerito::from_bytes(&trailing).is_err());
-    let row = serde_json::json!({
-        "schema": "pqgc01b-native-profile/v2",
-        "profile": name, "transcript": mode, "m": setup.m(), "pcs_m": setup.pcs_params.m,
-        "blocks": blocks.len(), "proof_bundle_bytes": bytes.len(),
-        "prove_ms": prove_ms as u64, "verify_ms": verify_ms as u64,
-        "merkle_leaf_calls": leaf_calls, "merkle_leaf_compressions": leaf_compr,
-        "merkle_pair_calls": pairs, "merkle_hash": "blake3",
-        "fs_squeezes": squeezes, "fs_squeezed_bytes": squeezed_bytes,
-        "fs_tree_schedule_rows": tree_rows, "fs_chain_compressions": chain_rows,
-        "pow_calls": pow, "fused_pow": fused_pow, "standalone_pow": standalone_pow,
-        "hash_compression_proxy": hash_rows, "hash_and_proxy": hash_ands,
-        "f128_mul_calls_including_inv": mul.native_muls, "f128_inv_calls": mul.invs,
-        "f128_mul_calls_excluding_inv": mul.muls_excluding_inv(),
-        "f128_mul_unreduced_calls": unreduced, "counted_mul_and_proxy": counted_mul_proxy,
-        "wrong_domain_rejected": true, "wrong_cap_rejected": true, "trailing_byte_rejected": true,
-        "complete_gate_count": false, "pq_security_qualified": false
-    });
+    let row = format!("{{{}}}", [
+        format!("\"schema\":{:?}", "pqgc01b-native-profile/v2"),
+        format!("\"profile\":{:?}", name),
+        format!("\"transcript\":{:?}", mode),
+        format!("\"m\":{}", setup.m()),
+        format!("\"pcs_m\":{}", setup.pcs_params.m),
+        format!("\"blocks\":{}", blocks.len()),
+        format!("\"proof_bundle_bytes\":{}", bytes.len()),
+        format!("\"prove_ms\":{}", prove_ms),
+        format!("\"verify_ms\":{}", verify_ms),
+        format!("\"merkle_leaf_calls\":{}", leaf_calls),
+        format!("\"merkle_leaf_compressions\":{}", leaf_compr),
+        format!("\"merkle_pair_calls\":{}", pairs),
+        format!("\"merkle_hash\":{:?}", "blake3"),
+        format!("\"fs_squeezes\":{}", squeezes),
+        format!("\"fs_squeezed_bytes\":{}", squeezed_bytes),
+        format!("\"fs_tree_schedule_rows\":{}", tree_rows),
+        format!("\"fs_chain_compressions\":{}", chain_rows),
+        format!("\"pow_calls\":{}", pow),
+        format!("\"fused_pow\":{}", fused_pow),
+        format!("\"standalone_pow\":{}", standalone_pow),
+        format!("\"hash_compression_proxy\":{}", hash_rows),
+        format!("\"hash_and_proxy\":{}", hash_ands),
+        format!("\"f128_mul_calls_including_inv\":{}", mul.native_muls),
+        format!("\"f128_inv_calls\":{}", mul.invs),
+        format!("\"f128_mul_calls_excluding_inv\":{}", mul.muls_excluding_inv()),
+        format!("\"f128_mul_unreduced_calls\":{}", unreduced),
+        format!("\"counted_mul_and_proxy\":{}", counted_mul_proxy),
+        format!("\"wrong_domain_rejected\":{}", true),
+        format!("\"wrong_cap_rejected\":{}", true),
+        format!("\"trailing_byte_rejected\":{}", true),
+        format!("\"merkle_kind_coverage\":{}", true),
+        format!("\"complete_gate_count\":{}", false),
+        format!("\"pq_security_qualified\":{}", false),
+    ].join(","));
     println!("PQGC_PROFILE {row}");
-    fs::write(format!("receipts/{label}.json"), serde_json::to_string_pretty(&row).unwrap()).unwrap();
+    fs::write(format!("receipts/{label}.json"), &row).unwrap();
 }
 fn main() {
     assert!(env::var_os("FLOCK_NO_GRIND").is_none(), "no grinding bypass");
