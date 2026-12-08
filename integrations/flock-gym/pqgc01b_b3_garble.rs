@@ -230,9 +230,9 @@ fn main(){
     // outside the logical wire range. No allocation follows untrusted counts.
     let mut bad=lines.clone();bad[0]="PQGCB3V1 999 896 512 69506";assert!(parse(&bad.join("\n")).is_err());
     let mut bad=lines.clone();bad[1]="999999999 1 2 XOR";assert!(parse(&bad.join("\n")).is_err());
-    let mut bad=lines.clone();bad[1]="0 1 898 OR";assert!(parse(&bad.join("\n")).is_err());
+    let mut bad=lines.clone();let bad_gate=format!("0 1 {} OR",net.inputs+2);bad[1]=&bad_gate;assert!(parse(&bad.join("\n")).is_err());
     let mut bad=lines.clone();bad.pop();assert!(parse(&bad.join("\n")).is_err());
-    let mut bad=lines.clone();let last=bad.len()-1;bad[last]="999999999";assert!(parse(&bad.join("\n")).is_err());
+    let mut bad=lines.clone();let last=bad.len()-1;let mut ids=net.outputs.clone();ids[0]=net.inputs+2+net.rows.len();let bad_outputs=ids.iter().map(usize::to_string).collect::<Vec<_>>().join(" ");bad[last]=&bad_outputs;assert!(parse(&bad.join("\n")).is_err());
     assert!(parse(&format!("{raw}trailing\n")).is_err());
     let mut rng=ChaCha20Rng::seed_from_u64(0xc0de_016b);
     let mut previous=None;let mut rows=Vec::new();
