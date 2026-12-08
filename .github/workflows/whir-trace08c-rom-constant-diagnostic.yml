@@ -40,7 +40,7 @@ jobs:
           sha256sum Cargo.lock | tee "$OUT/lockfile-sha256.txt"
           cargo test --release --locked -j4 --lib trace08c_rom_constant_diagnostic --no-run 2>&1 | tee "$OUT/build.log"
           for start in 0 32; do
-            TRACE08C_START="$start" cargo test --release --locked -j4 --lib trace08c_rom_constant_diagnostic -- --nocapture --test-threads=1 2>&1 | tee "$OUT/window-$start.log"
+            TRACE08C_START="$start" cargo test --release --locked -j4 --lib trace08c_rom_constant_diagnostic -- --ignored --nocapture --test-threads=1 2>&1 | tee "$OUT/window-$start.log"
           done
           export OUT
           python3 - <<'PY'
