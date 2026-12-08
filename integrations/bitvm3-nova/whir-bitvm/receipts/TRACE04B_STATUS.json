@@ -47,8 +47,20 @@
       "sample_garbled_v2_nonfree_gates": 1467800,
       "sample_garbled_v2_mib": 22.4
     },
-    "G2": { "status": "in_progress" },
-    "G3": { "status": "pending" },
+    "G2": {
+      "status": "passed",
+      "receipt": "receipts/trace04b_g2_auth_dispute.json",
+      "commands": [
+        "cargo test --release --locked -j 4 --lib bip340 -- --nocapture",
+        "cargo test --release --locked -j 4 --test trace04b_g2_auth_dispute -- --nocapture"
+      ],
+      "signature_scheme": "BIP-340 Schnorr over secp256k1 (zero extra crates, --locked)",
+      "honest_signed_rounds": 22,
+      "malicious_signed_rounds": 23,
+      "isolated_fraud_step": 500000,
+      "peak_rss_kib": 1779384
+    },
+    "G3": { "status": "in_progress" },
     "G4": { "status": "pending" },
     "G5": { "status": "pending" }
   },
@@ -57,7 +69,7 @@
     "deterministic_program_bound": true,
     "native_instruction_refinement": true,
     "circuit_instruction_refinement": true,
-    "authenticated_dispute": false,
+    "authenticated_dispute": true,
     "full_bitcoin_bisection_enforced": false,
     "garbled_transition_verified": true,
     "formal_model_verified": false,

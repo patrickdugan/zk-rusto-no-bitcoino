@@ -1,8 +1,10 @@
 //! Complete transparent Spartan-WHIR verifier circuit & BitVM3 enforcement on M12/M14 `CircuitContext`.
+pub mod bip340;
 pub mod bisection;
 pub mod bitvm3;
 pub mod codec;
 pub mod constants;
+pub mod dispute_v2;
 pub mod fast_field;
 pub mod merkle_multi;
 pub mod poseidon;
