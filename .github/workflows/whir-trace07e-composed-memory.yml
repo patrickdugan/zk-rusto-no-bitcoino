@@ -1,0 +1,133 @@
+name: WHIR TRACE-07E Composed Memory CI
+on:
+  push:
+    branches: ['research/whir-trace07e-composed-memory']
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/tests/trace07e_composed_roles.rs'
+      - 'integrations/bitvm3-nova/whir-bitvm/scripts/trace07e_composed_memory.py'
+      - '.github/workflows/whir-trace07e-composed-memory.yml'
+  pull_request:
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/tests/trace07e_composed_roles.rs'
+      - 'integrations/bitvm3-nova/whir-bitvm/scripts/trace07e_composed_memory.py'
+      - '.github/workflows/whir-trace07e-composed-memory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: trace07e-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  composed-memory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CARGO_BUILD_JOBS: '4'
+      RAYON_NUM_THREADS: '4'
+      CUDA_VISIBLE_DEVICES: ''
+      RUSTUP_TOOLCHAIN: stable
+    defaults:
+      run:
+        shell: bash
+        working-directory: integrations/bitvm3-nova/whir-bitvm
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Locked CPU build
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/trace07e"
+          mkdir -p "$OUT"
+          rustc --version | tee "$OUT/rust-version.txt"
+          python3 --version | tee "$OUT/python-version.txt"
+          sha256sum Cargo.lock | tee "$OUT/lockfile-sha256.txt"
+          python3 -m py_compile scripts/trace07e_composed_memory.py
+          cargo test --release --locked -j4 --test trace06e_funded_seed_roles --test trace07e_composed_roles --no-run 2>&1 | tee "$OUT/build.log"
+      - name: Matched four-arm evaluator and memory guard
+        run: |
+          set -euo pipefail
+          export OUT="$RUNNER_TEMP/trace07e"
+          python3 - <<'PY'
+          import json, os, subprocess, sys, threading
+          from pathlib import Path
+          sys.path.insert(0, str(Path("scripts").resolve()))
+          from whir_proving_shards import ProcessTreeMemoryEnforcer
+          out = Path(os.environ["OUT"])
+          cancel = threading.Event()
+          guard = ProcessTreeMemoryEnforcer(total_memory_mib=6144, cancel_event=cancel)
+          try:
+              proc = subprocess.Popen(
+                  ["python3", "scripts/trace07e_composed_memory.py", "--out", str(out / "receipt.json")],
+                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                  start_new_session=True, bufsize=1)
+              guard.register(proc, memory_mib=6144, label="trace07e")
+              with (out / "replay.log").open("w", encoding="utf-8") as log:
+                  for line in proc.stdout:
+                      log.write(line)
+                      log.flush()
+                      print(line, end="", flush=True)
+              code = proc.wait()
+          finally:
+              telemetry = guard.stop()
+              (out / "rss-watchdog.json").write_text(json.dumps(telemetry, indent=2, sort_keys=True) + "\n")
+              print("TRACE07E_WATCHDOG", json.dumps(telemetry, sort_keys=True))
+          if code or cancel.is_set() or telemetry["breach_reason"] or telemetry["samples"] == 0:
+              raise SystemExit(1)
+          PY
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          out=Path(os.environ["OUT"])
+          r=json.loads((out/"receipt.json").read_text())
+          assert r["schema"]=="whir-trace07e/composed-memory/v1"
+          assert len(r["cases"])==2
+          assert {c["case_id"] for c in r["cases"]}=={"shard0_cpu-0","shard0_cpu-32"}
+          modes=["full_evaluate","full_stream","window_evaluate","window_stream"]
+          identity=("summary","selected_checkpoint_hashes_sha256","witness_serialized_sha256",
+                    "packed_witness_sha256","descriptor_id","operator_window_root","native_verdict","native_nonfree")
+          stages=["entry","before_reference_trace","after_reference_trace","after_witness_path",
+                  "before_direct_execution","after_direct_execution","after_reference_preparation",
+                  "before_input_preparation","after_input_preparation","before_ciphertext_preparation",
+                  "after_ciphertext_preparation","before_garbled_evaluation","after_garbled_evaluation",
+                  "after_producer_join","after_receipt"]
+          for c in r["cases"]:
+              assert set(c["arms"])==set(modes)
+              assert c["order"]==(modes if c["case_id"]=="shard0_cpu-0" else modes[::-1])
+              baseline=c["arms"]["full_evaluate"]["reference"]
+              labels=set()
+              offers=set()
+              for k,arm in c["arms"].items():
+                  ref,ev=arm["reference"],arm["evaluation"]
+                  assert all(ref[i]==baseline[i] for i in identity)
+                  assert ref["summary"]["accepted"] and ref["summary"]["total_steps"]==7137082
+                  assert ref["reference_mode"]==k.split("_")[0]
+                  assert ref["native_verdict"]==ev["verdict_valid"]==(c["case_id"]=="shard0_cpu-0")
+                  assert ref["retained_checkpoints"]==(7137083 if k.startswith("full_") else 9)
+                  assert ref["retained_step_kinds"]==(7137082 if k.startswith("full_") else 0)
+                  assert ev["streaming"]==k.endswith("_stream")
+                  assert ev["full_ciphertext_commitments_match"] and ev["actual_output_commitment_match"]
+                  assert ev["separate_process"] and not ev["private_path_supplied"]
+                  assert ev["ciphertext_bytes"]==c["ciphertext_bytes"]
+                  assert [s["stage"] for s in arm["stages"]]==stages
+                  assert all(s["rss_kib"]>0 and s["hwm_kib"]>0 for s in arm["stages"])
+                  labels.add(ev["output_label_sha256"])
+                  offers.add(ev["offer_sha256"])
+              assert len(labels)==len(offers)==1
+              compact=c["arms"]["window_stream"]["peak_rss_kib"]
+              assert c["reference_saved_mib"]==(c["arms"]["full_stream"]["peak_rss_kib"]-compact)/1024
+              assert c["stream_saved_mib"]==(c["arms"]["window_evaluate"]["peak_rss_kib"]-compact)/1024
+          neg=r["negative_controls"]
+          for k in ("altered","truncated","trailing"):
+              assert neg[k]["returncode"]!=0 and not neg[k]["output_emitted"]
+          assert neg["restored_replay"]["evaluation"]["full_ciphertext_commitments_match"]
+          assert r["reference_memory_gate_passed"]==all(c["reference_saved_mib"]>=128 for c in r["cases"])
+          assert r["stream_memory_gate_passed"]==all(c["stream_saved_mib"]>=64 for c in r["cases"])
+          assert not any(r[k] for k in ("ciphertext_transfer_reduced","malicious_garbler_qualified","trustless_funded_verdict_binding","production_ready"))
+          print("TRACE07E_AUDIT",json.dumps({"real_cases":2,"matched_arms":8,"negative_controls":3,"reference_memory_gate_passed":r["reference_memory_gate_passed"],"stream_memory_gate_passed":r["stream_memory_gate_passed"]}))
+          PY
+          sha256sum "$OUT/receipt.json" "$OUT/rss-watchdog.json" | tee "$OUT/sha256.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: trace07e-${{ github.sha }}
+          path: ${{ runner.temp }}/trace07e
+          if-no-files-found: warn
