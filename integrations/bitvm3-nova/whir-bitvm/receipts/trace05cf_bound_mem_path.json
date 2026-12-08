@@ -1,0 +1,18 @@
+{
+  "authenticated_trace_root": "e6192b54fcae14d318aa581a34cc997f58349b5ce3b7e004066970389b84879d",
+  "bound_nonfree": 8275483,
+  "descriptor_id": "c4aece94b85bef77a13ca2b8bd032ca70f86e988f86a9d42d13fb4e4fe07f7c4",
+  "end_step": 40,
+  "fixture": "shard0_cpu",
+  "formal_implementation_refinement": false,
+  "full_macro_schedule_enforcement": false,
+  "negative_checks": 18,
+  "positive_checks": 1,
+  "production_ready": false,
+  "schema": "whir-trace05cf/bound-memory-path/v1",
+  "scope": "host-checked exact interval and fixed circuit endpoints, independent context digest required; no signed or funded dispute selection",
+  "start_step": 32,
+  "statement_id": "c5ba330c1abfcb11294660a57cf007e3259179ab4c20dfcb7540b8ab0d67e037",
+  "total_microsteps": 7137082,
+  "unbound_nonfree": 8274971
+}
