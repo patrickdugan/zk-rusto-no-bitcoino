@@ -1,0 +1,11 @@
+{
+  "schema": "pqgc01b-frobenius-boundary/v1",
+  "transition_cases": 272,
+  "eq_cases": 128,
+  "assertions": 944,
+  "baseline_transition_products": 14144,
+  "factored_transition_products": 4896,
+  "per_layer_baseline": 52,
+  "per_layer_factored": 18,
+  "scope": "Exact GF128 parity of pinned four-state transition recurrence and characteristic-two equality factors; native same-proof comparison required."
+}
