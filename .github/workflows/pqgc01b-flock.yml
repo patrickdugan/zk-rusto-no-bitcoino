@@ -1,4 +1,4 @@
-name: PQGC-01B Flock mixed675 and matched garbling
+name: PQGC-01B Flock extension and reciprocal ledger
 on:
   push:
     branches: [research/pqgc01b-flock]
@@ -93,6 +93,12 @@ jobs:
           diff -u integrations/flock-gym/mixed675_receipt.json mixed675_actual.json
           node integrations/flock-gym/mixed675_bristol.mjs crt24-netlists/gf128_mixed675.bristol > crt24-netlists/mixed675-construction.json
           diff -u integrations/flock-gym/mixed675_bristol_receipt.json crt24-netlists/mixed675-construction.json
+          node integrations/flock-gym/mixed1443_probe.mjs > mixed1443_actual.json
+          diff -u integrations/flock-gym/mixed1443_receipt.json mixed1443_actual.json
+          node integrations/flock-gym/mixed1443_bristol.mjs crt24-netlists/f256_mixed1443.bristol > crt24-netlists/mixed1443-construction.json
+          diff -u integrations/flock-gym/mixed1443_bristol_receipt.json crt24-netlists/mixed1443-construction.json
+          node integrations/flock-gym/reciprocal675_probe.mjs crt24-netlists/gf128_mixed675.bristol crt24-netlists/reciprocal675.bristol > crt24-netlists/reciprocal675-construction.json
+          diff -u integrations/flock-gym/reciprocal675_receipt.json crt24-netlists/reciprocal675-construction.json
           (cd crt24-netlists && sha256sum *.bristol > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
@@ -142,13 +148,13 @@ jobs:
             subfield_crt24_actual.json
             mixed705_actual.json
             mixed675_actual.json
+            mixed1443_actual.json
             crt24-netlists/
             rank/
             dag/
-  bitvm3-fragment-garbling:
-    needs: primitives
+  native-extension-ledger:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 30
     env:
       RAYON_NUM_THREADS: '4'
       CARGO_BUILD_JOBS: '4'
@@ -161,104 +167,69 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 795666a6ab0912b876aad3ef35b7f9dc187574dc
-          path: trace05b
+          repository: succinctlabs/flock
+          ref: d5050a6baaccec3270c0609dd74c9f8d75dd5f24
+          path: flock
           persist-credentials: false
-      - uses: actions/download-artifact@v4
+      - uses: actions/setup-node@v4
         with:
-          name: b3-netlists
-          path: netlists
-      - uses: actions/download-artifact@v4
-        with:
-          name: crt24-netlists
-          path: crt24-netlists
+          node-version: '22'
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: 1.100.1
-      - name: Verify pins and install isolated BLAKE3 fragment benchmark
+      - name: Verify pins and regenerate exact DAG programs
         shell: bash
         run: |
-          mkdir -p receipts crt24-receipts
-          git -C sidecar rev-parse HEAD > receipts/sidecar-head.txt
-          git -C trace05b rev-parse HEAD > receipts/trace05b-head.txt
-          test "$(cat receipts/trace05b-head.txt)" = 795666a6ab0912b876aad3ef35b7f9dc187574dc
-          (cd netlists && sha256sum -c SHA256SUMS)
-          (cd crt24-netlists && sha256sum -c SHA256SUMS)
-          rustc -Vv > receipts/toolchain.txt
-          cargo -V >> receipts/toolchain.txt
-          lscpu > receipts/cpu.txt
-          pkg=trace05b/integrations/bitvm3-nova/whir-bitvm
-          grep -F 'af374b4a5bb5a805ecaea749c61ff446986e8f10' "$pkg/Cargo.toml" "$pkg/Cargo.lock" > receipts/garbler-pin.txt
-          sha256sum "$pkg/Cargo.lock" > receipts/lock.sha256
-          cp sidecar/integrations/flock-gym/pqgc01b_b3_garble.rs "$pkg/src/bin/pqgc01b_b3_garble.rs"
-          cp sidecar/integrations/flock-gym/pqgc01b_crt24_garble.rs "$pkg/src/bin/pqgc01b_crt24_garble.rs"
-      - name: Build against original locked TRACE-05B dependency graph
+          mkdir -p flock/receipts
+          git -C sidecar rev-parse HEAD > flock/receipts/sidecar-head.txt
+          git -C flock rev-parse HEAD > flock/receipts/upstream-head.txt
+          test "$(cat flock/receipts/upstream-head.txt)" = d5050a6baaccec3270c0609dd74c9f8d75dd5f24
+          rustc -Vv > flock/receipts/toolchain.txt
+          cargo -V >> flock/receipts/toolchain.txt
+          node -v >> flock/receipts/toolchain.txt
+          lscpu > flock/receipts/cpu.txt
+          sha256sum flock/Cargo.lock > flock/receipts/lock.sha256
+          node sidecar/integrations/flock-gym/matrix_dag_probe.mjs flock/receipts > flock/receipts/dag-construction.json
+          diff -u sidecar/integrations/flock-gym/matrix_dag_receipt.json flock/receipts/dag-construction.json
+          node sidecar/integrations/flock-gym/matrix_balanced_probe.mjs flock/receipts > flock/receipts/balanced-construction.json
+          diff -u sidecar/integrations/flock-gym/matrix_balanced_receipt.json flock/receipts/balanced-construction.json
+          python3 sidecar/integrations/flock-gym/instrument.py flock 2>&1 | tee flock/receipts/instrument.log
+          python3 sidecar/integrations/flock-gym/instrument_v3.py flock 2>&1 | tee -a flock/receipts/instrument.log
+          python3 sidecar/integrations/flock-gym/instrument_v4.py flock 2>&1 | tee -a flock/receipts/instrument.log
+          python3 sidecar/integrations/flock-gym/instrument_v7.py flock 2>&1 | tee -a flock/receipts/instrument.log
+          python3 sidecar/integrations/flock-gym/instrument_v8.py flock 2>&1 | tee -a flock/receipts/instrument.log
+          python3 sidecar/integrations/flock-gym/instrument_v9.py flock 2>&1 | tee -a flock/receipts/instrument.log
+          python3 sidecar/integrations/flock-gym/instrument_v12.py flock 2>&1 | tee -a flock/receipts/instrument.log
+          python3 sidecar/integrations/flock-gym/instrument_v13.py flock 2>&1 | tee -a flock/receipts/instrument.log
+          python3 sidecar/integrations/flock-gym/instrument_v14.py flock 2>&1 | tee -a flock/receipts/instrument.log
+          python3 sidecar/integrations/flock-gym/instrument_v15.py flock 2>&1 | tee -a flock/receipts/instrument.log
+          node sidecar/integrations/flock-gym/matrix_rank_probe.mjs flock/receipts > flock/receipts/rank-construction.json
+          diff -u sidecar/integrations/flock-gym/matrix_rank_receipt.json flock/receipts/rank-construction.json
+          python3 sidecar/integrations/flock-gym/instrument_v20.py flock 2>&1 | tee -a flock/receipts/instrument.log
+          git -C flock diff --check
+      - name: Certify installed plans and verify identical full native proofs
+        working-directory: flock
         shell: bash
         run: |
-          export CARGO_TARGET_DIR="$PWD/target-garbler"
           set +e
-          /usr/bin/time -v cargo build --release --locked --manifest-path trace05b/integrations/bitvm3-nova/whir-bitvm/Cargo.toml --bin pqgc01b_b3_garble --bin pqgc01b_crt24_garble 2>&1 | tee receipts/build.log
+          export PQGC_RECEIPT_DIR="$PWD/receipts"
+          /usr/bin/time -v cargo bench --locked -p flock-prover --bench verifier_hash_count --features hash-count,mul-count 2>&1 | tee receipts/hash-profile.log
           rc=${PIPESTATUS[0]}
-          echo "$rc" > receipts/build.exit
-          sha256sum -c receipts/lock.sha256 || exit 1
+          echo "$rc" > receipts/hash-profile.exit
+          (cd .. && sha256sum -c flock/receipts/lock.sha256) || exit 1
           exit "$rc"
-      - name: Execute one and four compression fragments in separate CPU processes
-        shell: bash
+      - name: Audit exact V15 replay, extension categories and captured reciprocal checks
+        working-directory: flock
         run: |
-          set +e
-          failed=0
-          for n in 1 4; do
-            arm="b3-$n"
-            mkdir -p "receipts/$arm"
-            /usr/bin/time -v target-garbler/release/pqgc01b_b3_garble "$arm" "netlists/blake3_$n.pqgcb3" "receipts/$arm" 2>&1 | tee "receipts/$arm/run.log"
-            rc=${PIPESTATUS[0]}
-            echo "$rc" > "receipts/$arm/run.exit"
-            if [ "$rc" -ne 0 ]; then failed=1; fi
-            rm -f "receipts/$arm/"temporary*.ct
-          done
-          exit "$failed"
-      - name: Audit measured fragment receipts and matched first compression
-        run: |
-          python3 sidecar/integrations/flock-gym/compare_b3_garbling.py receipts netlists > receipts/comparison.json
-          cat receipts/comparison.json
-      - name: Hash reports
+          python3 ../sidecar/integrations/flock-gym/compare_extension_ledger.py receipts > receipts/extension-comparison.json
+          cat receipts/extension-comparison.json
+      - name: Hash all reports after audit
         if: always()
+        working-directory: flock
         run: |
-          (cd receipts && find . -type f ! -name '*.ct' ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          (cd receipts && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: pqgc01b-bitvm3-b3-chain-v16
-          path: |
-            receipts/
-            !receipts/**/*.ct
-      - name: Measure four GF128 multiplier circuits on matched inputs
-        shell: bash
-        run: |
-          set +e
-          failed=0
-          for arm in subfield crt24 mixed705 mixed675; do
-            mkdir -p "crt24-receipts/$arm"
-            /usr/bin/time -v target-garbler/release/pqgc01b_crt24_garble "$arm" "crt24-netlists/gf128_$arm.bristol" "crt24-receipts/$arm" 2>&1 | tee "crt24-receipts/$arm/run.log"
-            rc=${PIPESTATUS[0]}
-            echo "$rc" > "crt24-receipts/$arm/run.exit"
-            if [ "$rc" -ne 0 ]; then failed=1; fi
-            rm -f "crt24-receipts/$arm/"temporary*.ct
-          done
-          exit "$failed"
-      - name: Audit actual multiplier ciphertexts and matched label checks
-        run: |
-          python3 sidecar/integrations/flock-gym/compare_mixed675_garbling.py crt24-receipts crt24-netlists > crt24-receipts/comparison.json
-          cat crt24-receipts/comparison.json
-      - name: Hash multiplier reports
-        if: always()
-        working-directory: crt24-receipts
-        run: |
-          (find . -type f ! -name '*.ct' ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: pqgc01b-mixed675-garbling-v19
-          path: |
-            crt24-receipts/
-            !crt24-receipts/**/*.ct
+          name: flock-native-extension-ledger-v20
+          path: flock/receipts/
