@@ -1,0 +1,392 @@
+{
+  "source": "GitHub Actions job log extracted JSON; not original ZIP bytes",
+  "source_commit": "2f939e8e3528d662609320f8a0ca9125f4c8085d",
+  "tested_merge": "c9f61eb91e978c35aa9f5626e9890f73555ce832",
+  "matched_blobs": [
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/src/trace08e_set_constant_macro.rs",
+      "sha": "71f2a6213f0abf8dc38ec7b842913421159c3b5c",
+      "match": true
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/src/trace08d_set_constant_local.rs",
+      "sha": "af657c177614c257c861869fa87fc8d1ebcd3e31",
+      "match": true
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/src/trace_step_circuits_v2.rs",
+      "sha": "ce2e95081ef8bce476c0c75df0576455a4c77c37",
+      "match": true
+    },
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/Cargo.lock",
+      "sha": "e81ffc73771ac1757f4c3595414c570707b1f343",
+      "match": true
+    },
+    {
+      "path": ".github/workflows/whir-trace08e-set-constant-macro.yml",
+      "sha": "eaa245191085311ce07fab13674785398871da53",
+      "match": true
+    }
+  ],
+  "run_id": 48076748274,
+  "job_id": 147513830481,
+  "artifact": {
+    "id": 16176271059,
+    "github_reported_sha256": "7b5630e7516e23ce177039aca35a2f7a4b6a9ae7470a3a3cb4f496f2d84e6a68",
+    "receipt_sha256": "2b74d2d7941a6c01abe0f8ec8b2f42e40edf6e4e8b6c4eacedf6bff368de536d",
+    "watchdog_sha256": "d60f5d11f8a88119e32e467865d235aa14c83623ad1d771e8f2b53bea83e15c2"
+  },
+  "cases": [
+    {
+      "advancement_gate_passed": true,
+      "arms": [
+        {
+          "candidate": false,
+          "controls": [
+            {
+              "case": "honest",
+              "expected": true,
+              "verdict": true
+            },
+            {
+              "case": "operator",
+              "expected": true,
+              "verdict": true
+            },
+            {
+              "case": "terminal_endpoint",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "interior_boundary",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "u0",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "u1",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "q",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "r",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "transcript",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "memory_root",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "leaf24",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "proof_cursor",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "pc",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "step_index",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "latch",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "halted",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "flags",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "code_path",
+              "expected": false,
+              "verdict": false
+            }
+          ],
+          "nonfree": 10293259
+        },
+        {
+          "candidate": true,
+          "controls": [
+            {
+              "case": "honest",
+              "expected": true,
+              "verdict": true
+            },
+            {
+              "case": "operator",
+              "expected": true,
+              "verdict": true
+            },
+            {
+              "case": "terminal_endpoint",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "interior_boundary",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "u0",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "u1",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "q",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "r",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "transcript",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "memory_root",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "leaf24",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "proof_cursor",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "pc",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "step_index",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "latch",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "halted",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "flags",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "code_path",
+              "expected": false,
+              "verdict": false
+            }
+          ],
+          "nonfree": 3269563
+        }
+      ],
+      "case_id": "shard0_cpu-0",
+      "garblings": [
+        {
+          "actual_output_commitment_match": true,
+          "candidate": false,
+          "ciphertext_bytes": 164691888,
+          "ciphertext_count": 10293243,
+          "ciphertext_merkle_root": "a60f7b5e6060821f621ba2a2d813130bf91a6bea6038d21dd042689795b4ee66",
+          "ciphertext_sha256": "7bda8ecaceaba8c0de96b303d6a9dafec71e77c4720c8be1ec401a053ed7ec3b",
+          "evaluate_seconds": 2.554766937,
+          "expected": true,
+          "garble_seconds": 2.736597583,
+          "same_process_fixture": true,
+          "seconds": 5.934268978,
+          "verdict": true,
+          "verified_full_ciphertext": true
+        },
+        {
+          "actual_output_commitment_match": true,
+          "candidate": false,
+          "ciphertext_bytes": 164691888,
+          "ciphertext_count": 10293243,
+          "ciphertext_merkle_root": "e7167616cf3dcce774c90c4147f555e65edc8fbd40b5d20a3f59080f3c30fe8b",
+          "ciphertext_sha256": "d8f1581044877ea4ddd344c04e4c951b07eeb739207da16a6ef016c0622be727",
+          "evaluate_seconds": 2.627378311,
+          "expected": false,
+          "garble_seconds": 2.771535676,
+          "same_process_fixture": true,
+          "seconds": 6.041237657,
+          "verdict": false,
+          "verified_full_ciphertext": true
+        },
+        {
+          "actual_output_commitment_match": true,
+          "candidate": true,
+          "ciphertext_bytes": 52312944,
+          "ciphertext_count": 3269559,
+          "ciphertext_merkle_root": "6fdd845fecb528675631869f0506c78f277b5f56cd17b12fc664dfa5e75f200f",
+          "ciphertext_sha256": "e7f28c7f06a21f6ee08d205c3da1f0d11dfe8ffe6e27db2e6ea023e24ea8c8e0",
+          "evaluate_seconds": 0.943310361,
+          "expected": true,
+          "garble_seconds": 1.032829952,
+          "same_process_fixture": true,
+          "seconds": 2.196458492,
+          "verdict": true,
+          "verified_full_ciphertext": true
+        },
+        {
+          "actual_output_commitment_match": true,
+          "candidate": true,
+          "ciphertext_bytes": 52312944,
+          "ciphertext_count": 3269559,
+          "ciphertext_merkle_root": "fd81716813e48cd28da034eca16fea658874b32259ec0aefc4635fdb0106dc57",
+          "ciphertext_sha256": "54003d9ebd72d027ab4c3a3e5f5d319538a6d443efd8741fc4763a001ab8c7e2",
+          "evaluate_seconds": 0.959148474,
+          "expected": false,
+          "garble_seconds": 1.033854509,
+          "same_process_fixture": true,
+          "seconds": 2.209868253,
+          "verdict": false,
+          "verified_full_ciphertext": true
+        }
+      ],
+      "production_relation_changed": false,
+      "reference_steps": 7137082,
+      "replaced_steps": 4,
+      "saved_nonfree": 7023696,
+      "schema": "whir-trace08e/set-constant-macro/v1",
+      "seconds": 52.543692045,
+      "security_promoted": false,
+      "unchanged_control": false
+    },
+    {
+      "advancement_gate_passed": false,
+      "arms": [
+        {
+          "candidate": false,
+          "controls": [
+            {
+              "case": "honest",
+              "expected": true,
+              "verdict": true
+            },
+            {
+              "case": "operator",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "terminal_endpoint",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "interior_boundary",
+              "expected": false,
+              "verdict": false
+            }
+          ],
+          "nonfree": 8274971
+        },
+        {
+          "candidate": true,
+          "controls": [
+            {
+              "case": "honest",
+              "expected": true,
+              "verdict": true
+            },
+            {
+              "case": "operator",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "terminal_endpoint",
+              "expected": false,
+              "verdict": false
+            },
+            {
+              "case": "interior_boundary",
+              "expected": false,
+              "verdict": false
+            }
+          ],
+          "nonfree": 8274971
+        }
+      ],
+      "case_id": "shard0_cpu-32",
+      "garblings": [],
+      "production_relation_changed": false,
+      "reference_steps": 7137082,
+      "replaced_steps": 0,
+      "saved_nonfree": 0,
+      "schema": "whir-trace08e/set-constant-macro/v1",
+      "seconds": 13.007470181,
+      "security_promoted": false,
+      "unchanged_control": true
+    }
+  ],
+  "audit": {
+    "advancement_gate_passed": true,
+    "unchanged_control": true,
+    "fresh_garblings": 4
+  },
+  "watchdog": {
+    "breach_reason": null,
+    "enforcer": "linux-proc-tree-aggregate-watchdog",
+    "max_concurrent_tree_pids": 2,
+    "peak_aggregate_tree_rss_mib": 302.1,
+    "peak_worker_tree_hwm_mib": 303.4,
+    "peak_worker_tree_rss_mib": 302.1,
+    "samples": 1205,
+    "total_memory_limit_mib": 6144
+  }
+}
