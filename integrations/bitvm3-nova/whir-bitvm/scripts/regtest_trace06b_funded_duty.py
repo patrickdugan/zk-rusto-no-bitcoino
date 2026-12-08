@@ -84,7 +84,7 @@ def edge(parent_txid_le, parent_amt, tree, name, outputs, sequence, presigner):
             "digest": digest, "txid_le": compute_txid_le(ins, outputs), "name": name}
 
 
-def spend(e, party, *, chunk=None, attesters=None, slots=(0, 1), outputs=None,
+def spend(e, party, *, chunk=None, pieces=None, attesters=None, slots=(0, 1), outputs=None,
           gate_sig=None, party_sig=None, attester_sigs=None):
     outs = e["outputs"] if outputs is None else outputs
     msg = e["digest"](outs)
@@ -97,8 +97,11 @@ def spend(e, party, *, chunk=None, attesters=None, slots=(0, 1), outputs=None,
         wit.extend(reversed(sigs))
     wit.append(new_sig(msg, party) if party_sig is None else party_sig)
     wit.append(e["gate_sig"] if gate_sig is None else gate_sig)
+    require(chunk is None or pieces is None, "single item or split opening")
     if chunk is not None:
         wit.append(chunk)
+    if pieces is not None:
+        wit.extend(reversed(pieces))
     wit += [e["leaf"]["script"], e["leaf"]["control_block"]]
     return serialize_tx(2, e["inputs"], outs, [wit], 0)
 
@@ -109,6 +112,11 @@ def create_graph(wrpc, row, op, ch, attesters, gate, change, op_dest, ch_dest):
     # and claimed endpoint; the external verifier supplies the verdict.
     public_claim = {k: v for k, v in row.items()
                     if k not in ("reference_verdict_valid", "reference_next_hash", "delivery_chunk_hex")}
+    chunk = bytes.fromhex(row["delivery_chunk_hex"])
+    pieces = [chunk[:64], chunk[64:]]
+    # Stock relay policy bounds each ordinary Tapscript stack item to
+    # 80 bytes. Bind the two 64-byte pieces as well as the full chunk digest.
+    public_claim["delivery_piece_sha256"] = [sha256(p).hex() for p in pieces]
     nonce = secrets.token_bytes(32)
     scope = sha256(b"WHIR-TRACE06B/scope/v1" + nonce + canonical(public_claim))
     assertion_sig = new_sig(scope, op)
@@ -126,9 +134,9 @@ def create_graph(wrpc, row, op, ch, attesters, gate, change, op_dest, ch_dest):
         ("honest", scope_prefix + p_gate + push_data(pub(op)) + OP_CHECKSIGVERIFY + quorum),
         ("invalid", scope_prefix + p_gate + push_data(pub(ch)) + OP_CHECKSIGVERIFY + quorum),
     ])
-    chunk_hash = bytes.fromhex(row["delivery_chunk_sha256"])
+    chunk_checks = b"".join(OP_SHA256 + push_data(sha256(p)) + OP_EQUALVERIFY for p in pieces)
     duty = build_p2tr_from_leaves(internal, [
-        ("deliver", scope_prefix + OP_SHA256 + push_data(chunk_hash) + OP_EQUALVERIFY + p_gate + p_op),
+        ("deliver", scope_prefix + chunk_checks + p_gate + p_op),
         ("withholding", scope_prefix + push_small_int(CSV_DUTY) + OP_CHECKSEQUENCEVERIFY + OP_DROP + p_gate + p_ch),
     ])
     bond_tree = build_p2tr_from_leaves(internal, [
@@ -271,9 +279,14 @@ def run(binary, manifest):
                 txs.append(chain.accept(spend(g["activation"], ch), "activate"))
                 chunk = bytes.fromhex(row["delivery_chunk_hex"])
                 chain.reject(f"{i}:early_withholding", spend(g["withholding"], ch))
-                chain.reject(f"{i}:wrong_chunk", spend(g["delivery"], op, chunk=bytes([chunk[0]^1])+chunk[1:]))
-                chain.reject(f"{i}:wrong_delivery_signer", spend(g["delivery"], ch, chunk=chunk))
-                txs.append(chain.accept(spend(g["delivery"], op, chunk=chunk), "deliver"))
+                pieces = [chunk[:64], chunk[64:]]
+                chain.reject(f"{i}:unsplit_128byte_opening", spend(g["delivery"], op, chunk=chunk))
+                chain.reject(f"{i}:wrong_chunk", spend(g["delivery"], op, pieces=[bytes([pieces[0][0]^1])+pieces[0][1:],pieces[1]]))
+                chain.reject(f"{i}:missing_piece", spend(g["delivery"], op, pieces=pieces[:1]))
+                if pieces[0] != pieces[1]:
+                    chain.reject(f"{i}:reordered_pieces", spend(g["delivery"], op, pieces=pieces[::-1]))
+                chain.reject(f"{i}:wrong_delivery_signer", spend(g["delivery"], ch, pieces=pieces))
+                txs.append(chain.accept(spend(g["delivery"], op, pieces=pieces), "deliver"))
                 honest = row["reference_verdict_valid"]
                 win = g["honest"] if honest else g["invalid"]
                 loser = g["invalid"] if honest else g["honest"]
@@ -281,6 +294,9 @@ def run(binary, manifest):
                 other = ch if honest else op
                 chain.reject(f"{i}:one_attester", spend(win, party, attesters=attest, slots=(0,)))
                 chain.reject(f"{i}:no_attesters", spend(win, party, attesters=attest, slots=()))
+                chain.reject(f"{i}:three_attesters_exact_two_script", spend(win, party, attesters=attest, slots=(0,1,2)))
+                for slots in ((0,2),(1,2)):
+                    require(chain.allowed(spend(win, party, attesters=attest, slots=slots))["allowed"], "alternate exact-two quorum")
                 chain.reject(f"{i}:wrong_party", spend(win, other, attesters=attest))
                 sigs = [new_sig(win["msg"], attest[j]) if j < 2 else b"" for j in range(3)]
                 chain.reject(f"{i}:cross_verdict_signatures", spend(loser, other, attesters=attest, attester_sigs=sigs))
@@ -319,7 +335,7 @@ def run(binary, manifest):
                 chain.mine(CSV_DUTY)
                 # Relative timelock is a lower bound, not an expiry of
                 # the delivery path: after maturity, both branches can race.
-                require(chain.allowed(spend(g["delivery"], op, chunk=chunk))["allowed"], "late response race")
+                require(chain.allowed(spend(g["delivery"], op, pieces=[chunk[:64],chunk[64:]]))["allowed"], "late response race")
                 txs.append(chain.accept(raw, "withholding_award"))
                 if i == 0:
                     block = txs[-1]["blockhash"]
