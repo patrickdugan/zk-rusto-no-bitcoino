@@ -1,4 +1,4 @@
-name: PQGC-01B Flock verifier profiling
+name: PQGC-01B Flock interpolation profiling
 on:
   push:
     branches: [research/pqgc01b-flock]
@@ -20,11 +20,17 @@ jobs:
       - run: |
           node integrations/flock-gym/gate_probe.mjs > primitive_actual.json
           diff -u integrations/flock-gym/primitive_receipt.json primitive_actual.json
+      - name: Replay additive interpolation reference
+        run: |
+          node integrations/flock-gym/interpolation_probe.mjs > interpolation_actual.json
+          diff -u integrations/flock-gym/interpolation_receipt.json interpolation_actual.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: primitive-receipt
-          path: primitive_actual.json
+          path: |
+            primitive_actual.json
+            interpolation_actual.json
   native-hash-profile:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -56,6 +62,7 @@ jobs:
           rustc -Vv > flock/receipts/toolchain.txt
           cargo -V >> flock/receipts/toolchain.txt
           python3 sidecar/integrations/flock-gym/instrument.py flock 2>&1 | tee flock/receipts/instrument.log
+          python3 sidecar/integrations/flock-gym/instrument_v3.py flock 2>&1 | tee -a flock/receipts/instrument.log
           git -C flock diff --check
           git -C flock diff > flock/receipts/instrument.diff
       - name: Matched CPU proof generation and native verification
@@ -72,5 +79,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: flock-native-hash-profile-v2
+          name: flock-native-interpolation-v3
           path: flock/receipts/
