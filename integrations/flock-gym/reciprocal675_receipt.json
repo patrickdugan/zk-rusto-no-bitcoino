@@ -1,0 +1,18 @@
+{
+  "schema": "pqgc01b-reciprocal675/v1",
+  "input_bits": 256,
+  "outputs": [
+    "strict_accept",
+    "totalized_reject"
+  ],
+  "base_multiplication_ands": 675,
+  "strict_predicate_ands": 802,
+  "totalized_predicate_ands": 1057,
+  "total_gates": 25173,
+  "xor_gates": 24116,
+  "strict_prefix_gates": 24404,
+  "parsed_cases": 400,
+  "strict_accepts": 161,
+  "totalized_accepts": 162,
+  "scope": "Exact relation y=x^-1 for nonzero x; totalized relation agrees with native inv(0)=0. Check bits must be bound to acceptance in a full verifier."
+}
