@@ -1,0 +1,72 @@
+name: WHIR TRACE-08A Authentication Cost CI
+on:
+  push:
+    branches: ['research/whir-trace08a-authentication-cost']
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/src/trace_step_circuits_v2.rs'
+      - '.github/workflows/whir-trace08a-authentication-cost.yml'
+  pull_request:
+    paths:
+      - 'integrations/bitvm3-nova/whir-bitvm/src/trace_step_circuits_v2.rs'
+      - '.github/workflows/whir-trace08a-authentication-cost.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: trace08a-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  authentication-cost:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CARGO_BUILD_JOBS: '4'
+      RAYON_NUM_THREADS: '4'
+      CUDA_VISIBLE_DEVICES: ''
+      RUSTUP_TOOLCHAIN: stable
+    defaults:
+      run:
+        shell: bash
+        working-directory: integrations/bitvm3-nova/whir-bitvm
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Native digest parity and isolated circuit counts
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/trace08a"
+          mkdir -p "$OUT"
+          rustc --version | tee "$OUT/rust-version.txt"
+          sha256sum Cargo.lock | tee "$OUT/lockfile-sha256.txt"
+          cargo test --release --locked -j4 --lib trace08a_authentication_cost_inventory -- --nocapture --test-threads=1 2>&1 | tee "$OUT/replay.log"
+          export OUT
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          out=Path(os.environ["OUT"])
+          matches=[json.loads(s.split("TRACE08A_RECEIPT ",1)[1]) for s in (out/"replay.log").read_text().splitlines() if "TRACE08A_RECEIPT " in s]
+          assert len(matches)==1
+          r=matches[0]
+          assert r["schema"]=="whir-trace08a/authentication-cost/v1"
+          assert r["sha256_blocks"]==99 and r["shared_macro_authentication_calls"]==27
+          rows={g["gadget"]:g for g in r["gadgets"]}
+          assert len(r["gadgets"])==4 and set(rows)=={"header","registers","transcript","leaf24"}
+          for k, m, b in (("header",298,5),("registers",165,3),("transcript",150,3),("leaf24",117,2)):
+              g=rows[k]
+              assert g["message_bytes"]==m and g["sha256_blocks"]==b
+              assert g["native_parity"]==2 and g["wrong_digest_rejected"]==2
+              assert g["nonfree_gate_count"]>0
+              assert g["estimated_ciphertext_bytes"]==16*g["nonfree_gate_count"]
+          assert r["standalone_projected_nonfree"]==9*sum(rows[k]["nonfree_gate_count"] for k in ("header","registers","transcript"))
+          assert r["standalone_projected_ciphertext_bytes"]==16*r["standalone_projected_nonfree"]
+          assert r["measured_macro_ciphertext_bytes"]==[164691888,132399392]
+          assert not any(r[k] for k in ("exact_marginal_attribution","verifier_changed","security_promoted"))
+          (out/"receipt.json").write_text(json.dumps(r,indent=2,sort_keys=True)+"\n")
+          print("TRACE08A_AUDIT",json.dumps({"gadgets":4,"native_parity":8,"negative_controls":8}))
+          PY
+          sha256sum "$OUT/receipt.json" | tee "$OUT/sha256.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: trace08a-${{ github.sha }}
+          path: ${{ runner.temp }}/trace08a
+          if-no-files-found: warn
