@@ -1,4 +1,4 @@
-name: PQGC-01B Flock subfield circuit profiling
+name: PQGC-01B Flock BitVM3 primitive garbling
 on:
   push:
     branches: [research/pqgc01b-flock]
@@ -39,6 +39,11 @@ jobs:
           node integrations/flock-gym/subfield_bristol_probe.mjs gf128_subfield.bristol > subfield_bristol_actual.json
           diff -u integrations/flock-gym/subfield_bristol_receipt.json subfield_bristol_actual.json
           sha256sum gf128_subfield.bristol > gf128_subfield.bristol.sha256
+      - name: Replay matched Karatsuba Bristol reference
+        run: |
+          node integrations/flock-gym/karatsuba_bristol_probe.mjs gf128_karatsuba.bristol > karatsuba_bristol_actual.json
+          diff -u integrations/flock-gym/karatsuba_bristol_receipt.json karatsuba_bristol_actual.json
+          sha256sum gf128_karatsuba.bristol > gf128_karatsuba.bristol.sha256
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -53,9 +58,13 @@ jobs:
             subfield_bristol_actual.json
             gf128_subfield.bristol
             gf128_subfield.bristol.sha256
-  native-hash-profile:
+            karatsuba_bristol_actual.json
+            gf128_karatsuba.bristol
+            gf128_karatsuba.bristol.sha256
+  bitvm3-garbling:
+    needs: primitives
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     env:
       RAYON_NUM_THREADS: '4'
       CARGO_BUILD_JOBS: '4'
@@ -68,39 +77,67 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          repository: succinctlabs/flock
-          ref: d5050a6baaccec3270c0609dd74c9f8d75dd5f24
-          path: flock
+          ref: 795666a6ab0912b876aad3ef35b7f9dc187574dc
+          path: trace05b
           persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: primitive-receipt
+          path: netlists
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: 1.100.1
-      - name: Install guarded profiling-only instrumentation
+      - name: Verify pins and install isolated benchmark binary
         shell: bash
         run: |
-          mkdir -p flock/receipts
-          git -C flock rev-parse HEAD > flock/receipts/upstream-head.txt
-          git -C sidecar rev-parse HEAD > flock/receipts/sidecar-head.txt
-          rustc -Vv > flock/receipts/toolchain.txt
-          cargo -V >> flock/receipts/toolchain.txt
-          python3 sidecar/integrations/flock-gym/instrument.py flock 2>&1 | tee flock/receipts/instrument.log
-          python3 sidecar/integrations/flock-gym/instrument_v3.py flock 2>&1 | tee -a flock/receipts/instrument.log
-          python3 sidecar/integrations/flock-gym/instrument_v4.py flock 2>&1 | tee -a flock/receipts/instrument.log
-          git -C flock diff --check
-          git -C flock diff > flock/receipts/instrument.diff
-      - name: Matched CPU proof generation and native verification
-        working-directory: flock
+          mkdir -p receipts
+          git -C sidecar rev-parse HEAD > receipts/sidecar-head.txt
+          git -C trace05b rev-parse HEAD > receipts/trace05b-head.txt
+          test "$(cat receipts/trace05b-head.txt)" = 795666a6ab0912b876aad3ef35b7f9dc187574dc
+          (cd netlists && sha256sum -c gf128_karatsuba.bristol.sha256 gf128_subfield.bristol.sha256)
+          rustc -Vv > receipts/toolchain.txt
+          cargo -V >> receipts/toolchain.txt
+          lscpu > receipts/cpu.txt
+          pkg=trace05b/integrations/bitvm3-nova/whir-bitvm
+          grep -F 'af374b4a5bb5a805ecaea749c61ff446986e8f10' "$pkg/Cargo.toml" "$pkg/Cargo.lock" > receipts/garbler-pin.txt
+          sha256sum "$pkg/Cargo.lock" > receipts/lock.sha256
+          cp sidecar/integrations/flock-gym/pqgc01b_garble.rs "$pkg/src/bin/pqgc01b_garble.rs"
+      - name: Build against the original locked TRACE-05B dependency graph
+        shell: bash
+        run: |
+          export CARGO_TARGET_DIR="$PWD/target-garbler"
+          set +e
+          /usr/bin/time -v cargo build --release --locked --manifest-path trace05b/integrations/bitvm3-nova/whir-bitvm/Cargo.toml --bin pqgc01b_garble 2>&1 | tee receipts/build.log
+          rc=${PIPESTATUS[0]}
+          echo "$rc" > receipts/build.exit
+          sha256sum -c receipts/lock.sha256 || exit 1
+          exit "$rc"
+      - name: Execute matched primitive cases in separate CPU processes
         shell: bash
         run: |
           set +e
-          set -o pipefail
-          /usr/bin/time -v cargo bench --locked -p flock-prover --bench verifier_hash_count --features hash-count,mul-count 2>&1 | tee receipts/hash-profile.log
-          rc=${PIPESTATUS[0]}
-          echo "$rc" > receipts/hash-profile.exit
-          (cd receipts && sha256sum -- * > SHA256SUMS)
-          exit "$rc"
+          failed=0
+          for arm in karatsuba subfield; do
+            mkdir -p "receipts/$arm"
+            /usr/bin/time -v target-garbler/release/pqgc01b_garble "$arm" "netlists/gf128_$arm.bristol" "receipts/$arm" 2>&1 | tee "receipts/$arm/run.log"
+            rc=${PIPESTATUS[0]}
+            echo "$rc" > "receipts/$arm/run.exit"
+            if [ "$rc" -ne 0 ]; then failed=1; fi
+            rm -f "receipts/$arm/"temporary*.ct
+          done
+          exit "$failed"
+      - name: Audit measured A/B receipts
+        run: |
+          python3 sidecar/integrations/flock-gym/compare_garbling.py receipts/karatsuba/karatsuba.json receipts/subfield/subfield.json > receipts/comparison.json
+          cat receipts/comparison.json
+      - name: Hash reports
+        if: always()
+        run: |
+          (cd receipts && find . -type f ! -name '*.ct' ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: flock-native-linear-v4
-          path: flock/receipts/
+          name: pqgc01b-bitvm3-garbling-v6
+          path: |
+            receipts/
+            !receipts/**/*.ct
