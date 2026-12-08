@@ -73,7 +73,7 @@ export function probe(emitTerms=false) {
   const outFan=Array(128).fill(0);for(const t of terms)for(let i=0;i<128;i++)if((t.o>>BigInt(i))&1n)outFan[i]++;
   const outputXors=outFan.reduce((s,n)=>s+Math.max(0,n-1),0);
   const receipt = {schema:"pqgc01b-gf128-subfield-bilinear/v1",assertions:asserts,byte_field_pairs:65536,field_basis_pairs:16384,random_field_pairs:128,edge_field_pairs:16,extension_basis_rank:128,interpolation_points:31,byte_multiplication_ands:27,premerge_rank_terms:837,nonfree_ands:terms.length,input_xors_without_cse:inputXors,output_xors_without_cse:outputXors,total_xors_without_cse:inputXors+outputXors,previous_karatsuba_ands:2187,scope:"Explicit bilinear XOR-AND-XOR reference over pinned GHASH and phi8 basis; complete ordered basis-pair equivalence certificate for this circuit; no full verifier or garbling measurement."};
-  return emitTerms ? {receipt,terms} : receipt;
+  return emitTerms ? {receipt,terms,evalMasks,byteTerms,lag,embed,mul} : receipt;
 }
 import { pathToFileURL } from "node:url";
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
