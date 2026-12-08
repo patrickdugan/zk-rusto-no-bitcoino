@@ -1,0 +1,16 @@
+{
+  "cells": 16896,
+  "early_rollback_counterexample": {
+    "confirmation": 1,
+    "delay": 4,
+    "maturity_only_bound": true,
+    "reclaim_possible_at_maturity": true,
+    "reject_survives_early_rollback_without_reconfirmation": false,
+    "rollback_depth": 1
+  },
+  "formula_mismatches": 0,
+  "qualification": "finite chain-prefix model only",
+  "rollback_schedules": 191488,
+  "safe_cells": 5456,
+  "unsafe_cells": 11440
+}
