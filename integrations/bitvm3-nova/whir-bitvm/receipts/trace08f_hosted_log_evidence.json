@@ -1,0 +1,55 @@
+{
+  "source": "GitHub Actions job log extracted JSON; not original ZIP bytes",
+  "source_commit": "4c113c237036f77511ae41b54adc63714f46427f",
+  "tested_merge": "5fd0b178f01be4a40c88f33a04ae81ada16bfd65",
+  "matched_blobs": [
+    {
+      "path": "integrations/bitvm3-nova/whir-bitvm/formal/Trace08FSetConstant.lean",
+      "sha": "e1f955e883647027fb85d866f92c422483bd1ac8",
+      "match": true
+    },
+    {
+      "path": ".github/workflows/whir-trace08f-set-constant-formal.yml",
+      "sha": "8328fcd8360b75c6f3fcc10c24888be0b0052a31",
+      "match": true
+    }
+  ],
+  "run_id": 48078316614,
+  "job_id": 147519166750,
+  "artifact": {
+    "id": 16175119922,
+    "github_reported_sha256": "dab7943270fbebbe6358a612b431ab2a575895b1fffeb65c92fc6acf6c88ab50",
+    "receipt_sha256": "174d0c0675a597f905fa7f5f1c88cd960b6ced6f20485e88e7110cb64c4dca93"
+  },
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "receipt": {
+    "model_only": true,
+    "rust_refinement_proved": false,
+    "schema": "whir-trace08f/abstract-equivalence/v1",
+    "security_promoted": false,
+    "theorems": {
+      "fields_iff_update": [
+        "propext"
+      ],
+      "local_equivalence": [
+        "propext"
+      ],
+      "mismatched_successor_rejected": [
+        "propext"
+      ],
+      "noncanonical_rejected": [],
+      "other_state_preserved": [
+        "propext"
+      ],
+      "pinned_dispatch_equivalence": [
+        "propext"
+      ],
+      "sticky_preserved": [
+        "propext"
+      ],
+      "wrong_immediate_rejected": [
+        "propext"
+      ]
+    }
+  }
+}
