@@ -101,18 +101,28 @@ impl B3Chain {''')
         op_count::PQGC_UNREDUCED.fetch_add(1, Ordering::Relaxed);
         ghash_mul_unreduced(self, rhs)''')
     target.write_text(s)
+    target = root / "crates/flock-merkle/src/hashing.rs"
+    s = target.read_text()
+    s = once(s, 'pub mod hash_count {\n', '''pub mod hash_count {
+    pub static PQGC_B3_LEAF_CALLS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    pub static PQGC_B3_PAIR_CALLS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+''')
+    s = once(s, 'pub fn hash_leaf(data: &[u8], kind: HashKind) -> Hash {\n', '''pub fn hash_leaf(data: &[u8], kind: HashKind) -> Hash {
+    #[cfg(feature = "hash-count")]
+    if kind == HashKind::Blake3 {
+        hash_count::PQGC_B3_LEAF_CALLS.fetch_add(1, Relaxed);
+    }
+''')
+    s = once(s, 'pub fn hash_pair(left: &Hash, right: &Hash, kind: HashKind) -> Hash {\n', '''pub fn hash_pair(left: &Hash, right: &Hash, kind: HashKind) -> Hash {
+    #[cfg(feature = "hash-count")]
+    if kind == HashKind::Blake3 {
+        hash_count::PQGC_B3_PAIR_CALLS.fetch_add(1, Relaxed);
+    }
+''')
+    target.write_text(s)
     # Reuse the existing bench target, with a single source replacement.
     target = root / "crates/flock-prover/benches/verifier_hash_count.rs"
     target.write_text(Path(__file__).with_name("native_profile.rs").read_text())
-    # The benchmark uses serde_json for receipts. It is already a workspace
-    # dependency and a dependency in the pinned lockfile. Add only if needed.
-    manifest = root / "crates/flock-prover/Cargo.toml"
-    s = manifest.read_text()
-    if "serde_json" not in s:
-        # Avoid changing Cargo.lock: use bincode / std only, or fail explicitly
-        # if the upstream lock does not already list this dependency.
-        s = once(s, "[dev-dependencies]\n", "[dev-dependencies]\nserde_json = { workspace = true }\n")
-        manifest.write_text(s)
     print("tree schedule: 8193 sizes checked; guarded upstream instrumentation installed")
 
 if __name__ == "__main__":
