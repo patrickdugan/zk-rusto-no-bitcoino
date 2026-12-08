@@ -1,0 +1,153 @@
+{
+  "label_acquisition_qualified": false,
+  "production_ready": false,
+  "rows": [
+    {
+      "case_id": "shard0_cpu-0",
+      "exact_reference_bytes": true,
+      "execute_nonfree": 10293259,
+      "input_bytes": 21956,
+      "input_sha256": "8edcd3f70b194394deb75ab89980b9917a54c6ee57bdc19036f4939cf34f91c8",
+      "piece_bytes": 64,
+      "verdict_valid": true
+    },
+    {
+      "case_id": "shard0_cpu-0",
+      "exact_reference_bytes": true,
+      "execute_nonfree": 10293259,
+      "input_bytes": 21956,
+      "input_sha256": "8edcd3f70b194394deb75ab89980b9917a54c6ee57bdc19036f4939cf34f91c8",
+      "piece_bytes": 80,
+      "verdict_valid": true
+    },
+    {
+      "case_id": "shard0_cpu-32",
+      "exact_reference_bytes": true,
+      "execute_nonfree": 8274971,
+      "input_bytes": 21956,
+      "input_sha256": "103897d2ed239f09a26c8a9dee12ab0fa06285b37b8914b1f7c75e9d06b00a1f",
+      "piece_bytes": 64,
+      "verdict_valid": false
+    },
+    {
+      "case_id": "shard0_cpu-32",
+      "exact_reference_bytes": true,
+      "execute_nonfree": 8274971,
+      "input_bytes": 21956,
+      "input_sha256": "103897d2ed239f09a26c8a9dee12ab0fa06285b37b8914b1f7c75e9d06b00a1f",
+      "piece_bytes": 80,
+      "verdict_valid": false
+    },
+    {
+      "case_id": "shard0_gpu-0",
+      "exact_reference_bytes": true,
+      "execute_nonfree": 10293259,
+      "input_bytes": 21956,
+      "input_sha256": "c72a99e2bf1a15661f4ee64ca3b3ea9cce67c716eb4b680c0a214baa2fe6da26",
+      "piece_bytes": 64,
+      "verdict_valid": true
+    },
+    {
+      "case_id": "shard0_gpu-0",
+      "exact_reference_bytes": true,
+      "execute_nonfree": 10293259,
+      "input_bytes": 21956,
+      "input_sha256": "c72a99e2bf1a15661f4ee64ca3b3ea9cce67c716eb4b680c0a214baa2fe6da26",
+      "piece_bytes": 80,
+      "verdict_valid": true
+    },
+    {
+      "case_id": "shard0_gpu-32",
+      "exact_reference_bytes": true,
+      "execute_nonfree": 8274971,
+      "input_bytes": 21956,
+      "input_sha256": "5f239d7b6cec3486707d3fe3ed7c6871fa23979ba266d868b32bf866fbc6d628",
+      "piece_bytes": 64,
+      "verdict_valid": false
+    },
+    {
+      "case_id": "shard0_gpu-32",
+      "exact_reference_bytes": true,
+      "execute_nonfree": 8274971,
+      "input_bytes": 21956,
+      "input_sha256": "5f239d7b6cec3486707d3fe3ed7c6871fa23979ba266d868b32bf866fbc6d628",
+      "piece_bytes": 80,
+      "verdict_valid": false
+    },
+    {
+      "case_id": "shard1_cpu-0",
+      "exact_reference_bytes": true,
+      "execute_nonfree": 10293259,
+      "input_bytes": 21956,
+      "input_sha256": "cb8c271fd02c2d4c5eabb61162e6618cb303c07b934fda107dca611cbb6de926",
+      "piece_bytes": 64,
+      "verdict_valid": true
+    },
+    {
+      "case_id": "shard1_cpu-0",
+      "exact_reference_bytes": true,
+      "execute_nonfree": 10293259,
+      "input_bytes": 21956,
+      "input_sha256": "cb8c271fd02c2d4c5eabb61162e6618cb303c07b934fda107dca611cbb6de926",
+      "piece_bytes": 80,
+      "verdict_valid": true
+    },
+    {
+      "case_id": "shard1_cpu-32",
+      "exact_reference_bytes": true,
+      "execute_nonfree": 8274971,
+      "input_bytes": 21956,
+      "input_sha256": "828f242504cf9245f71f5f884ee49a8a843279d4dee2096095824bf71e727fdb",
+      "piece_bytes": 64,
+      "verdict_valid": false
+    },
+    {
+      "case_id": "shard1_cpu-32",
+      "exact_reference_bytes": true,
+      "execute_nonfree": 8274971,
+      "input_bytes": 21956,
+      "input_sha256": "828f242504cf9245f71f5f884ee49a8a843279d4dee2096095824bf71e727fdb",
+      "piece_bytes": 80,
+      "verdict_valid": false
+    },
+    {
+      "case_id": "shard1_gpu-0",
+      "exact_reference_bytes": true,
+      "execute_nonfree": 10293259,
+      "input_bytes": 21956,
+      "input_sha256": "3342f60f301c5c65f400b910c1b1763163748d3833929d60884857330781d0d3",
+      "piece_bytes": 64,
+      "verdict_valid": true
+    },
+    {
+      "case_id": "shard1_gpu-0",
+      "exact_reference_bytes": true,
+      "execute_nonfree": 10293259,
+      "input_bytes": 21956,
+      "input_sha256": "3342f60f301c5c65f400b910c1b1763163748d3833929d60884857330781d0d3",
+      "piece_bytes": 80,
+      "verdict_valid": true
+    },
+    {
+      "case_id": "shard1_gpu-32",
+      "exact_reference_bytes": true,
+      "execute_nonfree": 8274971,
+      "input_bytes": 21956,
+      "input_sha256": "96130805038fa266fcb57f51433b1c3870a93d8f204a8feb2270bf8c85ea797e",
+      "piece_bytes": 64,
+      "verdict_valid": false
+    },
+    {
+      "case_id": "shard1_gpu-32",
+      "exact_reference_bytes": true,
+      "execute_nonfree": 8274971,
+      "input_bytes": 21956,
+      "input_sha256": "96130805038fa266fcb57f51433b1c3870a93d8f204a8feb2270bf8c85ea797e",
+      "piece_bytes": 80,
+      "verdict_valid": false
+    }
+  ],
+  "schema": "whir-trace06c/recovered-input-evaluation/v1",
+  "scope": "independent pinned reference path derivation and ExecuteMode evaluation of recovered confirmed-transaction input; no active-label or funded verdict qualification",
+  "trustless_funded_verdict_binding": false
+}
