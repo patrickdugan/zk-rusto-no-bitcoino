@@ -1,0 +1,18 @@
+{
+  "schema": "pqgc01b-prefix-joint-expanded/v30",
+  "mode": "joint",
+  "inputs": 1064,
+  "outputs": 2048,
+  "gates": 1786779,
+  "nonfree_gates": 30241,
+  "xor_gates": 1756538,
+  "serialized_bytes": 21449564,
+  "original_linear_maps_matched": 128,
+  "shared_coordinate_networks": 2,
+  "full_products": 11,
+  "outer_ands": 14368,
+  "outer_xors": 14344,
+  "parsed_cases": 16,
+  "output_bit_assertions": 32768,
+  "assertions": 197958
+}
