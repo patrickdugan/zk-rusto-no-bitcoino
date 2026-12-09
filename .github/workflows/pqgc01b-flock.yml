@@ -1,4 +1,4 @@
-name: PQGC-01B Flock connected original basis V35
+name: PQGC-01B Flock connected running claim V36
 on:
   push:
     branches: [research/pqgc01b-flock]
@@ -79,11 +79,17 @@ jobs:
           for mode,arm in zip(("dense","lane"),original["arms"],strict=True):
               assert json.loads(Path(f"receipts/{mode}-basis.json").read_text())==arm
           PY
-          node --max-old-space-size=4096 "$d/connect_residual_v35.mjs" netlists > receipts/construction.json
-          rm netlists/slim-residual-l*.pqgcpb netlists/direct.pqgcpb netlists/dense.pqgcpb netlists/lane.pqgcpb
+          node --max-old-space-size=4096 "$d/connect_residual_v35.mjs" netlists > receipts/v35-construction.json
+          mv netlists/connected.pqgcpb netlists/v35-connected.pqgcpb
+          sha256sum netlists/v35-connected.pqgcpb > receipts/v35-netlist-sha256.txt
+          grep -Fx '5b97a7ed2124968e442df8eaeeb2f1c76b4ff3e1396eb355a79fb44148cbb7cc  netlists/v35-connected.pqgcpb' receipts/v35-netlist-sha256.txt
+          node --max-old-space-size=4096 "$d/running_claim_v36.mjs" netlists netlists/f128.bristol netlists/f256.bristol > receipts/running-construction.json
+          cp netlists/isolated-claim-fixtures.json netlists/bound-claim-fixtures.json receipts/
+          node --max-old-space-size=4096 "$d/connect_claim_v36.mjs" netlists > receipts/construction.json
+          rm netlists/slim-residual-l*.pqgcpb netlists/direct.pqgcpb netlists/dense.pqgcpb netlists/lane.pqgcpb netlists/v35-connected.pqgcpb netlists/running.pqgcpb
           cp "netlists/$ARM-fixtures.json" receipts/
           sha256sum netlists/*.bristol "netlists/$ARM.pqgcpb" > receipts/netlist-sha256.txt
-          python3 -m py_compile "$d/compare_basis_v35.py" "$d/instrument_v35_reference.py"
+          python3 -m py_compile "$d/compare_claim_v36.py" "$d/instrument_v36_reference.py"
       - name: Verify pins and install isolated benchmark
         run: |
           git -C sidecar rev-parse HEAD > receipts/sidecar-head.txt
@@ -102,7 +108,9 @@ jobs:
           s=Path("sidecar/integrations/flock-gym/pqgc01b_final_tail_garble.rs").read_text()
           a='"connected"=>(18884,257,68279189,2130525)'
           assert s.count(a)==1
-          (Path(sys.argv[1])/"src/bin/pqgc01b_final_tail_garble.rs").write_text(s.replace(a,'"connected"=>(18884,257,69530072,2157198)'))
+          s=s.replace(a,'"connected"=>(30916,257,72617850,2221902)')
+          assert s.count("70_000_000")==1
+          (Path(sys.argv[1])/"src/bin/pqgc01b_final_tail_garble.rs").write_text(s.replace("70_000_000","73_000_000"))
           PY
       - name: Build locked streaming garbler
         shell: bash
@@ -125,7 +133,7 @@ jobs:
           exit "$rc"
       - name: Audit actual ciphertexts and fixture outputs
         run: |
-          python3 sidecar/integrations/flock-gym/compare_basis_v35.py garble receipts netlists > receipts/comparison.json
+          python3 sidecar/integrations/flock-gym/compare_claim_v36.py garble receipts netlists > receipts/comparison.json
           cat receipts/comparison.json
       - name: Hash receipts
         if: always()
@@ -135,7 +143,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: final-arithmetic-v35-${{ matrix.arm }}
+          name: final-arithmetic-v36-${{ matrix.arm }}
           path: |
             receipts/
             !receipts/**/*.ct
@@ -161,7 +169,7 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          pattern: final-arithmetic-v35-*
+          pattern: final-arithmetic-v36-*
           path: arm-receipts
           merge-multiple: false
       - uses: dtolnay/rust-toolchain@stable
@@ -171,17 +179,17 @@ jobs:
         run: |
           mkdir -p receipts fixtures
           for arm in connected; do
-            (cd "arm-receipts/final-arithmetic-v35-$arm" && sha256sum -c SHA256SUMS)
+            (cd "arm-receipts/final-arithmetic-v36-$arm" && sha256sum -c SHA256SUMS)
           done
-          python3 sidecar/integrations/flock-gym/compare_basis_v35.py prepare arm-receipts/final-arithmetic-v35-connected fixtures
+          python3 sidecar/integrations/flock-gym/compare_claim_v36.py prepare arm-receipts/final-arithmetic-v36-connected fixtures
           git -C flock rev-parse HEAD > receipts/upstream-head.txt
           sha256sum flock/Cargo.lock > receipts/lock.sha256
-          python3 sidecar/integrations/flock-gym/instrument_v35_reference.py flock
+          python3 sidecar/integrations/flock-gym/instrument_v36_reference.py flock
           git -C flock diff --check
-      - name: Compare 48 native fixtures and actual merged verifier source site
+      - name: Compare 48 native fixtures and actual running claim source site
         shell: bash
         run: |
-          export PQGC_V35_FIXTURES="$PWD/fixtures"
+          export PQGC_V36_FIXTURES="$PWD/fixtures"
           set +e
           /usr/bin/time -v cargo bench --locked --manifest-path flock/Cargo.toml -p flock-prover --bench verifier_hash_count --features hash-count,mul-count 2>&1 | tee receipts/native.log
           rc=${PIPESTATUS[0]}
@@ -190,7 +198,7 @@ jobs:
           exit "$rc"
       - name: Audit actual garbled outputs against pristine native arithmetic
         run: |
-          python3 sidecar/integrations/flock-gym/compare_basis_v35.py native arm-receipts/final-arithmetic-v35-connected receipts/native.log > receipts/comparison.json
+          python3 sidecar/integrations/flock-gym/compare_claim_v36.py native arm-receipts/final-arithmetic-v36-connected receipts/native.log > receipts/comparison.json
           cat receipts/comparison.json
       - name: Hash reports
         if: always()
@@ -200,5 +208,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: final-arithmetic-native-reference-v35
+          name: final-arithmetic-native-reference-v36
           path: receipts/
