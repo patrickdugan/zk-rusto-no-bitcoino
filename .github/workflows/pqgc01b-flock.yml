@@ -1,4 +1,4 @@
-name: PQGC-01B Flock repaired hash ledger and Merkle openings
+name: PQGC-01B Flock transcript-connected openings
 on:
   push:
     branches: [research/pqgc01b-flock]
@@ -9,165 +9,43 @@ on:
 permissions:
   contents: read
 jobs:
-  primitives:
+  bound-opening-construction:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: |
-          node integrations/flock-gym/gate_probe.mjs > primitive_actual.json
-          diff -u integrations/flock-gym/primitive_receipt.json primitive_actual.json
-      - name: Replay additive interpolation reference
+      - name: Replay repaired static hash templates and compile connected opening fragments
         run: |
-          node integrations/flock-gym/interpolation_probe.mjs > interpolation_actual.json
-          diff -u integrations/flock-gym/interpolation_receipt.json interpolation_actual.json
-      - name: Replay butterfly reference
-        run: |
-          node integrations/flock-gym/butterfly_probe.mjs > butterfly_actual.json
-          diff -u integrations/flock-gym/butterfly_receipt.json butterfly_actual.json
-      - name: Replay subfield bilinear and XOR synthesis certificates
-        run: |
-          node integrations/flock-gym/subfield_probe.mjs > subfield_actual.json
-          diff -u integrations/flock-gym/subfield_receipt.json subfield_actual.json
-          node integrations/flock-gym/subfield_xor_probe.mjs > subfield_xor_actual.json
-          diff -u integrations/flock-gym/subfield_xor_receipt.json subfield_xor_actual.json
-          node integrations/flock-gym/subfield_staged_probe.mjs > subfield_staged_actual.json
-          diff -u integrations/flock-gym/subfield_staged_receipt.json subfield_staged_actual.json
-          node integrations/flock-gym/subfield_bristol_probe.mjs gf128_subfield.bristol > subfield_bristol_actual.json
-          diff -u integrations/flock-gym/subfield_bristol_receipt.json subfield_bristol_actual.json
-          sha256sum gf128_subfield.bristol > gf128_subfield.bristol.sha256
-      - name: Replay matched Karatsuba Bristol reference
-        run: |
-          node integrations/flock-gym/karatsuba_bristol_probe.mjs gf128_karatsuba.bristol > karatsuba_bristol_actual.json
-          diff -u integrations/flock-gym/karatsuba_bristol_receipt.json karatsuba_bristol_actual.json
-          sha256sum gf128_karatsuba.bristol > gf128_karatsuba.bristol.sha256
-      - name: Replay static matrix contraction oracle and archived garbling receipt
-        run: |
-          node integrations/flock-gym/matrix_probe.mjs > matrix_actual.json
-          diff -u integrations/flock-gym/matrix_receipt.json matrix_actual.json
-          python3 integrations/flock-gym/compare_garbling.py integrations/flock-gym/native_v6_karatsuba.json integrations/flock-gym/native_v6_subfield.json > garbling_v6_comparison.json
-          python3 integrations/flock-gym/compare_lane.py --archive > matrix_v7_reaudit.json
-          node integrations/flock-gym/pcs_lane_probe.mjs > pcs_lane_actual.json
-          diff -u integrations/flock-gym/pcs_lane_receipt.json pcs_lane_actual.json
-          node integrations/flock-gym/novel_basis_probe.mjs > novel_basis_actual.json
-          diff -u integrations/flock-gym/novel_basis_receipt.json novel_basis_actual.json
-          node integrations/flock-gym/novel_residual_probe.mjs > novel_residual_actual.json
-          diff -u integrations/flock-gym/novel_residual_receipt.json novel_residual_actual.json
-      - name: Replay V9 archive and matrix XOR schedule certificates
-        run: |
-          python3 integrations/flock-gym/replay_v9.py > novel_v9_reaudit.json
-          node integrations/flock-gym/matrix_xor_probe.mjs > matrix_xor_actual.json
-          diff -u integrations/flock-gym/matrix_xor_receipt.json matrix_xor_actual.json
-          mkdir -p dag
-          node integrations/flock-gym/matrix_dag_probe.mjs dag > dag-construction.json
-          diff -u integrations/flock-gym/matrix_dag_receipt.json dag-construction.json
-          node integrations/flock-gym/matrix_balanced_probe.mjs dag > balanced-construction.json
-          diff -u integrations/flock-gym/matrix_balanced_receipt.json balanced-construction.json
-          node integrations/flock-gym/tensor_dp_probe.mjs > tensor_actual.json
-          diff -u integrations/flock-gym/tensor_dp_receipt.json tensor_actual.json
-          node integrations/flock-gym/frobenius_probe.mjs > frobenius_actual.json
-          diff -u integrations/flock-gym/frobenius_receipt.json frobenius_actual.json
-          mkdir -p rank
-          node integrations/flock-gym/matrix_rank_probe.mjs rank > rank-construction.json
-          diff -u integrations/flock-gym/matrix_rank_receipt.json rank-construction.json
-          (cd rank && sha256sum *.bin > SHA256SUMS)
-          (cd dag && sha256sum *.bin > SHA256SUMS)
-      - name: Certify and compile mixed-degree CRT byte multiplier
-        run: |
-          node integrations/flock-gym/byte_crt24.mjs > byte_crt24_actual.json
-          diff -u integrations/flock-gym/byte_crt24_receipt.json byte_crt24_actual.json
-          node integrations/flock-gym/subfield_crt24_probe.mjs > subfield_crt24_actual.json
-          diff -u integrations/flock-gym/subfield_crt24_receipt.json subfield_crt24_actual.json
-          mkdir -p crt24-netlists
-          cp gf128_subfield.bristol crt24-netlists/
-          node integrations/flock-gym/subfield_crt24_bristol.mjs crt24-netlists/gf128_crt24.bristol > crt24-netlists/crt24-construction.json
-          diff -u integrations/flock-gym/subfield_crt24_bristol_receipt.json crt24-netlists/crt24-construction.json
-          node integrations/flock-gym/mixed705_probe.mjs > mixed705_actual.json
-          diff -u integrations/flock-gym/mixed705_receipt.json mixed705_actual.json
-          node integrations/flock-gym/mixed705_bristol.mjs crt24-netlists/gf128_mixed705.bristol > crt24-netlists/mixed705-construction.json
-          diff -u integrations/flock-gym/mixed705_bristol_receipt.json crt24-netlists/mixed705-construction.json
-          node integrations/flock-gym/mixed675_probe.mjs > mixed675_actual.json
-          diff -u integrations/flock-gym/mixed675_receipt.json mixed675_actual.json
-          node integrations/flock-gym/mixed675_bristol.mjs crt24-netlists/gf128_mixed675.bristol > crt24-netlists/mixed675-construction.json
-          diff -u integrations/flock-gym/mixed675_bristol_receipt.json crt24-netlists/mixed675-construction.json
-          node integrations/flock-gym/mixed1443_probe.mjs > mixed1443_actual.json
-          diff -u integrations/flock-gym/mixed1443_receipt.json mixed1443_actual.json
-          node integrations/flock-gym/mixed1443_bristol.mjs crt24-netlists/f256_mixed1443.bristol > crt24-netlists/mixed1443-construction.json
-          diff -u integrations/flock-gym/mixed1443_bristol_receipt.json crt24-netlists/mixed1443-construction.json
-          node integrations/flock-gym/reciprocal675_probe.mjs crt24-netlists/gf128_mixed675.bristol crt24-netlists/reciprocal675.bristol > crt24-netlists/reciprocal675-construction.json
-          diff -u integrations/flock-gym/reciprocal675_receipt.json crt24-netlists/reciprocal675-construction.json
-          node integrations/flock-gym/extension_fragments_v21.mjs crt24-netlists/gf128_mixed675.bristol crt24-netlists > crt24-netlists/extension-fragments-v21-construction.json
-          diff -u integrations/flock-gym/extension_fragments_v21_receipt.json crt24-netlists/extension-fragments-v21-construction.json
-          (cd crt24-netlists && sha256sum *.bristol > SHA256SUMS)
+          mkdir -p netlists shapes
+          node integrations/flock-gym/hash_shape_probe.mjs shapes > hash-shape-actual.json
+          diff -u integrations/flock-gym/hash_shape_receipt.json hash-shape-actual.json
+          node --max-old-space-size=4096 integrations/flock-gym/bound_opening_v24.mjs netlists > netlists/construction.json
+          diff -u integrations/flock-gym/bound_opening_v24_receipt.json netlists/construction.json
+          (cd netlists && sha256sum *.pqgctb *-fixtures.json *-fixtures.tsv construction.json > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
-          name: crt24-netlists
-          path: crt24-netlists/
-      - name: Compile and independently evaluate registered static hash shapes
-        run: |
-          mkdir -p hash-shape-netlists
-          node integrations/flock-gym/hash_shape_probe.mjs hash-shape-netlists > hash_shape_actual.json
-          diff -u integrations/flock-gym/hash_shape_receipt.json hash_shape_actual.json
-          (cd hash-shape-netlists && sha256sum *.pqgcsh > SHA256SUMS)
-      - name: Generate and independently evaluate actual BLAKE3 fragments
-        run: |
-          mkdir -p b3-netlists
-          node integrations/flock-gym/blake3_chain_probe.mjs b3-netlists > b3-netlists/b3-construction.json
-          diff -u integrations/flock-gym/blake3_chain_receipt.json b3-netlists/b3-construction.json
-          (cd b3-netlists && sha256sum *.pqgcb3 > SHA256SUMS)
-      - uses: actions/upload-artifact@v4
-        with:
-          name: b3-netlists
-          path: b3-netlists/
+          name: bound-opening-netlists-v24
+          path: netlists/
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: primitive-receipt
+          name: bound-opening-construction-v24
           path: |
-            primitive_actual.json
-            interpolation_actual.json
-            butterfly_actual.json
-            subfield_actual.json
-            subfield_xor_actual.json
-            subfield_staged_actual.json
-            subfield_bristol_actual.json
-            gf128_subfield.bristol
-            gf128_subfield.bristol.sha256
-            karatsuba_bristol_actual.json
-            gf128_karatsuba.bristol
-            gf128_karatsuba.bristol.sha256
-            matrix_actual.json
-            garbling_v6_comparison.json
-            matrix_v7_reaudit.json
-            pcs_lane_actual.json
-            novel_basis_actual.json
-            novel_residual_actual.json
-            novel_v9_reaudit.json
-            matrix_xor_actual.json
-            dag-construction.json
-            balanced-construction.json
-            tensor_actual.json
-            frobenius_actual.json
-            rank-construction.json
-            byte_crt24_actual.json
-            subfield_crt24_actual.json
-            mixed705_actual.json
-            mixed675_actual.json
-            mixed1443_actual.json
-            hash_shape_actual.json
-            hash-shape-netlists/
-            crt24-netlists/
-            rank/
-            dag/
-  native-hash-shape-ledger:
+            hash-shape-actual.json
+            netlists/construction.json
+            netlists/SHA256SUMS
+  native-bound-reference:
+    needs: bound-opening-construction
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 25
     env:
-      RAYON_NUM_THREADS: '4'
       CARGO_BUILD_JOBS: '4'
+      RAYON_NUM_THREADS: '4'
       CUDA_VISIBLE_DEVICES: ''
       CARGO_TERM_COLOR: never
     steps:
@@ -181,70 +59,51 @@ jobs:
           ref: d5050a6baaccec3270c0609dd74c9f8d75dd5f24
           path: flock
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/download-artifact@v4
         with:
-          node-version: '22'
+          name: bound-opening-netlists-v24
+          path: netlists
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: 1.100.1
-      - name: Verify pins and regenerate exact DAG programs
-        shell: bash
+      - name: Verify pins and fixture digests
         run: |
-          mkdir -p flock/receipts
-          git -C sidecar rev-parse HEAD > flock/receipts/sidecar-head.txt
-          git -C flock rev-parse HEAD > flock/receipts/upstream-head.txt
-          test "$(cat flock/receipts/upstream-head.txt)" = d5050a6baaccec3270c0609dd74c9f8d75dd5f24
-          rustc -Vv > flock/receipts/toolchain.txt
-          cargo -V >> flock/receipts/toolchain.txt
-          node -v >> flock/receipts/toolchain.txt
-          lscpu > flock/receipts/cpu.txt
-          sha256sum flock/Cargo.lock > flock/receipts/lock.sha256
-          node sidecar/integrations/flock-gym/matrix_dag_probe.mjs flock/receipts > flock/receipts/dag-construction.json
-          diff -u sidecar/integrations/flock-gym/matrix_dag_receipt.json flock/receipts/dag-construction.json
-          node sidecar/integrations/flock-gym/matrix_balanced_probe.mjs flock/receipts > flock/receipts/balanced-construction.json
-          diff -u sidecar/integrations/flock-gym/matrix_balanced_receipt.json flock/receipts/balanced-construction.json
-          python3 sidecar/integrations/flock-gym/instrument.py flock 2>&1 | tee flock/receipts/instrument.log
-          python3 sidecar/integrations/flock-gym/instrument_v3.py flock 2>&1 | tee -a flock/receipts/instrument.log
-          python3 sidecar/integrations/flock-gym/instrument_v4.py flock 2>&1 | tee -a flock/receipts/instrument.log
-          python3 sidecar/integrations/flock-gym/instrument_v7.py flock 2>&1 | tee -a flock/receipts/instrument.log
-          python3 sidecar/integrations/flock-gym/instrument_v8.py flock 2>&1 | tee -a flock/receipts/instrument.log
-          python3 sidecar/integrations/flock-gym/instrument_v9.py flock 2>&1 | tee -a flock/receipts/instrument.log
-          python3 sidecar/integrations/flock-gym/instrument_v12.py flock 2>&1 | tee -a flock/receipts/instrument.log
-          python3 sidecar/integrations/flock-gym/instrument_v13.py flock 2>&1 | tee -a flock/receipts/instrument.log
-          python3 sidecar/integrations/flock-gym/instrument_v14.py flock 2>&1 | tee -a flock/receipts/instrument.log
-          python3 sidecar/integrations/flock-gym/instrument_v15.py flock 2>&1 | tee -a flock/receipts/instrument.log
-          node sidecar/integrations/flock-gym/matrix_rank_probe.mjs flock/receipts > flock/receipts/rank-construction.json
-          diff -u sidecar/integrations/flock-gym/matrix_rank_receipt.json flock/receipts/rank-construction.json
-          python3 sidecar/integrations/flock-gym/instrument_v20.py flock 2>&1 | tee -a flock/receipts/instrument.log
-          python3 sidecar/integrations/flock-gym/instrument_v22.py flock 2>&1 | tee -a flock/receipts/instrument.log
+          mkdir -p receipts
+          git -C sidecar rev-parse HEAD > receipts/sidecar-head.txt
+          git -C flock rev-parse HEAD > receipts/upstream-head.txt
+          test "$(cat receipts/upstream-head.txt)" = d5050a6baaccec3270c0609dd74c9f8d75dd5f24
+          (cd netlists && sha256sum -c SHA256SUMS)
+          rustc -Vv > receipts/toolchain.txt
+          cargo -V >> receipts/toolchain.txt
+          sha256sum flock/Cargo.lock > receipts/lock.sha256
+          cp sidecar/integrations/flock-gym/bound_opening_native_v24.rs flock/crates/flock-prover/benches/verifier_hash_count.rs
           git -C flock diff --check
-      - name: Certify installed plans and verify identical full native proofs
-        working-directory: flock
+      - name: Check native framed transcript words, PoW, continuation and Merkle membership
         shell: bash
         run: |
+          export PQGC_BOUND_FIXTURES="$PWD/netlists"
           set +e
-          export PQGC_RECEIPT_DIR="$PWD/receipts"
-          /usr/bin/time -v cargo bench --locked -p flock-prover --bench verifier_hash_count --features hash-count,mul-count 2>&1 | tee receipts/hash-profile.log
+          /usr/bin/time -v cargo bench --locked --manifest-path flock/Cargo.toml -p flock-prover --bench verifier_hash_count --features hash-count 2>&1 | tee receipts/native.log
           rc=${PIPESTATUS[0]}
-          echo "$rc" > receipts/hash-profile.exit
-          (cd .. && sha256sum -c flock/receipts/lock.sha256) || exit 1
+          echo "$rc" > receipts/native.exit
+          sha256sum -c receipts/lock.sha256 || exit 1
           exit "$rc"
-      - name: Audit exact V20 replay and compile all observed public hash shapes
-        working-directory: flock
+      - name: Audit all native cases against registered fixture bytes
         run: |
-          node ../sidecar/integrations/flock-gym/hash_shape_audit.mjs receipts > receipts/hash-shape-comparison.json
-          cat receipts/hash-shape-comparison.json
-      - name: Hash all reports after audit
+          python3 sidecar/integrations/flock-gym/compare_bound_garbling_v24.py native receipts netlists > receipts/comparison.json
+          cat receipts/comparison.json
+      - name: Hash reports
         if: always()
-        working-directory: flock
         run: |
+          mkdir -p receipts
           (cd receipts && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: flock-native-hash-shape-ledger-v23
-          path: flock/receipts/
-  bitvm3-merkle-garbling:
+          name: flock-native-bound-reference-v24
+          path: receipts/
+  bitvm3-bound-garbling:
+    needs: bound-opening-construction
     runs-on: ubuntu-latest
     timeout-minutes: 35
     env:
@@ -262,20 +121,16 @@ jobs:
           ref: 795666a6ab0912b876aad3ef35b7f9dc187574dc
           path: trace05b
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/download-artifact@v4
         with:
-          node-version: '22'
+          name: bound-opening-netlists-v24
+          path: netlists
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: 1.100.1
-      - name: Generate exact composed Merkle opening netlists
+      - name: Verify pins and install isolated benchmark
         run: |
-          mkdir -p netlists receipts
-          node sidecar/integrations/flock-gym/merkle_opening_v23.mjs netlists > netlists/construction.json
-          diff -u sidecar/integrations/flock-gym/merkle_opening_v23_receipt.json netlists/construction.json
-          (cd netlists && sha256sum *.pqgcmk > SHA256SUMS)
-      - name: Verify pins and install isolated opening benchmark
-        run: |
+          mkdir -p receipts
           git -C sidecar rev-parse HEAD > receipts/sidecar-head.txt
           git -C trace05b rev-parse HEAD > receipts/trace05b-head.txt
           test "$(cat receipts/trace05b-head.txt)" = 795666a6ab0912b876aad3ef35b7f9dc187574dc
@@ -286,34 +141,34 @@ jobs:
           pkg=trace05b/integrations/bitvm3-nova/whir-bitvm
           grep -F 'af374b4a5bb5a805ecaea749c61ff446986e8f10' "$pkg/Cargo.toml" "$pkg/Cargo.lock" > receipts/garbler-pin.txt
           sha256sum "$pkg/Cargo.lock" > receipts/lock.sha256
-          cp sidecar/integrations/flock-gym/pqgc01b_merkle_garble.rs "$pkg/src/bin/pqgc01b_merkle_garble.rs"
-      - name: Build pinned actual streaming garbler
+          cp sidecar/integrations/flock-gym/pqgc01b_bound_garble.rs "$pkg/src/bin/pqgc01b_bound_garble.rs"
+      - name: Build pinned streaming garbler
         shell: bash
         run: |
           export CARGO_TARGET_DIR="$PWD/target-garbler"
           set +e
-          /usr/bin/time -v cargo build --release --locked --manifest-path trace05b/integrations/bitvm3-nova/whir-bitvm/Cargo.toml --bin pqgc01b_merkle_garble 2>&1 | tee receipts/build.log
+          /usr/bin/time -v cargo build --release --locked --manifest-path trace05b/integrations/bitvm3-nova/whir-bitvm/Cargo.toml --bin pqgc01b_bound_garble 2>&1 | tee receipts/build.log
           rc=${PIPESTATUS[0]}
           echo "$rc" > receipts/build.exit
           sha256sum -c receipts/lock.sha256 || exit 1
           exit "$rc"
-      - name: Measure acceptance and rejection for both opening shapes
+      - name: Measure composed transcript and opening circuits
         shell: bash
         run: |
           set +e
           failed=0
-          for arm in merkle32-d4 merkle128-d4; do
+          for arm in bound256 bound736; do
             mkdir -p "receipts/$arm"
-            /usr/bin/time -v target-garbler/release/pqgc01b_merkle_garble "$arm" "netlists/$arm.pqgcmk" "receipts/$arm" 2>&1 | tee "receipts/$arm/run.log"
+            /usr/bin/time -v target-garbler/release/pqgc01b_bound_garble "$arm" "netlists/$arm.pqgctb" "netlists/$arm-fixtures.tsv" "receipts/$arm" 2>&1 | tee "receipts/$arm/run.log"
             rc=${PIPESTATUS[0]}
             echo "$rc" > "receipts/$arm/run.exit"
             if [ "$rc" -ne 0 ]; then failed=1; fi
             rm -f "receipts/$arm/"temporary*.ct
           done
           exit "$failed"
-      - name: Audit actual ciphertexts and authenticated acceptance bits
+      - name: Audit authenticated outputs and matched fixture digests
         run: |
-          python3 sidecar/integrations/flock-gym/compare_merkle_garbling_v23.py receipts netlists > receipts/comparison.json
+          python3 sidecar/integrations/flock-gym/compare_bound_garbling_v24.py garbling receipts netlists > receipts/comparison.json
           cat receipts/comparison.json
       - name: Hash reports
         if: always()
@@ -323,8 +178,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: pqgc01b-merkle-garbling-v23
+          name: pqgc01b-bound-garbling-v24
           path: |
             receipts/
-            netlists/
             !receipts/**/*.ct
