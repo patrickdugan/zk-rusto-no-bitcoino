@@ -1,0 +1,180 @@
+{
+  "schema": "pqgc01b-merkle-opening/v23",
+  "arms": [
+    {
+      "leaf_bytes": 32,
+      "path_depth": 4,
+      "input_bits": 1540,
+      "output_bits": 1,
+      "gates": 335897,
+      "and_gates": 50484,
+      "xor_gates": 285413,
+      "logic_depth": 10086,
+      "hash_compressions": 5,
+      "hash_ands": 49205,
+      "index_mux_ands": 1024,
+      "root_eq_ands": 255,
+      "ciphertext_bytes_16": 807744,
+      "generic_reference_ands": 52769,
+      "parsed_cases": 80,
+      "accepted": 16,
+      "rejected": 64,
+      "templates": [
+        {
+          "shape": {
+            "iv": true,
+            "live": 32,
+            "len": 32,
+            "flags": 3,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 8497,
+          "xors": 49506
+        },
+        {
+          "shape": {
+            "iv": true,
+            "live": 64,
+            "len": 64,
+            "flags": 4,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 10177,
+          "xors": 58017
+        },
+        {
+          "shape": {
+            "iv": true,
+            "live": 64,
+            "len": 64,
+            "flags": 4,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 10177,
+          "xors": 58017
+        },
+        {
+          "shape": {
+            "iv": true,
+            "live": 64,
+            "len": 64,
+            "flags": 4,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 10177,
+          "xors": 58017
+        },
+        {
+          "shape": {
+            "iv": true,
+            "live": 64,
+            "len": 64,
+            "flags": 4,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 10177,
+          "xors": 58017
+        }
+      ]
+    },
+    {
+      "leaf_bytes": 128,
+      "path_depth": 4,
+      "input_bits": 2308,
+      "output_bits": 1,
+      "gates": 415212,
+      "and_gates": 62462,
+      "xor_gates": 352750,
+      "logic_depth": 12123,
+      "hash_compressions": 6,
+      "hash_ands": 61183,
+      "index_mux_ands": 1024,
+      "root_eq_ands": 255,
+      "ciphertext_bytes_16": 999392,
+      "generic_reference_ands": 63067,
+      "parsed_cases": 80,
+      "accepted": 16,
+      "rejected": 64,
+      "templates": [
+        {
+          "shape": {
+            "iv": true,
+            "live": 64,
+            "len": 64,
+            "flags": 1,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 10177,
+          "xors": 58017
+        },
+        {
+          "shape": {
+            "iv": false,
+            "live": 64,
+            "len": 64,
+            "flags": 2,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 10298,
+          "xors": 58826
+        },
+        {
+          "shape": {
+            "iv": true,
+            "live": 64,
+            "len": 64,
+            "flags": 4,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 10177,
+          "xors": 58017
+        },
+        {
+          "shape": {
+            "iv": true,
+            "live": 64,
+            "len": 64,
+            "flags": 4,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 10177,
+          "xors": 58017
+        },
+        {
+          "shape": {
+            "iv": true,
+            "live": 64,
+            "len": 64,
+            "flags": 4,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 10177,
+          "xors": 58017
+        },
+        {
+          "shape": {
+            "iv": true,
+            "live": 64,
+            "len": 64,
+            "flags": 4,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 10177,
+          "xors": 58017
+        }
+      ]
+    }
+  ],
+  "scope": "Synthetic fixed-depth BLAKE3 non-root leaf and ordered Merkle inclusion circuit; query index and expected root are explicit dynamic inputs requiring external binding."
+}
