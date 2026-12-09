@@ -52,7 +52,7 @@ seg=once(seg,"    true\n}", """    #[cfg(feature="hash-count")]
         ].join(",")));
     }
     true
-}"""
+}""")
 s=s[:a]+seg+s[b:]
 p.write_text(s)
 p=root/"crates/flock-prover/benches/verifier_hash_count.rs"
