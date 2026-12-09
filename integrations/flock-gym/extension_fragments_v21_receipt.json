@@ -1,0 +1,122 @@
+{
+  "schema": "pqgc01b-extension-fragments/v21",
+  "tower": {
+    "inputs": 512,
+    "outputs": 256,
+    "gates": 72844,
+    "wires": 73356,
+    "and_gates": 2025,
+    "xor_gates": 70819,
+    "logic_depth": 33,
+    "parsed_cases": 153
+  },
+  "inverse": {
+    "inputs": 128,
+    "outputs": 128,
+    "gates": 259409,
+    "wires": 259537,
+    "and_gates": 6750,
+    "xor_gates": 252659,
+    "logic_depth": 366,
+    "parsed_cases": 148,
+    "multiplications": 10,
+    "frobenius_map_calls": 11,
+    "chain": [
+      {
+        "left": 1,
+        "right": 1,
+        "result": 2
+      },
+      {
+        "left": 2,
+        "right": 1,
+        "result": 3
+      },
+      {
+        "left": 3,
+        "right": 3,
+        "result": 6
+      },
+      {
+        "left": 6,
+        "right": 1,
+        "result": 7
+      },
+      {
+        "left": 7,
+        "right": 7,
+        "result": 14
+      },
+      {
+        "left": 14,
+        "right": 14,
+        "result": 28
+      },
+      {
+        "left": 28,
+        "right": 28,
+        "result": 56
+      },
+      {
+        "left": 56,
+        "right": 7,
+        "result": 63
+      },
+      {
+        "left": 63,
+        "right": 63,
+        "result": 126
+      },
+      {
+        "left": 126,
+        "right": 1,
+        "result": 127
+      }
+    ],
+    "maps": [
+      {
+        "power": 1,
+        "width": 4,
+        "xors": 199,
+        "depth": 3,
+        "symbolic_outputs": 128
+      },
+      {
+        "power": 3,
+        "width": 11,
+        "xors": 865,
+        "depth": 7,
+        "symbolic_outputs": 128
+      },
+      {
+        "power": 7,
+        "width": 6,
+        "xors": 3054,
+        "depth": 10,
+        "symbolic_outputs": 128
+      },
+      {
+        "power": 14,
+        "width": 6,
+        "xors": 3680,
+        "depth": 10,
+        "symbolic_outputs": 128
+      },
+      {
+        "power": 28,
+        "width": 6,
+        "xors": 3714,
+        "depth": 10,
+        "symbolic_outputs": 128
+      },
+      {
+        "power": 63,
+        "width": 6,
+        "xors": 3678,
+        "depth": 10,
+        "symbolic_outputs": 128
+      }
+    ]
+  },
+  "scope": "Concrete tower and deterministic totalized inversion circuits composed from certified V19 multiplication and fixed Frobenius maps; parsed evaluation against independent field arithmetic."
+}
