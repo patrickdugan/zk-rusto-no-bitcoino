@@ -1,5 +1,6 @@
 import {readFileSync,writeFileSync,mkdirSync} from "node:fs";
 import {join} from "node:path";
+import {createHash} from "node:crypto";
 import {pathToFileURL} from "node:url";
 import {loadColumns} from "./prefix_joint_v30.mjs";
 import {scheduleJoint,loadRegistration} from "./schedule_joint_v31.mjs";
@@ -103,7 +104,15 @@ export function composeSchedule(data,fullRaw,emit){
  ck(checkedAnd===nf&&outs.every(i=>i<v.length),"physical replay ledger");
  let bits=0;
  for(let l=0;l<lanes;l++)for(let i=0;i<no;i++){ck((v[outs[i]]>>l&1)===Number(expect[l][i>>7]>>BigInt(i&127)&1n),"independent full interval output");bits++;}
- if(emit)emit(r.name,{inputs:ni,outputs:outs,gates,ands:nf});
+ if(emit){
+   const fixtures=Array.from({length:lanes},(_,l)=>{
+     const input=new Uint8Array(Math.ceil(ni/8)),output=new Uint8Array(Math.ceil(no/8));
+     for(let i=0;i<ni;i++)input[i>>3]|=(v[i+2]>>l&1)<<(i&7);
+     for(let i=0;i<no;i++)output[i>>3]|=(v[outs[i]]>>l&1)<<(i&7);
+     return {input,output};
+   });
+   emit(r.name,{inputs:ni,outputs:outs,gates,ands:nf,fixtures});
+ }
  return {schema:"pqgc01b-schedule-expanded/v31",name:r.name,interval:r.interval,slots:r.slots,inputs:ni,outputs:no,gates:ng,nonfree_gates:nf,xor_gates:ng-nf,serialized_bytes:24+4*no+12*ng,full_products:products,selected_linear_maps:r.selected,parsed_cases:lanes,output_bit_assertions:bits,assertions};
 }
-if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){const [name,dir,fullPath]=process.argv.slice(2);if(!name||!dir||!fullPath)throw Error("usage: compose_schedule_v31.mjs GROUP DIR F256_BRISTOL");mkdirSync(dir,{recursive:true});const read=n=>JSON.parse(readFileSync(new URL(n,import.meta.url),"utf8"));let expanded;const r=scheduleJoint(loadRegistration(),loadColumns(),name,data=>{expanded=composeSchedule(data,readFileSync(fullPath,"utf8"),(name,{inputs,outputs,gates,ands})=>{const off=24+4*outputs.length,buf=Buffer.allocUnsafe(off+4*gates.length);buf.write("PQGCPB01",0,"ascii");[inputs,outputs.length,gates.length/3,ands].forEach((v,i)=>buf.writeUInt32LE(v,8+4*i));outputs.forEach((v,i)=>buf.writeUInt32LE(v,24+4*i));gates.forEach((v,i)=>buf.writeUInt32LE(v,off+4*i));writeFileSync(join(dir,name+".pqgcpb"),buf);});});if(JSON.stringify(r)!==JSON.stringify(read("schedule_joint_v31_"+name+"_receipt.json")))throw Error("joint schedule receipt mismatch");if(!expanded)throw Error("missing expanded group");console.log(JSON.stringify(expanded,null,2));}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){const [name,dir,fullPath]=process.argv.slice(2);if(!name||!dir||!fullPath)throw Error("usage: compose_schedule_v31.mjs GROUP DIR F256_BRISTOL");mkdirSync(dir,{recursive:true});const read=n=>JSON.parse(readFileSync(new URL(n,import.meta.url),"utf8"));let expanded;const r=scheduleJoint(loadRegistration(),loadColumns(),name,data=>{expanded=composeSchedule(data,readFileSync(fullPath,"utf8"),(name,{inputs,outputs,gates,ands,fixtures})=>{const off=24+4*outputs.length,buf=Buffer.allocUnsafe(off+4*gates.length);buf.write("PQGCPB01",0,"ascii");[inputs,outputs.length,gates.length/3,ands].forEach((v,i)=>buf.writeUInt32LE(v,8+4*i));outputs.forEach((v,i)=>buf.writeUInt32LE(v,24+4*i));gates.forEach((v,i)=>buf.writeUInt32LE(v,off+4*i));writeFileSync(join(dir,name+".pqgcpb"),buf);const sha=b=>createHash("sha256").update(b).digest("hex");writeFileSync(join(dir,name+"-fixtures.json"),JSON.stringify({schema:"pqgc01b-schedule-fixtures/v31",name,inputs,outputs:outputs.length,rows:fixtures.map((f,i)=>({trial:i,input_sha256:sha(f.input),expected_output_sha256:sha(f.output)}))},null,2)+"\n");});});if(JSON.stringify(r)!==JSON.stringify(read("schedule_joint_v31_"+name+"_receipt.json")))throw Error("joint schedule receipt mismatch");if(!expanded)throw Error("missing expanded group");console.log(JSON.stringify(expanded,null,2));}
