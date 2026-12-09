@@ -762,8 +762,10 @@ fn check_hash_shapes(){
         }
         let mut v=stack.pop().unwrap();while let Some(left)=stack.pop(){v=parent(left,v);}v
     }
+    // The pinned non-root BLAKE3 API rejects empty subtrees.
+    assert!(std::panic::catch_unwind(||flock_merkle::hash_leaf(&[],HashKind::Blake3)).is_err());
     let mut cases=0;
-    for n in [0usize,1,16,31,32,48,63,64,65,96,127,128,192,256,512,1000,1023,1024,1025,1088,2048,2049,3072,4096,8193]{
+    for n in [1usize,16,31,32,48,63,64,65,96,127,128,192,256,512,1000,1023,1024,1025,1088,2048,2049,3072,4096,8193]{
         for t in 0..3usize{
             let b:Vec<u8>=(0..n).map(|i|match t{0=>0,1=>255,_=>(i.wrapping_mul(73).wrapping_add(19))as u8}).collect();
             assert_eq!(bytes(leaf(&b)),flock_merkle::hash_leaf(&b,HashKind::Blake3));
@@ -775,7 +777,7 @@ fn check_hash_shapes(){
         let b=std::array::from_fn(|i|(!t).rotate_left(i as u32));
         assert_eq!(bytes(parent(a,b)),flock_merkle::hash_pair(&bytes(a),&bytes(b),HashKind::Blake3));
     }
-    println!("PQGC_HASH_SHAPE_CHECK leaves={cases} parents=16");
+    println!("PQGC_HASH_SHAPE_CHECK leaves={cases} parents=16 empty_rejected=1");
 }
 
 fn main() {
