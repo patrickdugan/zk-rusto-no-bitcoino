@@ -1,0 +1,534 @@
+{
+  "calibration_families": [
+    "F01_balanced_par",
+    "F02_asymmetric_skew",
+    "F03_dust_boundary_min_fee",
+    "F04_high_value_multi_btc",
+    "F05_deep_outcome_tree"
+  ],
+  "experimental_micro_profile": {
+    "fixtures": [
+      {
+        "cpu_parity_control": true,
+        "fixture_id": "exp_micro_00",
+        "profile_id": "exp_micro_r1_f6_4_p16-116b-johnson/v1",
+        "relation_id": "experimental/sha256-conservation-micro/v1",
+        "seed": 900001,
+        "split": "calibration"
+      },
+      {
+        "cpu_parity_control": false,
+        "fixture_id": "exp_micro_01",
+        "profile_id": "exp_micro_r1_f6_4_p16-116b-johnson/v1",
+        "relation_id": "experimental/sha256-conservation-micro/v1",
+        "seed": 900002,
+        "split": "calibration"
+      },
+      {
+        "cpu_parity_control": false,
+        "fixture_id": "exp_micro_02",
+        "profile_id": "exp_micro_r1_f6_4_p16-116b-johnson/v1",
+        "relation_id": "experimental/sha256-conservation-micro/v1",
+        "seed": 900003,
+        "split": "held_out"
+      },
+      {
+        "cpu_parity_control": false,
+        "fixture_id": "exp_micro_03",
+        "profile_id": "exp_micro_r1_f6_4_p16-116b-johnson/v1",
+        "relation_id": "experimental/sha256-conservation-micro/v1",
+        "seed": 900004,
+        "split": "held_out"
+      }
+    ],
+    "profile_id": "exp_micro_r1_f6_4_p16-116b-johnson/v1",
+    "relation_id": "experimental/sha256-conservation-micro/v1",
+    "security_bits": 116,
+    "shz_settlement_relation": false,
+    "soundness_assumption": "JohnsonBound"
+  },
+  "families": [
+    {
+      "description": "Balanced 1x/2x collateral (350k-1.5M sats), 3 outcomes, CSV=144",
+      "family": "F01_balanced_par",
+      "split": "calibration"
+    },
+    {
+      "description": "Strongly skewed payouts (95%+ winner / near-dust loser), 5 outcomes",
+      "family": "F02_asymmetric_skew",
+      "split": "calibration"
+    },
+    {
+      "description": "Dust-adjacent payouts near 330 sats, fees 1-500 sats, nonzero vout",
+      "family": "F03_dust_boundary_min_fee",
+      "split": "calibration"
+    },
+    {
+      "description": "Multi-BTC (1-15 BTC) settlements exercising upper 32..51-bit columns",
+      "family": "F04_high_value_multi_btc",
+      "split": "calibration"
+    },
+    {
+      "description": "Deep outcome Merkle trees (8-64 outcomes), varied CSV/epochs",
+      "family": "F05_deep_outcome_tree",
+      "split": "calibration"
+    },
+    {
+      "description": "Held-out high-fee boundary (50k-1M sats), varied oracle quorums",
+      "family": "F06_heldout_stress_fees",
+      "split": "held_out"
+    },
+    {
+      "description": "Held-out deep outcome trees (16-128) + multi-BTC skewed payouts",
+      "family": "F07_heldout_multi_outcome_skew",
+      "split": "held_out"
+    },
+    {
+      "description": "Held-out heterogeneous mixed-regime multi-row & single-row batches",
+      "family": "F08_heldout_mixed_batch",
+      "split": "held_out"
+    }
+  ],
+  "held_out_families": [
+    "F06_heldout_stress_fees",
+    "F07_heldout_multi_outcome_skew",
+    "F08_heldout_mixed_batch"
+  ],
+  "repeated_proving_observations": [
+    {
+      "base_fixture_id": "zoo_1r_00",
+      "k": 1,
+      "observation_id": "zoo_1r_00_rep_gpu_01",
+      "observation_kind": "repeated_proving_observation",
+      "rows": 1,
+      "seed": 100001,
+      "semantic_family": "F01_balanced_par",
+      "split": "calibration",
+      "stage": "B"
+    },
+    {
+      "base_fixture_id": "zoo_1r_05",
+      "k": 1,
+      "observation_id": "zoo_1r_05_rep_gpu_01",
+      "observation_kind": "repeated_proving_observation",
+      "rows": 1,
+      "seed": 100006,
+      "semantic_family": "F06_heldout_stress_fees",
+      "split": "held_out",
+      "stage": "B"
+    }
+  ],
+  "schema": "whir-gpu-zoo-01/generation-manifest/v1",
+  "shz_settlement": {
+    "native_relation_id": "lnmarkets/sha256-transcript-accounting/v2",
+    "pinned_anchor_vk_sha256": "718d6ab098baf799f4978e296baff501283592cae2b2a9d9fba936eafa8abdce",
+    "pinned_shard_k1_vk_sha256": "2c63be2e270271ccb9383ee405a85de095d2f6d381e964d9c54ab24316703271",
+    "profile_id": "r1_f6_4_p16-116b-johnson/v1",
+    "security_bits": 116,
+    "soundness_assumption": "JohnsonBound",
+    "trace_vm_relation_id": "shz-k1-clearing-spark-r1cs/v1",
+    "whir_profile": "r1_f6_4_p16"
+  },
+  "stage_a_batches": [
+    {
+      "cpu_parity_control": true,
+      "fixture_id": "zoo_1r_00",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 1,
+      "seed": 100001,
+      "semantic_family": "F01_balanced_par",
+      "split": "calibration",
+      "stage": "A"
+    },
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_1r_01",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 1,
+      "seed": 100002,
+      "semantic_family": "F02_asymmetric_skew",
+      "split": "calibration",
+      "stage": "A"
+    },
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_1r_02",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 1,
+      "seed": 100003,
+      "semantic_family": "F03_dust_boundary_min_fee",
+      "split": "calibration",
+      "stage": "A"
+    },
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_1r_03",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 1,
+      "seed": 100004,
+      "semantic_family": "F04_high_value_multi_btc",
+      "split": "calibration",
+      "stage": "A"
+    },
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_1r_04",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 1,
+      "seed": 100005,
+      "semantic_family": "F05_deep_outcome_tree",
+      "split": "calibration",
+      "stage": "A"
+    },
+    {
+      "cpu_parity_control": true,
+      "fixture_id": "zoo_1r_05",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 1,
+      "seed": 100006,
+      "semantic_family": "F06_heldout_stress_fees",
+      "split": "held_out",
+      "stage": "A"
+    },
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_1r_06",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 1,
+      "seed": 100007,
+      "semantic_family": "F07_heldout_multi_outcome_skew",
+      "split": "held_out",
+      "stage": "A"
+    },
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_1r_07",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 1,
+      "seed": 100008,
+      "semantic_family": "F08_heldout_mixed_batch",
+      "split": "held_out",
+      "stage": "A"
+    }
+  ],
+  "stage_b_1row_batches": [
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_1r_08",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 1,
+      "seed": 100009,
+      "semantic_family": "F01_balanced_par",
+      "split": "calibration",
+      "stage": "B"
+    },
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_1r_09",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 1,
+      "seed": 100010,
+      "semantic_family": "F02_asymmetric_skew",
+      "split": "calibration",
+      "stage": "B"
+    },
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_1r_10",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 1,
+      "seed": 100011,
+      "semantic_family": "F03_dust_boundary_min_fee",
+      "split": "calibration",
+      "stage": "B"
+    },
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_1r_11",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 1,
+      "seed": 100012,
+      "semantic_family": "F04_high_value_multi_btc",
+      "split": "calibration",
+      "stage": "B"
+    },
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_1r_12",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 1,
+      "seed": 100013,
+      "semantic_family": "F05_deep_outcome_tree",
+      "split": "calibration",
+      "stage": "B"
+    },
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_1r_13",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 1,
+      "seed": 100014,
+      "semantic_family": "F06_heldout_stress_fees",
+      "split": "held_out",
+      "stage": "B"
+    },
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_1r_14",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 1,
+      "seed": 100015,
+      "semantic_family": "F07_heldout_multi_outcome_skew",
+      "split": "held_out",
+      "stage": "B"
+    },
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_1r_15",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 1,
+      "seed": 100016,
+      "semantic_family": "F08_heldout_mixed_batch",
+      "split": "held_out",
+      "stage": "B"
+    },
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_1r_16",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 1,
+      "seed": 100017,
+      "semantic_family": "F01_balanced_par",
+      "split": "calibration",
+      "stage": "B"
+    },
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_1r_17",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 1,
+      "seed": 100018,
+      "semantic_family": "F02_asymmetric_skew",
+      "split": "calibration",
+      "stage": "B"
+    },
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_1r_18",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 1,
+      "seed": 100019,
+      "semantic_family": "F03_dust_boundary_min_fee",
+      "split": "calibration",
+      "stage": "B"
+    },
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_1r_19",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 1,
+      "seed": 100020,
+      "semantic_family": "F04_high_value_multi_btc",
+      "split": "calibration",
+      "stage": "B"
+    },
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_1r_20",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 1,
+      "seed": 100021,
+      "semantic_family": "F05_deep_outcome_tree",
+      "split": "calibration",
+      "stage": "B"
+    },
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_1r_21",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 1,
+      "seed": 100022,
+      "semantic_family": "F06_heldout_stress_fees",
+      "split": "held_out",
+      "stage": "B"
+    },
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_1r_22",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 1,
+      "seed": 100023,
+      "semantic_family": "F07_heldout_multi_outcome_skew",
+      "split": "held_out",
+      "stage": "B"
+    },
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_1r_23",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 1,
+      "seed": 100024,
+      "semantic_family": "F08_heldout_mixed_batch",
+      "split": "held_out",
+      "stage": "B"
+    },
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_1r_24",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 1,
+      "seed": 100025,
+      "semantic_family": "F01_balanced_par",
+      "split": "calibration",
+      "stage": "B"
+    },
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_1r_25",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 1,
+      "seed": 100026,
+      "semantic_family": "F02_asymmetric_skew",
+      "split": "calibration",
+      "stage": "B"
+    },
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_1r_26",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 1,
+      "seed": 100027,
+      "semantic_family": "F03_dust_boundary_min_fee",
+      "split": "calibration",
+      "stage": "B"
+    },
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_1r_27",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 1,
+      "seed": 100028,
+      "semantic_family": "F04_high_value_multi_btc",
+      "split": "calibration",
+      "stage": "B"
+    },
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_1r_28",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 1,
+      "seed": 100029,
+      "semantic_family": "F05_deep_outcome_tree",
+      "split": "calibration",
+      "stage": "B"
+    },
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_1r_29",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 1,
+      "seed": 100030,
+      "semantic_family": "F06_heldout_stress_fees",
+      "split": "held_out",
+      "stage": "B"
+    },
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_1r_30",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 1,
+      "seed": 100031,
+      "semantic_family": "F07_heldout_multi_outcome_skew",
+      "split": "held_out",
+      "stage": "B"
+    },
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_1r_31",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 1,
+      "seed": 100032,
+      "semantic_family": "F08_heldout_mixed_batch",
+      "split": "held_out",
+      "stage": "B"
+    }
+  ],
+  "stage_b_8row_batches": [
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_8r_00",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 8,
+      "seed": 200001,
+      "semantic_family": "F01_balanced_par",
+      "split": "calibration",
+      "stage": "B"
+    },
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_8r_01",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 8,
+      "seed": 200002,
+      "semantic_family": "F04_high_value_multi_btc",
+      "split": "calibration",
+      "stage": "B"
+    },
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_8r_02",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 8,
+      "seed": 200003,
+      "semantic_family": "F06_heldout_stress_fees",
+      "split": "held_out",
+      "stage": "B"
+    },
+    {
+      "cpu_parity_control": false,
+      "fixture_id": "zoo_8r_03",
+      "k": 1,
+      "observation_kind": "independent_statement",
+      "rows": 8,
+      "seed": 200004,
+      "semantic_family": "F08_heldout_mixed_batch",
+      "split": "held_out",
+      "stage": "B"
+    }
+  ]
+}

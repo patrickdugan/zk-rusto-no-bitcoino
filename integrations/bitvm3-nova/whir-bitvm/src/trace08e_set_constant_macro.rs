@@ -21,7 +21,7 @@ fn pack(bits:&[bool])->Vec<u8>{
     bits.chunks(8).map(|part|part.iter().enumerate().fold(0u8,|v,(i,&b)|v|((b as u8)<<i))).collect()
 }
 
-fn composed<C:CircuitContext>(path:&CheckedV2MemPath,candidate:bool,c:&mut C,wires:&Vec<WireId>)->WireId{
+pub(super) fn composed<C:CircuitContext>(path:&CheckedV2MemPath,candidate:bool,c:&mut C,wires:&Vec<WireId>)->WireId{
     if !candidate{return step_circuit_v2_mem_path(path,true,c,wires);}
     let stride=step_circuit_v2_input_bits(StepKind::MemAndTranscript);
     assert_eq!(wires.len(),stride*path.len());

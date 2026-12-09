@@ -13,7 +13,7 @@ use garbled_snark_verifier::circuit::StreamingResult;
 
 fn hex(x:&[u8])->String{x.iter().map(|b|format!("{b:02x}")).collect()}
 
-fn proof_read_local<C:CircuitContext>(pin:&PinnedV2RomInstruction,c:&mut C,wires:&Vec<WireId>)->WireId{
+pub(super) fn proof_read_local<C:CircuitContext>(pin:&PinnedV2RomInstruction,c:&mut C,wires:&Vec<WireId>)->WireId{
     assert_eq!(pin.opcode(),MTV2_PROOF_READ_WORD);
     let mut rd=WireReader::new(wires);
     let prev_sh=rd.digest256();let next_sh=rd.digest256();
@@ -118,7 +118,7 @@ fn local_read_state(w:&StepWitnessV2,cursor:u32,noncanonical:bool)->StepWitnessV
     x
 }
 
-fn variants(w:&StepWitnessV2)->Vec<(String,StepWitnessV2,bool)>{
+pub(super) fn variants(w:&StepWitnessV2)->Vec<(String,StepWitnessV2,bool)>{
     let mut out=vec![("honest".into(),w.clone(),true),
         ("sticky_false".into(),prior_variant(w,"sticky_false"),true)];
     let chunk_start=(w.prev.proof_cursor>>3)<<3;

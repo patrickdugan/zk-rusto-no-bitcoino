@@ -2750,3 +2750,7 @@ mod trace08e_set_constant_macro;
 #[cfg(test)]
 #[path = "trace08g_proof_read_local.rs"]
 mod trace08g_proof_read_local;
+
+#[cfg(test)]
+#[path = "whir_gpu_zoo_01_audit.rs"]
+mod whir_gpu_zoo_01_audit;
