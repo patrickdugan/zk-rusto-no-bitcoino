@@ -1,0 +1,5194 @@
+{
+  "schema": "pqgc01b-lower-sharing-boundary/v27",
+  "native_head": "7162a831f7f09561af899ce19de0a1dcdce5fa5e",
+  "certificates": [
+    {
+      "d": 11,
+      "cap_depth": 6,
+      "path_depth": 5,
+      "q": 119,
+      "slots": [
+        {
+          "c": 6,
+          "stratum": 0,
+          "word": 0,
+          "index": 0,
+          "node": 0
+        },
+        {
+          "c": 6,
+          "stratum": 1,
+          "word": 0,
+          "index": 32,
+          "node": 2
+        },
+        {
+          "c": 6,
+          "stratum": 2,
+          "word": 0,
+          "index": 64,
+          "node": 4
+        },
+        {
+          "c": 6,
+          "stratum": 3,
+          "word": 0,
+          "index": 96,
+          "node": 6
+        },
+        {
+          "c": 6,
+          "stratum": 4,
+          "word": 0,
+          "index": 128,
+          "node": 8
+        },
+        {
+          "c": 6,
+          "stratum": 5,
+          "word": 0,
+          "index": 160,
+          "node": 10
+        },
+        {
+          "c": 6,
+          "stratum": 6,
+          "word": 0,
+          "index": 192,
+          "node": 12
+        },
+        {
+          "c": 6,
+          "stratum": 7,
+          "word": 0,
+          "index": 224,
+          "node": 14
+        },
+        {
+          "c": 6,
+          "stratum": 8,
+          "word": 0,
+          "index": 256,
+          "node": 16
+        },
+        {
+          "c": 6,
+          "stratum": 9,
+          "word": 0,
+          "index": 288,
+          "node": 18
+        },
+        {
+          "c": 6,
+          "stratum": 10,
+          "word": 0,
+          "index": 320,
+          "node": 20
+        },
+        {
+          "c": 6,
+          "stratum": 11,
+          "word": 0,
+          "index": 352,
+          "node": 22
+        },
+        {
+          "c": 6,
+          "stratum": 12,
+          "word": 0,
+          "index": 384,
+          "node": 24
+        },
+        {
+          "c": 6,
+          "stratum": 13,
+          "word": 0,
+          "index": 416,
+          "node": 26
+        },
+        {
+          "c": 6,
+          "stratum": 14,
+          "word": 0,
+          "index": 448,
+          "node": 28
+        },
+        {
+          "c": 6,
+          "stratum": 15,
+          "word": 0,
+          "index": 480,
+          "node": 30
+        },
+        {
+          "c": 6,
+          "stratum": 16,
+          "word": 0,
+          "index": 512,
+          "node": 32
+        },
+        {
+          "c": 6,
+          "stratum": 17,
+          "word": 0,
+          "index": 544,
+          "node": 34
+        },
+        {
+          "c": 6,
+          "stratum": 18,
+          "word": 0,
+          "index": 576,
+          "node": 36
+        },
+        {
+          "c": 6,
+          "stratum": 19,
+          "word": 0,
+          "index": 608,
+          "node": 38
+        },
+        {
+          "c": 6,
+          "stratum": 20,
+          "word": 0,
+          "index": 640,
+          "node": 40
+        },
+        {
+          "c": 6,
+          "stratum": 21,
+          "word": 0,
+          "index": 672,
+          "node": 42
+        },
+        {
+          "c": 6,
+          "stratum": 22,
+          "word": 0,
+          "index": 704,
+          "node": 44
+        },
+        {
+          "c": 6,
+          "stratum": 23,
+          "word": 0,
+          "index": 736,
+          "node": 46
+        },
+        {
+          "c": 6,
+          "stratum": 24,
+          "word": 0,
+          "index": 768,
+          "node": 48
+        },
+        {
+          "c": 6,
+          "stratum": 25,
+          "word": 0,
+          "index": 800,
+          "node": 50
+        },
+        {
+          "c": 6,
+          "stratum": 26,
+          "word": 0,
+          "index": 832,
+          "node": 52
+        },
+        {
+          "c": 6,
+          "stratum": 27,
+          "word": 0,
+          "index": 864,
+          "node": 54
+        },
+        {
+          "c": 6,
+          "stratum": 28,
+          "word": 0,
+          "index": 896,
+          "node": 56
+        },
+        {
+          "c": 6,
+          "stratum": 29,
+          "word": 0,
+          "index": 928,
+          "node": 58
+        },
+        {
+          "c": 6,
+          "stratum": 30,
+          "word": 0,
+          "index": 960,
+          "node": 60
+        },
+        {
+          "c": 6,
+          "stratum": 31,
+          "word": 0,
+          "index": 992,
+          "node": 62
+        },
+        {
+          "c": 6,
+          "stratum": 32,
+          "word": 0,
+          "index": 1024,
+          "node": 64
+        },
+        {
+          "c": 6,
+          "stratum": 33,
+          "word": 0,
+          "index": 1056,
+          "node": 66
+        },
+        {
+          "c": 6,
+          "stratum": 34,
+          "word": 0,
+          "index": 1088,
+          "node": 68
+        },
+        {
+          "c": 6,
+          "stratum": 35,
+          "word": 0,
+          "index": 1120,
+          "node": 70
+        },
+        {
+          "c": 6,
+          "stratum": 36,
+          "word": 0,
+          "index": 1152,
+          "node": 72
+        },
+        {
+          "c": 6,
+          "stratum": 37,
+          "word": 0,
+          "index": 1184,
+          "node": 74
+        },
+        {
+          "c": 6,
+          "stratum": 38,
+          "word": 0,
+          "index": 1216,
+          "node": 76
+        },
+        {
+          "c": 6,
+          "stratum": 39,
+          "word": 0,
+          "index": 1248,
+          "node": 78
+        },
+        {
+          "c": 6,
+          "stratum": 40,
+          "word": 0,
+          "index": 1280,
+          "node": 80
+        },
+        {
+          "c": 6,
+          "stratum": 41,
+          "word": 0,
+          "index": 1312,
+          "node": 82
+        },
+        {
+          "c": 6,
+          "stratum": 42,
+          "word": 0,
+          "index": 1344,
+          "node": 84
+        },
+        {
+          "c": 6,
+          "stratum": 43,
+          "word": 0,
+          "index": 1376,
+          "node": 86
+        },
+        {
+          "c": 6,
+          "stratum": 44,
+          "word": 0,
+          "index": 1408,
+          "node": 88
+        },
+        {
+          "c": 6,
+          "stratum": 45,
+          "word": 0,
+          "index": 1440,
+          "node": 90
+        },
+        {
+          "c": 6,
+          "stratum": 46,
+          "word": 0,
+          "index": 1472,
+          "node": 92
+        },
+        {
+          "c": 6,
+          "stratum": 47,
+          "word": 0,
+          "index": 1504,
+          "node": 94
+        },
+        {
+          "c": 6,
+          "stratum": 48,
+          "word": 0,
+          "index": 1536,
+          "node": 96
+        },
+        {
+          "c": 6,
+          "stratum": 49,
+          "word": 0,
+          "index": 1568,
+          "node": 98
+        },
+        {
+          "c": 6,
+          "stratum": 50,
+          "word": 0,
+          "index": 1600,
+          "node": 100
+        },
+        {
+          "c": 6,
+          "stratum": 51,
+          "word": 0,
+          "index": 1632,
+          "node": 102
+        },
+        {
+          "c": 6,
+          "stratum": 52,
+          "word": 0,
+          "index": 1664,
+          "node": 104
+        },
+        {
+          "c": 6,
+          "stratum": 53,
+          "word": 0,
+          "index": 1696,
+          "node": 106
+        },
+        {
+          "c": 6,
+          "stratum": 54,
+          "word": 0,
+          "index": 1728,
+          "node": 108
+        },
+        {
+          "c": 6,
+          "stratum": 55,
+          "word": 0,
+          "index": 1760,
+          "node": 110
+        },
+        {
+          "c": 6,
+          "stratum": 56,
+          "word": 0,
+          "index": 1792,
+          "node": 112
+        },
+        {
+          "c": 6,
+          "stratum": 57,
+          "word": 0,
+          "index": 1824,
+          "node": 114
+        },
+        {
+          "c": 6,
+          "stratum": 58,
+          "word": 0,
+          "index": 1856,
+          "node": 116
+        },
+        {
+          "c": 6,
+          "stratum": 59,
+          "word": 0,
+          "index": 1888,
+          "node": 118
+        },
+        {
+          "c": 6,
+          "stratum": 60,
+          "word": 0,
+          "index": 1920,
+          "node": 120
+        },
+        {
+          "c": 6,
+          "stratum": 61,
+          "word": 0,
+          "index": 1952,
+          "node": 122
+        },
+        {
+          "c": 6,
+          "stratum": 62,
+          "word": 0,
+          "index": 1984,
+          "node": 124
+        },
+        {
+          "c": 6,
+          "stratum": 63,
+          "word": 0,
+          "index": 2016,
+          "node": 126
+        },
+        {
+          "c": 5,
+          "stratum": 0,
+          "word": 16,
+          "index": 16,
+          "node": 1
+        },
+        {
+          "c": 5,
+          "stratum": 1,
+          "word": 16,
+          "index": 80,
+          "node": 5
+        },
+        {
+          "c": 5,
+          "stratum": 2,
+          "word": 16,
+          "index": 144,
+          "node": 9
+        },
+        {
+          "c": 5,
+          "stratum": 3,
+          "word": 16,
+          "index": 208,
+          "node": 13
+        },
+        {
+          "c": 5,
+          "stratum": 4,
+          "word": 16,
+          "index": 272,
+          "node": 17
+        },
+        {
+          "c": 5,
+          "stratum": 5,
+          "word": 16,
+          "index": 336,
+          "node": 21
+        },
+        {
+          "c": 5,
+          "stratum": 6,
+          "word": 16,
+          "index": 400,
+          "node": 25
+        },
+        {
+          "c": 5,
+          "stratum": 7,
+          "word": 16,
+          "index": 464,
+          "node": 29
+        },
+        {
+          "c": 5,
+          "stratum": 8,
+          "word": 16,
+          "index": 528,
+          "node": 33
+        },
+        {
+          "c": 5,
+          "stratum": 9,
+          "word": 16,
+          "index": 592,
+          "node": 37
+        },
+        {
+          "c": 5,
+          "stratum": 10,
+          "word": 16,
+          "index": 656,
+          "node": 41
+        },
+        {
+          "c": 5,
+          "stratum": 11,
+          "word": 16,
+          "index": 720,
+          "node": 45
+        },
+        {
+          "c": 5,
+          "stratum": 12,
+          "word": 16,
+          "index": 784,
+          "node": 49
+        },
+        {
+          "c": 5,
+          "stratum": 13,
+          "word": 16,
+          "index": 848,
+          "node": 53
+        },
+        {
+          "c": 5,
+          "stratum": 14,
+          "word": 16,
+          "index": 912,
+          "node": 57
+        },
+        {
+          "c": 5,
+          "stratum": 15,
+          "word": 16,
+          "index": 976,
+          "node": 61
+        },
+        {
+          "c": 5,
+          "stratum": 16,
+          "word": 16,
+          "index": 1040,
+          "node": 65
+        },
+        {
+          "c": 5,
+          "stratum": 17,
+          "word": 16,
+          "index": 1104,
+          "node": 69
+        },
+        {
+          "c": 5,
+          "stratum": 18,
+          "word": 16,
+          "index": 1168,
+          "node": 73
+        },
+        {
+          "c": 5,
+          "stratum": 19,
+          "word": 16,
+          "index": 1232,
+          "node": 77
+        },
+        {
+          "c": 5,
+          "stratum": 20,
+          "word": 16,
+          "index": 1296,
+          "node": 81
+        },
+        {
+          "c": 5,
+          "stratum": 21,
+          "word": 16,
+          "index": 1360,
+          "node": 85
+        },
+        {
+          "c": 5,
+          "stratum": 22,
+          "word": 16,
+          "index": 1424,
+          "node": 89
+        },
+        {
+          "c": 5,
+          "stratum": 23,
+          "word": 16,
+          "index": 1488,
+          "node": 93
+        },
+        {
+          "c": 5,
+          "stratum": 24,
+          "word": 16,
+          "index": 1552,
+          "node": 97
+        },
+        {
+          "c": 5,
+          "stratum": 25,
+          "word": 16,
+          "index": 1616,
+          "node": 101
+        },
+        {
+          "c": 5,
+          "stratum": 26,
+          "word": 16,
+          "index": 1680,
+          "node": 105
+        },
+        {
+          "c": 5,
+          "stratum": 27,
+          "word": 16,
+          "index": 1744,
+          "node": 109
+        },
+        {
+          "c": 5,
+          "stratum": 28,
+          "word": 16,
+          "index": 1808,
+          "node": 113
+        },
+        {
+          "c": 5,
+          "stratum": 29,
+          "word": 16,
+          "index": 1872,
+          "node": 117
+        },
+        {
+          "c": 5,
+          "stratum": 30,
+          "word": 16,
+          "index": 1936,
+          "node": 121
+        },
+        {
+          "c": 5,
+          "stratum": 31,
+          "word": 16,
+          "index": 2000,
+          "node": 125
+        },
+        {
+          "c": 4,
+          "stratum": 0,
+          "word": 48,
+          "index": 48,
+          "node": 3
+        },
+        {
+          "c": 4,
+          "stratum": 1,
+          "word": 48,
+          "index": 176,
+          "node": 11
+        },
+        {
+          "c": 4,
+          "stratum": 2,
+          "word": 48,
+          "index": 304,
+          "node": 19
+        },
+        {
+          "c": 4,
+          "stratum": 3,
+          "word": 48,
+          "index": 432,
+          "node": 27
+        },
+        {
+          "c": 4,
+          "stratum": 4,
+          "word": 48,
+          "index": 560,
+          "node": 35
+        },
+        {
+          "c": 4,
+          "stratum": 5,
+          "word": 48,
+          "index": 688,
+          "node": 43
+        },
+        {
+          "c": 4,
+          "stratum": 6,
+          "word": 48,
+          "index": 816,
+          "node": 51
+        },
+        {
+          "c": 4,
+          "stratum": 7,
+          "word": 48,
+          "index": 944,
+          "node": 59
+        },
+        {
+          "c": 4,
+          "stratum": 8,
+          "word": 48,
+          "index": 1072,
+          "node": 67
+        },
+        {
+          "c": 4,
+          "stratum": 9,
+          "word": 48,
+          "index": 1200,
+          "node": 75
+        },
+        {
+          "c": 4,
+          "stratum": 10,
+          "word": 48,
+          "index": 1328,
+          "node": 83
+        },
+        {
+          "c": 4,
+          "stratum": 11,
+          "word": 48,
+          "index": 1456,
+          "node": 91
+        },
+        {
+          "c": 4,
+          "stratum": 12,
+          "word": 48,
+          "index": 1584,
+          "node": 99
+        },
+        {
+          "c": 4,
+          "stratum": 13,
+          "word": 48,
+          "index": 1712,
+          "node": 107
+        },
+        {
+          "c": 4,
+          "stratum": 14,
+          "word": 48,
+          "index": 1840,
+          "node": 115
+        },
+        {
+          "c": 4,
+          "stratum": 15,
+          "word": 48,
+          "index": 1968,
+          "node": 123
+        },
+        {
+          "c": 2,
+          "stratum": 0,
+          "word": 112,
+          "index": 112,
+          "node": 7
+        },
+        {
+          "c": 2,
+          "stratum": 1,
+          "word": 112,
+          "index": 624,
+          "node": 39
+        },
+        {
+          "c": 2,
+          "stratum": 2,
+          "word": 112,
+          "index": 1136,
+          "node": 71
+        },
+        {
+          "c": 2,
+          "stratum": 3,
+          "word": 112,
+          "index": 1648,
+          "node": 103
+        },
+        {
+          "c": 1,
+          "stratum": 0,
+          "word": 240,
+          "index": 240,
+          "node": 15
+        },
+        {
+          "c": 1,
+          "stratum": 1,
+          "word": 240,
+          "index": 1264,
+          "node": 79
+        },
+        {
+          "c": 0,
+          "stratum": 0,
+          "word": 368,
+          "index": 368,
+          "node": 23
+        }
+      ],
+      "unique_positions_by_height": [
+        119,
+        119,
+        119,
+        119,
+        119,
+        64
+      ],
+      "profile": "slim",
+      "level": 0,
+      "summand_depths": [
+        6,
+        5,
+        4,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "d": 10,
+      "cap_depth": 5,
+      "path_depth": 5,
+      "q": 60,
+      "slots": [
+        {
+          "c": 5,
+          "stratum": 0,
+          "word": 0,
+          "index": 0,
+          "node": 0
+        },
+        {
+          "c": 5,
+          "stratum": 1,
+          "word": 0,
+          "index": 32,
+          "node": 2
+        },
+        {
+          "c": 5,
+          "stratum": 2,
+          "word": 0,
+          "index": 64,
+          "node": 4
+        },
+        {
+          "c": 5,
+          "stratum": 3,
+          "word": 0,
+          "index": 96,
+          "node": 6
+        },
+        {
+          "c": 5,
+          "stratum": 4,
+          "word": 0,
+          "index": 128,
+          "node": 8
+        },
+        {
+          "c": 5,
+          "stratum": 5,
+          "word": 0,
+          "index": 160,
+          "node": 10
+        },
+        {
+          "c": 5,
+          "stratum": 6,
+          "word": 0,
+          "index": 192,
+          "node": 12
+        },
+        {
+          "c": 5,
+          "stratum": 7,
+          "word": 0,
+          "index": 224,
+          "node": 14
+        },
+        {
+          "c": 5,
+          "stratum": 8,
+          "word": 0,
+          "index": 256,
+          "node": 16
+        },
+        {
+          "c": 5,
+          "stratum": 9,
+          "word": 0,
+          "index": 288,
+          "node": 18
+        },
+        {
+          "c": 5,
+          "stratum": 10,
+          "word": 0,
+          "index": 320,
+          "node": 20
+        },
+        {
+          "c": 5,
+          "stratum": 11,
+          "word": 0,
+          "index": 352,
+          "node": 22
+        },
+        {
+          "c": 5,
+          "stratum": 12,
+          "word": 0,
+          "index": 384,
+          "node": 24
+        },
+        {
+          "c": 5,
+          "stratum": 13,
+          "word": 0,
+          "index": 416,
+          "node": 26
+        },
+        {
+          "c": 5,
+          "stratum": 14,
+          "word": 0,
+          "index": 448,
+          "node": 28
+        },
+        {
+          "c": 5,
+          "stratum": 15,
+          "word": 0,
+          "index": 480,
+          "node": 30
+        },
+        {
+          "c": 5,
+          "stratum": 16,
+          "word": 0,
+          "index": 512,
+          "node": 32
+        },
+        {
+          "c": 5,
+          "stratum": 17,
+          "word": 0,
+          "index": 544,
+          "node": 34
+        },
+        {
+          "c": 5,
+          "stratum": 18,
+          "word": 0,
+          "index": 576,
+          "node": 36
+        },
+        {
+          "c": 5,
+          "stratum": 19,
+          "word": 0,
+          "index": 608,
+          "node": 38
+        },
+        {
+          "c": 5,
+          "stratum": 20,
+          "word": 0,
+          "index": 640,
+          "node": 40
+        },
+        {
+          "c": 5,
+          "stratum": 21,
+          "word": 0,
+          "index": 672,
+          "node": 42
+        },
+        {
+          "c": 5,
+          "stratum": 22,
+          "word": 0,
+          "index": 704,
+          "node": 44
+        },
+        {
+          "c": 5,
+          "stratum": 23,
+          "word": 0,
+          "index": 736,
+          "node": 46
+        },
+        {
+          "c": 5,
+          "stratum": 24,
+          "word": 0,
+          "index": 768,
+          "node": 48
+        },
+        {
+          "c": 5,
+          "stratum": 25,
+          "word": 0,
+          "index": 800,
+          "node": 50
+        },
+        {
+          "c": 5,
+          "stratum": 26,
+          "word": 0,
+          "index": 832,
+          "node": 52
+        },
+        {
+          "c": 5,
+          "stratum": 27,
+          "word": 0,
+          "index": 864,
+          "node": 54
+        },
+        {
+          "c": 5,
+          "stratum": 28,
+          "word": 0,
+          "index": 896,
+          "node": 56
+        },
+        {
+          "c": 5,
+          "stratum": 29,
+          "word": 0,
+          "index": 928,
+          "node": 58
+        },
+        {
+          "c": 5,
+          "stratum": 30,
+          "word": 0,
+          "index": 960,
+          "node": 60
+        },
+        {
+          "c": 5,
+          "stratum": 31,
+          "word": 0,
+          "index": 992,
+          "node": 62
+        },
+        {
+          "c": 4,
+          "stratum": 0,
+          "word": 16,
+          "index": 16,
+          "node": 1
+        },
+        {
+          "c": 4,
+          "stratum": 1,
+          "word": 16,
+          "index": 80,
+          "node": 5
+        },
+        {
+          "c": 4,
+          "stratum": 2,
+          "word": 16,
+          "index": 144,
+          "node": 9
+        },
+        {
+          "c": 4,
+          "stratum": 3,
+          "word": 16,
+          "index": 208,
+          "node": 13
+        },
+        {
+          "c": 4,
+          "stratum": 4,
+          "word": 16,
+          "index": 272,
+          "node": 17
+        },
+        {
+          "c": 4,
+          "stratum": 5,
+          "word": 16,
+          "index": 336,
+          "node": 21
+        },
+        {
+          "c": 4,
+          "stratum": 6,
+          "word": 16,
+          "index": 400,
+          "node": 25
+        },
+        {
+          "c": 4,
+          "stratum": 7,
+          "word": 16,
+          "index": 464,
+          "node": 29
+        },
+        {
+          "c": 4,
+          "stratum": 8,
+          "word": 16,
+          "index": 528,
+          "node": 33
+        },
+        {
+          "c": 4,
+          "stratum": 9,
+          "word": 16,
+          "index": 592,
+          "node": 37
+        },
+        {
+          "c": 4,
+          "stratum": 10,
+          "word": 16,
+          "index": 656,
+          "node": 41
+        },
+        {
+          "c": 4,
+          "stratum": 11,
+          "word": 16,
+          "index": 720,
+          "node": 45
+        },
+        {
+          "c": 4,
+          "stratum": 12,
+          "word": 16,
+          "index": 784,
+          "node": 49
+        },
+        {
+          "c": 4,
+          "stratum": 13,
+          "word": 16,
+          "index": 848,
+          "node": 53
+        },
+        {
+          "c": 4,
+          "stratum": 14,
+          "word": 16,
+          "index": 912,
+          "node": 57
+        },
+        {
+          "c": 4,
+          "stratum": 15,
+          "word": 16,
+          "index": 976,
+          "node": 61
+        },
+        {
+          "c": 3,
+          "stratum": 0,
+          "word": 48,
+          "index": 48,
+          "node": 3
+        },
+        {
+          "c": 3,
+          "stratum": 1,
+          "word": 48,
+          "index": 176,
+          "node": 11
+        },
+        {
+          "c": 3,
+          "stratum": 2,
+          "word": 48,
+          "index": 304,
+          "node": 19
+        },
+        {
+          "c": 3,
+          "stratum": 3,
+          "word": 48,
+          "index": 432,
+          "node": 27
+        },
+        {
+          "c": 3,
+          "stratum": 4,
+          "word": 48,
+          "index": 560,
+          "node": 35
+        },
+        {
+          "c": 3,
+          "stratum": 5,
+          "word": 48,
+          "index": 688,
+          "node": 43
+        },
+        {
+          "c": 3,
+          "stratum": 6,
+          "word": 48,
+          "index": 816,
+          "node": 51
+        },
+        {
+          "c": 3,
+          "stratum": 7,
+          "word": 48,
+          "index": 944,
+          "node": 59
+        },
+        {
+          "c": 2,
+          "stratum": 0,
+          "word": 112,
+          "index": 112,
+          "node": 7
+        },
+        {
+          "c": 2,
+          "stratum": 1,
+          "word": 112,
+          "index": 368,
+          "node": 23
+        },
+        {
+          "c": 2,
+          "stratum": 2,
+          "word": 112,
+          "index": 624,
+          "node": 39
+        },
+        {
+          "c": 2,
+          "stratum": 3,
+          "word": 112,
+          "index": 880,
+          "node": 55
+        }
+      ],
+      "unique_positions_by_height": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        32
+      ],
+      "profile": "slim",
+      "level": 1,
+      "summand_depths": [
+        5,
+        4,
+        3,
+        2
+      ]
+    },
+    {
+      "d": 9,
+      "cap_depth": 5,
+      "path_depth": 4,
+      "q": 41,
+      "slots": [
+        {
+          "c": 5,
+          "stratum": 0,
+          "word": 0,
+          "index": 0,
+          "node": 0
+        },
+        {
+          "c": 5,
+          "stratum": 1,
+          "word": 0,
+          "index": 16,
+          "node": 2
+        },
+        {
+          "c": 5,
+          "stratum": 2,
+          "word": 0,
+          "index": 32,
+          "node": 4
+        },
+        {
+          "c": 5,
+          "stratum": 3,
+          "word": 0,
+          "index": 48,
+          "node": 6
+        },
+        {
+          "c": 5,
+          "stratum": 4,
+          "word": 0,
+          "index": 64,
+          "node": 8
+        },
+        {
+          "c": 5,
+          "stratum": 5,
+          "word": 0,
+          "index": 80,
+          "node": 10
+        },
+        {
+          "c": 5,
+          "stratum": 6,
+          "word": 0,
+          "index": 96,
+          "node": 12
+        },
+        {
+          "c": 5,
+          "stratum": 7,
+          "word": 0,
+          "index": 112,
+          "node": 14
+        },
+        {
+          "c": 5,
+          "stratum": 8,
+          "word": 0,
+          "index": 128,
+          "node": 16
+        },
+        {
+          "c": 5,
+          "stratum": 9,
+          "word": 0,
+          "index": 144,
+          "node": 18
+        },
+        {
+          "c": 5,
+          "stratum": 10,
+          "word": 0,
+          "index": 160,
+          "node": 20
+        },
+        {
+          "c": 5,
+          "stratum": 11,
+          "word": 0,
+          "index": 176,
+          "node": 22
+        },
+        {
+          "c": 5,
+          "stratum": 12,
+          "word": 0,
+          "index": 192,
+          "node": 24
+        },
+        {
+          "c": 5,
+          "stratum": 13,
+          "word": 0,
+          "index": 208,
+          "node": 26
+        },
+        {
+          "c": 5,
+          "stratum": 14,
+          "word": 0,
+          "index": 224,
+          "node": 28
+        },
+        {
+          "c": 5,
+          "stratum": 15,
+          "word": 0,
+          "index": 240,
+          "node": 30
+        },
+        {
+          "c": 5,
+          "stratum": 16,
+          "word": 0,
+          "index": 256,
+          "node": 32
+        },
+        {
+          "c": 5,
+          "stratum": 17,
+          "word": 0,
+          "index": 272,
+          "node": 34
+        },
+        {
+          "c": 5,
+          "stratum": 18,
+          "word": 0,
+          "index": 288,
+          "node": 36
+        },
+        {
+          "c": 5,
+          "stratum": 19,
+          "word": 0,
+          "index": 304,
+          "node": 38
+        },
+        {
+          "c": 5,
+          "stratum": 20,
+          "word": 0,
+          "index": 320,
+          "node": 40
+        },
+        {
+          "c": 5,
+          "stratum": 21,
+          "word": 0,
+          "index": 336,
+          "node": 42
+        },
+        {
+          "c": 5,
+          "stratum": 22,
+          "word": 0,
+          "index": 352,
+          "node": 44
+        },
+        {
+          "c": 5,
+          "stratum": 23,
+          "word": 0,
+          "index": 368,
+          "node": 46
+        },
+        {
+          "c": 5,
+          "stratum": 24,
+          "word": 0,
+          "index": 384,
+          "node": 48
+        },
+        {
+          "c": 5,
+          "stratum": 25,
+          "word": 0,
+          "index": 400,
+          "node": 50
+        },
+        {
+          "c": 5,
+          "stratum": 26,
+          "word": 0,
+          "index": 416,
+          "node": 52
+        },
+        {
+          "c": 5,
+          "stratum": 27,
+          "word": 0,
+          "index": 432,
+          "node": 54
+        },
+        {
+          "c": 5,
+          "stratum": 28,
+          "word": 0,
+          "index": 448,
+          "node": 56
+        },
+        {
+          "c": 5,
+          "stratum": 29,
+          "word": 0,
+          "index": 464,
+          "node": 58
+        },
+        {
+          "c": 5,
+          "stratum": 30,
+          "word": 0,
+          "index": 480,
+          "node": 60
+        },
+        {
+          "c": 5,
+          "stratum": 31,
+          "word": 0,
+          "index": 496,
+          "node": 62
+        },
+        {
+          "c": 3,
+          "stratum": 0,
+          "word": 8,
+          "index": 8,
+          "node": 1
+        },
+        {
+          "c": 3,
+          "stratum": 1,
+          "word": 8,
+          "index": 72,
+          "node": 9
+        },
+        {
+          "c": 3,
+          "stratum": 2,
+          "word": 8,
+          "index": 136,
+          "node": 17
+        },
+        {
+          "c": 3,
+          "stratum": 3,
+          "word": 8,
+          "index": 200,
+          "node": 25
+        },
+        {
+          "c": 3,
+          "stratum": 4,
+          "word": 8,
+          "index": 264,
+          "node": 33
+        },
+        {
+          "c": 3,
+          "stratum": 5,
+          "word": 8,
+          "index": 328,
+          "node": 41
+        },
+        {
+          "c": 3,
+          "stratum": 6,
+          "word": 8,
+          "index": 392,
+          "node": 49
+        },
+        {
+          "c": 3,
+          "stratum": 7,
+          "word": 8,
+          "index": 456,
+          "node": 57
+        },
+        {
+          "c": 0,
+          "stratum": 0,
+          "word": 24,
+          "index": 24,
+          "node": 3
+        }
+      ],
+      "unique_positions_by_height": [
+        41,
+        41,
+        41,
+        41,
+        32
+      ],
+      "profile": "slim",
+      "level": 2,
+      "summand_depths": [
+        5,
+        3,
+        0
+      ]
+    },
+    {
+      "d": 10,
+      "cap_depth": 7,
+      "path_depth": 3,
+      "q": 244,
+      "slots": [
+        {
+          "c": 7,
+          "stratum": 0,
+          "word": 0,
+          "index": 0,
+          "node": 0
+        },
+        {
+          "c": 7,
+          "stratum": 1,
+          "word": 0,
+          "index": 8,
+          "node": 2
+        },
+        {
+          "c": 7,
+          "stratum": 2,
+          "word": 0,
+          "index": 16,
+          "node": 4
+        },
+        {
+          "c": 7,
+          "stratum": 3,
+          "word": 0,
+          "index": 24,
+          "node": 6
+        },
+        {
+          "c": 7,
+          "stratum": 4,
+          "word": 0,
+          "index": 32,
+          "node": 8
+        },
+        {
+          "c": 7,
+          "stratum": 5,
+          "word": 0,
+          "index": 40,
+          "node": 10
+        },
+        {
+          "c": 7,
+          "stratum": 6,
+          "word": 0,
+          "index": 48,
+          "node": 12
+        },
+        {
+          "c": 7,
+          "stratum": 7,
+          "word": 0,
+          "index": 56,
+          "node": 14
+        },
+        {
+          "c": 7,
+          "stratum": 8,
+          "word": 0,
+          "index": 64,
+          "node": 16
+        },
+        {
+          "c": 7,
+          "stratum": 9,
+          "word": 0,
+          "index": 72,
+          "node": 18
+        },
+        {
+          "c": 7,
+          "stratum": 10,
+          "word": 0,
+          "index": 80,
+          "node": 20
+        },
+        {
+          "c": 7,
+          "stratum": 11,
+          "word": 0,
+          "index": 88,
+          "node": 22
+        },
+        {
+          "c": 7,
+          "stratum": 12,
+          "word": 0,
+          "index": 96,
+          "node": 24
+        },
+        {
+          "c": 7,
+          "stratum": 13,
+          "word": 0,
+          "index": 104,
+          "node": 26
+        },
+        {
+          "c": 7,
+          "stratum": 14,
+          "word": 0,
+          "index": 112,
+          "node": 28
+        },
+        {
+          "c": 7,
+          "stratum": 15,
+          "word": 0,
+          "index": 120,
+          "node": 30
+        },
+        {
+          "c": 7,
+          "stratum": 16,
+          "word": 0,
+          "index": 128,
+          "node": 32
+        },
+        {
+          "c": 7,
+          "stratum": 17,
+          "word": 0,
+          "index": 136,
+          "node": 34
+        },
+        {
+          "c": 7,
+          "stratum": 18,
+          "word": 0,
+          "index": 144,
+          "node": 36
+        },
+        {
+          "c": 7,
+          "stratum": 19,
+          "word": 0,
+          "index": 152,
+          "node": 38
+        },
+        {
+          "c": 7,
+          "stratum": 20,
+          "word": 0,
+          "index": 160,
+          "node": 40
+        },
+        {
+          "c": 7,
+          "stratum": 21,
+          "word": 0,
+          "index": 168,
+          "node": 42
+        },
+        {
+          "c": 7,
+          "stratum": 22,
+          "word": 0,
+          "index": 176,
+          "node": 44
+        },
+        {
+          "c": 7,
+          "stratum": 23,
+          "word": 0,
+          "index": 184,
+          "node": 46
+        },
+        {
+          "c": 7,
+          "stratum": 24,
+          "word": 0,
+          "index": 192,
+          "node": 48
+        },
+        {
+          "c": 7,
+          "stratum": 25,
+          "word": 0,
+          "index": 200,
+          "node": 50
+        },
+        {
+          "c": 7,
+          "stratum": 26,
+          "word": 0,
+          "index": 208,
+          "node": 52
+        },
+        {
+          "c": 7,
+          "stratum": 27,
+          "word": 0,
+          "index": 216,
+          "node": 54
+        },
+        {
+          "c": 7,
+          "stratum": 28,
+          "word": 0,
+          "index": 224,
+          "node": 56
+        },
+        {
+          "c": 7,
+          "stratum": 29,
+          "word": 0,
+          "index": 232,
+          "node": 58
+        },
+        {
+          "c": 7,
+          "stratum": 30,
+          "word": 0,
+          "index": 240,
+          "node": 60
+        },
+        {
+          "c": 7,
+          "stratum": 31,
+          "word": 0,
+          "index": 248,
+          "node": 62
+        },
+        {
+          "c": 7,
+          "stratum": 32,
+          "word": 0,
+          "index": 256,
+          "node": 64
+        },
+        {
+          "c": 7,
+          "stratum": 33,
+          "word": 0,
+          "index": 264,
+          "node": 66
+        },
+        {
+          "c": 7,
+          "stratum": 34,
+          "word": 0,
+          "index": 272,
+          "node": 68
+        },
+        {
+          "c": 7,
+          "stratum": 35,
+          "word": 0,
+          "index": 280,
+          "node": 70
+        },
+        {
+          "c": 7,
+          "stratum": 36,
+          "word": 0,
+          "index": 288,
+          "node": 72
+        },
+        {
+          "c": 7,
+          "stratum": 37,
+          "word": 0,
+          "index": 296,
+          "node": 74
+        },
+        {
+          "c": 7,
+          "stratum": 38,
+          "word": 0,
+          "index": 304,
+          "node": 76
+        },
+        {
+          "c": 7,
+          "stratum": 39,
+          "word": 0,
+          "index": 312,
+          "node": 78
+        },
+        {
+          "c": 7,
+          "stratum": 40,
+          "word": 0,
+          "index": 320,
+          "node": 80
+        },
+        {
+          "c": 7,
+          "stratum": 41,
+          "word": 0,
+          "index": 328,
+          "node": 82
+        },
+        {
+          "c": 7,
+          "stratum": 42,
+          "word": 0,
+          "index": 336,
+          "node": 84
+        },
+        {
+          "c": 7,
+          "stratum": 43,
+          "word": 0,
+          "index": 344,
+          "node": 86
+        },
+        {
+          "c": 7,
+          "stratum": 44,
+          "word": 0,
+          "index": 352,
+          "node": 88
+        },
+        {
+          "c": 7,
+          "stratum": 45,
+          "word": 0,
+          "index": 360,
+          "node": 90
+        },
+        {
+          "c": 7,
+          "stratum": 46,
+          "word": 0,
+          "index": 368,
+          "node": 92
+        },
+        {
+          "c": 7,
+          "stratum": 47,
+          "word": 0,
+          "index": 376,
+          "node": 94
+        },
+        {
+          "c": 7,
+          "stratum": 48,
+          "word": 0,
+          "index": 384,
+          "node": 96
+        },
+        {
+          "c": 7,
+          "stratum": 49,
+          "word": 0,
+          "index": 392,
+          "node": 98
+        },
+        {
+          "c": 7,
+          "stratum": 50,
+          "word": 0,
+          "index": 400,
+          "node": 100
+        },
+        {
+          "c": 7,
+          "stratum": 51,
+          "word": 0,
+          "index": 408,
+          "node": 102
+        },
+        {
+          "c": 7,
+          "stratum": 52,
+          "word": 0,
+          "index": 416,
+          "node": 104
+        },
+        {
+          "c": 7,
+          "stratum": 53,
+          "word": 0,
+          "index": 424,
+          "node": 106
+        },
+        {
+          "c": 7,
+          "stratum": 54,
+          "word": 0,
+          "index": 432,
+          "node": 108
+        },
+        {
+          "c": 7,
+          "stratum": 55,
+          "word": 0,
+          "index": 440,
+          "node": 110
+        },
+        {
+          "c": 7,
+          "stratum": 56,
+          "word": 0,
+          "index": 448,
+          "node": 112
+        },
+        {
+          "c": 7,
+          "stratum": 57,
+          "word": 0,
+          "index": 456,
+          "node": 114
+        },
+        {
+          "c": 7,
+          "stratum": 58,
+          "word": 0,
+          "index": 464,
+          "node": 116
+        },
+        {
+          "c": 7,
+          "stratum": 59,
+          "word": 0,
+          "index": 472,
+          "node": 118
+        },
+        {
+          "c": 7,
+          "stratum": 60,
+          "word": 0,
+          "index": 480,
+          "node": 120
+        },
+        {
+          "c": 7,
+          "stratum": 61,
+          "word": 0,
+          "index": 488,
+          "node": 122
+        },
+        {
+          "c": 7,
+          "stratum": 62,
+          "word": 0,
+          "index": 496,
+          "node": 124
+        },
+        {
+          "c": 7,
+          "stratum": 63,
+          "word": 0,
+          "index": 504,
+          "node": 126
+        },
+        {
+          "c": 7,
+          "stratum": 64,
+          "word": 0,
+          "index": 512,
+          "node": 128
+        },
+        {
+          "c": 7,
+          "stratum": 65,
+          "word": 0,
+          "index": 520,
+          "node": 130
+        },
+        {
+          "c": 7,
+          "stratum": 66,
+          "word": 0,
+          "index": 528,
+          "node": 132
+        },
+        {
+          "c": 7,
+          "stratum": 67,
+          "word": 0,
+          "index": 536,
+          "node": 134
+        },
+        {
+          "c": 7,
+          "stratum": 68,
+          "word": 0,
+          "index": 544,
+          "node": 136
+        },
+        {
+          "c": 7,
+          "stratum": 69,
+          "word": 0,
+          "index": 552,
+          "node": 138
+        },
+        {
+          "c": 7,
+          "stratum": 70,
+          "word": 0,
+          "index": 560,
+          "node": 140
+        },
+        {
+          "c": 7,
+          "stratum": 71,
+          "word": 0,
+          "index": 568,
+          "node": 142
+        },
+        {
+          "c": 7,
+          "stratum": 72,
+          "word": 0,
+          "index": 576,
+          "node": 144
+        },
+        {
+          "c": 7,
+          "stratum": 73,
+          "word": 0,
+          "index": 584,
+          "node": 146
+        },
+        {
+          "c": 7,
+          "stratum": 74,
+          "word": 0,
+          "index": 592,
+          "node": 148
+        },
+        {
+          "c": 7,
+          "stratum": 75,
+          "word": 0,
+          "index": 600,
+          "node": 150
+        },
+        {
+          "c": 7,
+          "stratum": 76,
+          "word": 0,
+          "index": 608,
+          "node": 152
+        },
+        {
+          "c": 7,
+          "stratum": 77,
+          "word": 0,
+          "index": 616,
+          "node": 154
+        },
+        {
+          "c": 7,
+          "stratum": 78,
+          "word": 0,
+          "index": 624,
+          "node": 156
+        },
+        {
+          "c": 7,
+          "stratum": 79,
+          "word": 0,
+          "index": 632,
+          "node": 158
+        },
+        {
+          "c": 7,
+          "stratum": 80,
+          "word": 0,
+          "index": 640,
+          "node": 160
+        },
+        {
+          "c": 7,
+          "stratum": 81,
+          "word": 0,
+          "index": 648,
+          "node": 162
+        },
+        {
+          "c": 7,
+          "stratum": 82,
+          "word": 0,
+          "index": 656,
+          "node": 164
+        },
+        {
+          "c": 7,
+          "stratum": 83,
+          "word": 0,
+          "index": 664,
+          "node": 166
+        },
+        {
+          "c": 7,
+          "stratum": 84,
+          "word": 0,
+          "index": 672,
+          "node": 168
+        },
+        {
+          "c": 7,
+          "stratum": 85,
+          "word": 0,
+          "index": 680,
+          "node": 170
+        },
+        {
+          "c": 7,
+          "stratum": 86,
+          "word": 0,
+          "index": 688,
+          "node": 172
+        },
+        {
+          "c": 7,
+          "stratum": 87,
+          "word": 0,
+          "index": 696,
+          "node": 174
+        },
+        {
+          "c": 7,
+          "stratum": 88,
+          "word": 0,
+          "index": 704,
+          "node": 176
+        },
+        {
+          "c": 7,
+          "stratum": 89,
+          "word": 0,
+          "index": 712,
+          "node": 178
+        },
+        {
+          "c": 7,
+          "stratum": 90,
+          "word": 0,
+          "index": 720,
+          "node": 180
+        },
+        {
+          "c": 7,
+          "stratum": 91,
+          "word": 0,
+          "index": 728,
+          "node": 182
+        },
+        {
+          "c": 7,
+          "stratum": 92,
+          "word": 0,
+          "index": 736,
+          "node": 184
+        },
+        {
+          "c": 7,
+          "stratum": 93,
+          "word": 0,
+          "index": 744,
+          "node": 186
+        },
+        {
+          "c": 7,
+          "stratum": 94,
+          "word": 0,
+          "index": 752,
+          "node": 188
+        },
+        {
+          "c": 7,
+          "stratum": 95,
+          "word": 0,
+          "index": 760,
+          "node": 190
+        },
+        {
+          "c": 7,
+          "stratum": 96,
+          "word": 0,
+          "index": 768,
+          "node": 192
+        },
+        {
+          "c": 7,
+          "stratum": 97,
+          "word": 0,
+          "index": 776,
+          "node": 194
+        },
+        {
+          "c": 7,
+          "stratum": 98,
+          "word": 0,
+          "index": 784,
+          "node": 196
+        },
+        {
+          "c": 7,
+          "stratum": 99,
+          "word": 0,
+          "index": 792,
+          "node": 198
+        },
+        {
+          "c": 7,
+          "stratum": 100,
+          "word": 0,
+          "index": 800,
+          "node": 200
+        },
+        {
+          "c": 7,
+          "stratum": 101,
+          "word": 0,
+          "index": 808,
+          "node": 202
+        },
+        {
+          "c": 7,
+          "stratum": 102,
+          "word": 0,
+          "index": 816,
+          "node": 204
+        },
+        {
+          "c": 7,
+          "stratum": 103,
+          "word": 0,
+          "index": 824,
+          "node": 206
+        },
+        {
+          "c": 7,
+          "stratum": 104,
+          "word": 0,
+          "index": 832,
+          "node": 208
+        },
+        {
+          "c": 7,
+          "stratum": 105,
+          "word": 0,
+          "index": 840,
+          "node": 210
+        },
+        {
+          "c": 7,
+          "stratum": 106,
+          "word": 0,
+          "index": 848,
+          "node": 212
+        },
+        {
+          "c": 7,
+          "stratum": 107,
+          "word": 0,
+          "index": 856,
+          "node": 214
+        },
+        {
+          "c": 7,
+          "stratum": 108,
+          "word": 0,
+          "index": 864,
+          "node": 216
+        },
+        {
+          "c": 7,
+          "stratum": 109,
+          "word": 0,
+          "index": 872,
+          "node": 218
+        },
+        {
+          "c": 7,
+          "stratum": 110,
+          "word": 0,
+          "index": 880,
+          "node": 220
+        },
+        {
+          "c": 7,
+          "stratum": 111,
+          "word": 0,
+          "index": 888,
+          "node": 222
+        },
+        {
+          "c": 7,
+          "stratum": 112,
+          "word": 0,
+          "index": 896,
+          "node": 224
+        },
+        {
+          "c": 7,
+          "stratum": 113,
+          "word": 0,
+          "index": 904,
+          "node": 226
+        },
+        {
+          "c": 7,
+          "stratum": 114,
+          "word": 0,
+          "index": 912,
+          "node": 228
+        },
+        {
+          "c": 7,
+          "stratum": 115,
+          "word": 0,
+          "index": 920,
+          "node": 230
+        },
+        {
+          "c": 7,
+          "stratum": 116,
+          "word": 0,
+          "index": 928,
+          "node": 232
+        },
+        {
+          "c": 7,
+          "stratum": 117,
+          "word": 0,
+          "index": 936,
+          "node": 234
+        },
+        {
+          "c": 7,
+          "stratum": 118,
+          "word": 0,
+          "index": 944,
+          "node": 236
+        },
+        {
+          "c": 7,
+          "stratum": 119,
+          "word": 0,
+          "index": 952,
+          "node": 238
+        },
+        {
+          "c": 7,
+          "stratum": 120,
+          "word": 0,
+          "index": 960,
+          "node": 240
+        },
+        {
+          "c": 7,
+          "stratum": 121,
+          "word": 0,
+          "index": 968,
+          "node": 242
+        },
+        {
+          "c": 7,
+          "stratum": 122,
+          "word": 0,
+          "index": 976,
+          "node": 244
+        },
+        {
+          "c": 7,
+          "stratum": 123,
+          "word": 0,
+          "index": 984,
+          "node": 246
+        },
+        {
+          "c": 7,
+          "stratum": 124,
+          "word": 0,
+          "index": 992,
+          "node": 248
+        },
+        {
+          "c": 7,
+          "stratum": 125,
+          "word": 0,
+          "index": 1000,
+          "node": 250
+        },
+        {
+          "c": 7,
+          "stratum": 126,
+          "word": 0,
+          "index": 1008,
+          "node": 252
+        },
+        {
+          "c": 7,
+          "stratum": 127,
+          "word": 0,
+          "index": 1016,
+          "node": 254
+        },
+        {
+          "c": 6,
+          "stratum": 0,
+          "word": 4,
+          "index": 4,
+          "node": 1
+        },
+        {
+          "c": 6,
+          "stratum": 1,
+          "word": 4,
+          "index": 20,
+          "node": 5
+        },
+        {
+          "c": 6,
+          "stratum": 2,
+          "word": 4,
+          "index": 36,
+          "node": 9
+        },
+        {
+          "c": 6,
+          "stratum": 3,
+          "word": 4,
+          "index": 52,
+          "node": 13
+        },
+        {
+          "c": 6,
+          "stratum": 4,
+          "word": 4,
+          "index": 68,
+          "node": 17
+        },
+        {
+          "c": 6,
+          "stratum": 5,
+          "word": 4,
+          "index": 84,
+          "node": 21
+        },
+        {
+          "c": 6,
+          "stratum": 6,
+          "word": 4,
+          "index": 100,
+          "node": 25
+        },
+        {
+          "c": 6,
+          "stratum": 7,
+          "word": 4,
+          "index": 116,
+          "node": 29
+        },
+        {
+          "c": 6,
+          "stratum": 8,
+          "word": 4,
+          "index": 132,
+          "node": 33
+        },
+        {
+          "c": 6,
+          "stratum": 9,
+          "word": 4,
+          "index": 148,
+          "node": 37
+        },
+        {
+          "c": 6,
+          "stratum": 10,
+          "word": 4,
+          "index": 164,
+          "node": 41
+        },
+        {
+          "c": 6,
+          "stratum": 11,
+          "word": 4,
+          "index": 180,
+          "node": 45
+        },
+        {
+          "c": 6,
+          "stratum": 12,
+          "word": 4,
+          "index": 196,
+          "node": 49
+        },
+        {
+          "c": 6,
+          "stratum": 13,
+          "word": 4,
+          "index": 212,
+          "node": 53
+        },
+        {
+          "c": 6,
+          "stratum": 14,
+          "word": 4,
+          "index": 228,
+          "node": 57
+        },
+        {
+          "c": 6,
+          "stratum": 15,
+          "word": 4,
+          "index": 244,
+          "node": 61
+        },
+        {
+          "c": 6,
+          "stratum": 16,
+          "word": 4,
+          "index": 260,
+          "node": 65
+        },
+        {
+          "c": 6,
+          "stratum": 17,
+          "word": 4,
+          "index": 276,
+          "node": 69
+        },
+        {
+          "c": 6,
+          "stratum": 18,
+          "word": 4,
+          "index": 292,
+          "node": 73
+        },
+        {
+          "c": 6,
+          "stratum": 19,
+          "word": 4,
+          "index": 308,
+          "node": 77
+        },
+        {
+          "c": 6,
+          "stratum": 20,
+          "word": 4,
+          "index": 324,
+          "node": 81
+        },
+        {
+          "c": 6,
+          "stratum": 21,
+          "word": 4,
+          "index": 340,
+          "node": 85
+        },
+        {
+          "c": 6,
+          "stratum": 22,
+          "word": 4,
+          "index": 356,
+          "node": 89
+        },
+        {
+          "c": 6,
+          "stratum": 23,
+          "word": 4,
+          "index": 372,
+          "node": 93
+        },
+        {
+          "c": 6,
+          "stratum": 24,
+          "word": 4,
+          "index": 388,
+          "node": 97
+        },
+        {
+          "c": 6,
+          "stratum": 25,
+          "word": 4,
+          "index": 404,
+          "node": 101
+        },
+        {
+          "c": 6,
+          "stratum": 26,
+          "word": 4,
+          "index": 420,
+          "node": 105
+        },
+        {
+          "c": 6,
+          "stratum": 27,
+          "word": 4,
+          "index": 436,
+          "node": 109
+        },
+        {
+          "c": 6,
+          "stratum": 28,
+          "word": 4,
+          "index": 452,
+          "node": 113
+        },
+        {
+          "c": 6,
+          "stratum": 29,
+          "word": 4,
+          "index": 468,
+          "node": 117
+        },
+        {
+          "c": 6,
+          "stratum": 30,
+          "word": 4,
+          "index": 484,
+          "node": 121
+        },
+        {
+          "c": 6,
+          "stratum": 31,
+          "word": 4,
+          "index": 500,
+          "node": 125
+        },
+        {
+          "c": 6,
+          "stratum": 32,
+          "word": 4,
+          "index": 516,
+          "node": 129
+        },
+        {
+          "c": 6,
+          "stratum": 33,
+          "word": 4,
+          "index": 532,
+          "node": 133
+        },
+        {
+          "c": 6,
+          "stratum": 34,
+          "word": 4,
+          "index": 548,
+          "node": 137
+        },
+        {
+          "c": 6,
+          "stratum": 35,
+          "word": 4,
+          "index": 564,
+          "node": 141
+        },
+        {
+          "c": 6,
+          "stratum": 36,
+          "word": 4,
+          "index": 580,
+          "node": 145
+        },
+        {
+          "c": 6,
+          "stratum": 37,
+          "word": 4,
+          "index": 596,
+          "node": 149
+        },
+        {
+          "c": 6,
+          "stratum": 38,
+          "word": 4,
+          "index": 612,
+          "node": 153
+        },
+        {
+          "c": 6,
+          "stratum": 39,
+          "word": 4,
+          "index": 628,
+          "node": 157
+        },
+        {
+          "c": 6,
+          "stratum": 40,
+          "word": 4,
+          "index": 644,
+          "node": 161
+        },
+        {
+          "c": 6,
+          "stratum": 41,
+          "word": 4,
+          "index": 660,
+          "node": 165
+        },
+        {
+          "c": 6,
+          "stratum": 42,
+          "word": 4,
+          "index": 676,
+          "node": 169
+        },
+        {
+          "c": 6,
+          "stratum": 43,
+          "word": 4,
+          "index": 692,
+          "node": 173
+        },
+        {
+          "c": 6,
+          "stratum": 44,
+          "word": 4,
+          "index": 708,
+          "node": 177
+        },
+        {
+          "c": 6,
+          "stratum": 45,
+          "word": 4,
+          "index": 724,
+          "node": 181
+        },
+        {
+          "c": 6,
+          "stratum": 46,
+          "word": 4,
+          "index": 740,
+          "node": 185
+        },
+        {
+          "c": 6,
+          "stratum": 47,
+          "word": 4,
+          "index": 756,
+          "node": 189
+        },
+        {
+          "c": 6,
+          "stratum": 48,
+          "word": 4,
+          "index": 772,
+          "node": 193
+        },
+        {
+          "c": 6,
+          "stratum": 49,
+          "word": 4,
+          "index": 788,
+          "node": 197
+        },
+        {
+          "c": 6,
+          "stratum": 50,
+          "word": 4,
+          "index": 804,
+          "node": 201
+        },
+        {
+          "c": 6,
+          "stratum": 51,
+          "word": 4,
+          "index": 820,
+          "node": 205
+        },
+        {
+          "c": 6,
+          "stratum": 52,
+          "word": 4,
+          "index": 836,
+          "node": 209
+        },
+        {
+          "c": 6,
+          "stratum": 53,
+          "word": 4,
+          "index": 852,
+          "node": 213
+        },
+        {
+          "c": 6,
+          "stratum": 54,
+          "word": 4,
+          "index": 868,
+          "node": 217
+        },
+        {
+          "c": 6,
+          "stratum": 55,
+          "word": 4,
+          "index": 884,
+          "node": 221
+        },
+        {
+          "c": 6,
+          "stratum": 56,
+          "word": 4,
+          "index": 900,
+          "node": 225
+        },
+        {
+          "c": 6,
+          "stratum": 57,
+          "word": 4,
+          "index": 916,
+          "node": 229
+        },
+        {
+          "c": 6,
+          "stratum": 58,
+          "word": 4,
+          "index": 932,
+          "node": 233
+        },
+        {
+          "c": 6,
+          "stratum": 59,
+          "word": 4,
+          "index": 948,
+          "node": 237
+        },
+        {
+          "c": 6,
+          "stratum": 60,
+          "word": 4,
+          "index": 964,
+          "node": 241
+        },
+        {
+          "c": 6,
+          "stratum": 61,
+          "word": 4,
+          "index": 980,
+          "node": 245
+        },
+        {
+          "c": 6,
+          "stratum": 62,
+          "word": 4,
+          "index": 996,
+          "node": 249
+        },
+        {
+          "c": 6,
+          "stratum": 63,
+          "word": 4,
+          "index": 1012,
+          "node": 253
+        },
+        {
+          "c": 5,
+          "stratum": 0,
+          "word": 12,
+          "index": 12,
+          "node": 3
+        },
+        {
+          "c": 5,
+          "stratum": 1,
+          "word": 12,
+          "index": 44,
+          "node": 11
+        },
+        {
+          "c": 5,
+          "stratum": 2,
+          "word": 12,
+          "index": 76,
+          "node": 19
+        },
+        {
+          "c": 5,
+          "stratum": 3,
+          "word": 12,
+          "index": 108,
+          "node": 27
+        },
+        {
+          "c": 5,
+          "stratum": 4,
+          "word": 12,
+          "index": 140,
+          "node": 35
+        },
+        {
+          "c": 5,
+          "stratum": 5,
+          "word": 12,
+          "index": 172,
+          "node": 43
+        },
+        {
+          "c": 5,
+          "stratum": 6,
+          "word": 12,
+          "index": 204,
+          "node": 51
+        },
+        {
+          "c": 5,
+          "stratum": 7,
+          "word": 12,
+          "index": 236,
+          "node": 59
+        },
+        {
+          "c": 5,
+          "stratum": 8,
+          "word": 12,
+          "index": 268,
+          "node": 67
+        },
+        {
+          "c": 5,
+          "stratum": 9,
+          "word": 12,
+          "index": 300,
+          "node": 75
+        },
+        {
+          "c": 5,
+          "stratum": 10,
+          "word": 12,
+          "index": 332,
+          "node": 83
+        },
+        {
+          "c": 5,
+          "stratum": 11,
+          "word": 12,
+          "index": 364,
+          "node": 91
+        },
+        {
+          "c": 5,
+          "stratum": 12,
+          "word": 12,
+          "index": 396,
+          "node": 99
+        },
+        {
+          "c": 5,
+          "stratum": 13,
+          "word": 12,
+          "index": 428,
+          "node": 107
+        },
+        {
+          "c": 5,
+          "stratum": 14,
+          "word": 12,
+          "index": 460,
+          "node": 115
+        },
+        {
+          "c": 5,
+          "stratum": 15,
+          "word": 12,
+          "index": 492,
+          "node": 123
+        },
+        {
+          "c": 5,
+          "stratum": 16,
+          "word": 12,
+          "index": 524,
+          "node": 131
+        },
+        {
+          "c": 5,
+          "stratum": 17,
+          "word": 12,
+          "index": 556,
+          "node": 139
+        },
+        {
+          "c": 5,
+          "stratum": 18,
+          "word": 12,
+          "index": 588,
+          "node": 147
+        },
+        {
+          "c": 5,
+          "stratum": 19,
+          "word": 12,
+          "index": 620,
+          "node": 155
+        },
+        {
+          "c": 5,
+          "stratum": 20,
+          "word": 12,
+          "index": 652,
+          "node": 163
+        },
+        {
+          "c": 5,
+          "stratum": 21,
+          "word": 12,
+          "index": 684,
+          "node": 171
+        },
+        {
+          "c": 5,
+          "stratum": 22,
+          "word": 12,
+          "index": 716,
+          "node": 179
+        },
+        {
+          "c": 5,
+          "stratum": 23,
+          "word": 12,
+          "index": 748,
+          "node": 187
+        },
+        {
+          "c": 5,
+          "stratum": 24,
+          "word": 12,
+          "index": 780,
+          "node": 195
+        },
+        {
+          "c": 5,
+          "stratum": 25,
+          "word": 12,
+          "index": 812,
+          "node": 203
+        },
+        {
+          "c": 5,
+          "stratum": 26,
+          "word": 12,
+          "index": 844,
+          "node": 211
+        },
+        {
+          "c": 5,
+          "stratum": 27,
+          "word": 12,
+          "index": 876,
+          "node": 219
+        },
+        {
+          "c": 5,
+          "stratum": 28,
+          "word": 12,
+          "index": 908,
+          "node": 227
+        },
+        {
+          "c": 5,
+          "stratum": 29,
+          "word": 12,
+          "index": 940,
+          "node": 235
+        },
+        {
+          "c": 5,
+          "stratum": 30,
+          "word": 12,
+          "index": 972,
+          "node": 243
+        },
+        {
+          "c": 5,
+          "stratum": 31,
+          "word": 12,
+          "index": 1004,
+          "node": 251
+        },
+        {
+          "c": 4,
+          "stratum": 0,
+          "word": 28,
+          "index": 28,
+          "node": 7
+        },
+        {
+          "c": 4,
+          "stratum": 1,
+          "word": 28,
+          "index": 92,
+          "node": 23
+        },
+        {
+          "c": 4,
+          "stratum": 2,
+          "word": 28,
+          "index": 156,
+          "node": 39
+        },
+        {
+          "c": 4,
+          "stratum": 3,
+          "word": 28,
+          "index": 220,
+          "node": 55
+        },
+        {
+          "c": 4,
+          "stratum": 4,
+          "word": 28,
+          "index": 284,
+          "node": 71
+        },
+        {
+          "c": 4,
+          "stratum": 5,
+          "word": 28,
+          "index": 348,
+          "node": 87
+        },
+        {
+          "c": 4,
+          "stratum": 6,
+          "word": 28,
+          "index": 412,
+          "node": 103
+        },
+        {
+          "c": 4,
+          "stratum": 7,
+          "word": 28,
+          "index": 476,
+          "node": 119
+        },
+        {
+          "c": 4,
+          "stratum": 8,
+          "word": 28,
+          "index": 540,
+          "node": 135
+        },
+        {
+          "c": 4,
+          "stratum": 9,
+          "word": 28,
+          "index": 604,
+          "node": 151
+        },
+        {
+          "c": 4,
+          "stratum": 10,
+          "word": 28,
+          "index": 668,
+          "node": 167
+        },
+        {
+          "c": 4,
+          "stratum": 11,
+          "word": 28,
+          "index": 732,
+          "node": 183
+        },
+        {
+          "c": 4,
+          "stratum": 12,
+          "word": 28,
+          "index": 796,
+          "node": 199
+        },
+        {
+          "c": 4,
+          "stratum": 13,
+          "word": 28,
+          "index": 860,
+          "node": 215
+        },
+        {
+          "c": 4,
+          "stratum": 14,
+          "word": 28,
+          "index": 924,
+          "node": 231
+        },
+        {
+          "c": 4,
+          "stratum": 15,
+          "word": 28,
+          "index": 988,
+          "node": 247
+        },
+        {
+          "c": 2,
+          "stratum": 0,
+          "word": 60,
+          "index": 60,
+          "node": 15
+        },
+        {
+          "c": 2,
+          "stratum": 1,
+          "word": 60,
+          "index": 316,
+          "node": 79
+        },
+        {
+          "c": 2,
+          "stratum": 2,
+          "word": 60,
+          "index": 572,
+          "node": 143
+        },
+        {
+          "c": 2,
+          "stratum": 3,
+          "word": 60,
+          "index": 828,
+          "node": 207
+        }
+      ],
+      "unique_positions_by_height": [
+        244,
+        244,
+        244,
+        128
+      ],
+      "profile": "fast",
+      "level": 0,
+      "summand_depths": [
+        7,
+        6,
+        5,
+        4,
+        2
+      ]
+    },
+    {
+      "d": 8,
+      "cap_depth": 6,
+      "path_depth": 2,
+      "q": 119,
+      "slots": [
+        {
+          "c": 6,
+          "stratum": 0,
+          "word": 0,
+          "index": 0,
+          "node": 0
+        },
+        {
+          "c": 6,
+          "stratum": 1,
+          "word": 0,
+          "index": 4,
+          "node": 2
+        },
+        {
+          "c": 6,
+          "stratum": 2,
+          "word": 0,
+          "index": 8,
+          "node": 4
+        },
+        {
+          "c": 6,
+          "stratum": 3,
+          "word": 0,
+          "index": 12,
+          "node": 6
+        },
+        {
+          "c": 6,
+          "stratum": 4,
+          "word": 0,
+          "index": 16,
+          "node": 8
+        },
+        {
+          "c": 6,
+          "stratum": 5,
+          "word": 0,
+          "index": 20,
+          "node": 10
+        },
+        {
+          "c": 6,
+          "stratum": 6,
+          "word": 0,
+          "index": 24,
+          "node": 12
+        },
+        {
+          "c": 6,
+          "stratum": 7,
+          "word": 0,
+          "index": 28,
+          "node": 14
+        },
+        {
+          "c": 6,
+          "stratum": 8,
+          "word": 0,
+          "index": 32,
+          "node": 16
+        },
+        {
+          "c": 6,
+          "stratum": 9,
+          "word": 0,
+          "index": 36,
+          "node": 18
+        },
+        {
+          "c": 6,
+          "stratum": 10,
+          "word": 0,
+          "index": 40,
+          "node": 20
+        },
+        {
+          "c": 6,
+          "stratum": 11,
+          "word": 0,
+          "index": 44,
+          "node": 22
+        },
+        {
+          "c": 6,
+          "stratum": 12,
+          "word": 0,
+          "index": 48,
+          "node": 24
+        },
+        {
+          "c": 6,
+          "stratum": 13,
+          "word": 0,
+          "index": 52,
+          "node": 26
+        },
+        {
+          "c": 6,
+          "stratum": 14,
+          "word": 0,
+          "index": 56,
+          "node": 28
+        },
+        {
+          "c": 6,
+          "stratum": 15,
+          "word": 0,
+          "index": 60,
+          "node": 30
+        },
+        {
+          "c": 6,
+          "stratum": 16,
+          "word": 0,
+          "index": 64,
+          "node": 32
+        },
+        {
+          "c": 6,
+          "stratum": 17,
+          "word": 0,
+          "index": 68,
+          "node": 34
+        },
+        {
+          "c": 6,
+          "stratum": 18,
+          "word": 0,
+          "index": 72,
+          "node": 36
+        },
+        {
+          "c": 6,
+          "stratum": 19,
+          "word": 0,
+          "index": 76,
+          "node": 38
+        },
+        {
+          "c": 6,
+          "stratum": 20,
+          "word": 0,
+          "index": 80,
+          "node": 40
+        },
+        {
+          "c": 6,
+          "stratum": 21,
+          "word": 0,
+          "index": 84,
+          "node": 42
+        },
+        {
+          "c": 6,
+          "stratum": 22,
+          "word": 0,
+          "index": 88,
+          "node": 44
+        },
+        {
+          "c": 6,
+          "stratum": 23,
+          "word": 0,
+          "index": 92,
+          "node": 46
+        },
+        {
+          "c": 6,
+          "stratum": 24,
+          "word": 0,
+          "index": 96,
+          "node": 48
+        },
+        {
+          "c": 6,
+          "stratum": 25,
+          "word": 0,
+          "index": 100,
+          "node": 50
+        },
+        {
+          "c": 6,
+          "stratum": 26,
+          "word": 0,
+          "index": 104,
+          "node": 52
+        },
+        {
+          "c": 6,
+          "stratum": 27,
+          "word": 0,
+          "index": 108,
+          "node": 54
+        },
+        {
+          "c": 6,
+          "stratum": 28,
+          "word": 0,
+          "index": 112,
+          "node": 56
+        },
+        {
+          "c": 6,
+          "stratum": 29,
+          "word": 0,
+          "index": 116,
+          "node": 58
+        },
+        {
+          "c": 6,
+          "stratum": 30,
+          "word": 0,
+          "index": 120,
+          "node": 60
+        },
+        {
+          "c": 6,
+          "stratum": 31,
+          "word": 0,
+          "index": 124,
+          "node": 62
+        },
+        {
+          "c": 6,
+          "stratum": 32,
+          "word": 0,
+          "index": 128,
+          "node": 64
+        },
+        {
+          "c": 6,
+          "stratum": 33,
+          "word": 0,
+          "index": 132,
+          "node": 66
+        },
+        {
+          "c": 6,
+          "stratum": 34,
+          "word": 0,
+          "index": 136,
+          "node": 68
+        },
+        {
+          "c": 6,
+          "stratum": 35,
+          "word": 0,
+          "index": 140,
+          "node": 70
+        },
+        {
+          "c": 6,
+          "stratum": 36,
+          "word": 0,
+          "index": 144,
+          "node": 72
+        },
+        {
+          "c": 6,
+          "stratum": 37,
+          "word": 0,
+          "index": 148,
+          "node": 74
+        },
+        {
+          "c": 6,
+          "stratum": 38,
+          "word": 0,
+          "index": 152,
+          "node": 76
+        },
+        {
+          "c": 6,
+          "stratum": 39,
+          "word": 0,
+          "index": 156,
+          "node": 78
+        },
+        {
+          "c": 6,
+          "stratum": 40,
+          "word": 0,
+          "index": 160,
+          "node": 80
+        },
+        {
+          "c": 6,
+          "stratum": 41,
+          "word": 0,
+          "index": 164,
+          "node": 82
+        },
+        {
+          "c": 6,
+          "stratum": 42,
+          "word": 0,
+          "index": 168,
+          "node": 84
+        },
+        {
+          "c": 6,
+          "stratum": 43,
+          "word": 0,
+          "index": 172,
+          "node": 86
+        },
+        {
+          "c": 6,
+          "stratum": 44,
+          "word": 0,
+          "index": 176,
+          "node": 88
+        },
+        {
+          "c": 6,
+          "stratum": 45,
+          "word": 0,
+          "index": 180,
+          "node": 90
+        },
+        {
+          "c": 6,
+          "stratum": 46,
+          "word": 0,
+          "index": 184,
+          "node": 92
+        },
+        {
+          "c": 6,
+          "stratum": 47,
+          "word": 0,
+          "index": 188,
+          "node": 94
+        },
+        {
+          "c": 6,
+          "stratum": 48,
+          "word": 0,
+          "index": 192,
+          "node": 96
+        },
+        {
+          "c": 6,
+          "stratum": 49,
+          "word": 0,
+          "index": 196,
+          "node": 98
+        },
+        {
+          "c": 6,
+          "stratum": 50,
+          "word": 0,
+          "index": 200,
+          "node": 100
+        },
+        {
+          "c": 6,
+          "stratum": 51,
+          "word": 0,
+          "index": 204,
+          "node": 102
+        },
+        {
+          "c": 6,
+          "stratum": 52,
+          "word": 0,
+          "index": 208,
+          "node": 104
+        },
+        {
+          "c": 6,
+          "stratum": 53,
+          "word": 0,
+          "index": 212,
+          "node": 106
+        },
+        {
+          "c": 6,
+          "stratum": 54,
+          "word": 0,
+          "index": 216,
+          "node": 108
+        },
+        {
+          "c": 6,
+          "stratum": 55,
+          "word": 0,
+          "index": 220,
+          "node": 110
+        },
+        {
+          "c": 6,
+          "stratum": 56,
+          "word": 0,
+          "index": 224,
+          "node": 112
+        },
+        {
+          "c": 6,
+          "stratum": 57,
+          "word": 0,
+          "index": 228,
+          "node": 114
+        },
+        {
+          "c": 6,
+          "stratum": 58,
+          "word": 0,
+          "index": 232,
+          "node": 116
+        },
+        {
+          "c": 6,
+          "stratum": 59,
+          "word": 0,
+          "index": 236,
+          "node": 118
+        },
+        {
+          "c": 6,
+          "stratum": 60,
+          "word": 0,
+          "index": 240,
+          "node": 120
+        },
+        {
+          "c": 6,
+          "stratum": 61,
+          "word": 0,
+          "index": 244,
+          "node": 122
+        },
+        {
+          "c": 6,
+          "stratum": 62,
+          "word": 0,
+          "index": 248,
+          "node": 124
+        },
+        {
+          "c": 6,
+          "stratum": 63,
+          "word": 0,
+          "index": 252,
+          "node": 126
+        },
+        {
+          "c": 5,
+          "stratum": 0,
+          "word": 2,
+          "index": 2,
+          "node": 1
+        },
+        {
+          "c": 5,
+          "stratum": 1,
+          "word": 2,
+          "index": 10,
+          "node": 5
+        },
+        {
+          "c": 5,
+          "stratum": 2,
+          "word": 2,
+          "index": 18,
+          "node": 9
+        },
+        {
+          "c": 5,
+          "stratum": 3,
+          "word": 2,
+          "index": 26,
+          "node": 13
+        },
+        {
+          "c": 5,
+          "stratum": 4,
+          "word": 2,
+          "index": 34,
+          "node": 17
+        },
+        {
+          "c": 5,
+          "stratum": 5,
+          "word": 2,
+          "index": 42,
+          "node": 21
+        },
+        {
+          "c": 5,
+          "stratum": 6,
+          "word": 2,
+          "index": 50,
+          "node": 25
+        },
+        {
+          "c": 5,
+          "stratum": 7,
+          "word": 2,
+          "index": 58,
+          "node": 29
+        },
+        {
+          "c": 5,
+          "stratum": 8,
+          "word": 2,
+          "index": 66,
+          "node": 33
+        },
+        {
+          "c": 5,
+          "stratum": 9,
+          "word": 2,
+          "index": 74,
+          "node": 37
+        },
+        {
+          "c": 5,
+          "stratum": 10,
+          "word": 2,
+          "index": 82,
+          "node": 41
+        },
+        {
+          "c": 5,
+          "stratum": 11,
+          "word": 2,
+          "index": 90,
+          "node": 45
+        },
+        {
+          "c": 5,
+          "stratum": 12,
+          "word": 2,
+          "index": 98,
+          "node": 49
+        },
+        {
+          "c": 5,
+          "stratum": 13,
+          "word": 2,
+          "index": 106,
+          "node": 53
+        },
+        {
+          "c": 5,
+          "stratum": 14,
+          "word": 2,
+          "index": 114,
+          "node": 57
+        },
+        {
+          "c": 5,
+          "stratum": 15,
+          "word": 2,
+          "index": 122,
+          "node": 61
+        },
+        {
+          "c": 5,
+          "stratum": 16,
+          "word": 2,
+          "index": 130,
+          "node": 65
+        },
+        {
+          "c": 5,
+          "stratum": 17,
+          "word": 2,
+          "index": 138,
+          "node": 69
+        },
+        {
+          "c": 5,
+          "stratum": 18,
+          "word": 2,
+          "index": 146,
+          "node": 73
+        },
+        {
+          "c": 5,
+          "stratum": 19,
+          "word": 2,
+          "index": 154,
+          "node": 77
+        },
+        {
+          "c": 5,
+          "stratum": 20,
+          "word": 2,
+          "index": 162,
+          "node": 81
+        },
+        {
+          "c": 5,
+          "stratum": 21,
+          "word": 2,
+          "index": 170,
+          "node": 85
+        },
+        {
+          "c": 5,
+          "stratum": 22,
+          "word": 2,
+          "index": 178,
+          "node": 89
+        },
+        {
+          "c": 5,
+          "stratum": 23,
+          "word": 2,
+          "index": 186,
+          "node": 93
+        },
+        {
+          "c": 5,
+          "stratum": 24,
+          "word": 2,
+          "index": 194,
+          "node": 97
+        },
+        {
+          "c": 5,
+          "stratum": 25,
+          "word": 2,
+          "index": 202,
+          "node": 101
+        },
+        {
+          "c": 5,
+          "stratum": 26,
+          "word": 2,
+          "index": 210,
+          "node": 105
+        },
+        {
+          "c": 5,
+          "stratum": 27,
+          "word": 2,
+          "index": 218,
+          "node": 109
+        },
+        {
+          "c": 5,
+          "stratum": 28,
+          "word": 2,
+          "index": 226,
+          "node": 113
+        },
+        {
+          "c": 5,
+          "stratum": 29,
+          "word": 2,
+          "index": 234,
+          "node": 117
+        },
+        {
+          "c": 5,
+          "stratum": 30,
+          "word": 2,
+          "index": 242,
+          "node": 121
+        },
+        {
+          "c": 5,
+          "stratum": 31,
+          "word": 2,
+          "index": 250,
+          "node": 125
+        },
+        {
+          "c": 4,
+          "stratum": 0,
+          "word": 6,
+          "index": 6,
+          "node": 3
+        },
+        {
+          "c": 4,
+          "stratum": 1,
+          "word": 6,
+          "index": 22,
+          "node": 11
+        },
+        {
+          "c": 4,
+          "stratum": 2,
+          "word": 6,
+          "index": 38,
+          "node": 19
+        },
+        {
+          "c": 4,
+          "stratum": 3,
+          "word": 6,
+          "index": 54,
+          "node": 27
+        },
+        {
+          "c": 4,
+          "stratum": 4,
+          "word": 6,
+          "index": 70,
+          "node": 35
+        },
+        {
+          "c": 4,
+          "stratum": 5,
+          "word": 6,
+          "index": 86,
+          "node": 43
+        },
+        {
+          "c": 4,
+          "stratum": 6,
+          "word": 6,
+          "index": 102,
+          "node": 51
+        },
+        {
+          "c": 4,
+          "stratum": 7,
+          "word": 6,
+          "index": 118,
+          "node": 59
+        },
+        {
+          "c": 4,
+          "stratum": 8,
+          "word": 6,
+          "index": 134,
+          "node": 67
+        },
+        {
+          "c": 4,
+          "stratum": 9,
+          "word": 6,
+          "index": 150,
+          "node": 75
+        },
+        {
+          "c": 4,
+          "stratum": 10,
+          "word": 6,
+          "index": 166,
+          "node": 83
+        },
+        {
+          "c": 4,
+          "stratum": 11,
+          "word": 6,
+          "index": 182,
+          "node": 91
+        },
+        {
+          "c": 4,
+          "stratum": 12,
+          "word": 6,
+          "index": 198,
+          "node": 99
+        },
+        {
+          "c": 4,
+          "stratum": 13,
+          "word": 6,
+          "index": 214,
+          "node": 107
+        },
+        {
+          "c": 4,
+          "stratum": 14,
+          "word": 6,
+          "index": 230,
+          "node": 115
+        },
+        {
+          "c": 4,
+          "stratum": 15,
+          "word": 6,
+          "index": 246,
+          "node": 123
+        },
+        {
+          "c": 2,
+          "stratum": 0,
+          "word": 14,
+          "index": 14,
+          "node": 7
+        },
+        {
+          "c": 2,
+          "stratum": 1,
+          "word": 14,
+          "index": 78,
+          "node": 39
+        },
+        {
+          "c": 2,
+          "stratum": 2,
+          "word": 14,
+          "index": 142,
+          "node": 71
+        },
+        {
+          "c": 2,
+          "stratum": 3,
+          "word": 14,
+          "index": 206,
+          "node": 103
+        },
+        {
+          "c": 1,
+          "stratum": 0,
+          "word": 30,
+          "index": 30,
+          "node": 15
+        },
+        {
+          "c": 1,
+          "stratum": 1,
+          "word": 30,
+          "index": 158,
+          "node": 79
+        },
+        {
+          "c": 0,
+          "stratum": 0,
+          "word": 46,
+          "index": 46,
+          "node": 23
+        }
+      ],
+      "unique_positions_by_height": [
+        119,
+        119,
+        64
+      ],
+      "profile": "fast",
+      "level": 1,
+      "summand_depths": [
+        6,
+        5,
+        4,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "d": 7,
+      "cap_depth": 5,
+      "path_depth": 2,
+      "q": 60,
+      "slots": [
+        {
+          "c": 5,
+          "stratum": 0,
+          "word": 0,
+          "index": 0,
+          "node": 0
+        },
+        {
+          "c": 5,
+          "stratum": 1,
+          "word": 0,
+          "index": 4,
+          "node": 2
+        },
+        {
+          "c": 5,
+          "stratum": 2,
+          "word": 0,
+          "index": 8,
+          "node": 4
+        },
+        {
+          "c": 5,
+          "stratum": 3,
+          "word": 0,
+          "index": 12,
+          "node": 6
+        },
+        {
+          "c": 5,
+          "stratum": 4,
+          "word": 0,
+          "index": 16,
+          "node": 8
+        },
+        {
+          "c": 5,
+          "stratum": 5,
+          "word": 0,
+          "index": 20,
+          "node": 10
+        },
+        {
+          "c": 5,
+          "stratum": 6,
+          "word": 0,
+          "index": 24,
+          "node": 12
+        },
+        {
+          "c": 5,
+          "stratum": 7,
+          "word": 0,
+          "index": 28,
+          "node": 14
+        },
+        {
+          "c": 5,
+          "stratum": 8,
+          "word": 0,
+          "index": 32,
+          "node": 16
+        },
+        {
+          "c": 5,
+          "stratum": 9,
+          "word": 0,
+          "index": 36,
+          "node": 18
+        },
+        {
+          "c": 5,
+          "stratum": 10,
+          "word": 0,
+          "index": 40,
+          "node": 20
+        },
+        {
+          "c": 5,
+          "stratum": 11,
+          "word": 0,
+          "index": 44,
+          "node": 22
+        },
+        {
+          "c": 5,
+          "stratum": 12,
+          "word": 0,
+          "index": 48,
+          "node": 24
+        },
+        {
+          "c": 5,
+          "stratum": 13,
+          "word": 0,
+          "index": 52,
+          "node": 26
+        },
+        {
+          "c": 5,
+          "stratum": 14,
+          "word": 0,
+          "index": 56,
+          "node": 28
+        },
+        {
+          "c": 5,
+          "stratum": 15,
+          "word": 0,
+          "index": 60,
+          "node": 30
+        },
+        {
+          "c": 5,
+          "stratum": 16,
+          "word": 0,
+          "index": 64,
+          "node": 32
+        },
+        {
+          "c": 5,
+          "stratum": 17,
+          "word": 0,
+          "index": 68,
+          "node": 34
+        },
+        {
+          "c": 5,
+          "stratum": 18,
+          "word": 0,
+          "index": 72,
+          "node": 36
+        },
+        {
+          "c": 5,
+          "stratum": 19,
+          "word": 0,
+          "index": 76,
+          "node": 38
+        },
+        {
+          "c": 5,
+          "stratum": 20,
+          "word": 0,
+          "index": 80,
+          "node": 40
+        },
+        {
+          "c": 5,
+          "stratum": 21,
+          "word": 0,
+          "index": 84,
+          "node": 42
+        },
+        {
+          "c": 5,
+          "stratum": 22,
+          "word": 0,
+          "index": 88,
+          "node": 44
+        },
+        {
+          "c": 5,
+          "stratum": 23,
+          "word": 0,
+          "index": 92,
+          "node": 46
+        },
+        {
+          "c": 5,
+          "stratum": 24,
+          "word": 0,
+          "index": 96,
+          "node": 48
+        },
+        {
+          "c": 5,
+          "stratum": 25,
+          "word": 0,
+          "index": 100,
+          "node": 50
+        },
+        {
+          "c": 5,
+          "stratum": 26,
+          "word": 0,
+          "index": 104,
+          "node": 52
+        },
+        {
+          "c": 5,
+          "stratum": 27,
+          "word": 0,
+          "index": 108,
+          "node": 54
+        },
+        {
+          "c": 5,
+          "stratum": 28,
+          "word": 0,
+          "index": 112,
+          "node": 56
+        },
+        {
+          "c": 5,
+          "stratum": 29,
+          "word": 0,
+          "index": 116,
+          "node": 58
+        },
+        {
+          "c": 5,
+          "stratum": 30,
+          "word": 0,
+          "index": 120,
+          "node": 60
+        },
+        {
+          "c": 5,
+          "stratum": 31,
+          "word": 0,
+          "index": 124,
+          "node": 62
+        },
+        {
+          "c": 4,
+          "stratum": 0,
+          "word": 2,
+          "index": 2,
+          "node": 1
+        },
+        {
+          "c": 4,
+          "stratum": 1,
+          "word": 2,
+          "index": 10,
+          "node": 5
+        },
+        {
+          "c": 4,
+          "stratum": 2,
+          "word": 2,
+          "index": 18,
+          "node": 9
+        },
+        {
+          "c": 4,
+          "stratum": 3,
+          "word": 2,
+          "index": 26,
+          "node": 13
+        },
+        {
+          "c": 4,
+          "stratum": 4,
+          "word": 2,
+          "index": 34,
+          "node": 17
+        },
+        {
+          "c": 4,
+          "stratum": 5,
+          "word": 2,
+          "index": 42,
+          "node": 21
+        },
+        {
+          "c": 4,
+          "stratum": 6,
+          "word": 2,
+          "index": 50,
+          "node": 25
+        },
+        {
+          "c": 4,
+          "stratum": 7,
+          "word": 2,
+          "index": 58,
+          "node": 29
+        },
+        {
+          "c": 4,
+          "stratum": 8,
+          "word": 2,
+          "index": 66,
+          "node": 33
+        },
+        {
+          "c": 4,
+          "stratum": 9,
+          "word": 2,
+          "index": 74,
+          "node": 37
+        },
+        {
+          "c": 4,
+          "stratum": 10,
+          "word": 2,
+          "index": 82,
+          "node": 41
+        },
+        {
+          "c": 4,
+          "stratum": 11,
+          "word": 2,
+          "index": 90,
+          "node": 45
+        },
+        {
+          "c": 4,
+          "stratum": 12,
+          "word": 2,
+          "index": 98,
+          "node": 49
+        },
+        {
+          "c": 4,
+          "stratum": 13,
+          "word": 2,
+          "index": 106,
+          "node": 53
+        },
+        {
+          "c": 4,
+          "stratum": 14,
+          "word": 2,
+          "index": 114,
+          "node": 57
+        },
+        {
+          "c": 4,
+          "stratum": 15,
+          "word": 2,
+          "index": 122,
+          "node": 61
+        },
+        {
+          "c": 3,
+          "stratum": 0,
+          "word": 6,
+          "index": 6,
+          "node": 3
+        },
+        {
+          "c": 3,
+          "stratum": 1,
+          "word": 6,
+          "index": 22,
+          "node": 11
+        },
+        {
+          "c": 3,
+          "stratum": 2,
+          "word": 6,
+          "index": 38,
+          "node": 19
+        },
+        {
+          "c": 3,
+          "stratum": 3,
+          "word": 6,
+          "index": 54,
+          "node": 27
+        },
+        {
+          "c": 3,
+          "stratum": 4,
+          "word": 6,
+          "index": 70,
+          "node": 35
+        },
+        {
+          "c": 3,
+          "stratum": 5,
+          "word": 6,
+          "index": 86,
+          "node": 43
+        },
+        {
+          "c": 3,
+          "stratum": 6,
+          "word": 6,
+          "index": 102,
+          "node": 51
+        },
+        {
+          "c": 3,
+          "stratum": 7,
+          "word": 6,
+          "index": 118,
+          "node": 59
+        },
+        {
+          "c": 2,
+          "stratum": 0,
+          "word": 14,
+          "index": 14,
+          "node": 7
+        },
+        {
+          "c": 2,
+          "stratum": 1,
+          "word": 14,
+          "index": 46,
+          "node": 23
+        },
+        {
+          "c": 2,
+          "stratum": 2,
+          "word": 14,
+          "index": 78,
+          "node": 39
+        },
+        {
+          "c": 2,
+          "stratum": 3,
+          "word": 14,
+          "index": 110,
+          "node": 55
+        }
+      ],
+      "unique_positions_by_height": [
+        60,
+        60,
+        32
+      ],
+      "profile": "fast",
+      "level": 2,
+      "summand_depths": [
+        5,
+        4,
+        3,
+        2
+      ]
+    }
+  ],
+  "small_schedule_witnesses": 502,
+  "small_schedule_slots": 43435,
+  "exhaustive_tiny_schedules": 22,
+  "exhaustive_tiny_assignments": 91236,
+  "rows": [
+    {
+      "profile": "fast",
+      "transcript": "tree",
+      "arithmetic": "factored-boundary",
+      "levels": [
+        {
+          "level": 0,
+          "q": 244,
+          "leaf_bytes": 736,
+          "leaf_ands": 121775,
+          "repeated_leaves": 22,
+          "repeated_parents_below_cap": 106,
+          "already_shared_top_parents": 116,
+          "gross_remaining_ands": 3757812
+        },
+        {
+          "level": 1,
+          "q": 119,
+          "leaf_bytes": 256,
+          "leaf_ands": 41071,
+          "repeated_leaves": 16,
+          "repeated_parents_below_cap": 31,
+          "already_shared_top_parents": 55,
+          "gross_remaining_ands": 972623
+        },
+        {
+          "level": 2,
+          "q": 60,
+          "leaf_bytes": 256,
+          "leaf_ands": 41071,
+          "repeated_leaves": 8,
+          "repeated_parents_below_cap": 12,
+          "already_shared_top_parents": 28,
+          "gross_remaining_ands": 450692
+        }
+      ],
+      "prior_conditional_bytes": 1840213456,
+      "top_candidate_bytes": 1811610976,
+      "repeated_leaves": 46,
+      "repeated_parents_below_cap": 149,
+      "gross_remaining_table_savings_bytes": 82898032,
+      "optimistic_candidate_after_observed_hash_reuse_bytes": 1728712944,
+      "remaining_above_1gb_bytes": 728712944,
+      "guaranteed_additional_hash_calls_saved": 0
+    },
+    {
+      "profile": "fast",
+      "transcript": "tree",
+      "arithmetic": "rank64",
+      "levels": [
+        {
+          "level": 0,
+          "q": 244,
+          "leaf_bytes": 736,
+          "leaf_ands": 121775,
+          "repeated_leaves": 22,
+          "repeated_parents_below_cap": 106,
+          "already_shared_top_parents": 116,
+          "gross_remaining_ands": 3757812
+        },
+        {
+          "level": 1,
+          "q": 119,
+          "leaf_bytes": 256,
+          "leaf_ands": 41071,
+          "repeated_leaves": 16,
+          "repeated_parents_below_cap": 31,
+          "already_shared_top_parents": 55,
+          "gross_remaining_ands": 972623
+        },
+        {
+          "level": 2,
+          "q": 60,
+          "leaf_bytes": 256,
+          "leaf_ands": 41071,
+          "repeated_leaves": 8,
+          "repeated_parents_below_cap": 12,
+          "already_shared_top_parents": 28,
+          "gross_remaining_ands": 450692
+        }
+      ],
+      "prior_conditional_bytes": 1822976656,
+      "top_candidate_bytes": 1794374176,
+      "repeated_leaves": 46,
+      "repeated_parents_below_cap": 149,
+      "gross_remaining_table_savings_bytes": 82898032,
+      "optimistic_candidate_after_observed_hash_reuse_bytes": 1711476144,
+      "remaining_above_1gb_bytes": 711476144,
+      "guaranteed_additional_hash_calls_saved": 0
+    },
+    {
+      "profile": "fast",
+      "transcript": "tree",
+      "arithmetic": "rank256",
+      "levels": [
+        {
+          "level": 0,
+          "q": 244,
+          "leaf_bytes": 736,
+          "leaf_ands": 121775,
+          "repeated_leaves": 22,
+          "repeated_parents_below_cap": 106,
+          "already_shared_top_parents": 116,
+          "gross_remaining_ands": 3757812
+        },
+        {
+          "level": 1,
+          "q": 119,
+          "leaf_bytes": 256,
+          "leaf_ands": 41071,
+          "repeated_leaves": 16,
+          "repeated_parents_below_cap": 31,
+          "already_shared_top_parents": 55,
+          "gross_remaining_ands": 972623
+        },
+        {
+          "level": 2,
+          "q": 60,
+          "leaf_bytes": 256,
+          "leaf_ands": 41071,
+          "repeated_leaves": 8,
+          "repeated_parents_below_cap": 12,
+          "already_shared_top_parents": 28,
+          "gross_remaining_ands": 450692
+        }
+      ],
+      "prior_conditional_bytes": 1809055456,
+      "top_candidate_bytes": 1780452976,
+      "repeated_leaves": 46,
+      "repeated_parents_below_cap": 149,
+      "gross_remaining_table_savings_bytes": 82898032,
+      "optimistic_candidate_after_observed_hash_reuse_bytes": 1697554944,
+      "remaining_above_1gb_bytes": 697554944,
+      "guaranteed_additional_hash_calls_saved": 0
+    },
+    {
+      "profile": "fast",
+      "transcript": "chain",
+      "arithmetic": "factored-boundary",
+      "levels": [
+        {
+          "level": 0,
+          "q": 244,
+          "leaf_bytes": 736,
+          "leaf_ands": 121775,
+          "repeated_leaves": 21,
+          "repeated_parents_below_cap": 103,
+          "already_shared_top_parents": 116,
+          "gross_remaining_ands": 3605506
+        },
+        {
+          "level": 1,
+          "q": 119,
+          "leaf_bytes": 256,
+          "leaf_ands": 41071,
+          "repeated_leaves": 11,
+          "repeated_parents_below_cap": 26,
+          "already_shared_top_parents": 55,
+          "gross_remaining_ands": 716383
+        },
+        {
+          "level": 2,
+          "q": 60,
+          "leaf_bytes": 256,
+          "leaf_ands": 41071,
+          "repeated_leaves": 8,
+          "repeated_parents_below_cap": 17,
+          "already_shared_top_parents": 28,
+          "gross_remaining_ands": 501577
+        }
+      ],
+      "prior_conditional_bytes": 1653145632,
+      "top_candidate_bytes": 1624543152,
+      "repeated_leaves": 40,
+      "repeated_parents_below_cap": 146,
+      "gross_remaining_table_savings_bytes": 77175456,
+      "optimistic_candidate_after_observed_hash_reuse_bytes": 1547367696,
+      "remaining_above_1gb_bytes": 547367696,
+      "guaranteed_additional_hash_calls_saved": 0
+    },
+    {
+      "profile": "fast",
+      "transcript": "chain",
+      "arithmetic": "rank64",
+      "levels": [
+        {
+          "level": 0,
+          "q": 244,
+          "leaf_bytes": 736,
+          "leaf_ands": 121775,
+          "repeated_leaves": 21,
+          "repeated_parents_below_cap": 103,
+          "already_shared_top_parents": 116,
+          "gross_remaining_ands": 3605506
+        },
+        {
+          "level": 1,
+          "q": 119,
+          "leaf_bytes": 256,
+          "leaf_ands": 41071,
+          "repeated_leaves": 11,
+          "repeated_parents_below_cap": 26,
+          "already_shared_top_parents": 55,
+          "gross_remaining_ands": 716383
+        },
+        {
+          "level": 2,
+          "q": 60,
+          "leaf_bytes": 256,
+          "leaf_ands": 41071,
+          "repeated_leaves": 8,
+          "repeated_parents_below_cap": 17,
+          "already_shared_top_parents": 28,
+          "gross_remaining_ands": 501577
+        }
+      ],
+      "prior_conditional_bytes": 1635908832,
+      "top_candidate_bytes": 1607306352,
+      "repeated_leaves": 40,
+      "repeated_parents_below_cap": 146,
+      "gross_remaining_table_savings_bytes": 77175456,
+      "optimistic_candidate_after_observed_hash_reuse_bytes": 1530130896,
+      "remaining_above_1gb_bytes": 530130896,
+      "guaranteed_additional_hash_calls_saved": 0
+    },
+    {
+      "profile": "fast",
+      "transcript": "chain",
+      "arithmetic": "rank256",
+      "levels": [
+        {
+          "level": 0,
+          "q": 244,
+          "leaf_bytes": 736,
+          "leaf_ands": 121775,
+          "repeated_leaves": 21,
+          "repeated_parents_below_cap": 103,
+          "already_shared_top_parents": 116,
+          "gross_remaining_ands": 3605506
+        },
+        {
+          "level": 1,
+          "q": 119,
+          "leaf_bytes": 256,
+          "leaf_ands": 41071,
+          "repeated_leaves": 11,
+          "repeated_parents_below_cap": 26,
+          "already_shared_top_parents": 55,
+          "gross_remaining_ands": 716383
+        },
+        {
+          "level": 2,
+          "q": 60,
+          "leaf_bytes": 256,
+          "leaf_ands": 41071,
+          "repeated_leaves": 8,
+          "repeated_parents_below_cap": 17,
+          "already_shared_top_parents": 28,
+          "gross_remaining_ands": 501577
+        }
+      ],
+      "prior_conditional_bytes": 1621987632,
+      "top_candidate_bytes": 1593385152,
+      "repeated_leaves": 40,
+      "repeated_parents_below_cap": 146,
+      "gross_remaining_table_savings_bytes": 77175456,
+      "optimistic_candidate_after_observed_hash_reuse_bytes": 1516209696,
+      "remaining_above_1gb_bytes": 516209696,
+      "guaranteed_additional_hash_calls_saved": 0
+    },
+    {
+      "profile": "slim",
+      "transcript": "tree",
+      "arithmetic": "factored-boundary",
+      "levels": [
+        {
+          "level": 0,
+          "q": 119,
+          "leaf_bytes": 736,
+          "leaf_ands": 121775,
+          "repeated_leaves": 4,
+          "repeated_parents_below_cap": 73,
+          "already_shared_top_parents": 55,
+          "gross_remaining_ands": 1230021
+        },
+        {
+          "level": 1,
+          "q": 60,
+          "leaf_bytes": 256,
+          "leaf_ands": 41071,
+          "repeated_leaves": 2,
+          "repeated_parents_below_cap": 42,
+          "already_shared_top_parents": 28,
+          "gross_remaining_ands": 509576
+        },
+        {
+          "level": 2,
+          "q": 41,
+          "leaf_bytes": 256,
+          "leaf_ands": 41071,
+          "repeated_leaves": 0,
+          "repeated_parents_below_cap": 10,
+          "already_shared_top_parents": 9,
+          "gross_remaining_ands": 101770
+        }
+      ],
+      "prior_conditional_bytes": 1347502336,
+      "top_candidate_bytes": 1334487872,
+      "repeated_leaves": 6,
+      "repeated_parents_below_cap": 125,
+      "gross_remaining_table_savings_bytes": 29461872,
+      "optimistic_candidate_after_observed_hash_reuse_bytes": 1305026000,
+      "remaining_above_1gb_bytes": 305026000,
+      "guaranteed_additional_hash_calls_saved": 0
+    },
+    {
+      "profile": "slim",
+      "transcript": "tree",
+      "arithmetic": "rank64",
+      "levels": [
+        {
+          "level": 0,
+          "q": 119,
+          "leaf_bytes": 736,
+          "leaf_ands": 121775,
+          "repeated_leaves": 4,
+          "repeated_parents_below_cap": 73,
+          "already_shared_top_parents": 55,
+          "gross_remaining_ands": 1230021
+        },
+        {
+          "level": 1,
+          "q": 60,
+          "leaf_bytes": 256,
+          "leaf_ands": 41071,
+          "repeated_leaves": 2,
+          "repeated_parents_below_cap": 42,
+          "already_shared_top_parents": 28,
+          "gross_remaining_ands": 509576
+        },
+        {
+          "level": 2,
+          "q": 41,
+          "leaf_bytes": 256,
+          "leaf_ands": 41071,
+          "repeated_leaves": 0,
+          "repeated_parents_below_cap": 10,
+          "already_shared_top_parents": 9,
+          "gross_remaining_ands": 101770
+        }
+      ],
+      "prior_conditional_bytes": 1330265536,
+      "top_candidate_bytes": 1317251072,
+      "repeated_leaves": 6,
+      "repeated_parents_below_cap": 125,
+      "gross_remaining_table_savings_bytes": 29461872,
+      "optimistic_candidate_after_observed_hash_reuse_bytes": 1287789200,
+      "remaining_above_1gb_bytes": 287789200,
+      "guaranteed_additional_hash_calls_saved": 0
+    },
+    {
+      "profile": "slim",
+      "transcript": "tree",
+      "arithmetic": "rank256",
+      "levels": [
+        {
+          "level": 0,
+          "q": 119,
+          "leaf_bytes": 736,
+          "leaf_ands": 121775,
+          "repeated_leaves": 4,
+          "repeated_parents_below_cap": 73,
+          "already_shared_top_parents": 55,
+          "gross_remaining_ands": 1230021
+        },
+        {
+          "level": 1,
+          "q": 60,
+          "leaf_bytes": 256,
+          "leaf_ands": 41071,
+          "repeated_leaves": 2,
+          "repeated_parents_below_cap": 42,
+          "already_shared_top_parents": 28,
+          "gross_remaining_ands": 509576
+        },
+        {
+          "level": 2,
+          "q": 41,
+          "leaf_bytes": 256,
+          "leaf_ands": 41071,
+          "repeated_leaves": 0,
+          "repeated_parents_below_cap": 10,
+          "already_shared_top_parents": 9,
+          "gross_remaining_ands": 101770
+        }
+      ],
+      "prior_conditional_bytes": 1316344336,
+      "top_candidate_bytes": 1303329872,
+      "repeated_leaves": 6,
+      "repeated_parents_below_cap": 125,
+      "gross_remaining_table_savings_bytes": 29461872,
+      "optimistic_candidate_after_observed_hash_reuse_bytes": 1273868000,
+      "remaining_above_1gb_bytes": 273868000,
+      "guaranteed_additional_hash_calls_saved": 0
+    },
+    {
+      "profile": "slim",
+      "transcript": "chain",
+      "arithmetic": "factored-boundary",
+      "levels": [
+        {
+          "level": 0,
+          "q": 119,
+          "leaf_bytes": 736,
+          "leaf_ands": 121775,
+          "repeated_leaves": 0,
+          "repeated_parents_below_cap": 61,
+          "already_shared_top_parents": 55,
+          "gross_remaining_ands": 620797
+        },
+        {
+          "level": 1,
+          "q": 60,
+          "leaf_bytes": 256,
+          "leaf_ands": 41071,
+          "repeated_leaves": 2,
+          "repeated_parents_below_cap": 31,
+          "already_shared_top_parents": 28,
+          "gross_remaining_ands": 397629
+        },
+        {
+          "level": 2,
+          "q": 41,
+          "leaf_bytes": 256,
+          "leaf_ands": 41071,
+          "repeated_leaves": 2,
+          "repeated_parents_below_cap": 10,
+          "already_shared_top_parents": 9,
+          "gross_remaining_ands": 183912
+        }
+      ],
+      "prior_conditional_bytes": 1175752400,
+      "top_candidate_bytes": 1162737936,
+      "repeated_leaves": 4,
+      "repeated_parents_below_cap": 102,
+      "gross_remaining_table_savings_bytes": 19237408,
+      "optimistic_candidate_after_observed_hash_reuse_bytes": 1143500528,
+      "remaining_above_1gb_bytes": 143500528,
+      "guaranteed_additional_hash_calls_saved": 0
+    },
+    {
+      "profile": "slim",
+      "transcript": "chain",
+      "arithmetic": "rank64",
+      "levels": [
+        {
+          "level": 0,
+          "q": 119,
+          "leaf_bytes": 736,
+          "leaf_ands": 121775,
+          "repeated_leaves": 0,
+          "repeated_parents_below_cap": 61,
+          "already_shared_top_parents": 55,
+          "gross_remaining_ands": 620797
+        },
+        {
+          "level": 1,
+          "q": 60,
+          "leaf_bytes": 256,
+          "leaf_ands": 41071,
+          "repeated_leaves": 2,
+          "repeated_parents_below_cap": 31,
+          "already_shared_top_parents": 28,
+          "gross_remaining_ands": 397629
+        },
+        {
+          "level": 2,
+          "q": 41,
+          "leaf_bytes": 256,
+          "leaf_ands": 41071,
+          "repeated_leaves": 2,
+          "repeated_parents_below_cap": 10,
+          "already_shared_top_parents": 9,
+          "gross_remaining_ands": 183912
+        }
+      ],
+      "prior_conditional_bytes": 1158515600,
+      "top_candidate_bytes": 1145501136,
+      "repeated_leaves": 4,
+      "repeated_parents_below_cap": 102,
+      "gross_remaining_table_savings_bytes": 19237408,
+      "optimistic_candidate_after_observed_hash_reuse_bytes": 1126263728,
+      "remaining_above_1gb_bytes": 126263728,
+      "guaranteed_additional_hash_calls_saved": 0
+    },
+    {
+      "profile": "slim",
+      "transcript": "chain",
+      "arithmetic": "rank256",
+      "levels": [
+        {
+          "level": 0,
+          "q": 119,
+          "leaf_bytes": 736,
+          "leaf_ands": 121775,
+          "repeated_leaves": 0,
+          "repeated_parents_below_cap": 61,
+          "already_shared_top_parents": 55,
+          "gross_remaining_ands": 620797
+        },
+        {
+          "level": 1,
+          "q": 60,
+          "leaf_bytes": 256,
+          "leaf_ands": 41071,
+          "repeated_leaves": 2,
+          "repeated_parents_below_cap": 31,
+          "already_shared_top_parents": 28,
+          "gross_remaining_ands": 397629
+        },
+        {
+          "level": 2,
+          "q": 41,
+          "leaf_bytes": 256,
+          "leaf_ands": 41071,
+          "repeated_leaves": 2,
+          "repeated_parents_below_cap": 10,
+          "already_shared_top_parents": 9,
+          "gross_remaining_ands": 183912
+        }
+      ],
+      "prior_conditional_bytes": 1144594400,
+      "top_candidate_bytes": 1131579936,
+      "repeated_leaves": 4,
+      "repeated_parents_below_cap": 102,
+      "gross_remaining_table_savings_bytes": 19237408,
+      "optimistic_candidate_after_observed_hash_reuse_bytes": 1112342528,
+      "remaining_above_1gb_bytes": 112342528,
+      "guaranteed_additional_hash_calls_saved": 0
+    }
+  ],
+  "assertions": 180869,
+  "scope": "Constructive maximum-distinct-position witness for the original fixed per-height node budget. No guaranteed additional count reduction below cap. Observed gross table opportunity assumes free perfect deduplication of repeated positions; excludes routing, consistency, and statement binding. Not a general lower bound on verifier circuit complexity."
+}
