@@ -47,8 +47,13 @@ fn main(){
             let expected=decode(f[3],33);
             let w=if mode=="connected"{connected(&input)}else{words(&input,0,159)};
             assert_eq!(w.len(),159);
-            let (v,ok)=pqgc_v33_tail(&w);assert_eq!(ok,accept);assert_eq!(output(v,ok),expected);
-            println!("PQGC_V33_NATIVE {mode} {i} {} {}",sha(&input),sha(&expected));checked+=1;count+=1;
+            let before=flock_core::field::gf2_128::op_count::snapshot();
+            let (v,ok)=pqgc_v33_tail(&w);
+            let after=flock_core::field::gf2_128::op_count::snapshot();
+            assert_eq!(after.native_muls-before.native_muls,564,"original final-tail multiplication count");
+            assert_eq!(after.invs,before.invs);
+            assert_eq!(ok,accept);assert_eq!(output(v,ok),expected);
+            println!("PQGC_V33_NATIVE {mode} {i} {} {} 564",sha(&input),sha(&expected));checked+=1;count+=1;
         }
         assert_eq!(count,16);
     }
