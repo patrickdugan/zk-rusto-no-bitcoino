@@ -1,4 +1,4 @@
-name: PQGC-01B Flock restricted-query residual circuits
+name: PQGC-01B Flock shared residual prefix batches
 on:
   push:
     branches: [research/pqgc01b-flock]
@@ -9,9 +9,9 @@ on:
 permissions:
   contents: read
 jobs:
-  restricted-construction:
+  prefix-construction:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -19,119 +19,38 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Replay exact lower-path boundary and restricted bilinear certificates
+      - name: Replay restricted map and full multiplier certificates
         run: |
           mkdir -p netlists
-          node integrations/flock-gym/lower_sharing_v27.mjs > netlists/lower-sharing.json
-          diff -u integrations/flock-gym/lower_sharing_v27_receipt.json netlists/lower-sharing.json
-          node integrations/flock-gym/restricted_query_v28.mjs > netlists/restricted.json
+          node --max-old-space-size=4096 integrations/flock-gym/restricted_query_v28.mjs > netlists/restricted.json
           diff -u integrations/flock-gym/restricted_query_v28_receipt.json netlists/restricted.json
-          node integrations/flock-gym/restricted_bristol_v28.mjs netlists > netlists/construction.json
-          diff -u integrations/flock-gym/restricted_bristol_v28_receipt.json netlists/construction.json
-          (cd netlists && sha256sum *.bristol *.json > SHA256SUMS)
+          node --max-old-space-size=4096 integrations/flock-gym/mixed1443_bristol.mjs netlists/f256.bristol > netlists/f256-construction.json
+          diff -u integrations/flock-gym/mixed1443_bristol_receipt.json netlists/f256-construction.json
+      - name: Replay partition sweep and exact composed prefix comparisons
+        run: |
+          node --max-old-space-size=4096 integrations/flock-gym/prefix_batch_v29.mjs > netlists/prefix-partition.json
+          diff -u integrations/flock-gym/prefix_batch_v29_receipt.json netlists/prefix-partition.json
+          node --max-old-space-size=4096 integrations/flock-gym/prefix_block_v29.mjs netlists netlists/f256.bristol > netlists/construction.json
+          diff -u integrations/flock-gym/prefix_block_v29_receipt.json netlists/construction.json
+          node --max-old-space-size=4096 integrations/flock-gym/expand_prefix_v29.mjs netlists netlists/f256.bristol > netlists/expanded.json
+          (cd netlists && sha256sum *.bristol *.json *.pqgcpb > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
-          name: restricted-query-netlists-v28
+          name: prefix-netlists-v29
           path: netlists/
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: restricted-construction-v28
+          name: prefix-construction-v29
           path: |
             netlists/construction.json
-            netlists/restricted.json
-            netlists/lower-sharing.json
+            netlists/expanded.json
+            netlists/prefix-partition.json
             netlists/SHA256SUMS
-  native-restricted-query:
+  bitvm3-prefix-garbling:
+    needs: prefix-construction
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    env:
-      RAYON_NUM_THREADS: '4'
-      CARGO_BUILD_JOBS: '4'
-      CUDA_VISIBLE_DEVICES: ''
-      CARGO_TERM_COLOR: never
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          path: sidecar
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          repository: succinctlabs/flock
-          ref: d5050a6baaccec3270c0609dd74c9f8d75dd5f24
-          path: flock
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          toolchain: 1.100.1
-      - name: Verify pins and regenerate exact DAG programs
-        shell: bash
-        run: |
-          mkdir -p flock/receipts
-          python3 -m py_compile sidecar/integrations/flock-gym/instrument_v25.py sidecar/integrations/flock-gym/instrument_v26.py sidecar/integrations/flock-gym/instrument_v28.py sidecar/integrations/flock-gym/compare_restricted_v28.py
-          git -C sidecar rev-parse HEAD > flock/receipts/sidecar-head.txt
-          git -C flock rev-parse HEAD > flock/receipts/upstream-head.txt
-          test "$(cat flock/receipts/upstream-head.txt)" = d5050a6baaccec3270c0609dd74c9f8d75dd5f24
-          rustc -Vv > flock/receipts/toolchain.txt
-          cargo -V >> flock/receipts/toolchain.txt
-          node -v >> flock/receipts/toolchain.txt
-          lscpu > flock/receipts/cpu.txt
-          sha256sum flock/Cargo.lock > flock/receipts/lock.sha256
-          node sidecar/integrations/flock-gym/matrix_dag_probe.mjs flock/receipts > flock/receipts/dag-construction.json
-          diff -u sidecar/integrations/flock-gym/matrix_dag_receipt.json flock/receipts/dag-construction.json
-          node sidecar/integrations/flock-gym/matrix_balanced_probe.mjs flock/receipts > flock/receipts/balanced-construction.json
-          diff -u sidecar/integrations/flock-gym/matrix_balanced_receipt.json flock/receipts/balanced-construction.json
-          python3 sidecar/integrations/flock-gym/instrument.py flock 2>&1 | tee flock/receipts/instrument.log
-          python3 sidecar/integrations/flock-gym/instrument_v3.py flock 2>&1 | tee -a flock/receipts/instrument.log
-          python3 sidecar/integrations/flock-gym/instrument_v4.py flock 2>&1 | tee -a flock/receipts/instrument.log
-          python3 sidecar/integrations/flock-gym/instrument_v7.py flock 2>&1 | tee -a flock/receipts/instrument.log
-          python3 sidecar/integrations/flock-gym/instrument_v8.py flock 2>&1 | tee -a flock/receipts/instrument.log
-          python3 sidecar/integrations/flock-gym/instrument_v9.py flock 2>&1 | tee -a flock/receipts/instrument.log
-          python3 sidecar/integrations/flock-gym/instrument_v12.py flock 2>&1 | tee -a flock/receipts/instrument.log
-          python3 sidecar/integrations/flock-gym/instrument_v13.py flock 2>&1 | tee -a flock/receipts/instrument.log
-          python3 sidecar/integrations/flock-gym/instrument_v14.py flock 2>&1 | tee -a flock/receipts/instrument.log
-          python3 sidecar/integrations/flock-gym/instrument_v15.py flock 2>&1 | tee -a flock/receipts/instrument.log
-          node sidecar/integrations/flock-gym/matrix_rank_probe.mjs flock/receipts > flock/receipts/rank-construction.json
-          diff -u sidecar/integrations/flock-gym/matrix_rank_receipt.json flock/receipts/rank-construction.json
-          python3 sidecar/integrations/flock-gym/instrument_v20.py flock 2>&1 | tee -a flock/receipts/instrument.log
-          python3 sidecar/integrations/flock-gym/instrument_v22.py flock 2>&1 | tee -a flock/receipts/instrument.log
-          python3 sidecar/integrations/flock-gym/instrument_v25.py flock 2>&1 | tee -a flock/receipts/instrument.log
-          python3 sidecar/integrations/flock-gym/instrument_v26.py flock 2>&1 | tee -a flock/receipts/instrument.log
-          python3 sidecar/integrations/flock-gym/instrument_v28.py flock 2>&1 | tee -a flock/receipts/instrument.log
-          git -C flock diff --check
-      - name: Certify installed plans and verify identical full native proofs
-        working-directory: flock
-        shell: bash
-        run: |
-          set +e
-          export PQGC_RECEIPT_DIR="$PWD/receipts"
-          /usr/bin/time -v cargo bench --locked -p flock-prover --bench verifier_hash_count --features hash-count,mul-count 2>&1 | tee receipts/hash-profile.log
-          rc=${PIPESTATUS[0]}
-          echo "$rc" > receipts/hash-profile.exit
-          (cd .. && sha256sum -c flock/receipts/lock.sha256) || exit 1
-          exit "$rc"
-      - name: Audit exact V26 replay and restricted-query source sites
-        working-directory: flock
-        run: |
-          python3 ../sidecar/integrations/flock-gym/compare_restricted_v28.py native receipts > receipts/restricted-comparison.json
-          cat receipts/restricted-comparison.json
-      - name: Hash all reports after audit
-        if: always()
-        working-directory: flock
-        run: |
-          (cd receipts && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: flock-native-restricted-query-v28
-          path: flock/receipts/
-  bitvm3-restricted-garbling:
-    needs: restricted-construction
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       RAYON_NUM_THREADS: '4'
       CARGO_BUILD_JOBS: '4'
@@ -149,12 +68,12 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          name: restricted-query-netlists-v28
+          name: prefix-netlists-v29
           path: netlists
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: 1.100.1
-      - name: Verify pins and install isolated restricted multiplier benchmark
+      - name: Verify pins and install isolated prefix batch benchmark
         run: |
           mkdir -p receipts
           git -C sidecar rev-parse HEAD > receipts/sidecar-head.txt
@@ -167,25 +86,25 @@ jobs:
           pkg=trace05b/integrations/bitvm3-nova/whir-bitvm
           grep -F 'af374b4a5bb5a805ecaea749c61ff446986e8f10' "$pkg/Cargo.toml" "$pkg/Cargo.lock" > receipts/garbler-pin.txt
           sha256sum "$pkg/Cargo.lock" > receipts/lock.sha256
-          cp sidecar/integrations/flock-gym/pqgc01b_restricted_garble.rs "$pkg/src/bin/pqgc01b_restricted_garble.rs"
+          cp sidecar/integrations/flock-gym/pqgc01b_prefix_garble.rs "$pkg/src/bin/pqgc01b_prefix_garble.rs"
       - name: Build pinned streaming garbler
         shell: bash
         run: |
           export CARGO_TARGET_DIR="$PWD/target-garbler"
           set +e
-          /usr/bin/time -v cargo build --release --locked --manifest-path trace05b/integrations/bitvm3-nova/whir-bitvm/Cargo.toml --bin pqgc01b_restricted_garble 2>&1 | tee receipts/build.log
+          /usr/bin/time -v cargo build --release --locked --manifest-path trace05b/integrations/bitvm3-nova/whir-bitvm/Cargo.toml --bin pqgc01b_prefix_garble 2>&1 | tee receipts/build.log
           rc=${PIPESTATUS[0]}
           echo "$rc" > receipts/build.exit
           sha256sum -c receipts/lock.sha256 || exit 1
           exit "$rc"
-      - name: Measure four registered nonzero-AND restricted scalar circuits
+      - name: Measure three fully expanded matched prefix circuits
         shell: bash
         run: |
           set +e
           failed=0
-          for arm in q11_6_0 q11_6_2 q11_6_4 q10_2_3; do
+          for arm in baseline shared anf; do
             mkdir -p "receipts/$arm"
-            /usr/bin/time -v target-garbler/release/pqgc01b_restricted_garble "$arm" "netlists/$arm.bristol" "receipts/$arm" 2>&1 | tee "receipts/$arm/run.log"
+            /usr/bin/time -v target-garbler/release/pqgc01b_prefix_garble "$arm" "netlists/prefix-$arm.pqgcpb" "receipts/$arm" 2>&1 | tee "receipts/$arm/run.log"
             rc=${PIPESTATUS[0]}
             echo "$rc" > "receipts/$arm/run.exit"
             rm -f "receipts/$arm/"temporary*.ct
@@ -194,7 +113,7 @@ jobs:
           exit "$failed"
       - name: Audit actual fragment receipts and matched inputs
         run: |
-          python3 sidecar/integrations/flock-gym/compare_restricted_v28.py garbling receipts netlists > receipts/comparison.json
+          python3 sidecar/integrations/flock-gym/compare_prefix_v29.py receipts netlists > receipts/comparison.json
           cat receipts/comparison.json
       - name: Hash reports
         if: always()
@@ -204,7 +123,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: pqgc01b-restricted-garbling-v28
+          name: pqgc01b-prefix-garbling-v29
           path: |
             receipts/
             !receipts/**/*.ct
