@@ -1,0 +1,241 @@
+{
+  "schema": "pqgc01b-specialized-b3/v22",
+  "assertions": 2432,
+  "rows": [
+    {
+      "name": "parent",
+      "shape": {
+        "iv": true,
+        "live": 64,
+        "len": 64,
+        "flags": 4,
+        "counter": "0000000000000000",
+        "out": "low"
+      },
+      "inputs": 512,
+      "outputs": 256,
+      "gates": 68194,
+      "ands": 10177,
+      "xors": 58017,
+      "depth": 2078,
+      "parsed_cases": 16
+    },
+    {
+      "name": "leaf64",
+      "shape": {
+        "iv": true,
+        "live": 64,
+        "len": 64,
+        "flags": 3,
+        "counter": "0000000000000000",
+        "out": "low"
+      },
+      "inputs": 512,
+      "outputs": 256,
+      "gates": 68195,
+      "ands": 10177,
+      "xors": 58018,
+      "depth": 2078,
+      "parsed_cases": 16
+    },
+    {
+      "name": "leaf32",
+      "shape": {
+        "iv": true,
+        "live": 32,
+        "len": 32,
+        "flags": 3,
+        "counter": "0000000000000000",
+        "out": "low"
+      },
+      "inputs": 256,
+      "outputs": 256,
+      "gates": 58003,
+      "ands": 8497,
+      "xors": 49506,
+      "depth": 2050,
+      "parsed_cases": 16
+    },
+    {
+      "name": "chunk-start",
+      "shape": {
+        "iv": true,
+        "live": 64,
+        "len": 64,
+        "flags": 1,
+        "counter": "0000000000000000",
+        "out": "low"
+      },
+      "inputs": 512,
+      "outputs": 256,
+      "gates": 68194,
+      "ands": 10177,
+      "xors": 58017,
+      "depth": 2078,
+      "parsed_cases": 16
+    },
+    {
+      "name": "chunk-middle",
+      "shape": {
+        "iv": false,
+        "live": 64,
+        "len": 64,
+        "flags": 0,
+        "counter": "0000000000000000",
+        "out": "low"
+      },
+      "inputs": 768,
+      "outputs": 256,
+      "gates": 69123,
+      "ands": 10298,
+      "xors": 58825,
+      "depth": 2078,
+      "parsed_cases": 16
+    },
+    {
+      "name": "chunk-end",
+      "shape": {
+        "iv": false,
+        "live": 64,
+        "len": 64,
+        "flags": 2,
+        "counter": "0000000000000000",
+        "out": "low"
+      },
+      "inputs": 768,
+      "outputs": 256,
+      "gates": 69124,
+      "ands": 10298,
+      "xors": 58826,
+      "depth": 2078,
+      "parsed_cases": 16
+    },
+    {
+      "name": "absorb",
+      "shape": {
+        "iv": false,
+        "live": 64,
+        "len": 64,
+        "flags": 64,
+        "counter": "0000000000000000",
+        "out": "full"
+      },
+      "inputs": 768,
+      "outputs": 512,
+      "gates": 69380,
+      "ands": 10298,
+      "xors": 59082,
+      "depth": 2078,
+      "parsed_cases": 16
+    },
+    {
+      "name": "squeeze0",
+      "shape": {
+        "iv": false,
+        "live": 0,
+        "len": 0,
+        "flags": 128,
+        "counter": "0000000000000000",
+        "out": "full"
+      },
+      "inputs": 256,
+      "outputs": 512,
+      "gates": 48995,
+      "ands": 6938,
+      "xors": 42057,
+      "depth": 2024,
+      "parsed_cases": 16
+    },
+    {
+      "name": "squeeze16",
+      "shape": {
+        "iv": false,
+        "live": 16,
+        "len": 16,
+        "flags": 128,
+        "counter": "0000000000000000",
+        "out": "full"
+      },
+      "inputs": 384,
+      "outputs": 512,
+      "gates": 54092,
+      "ands": 7778,
+      "xors": 46314,
+      "depth": 2042,
+      "parsed_cases": 16
+    },
+    {
+      "name": "squeeze32",
+      "shape": {
+        "iv": false,
+        "live": 32,
+        "len": 32,
+        "flags": 128,
+        "counter": "0000000000000000",
+        "out": "full"
+      },
+      "inputs": 512,
+      "outputs": 512,
+      "gates": 59188,
+      "ands": 8618,
+      "xors": 50570,
+      "depth": 2052,
+      "parsed_cases": 16
+    },
+    {
+      "name": "squeeze48",
+      "shape": {
+        "iv": false,
+        "live": 48,
+        "len": 48,
+        "flags": 128,
+        "counter": "0000000000000000",
+        "out": "full"
+      },
+      "inputs": 640,
+      "outputs": 512,
+      "gates": 64285,
+      "ands": 9458,
+      "xors": 54827,
+      "depth": 2070,
+      "parsed_cases": 16
+    },
+    {
+      "name": "fused-empty",
+      "shape": {
+        "iv": false,
+        "live": 8,
+        "len": 64,
+        "flags": 128,
+        "counter": "f10c501000000010",
+        "out": "full"
+      },
+      "inputs": 320,
+      "outputs": 512,
+      "gates": 51555,
+      "ands": 7358,
+      "xors": 44197,
+      "depth": 2032,
+      "parsed_cases": 16
+    },
+    {
+      "name": "standalone-pow",
+      "shape": {
+        "iv": true,
+        "live": 40,
+        "len": 64,
+        "flags": 11,
+        "counter": "0000000000000000",
+        "out": "low"
+      },
+      "inputs": 320,
+      "outputs": 256,
+      "gates": 60552,
+      "ands": 8917,
+      "xors": 51635,
+      "depth": 2058,
+      "parsed_cases": 16
+    }
+  ],
+  "scope": "Exact constant-shape compression netlists, independent parsed wrapping-u32 reference; static IV, counter, length, flags and mandated padding only."
+}
