@@ -110,7 +110,7 @@ export function makeFixtures38(lib,binding,oldPlan,oldFx,claimBinding,claimRefer
  }
  let repairedRows=0;
  for(let t=0;t<8;t++){
-  const f=positive[t],out=f.output.slice();if(out[0]&1!==1)throw Error("positive arithmetic");
+  const f=positive[t],out=f.output.slice();if((out[0]&1)!==1)throw Error("positive arithmetic");
   combined.push({input:f.input,oldInput:f.oldInput,output:out,arithmetic:1,auth:1,kind:"honest",level:null});
   const l=t%3,arithmeticOnly=t===3||t===7,b=(arithmeticOnly?f.input:levelCases[l][2*t+1].input).slice(),old=f.oldInput.slice();
   if(arithmeticOnly){const pos=p.mutation_start-768+t*19;set(b,pos,1-bit(b,pos));set(old,pos+768,1-bit(old,pos+768));}

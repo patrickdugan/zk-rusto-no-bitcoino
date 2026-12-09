@@ -1,4 +1,4 @@
-name: PQGC-01B Flock enforced consistency sums V37
+name: PQGC-01B Flock Merkle-bound arithmetic V38
 on:
   push:
     branches: [research/pqgc01b-flock]
@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 jobs:
-  enforced-garbling:
+  merkle-prefix:
     strategy:
       fail-fast: false
       matrix:
@@ -38,20 +38,18 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: 1.100.1
-      - name: Reproduce level circuit and exact local receipt
+      - name: Reproduce full level and exact modular receipt
         run: |
           mkdir -p receipts netlists
           d=sidecar/integrations/flock-gym
-          node --max-old-space-size=4096 "$d/mixed1443_bristol.mjs" netlists/f256.bristol > receipts/f256-construction.json
-          diff -u "$d/mixed1443_bristol_receipt.json" receipts/f256-construction.json
-          node --max-old-space-size=4096 "$d/enforced_sum_v37.mjs" "$LEVEL" netlists netlists/f256.bristol > receipts/construction.json
-          cp "netlists/enforced-l$LEVEL-fixtures.json" receipts/
+          node --max-old-space-size=4096 "$d/merkle_binding_v38.mjs" netlists "$LEVEL" > receipts/construction.json
+          cp netlists/merkle-l*-fixtures.json receipts/
           python3 - "$d" "$LEVEL" <<'PY'
           import json,sys
           from pathlib import Path
-          assert json.loads(Path("receipts/construction.json").read_text())==json.loads((Path(sys.argv[1])/"enforced_sum_v37_receipt.json").read_text())["arms"][int(sys.argv[2])]
+          assert json.loads(Path("receipts/construction.json").read_text())==[json.loads((Path(sys.argv[1])/"merkle_binding_v38_receipt.json").read_text())["arms"][int(sys.argv[2])]]
           PY
-          sha256sum netlists/*.bristol netlists/*.pqgcpb > receipts/netlist-sha256.txt
+          sha256sum netlists/*.pqgcpb > receipts/netlist-sha256.txt
       - name: Verify pins and build locked streaming garbler
         shell: bash
         run: |
@@ -62,28 +60,28 @@ jobs:
           sha256sum "$pkg/Cargo.lock" > receipts/lock.sha256
           rustc -Vv > receipts/toolchain.txt
           lscpu > receipts/cpu.txt
-          cp sidecar/integrations/flock-gym/pqgc01b_enforced_v37_garble.rs "$pkg/src/bin/pqgc01b_enforced_v37_garble.rs"
+          cp sidecar/integrations/flock-gym/pqgc01b_merkle_v38_garble.rs "$pkg/src/bin/pqgc01b_merkle_v38_garble.rs"
           export CARGO_TARGET_DIR="$PWD/target-garbler"
           set +e
-          /usr/bin/time -v cargo build --release --locked --manifest-path "$pkg/Cargo.toml" --bin pqgc01b_enforced_v37_garble 2>&1 | tee receipts/build.log
+          /usr/bin/time -v cargo build --release --locked --manifest-path "$pkg/Cargo.toml" --bin pqgc01b_merkle_v38_garble 2>&1 | tee receipts/build.log
           rc=${PIPESTATUS[0]}
           echo "$rc" > receipts/build.exit
           sha256sum -c receipts/lock.sha256 || exit 1
           exit "$rc"
-      - name: Measure actual component garbling on eight distinct fixtures
+      - name: Measure actual prefix garbling on sixteen fixtures
         shell: bash
         run: |
-          arm="enforced-l$LEVEL"
+          arm="merkle-l$LEVEL-prefix"
           sha256sum -c receipts/netlist-sha256.txt
           set +e
-          /usr/bin/time -v target-garbler/release/pqgc01b_enforced_v37_garble "$arm" "netlists/$arm.pqgcpb" "receipts/$arm-fixtures.json" receipts 2>&1 | tee receipts/run.log
+          /usr/bin/time -v target-garbler/release/pqgc01b_merkle_v38_garble "$arm" "netlists/$arm.pqgcpb" "receipts/$arm-fixtures.json" receipts 2>&1 | tee receipts/run.log
           rc=${PIPESTATUS[0]}
           echo "$rc" > receipts/run.exit
           rm -f receipts/temporary*.ct
           exit "$rc"
       - name: Audit component receipts
         run: |
-          python3 sidecar/integrations/flock-gym/compare_enforced_v37.py garble "$LEVEL" receipts netlists > receipts/comparison.json
+          python3 sidecar/integrations/flock-gym/compare_merkle_v38.py garble "$LEVEL" receipts netlists > receipts/comparison.json
           cat receipts/comparison.json
       - name: Hash receipts
         if: always()
@@ -93,7 +91,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: enforced-v37-l${{ matrix.level }}
+          name: merkle-v38-l${{ matrix.level }}
           path: |
             receipts/
             !receipts/**/*.ct
@@ -175,6 +173,14 @@ jobs:
           cp netlists/enforced-l*-fixtures.json netlists/v37-connected-fixtures.json receipts/
           sha256sum netlists/enforced-l*.pqgcpb netlists/v36-connected.pqgcpb netlists/v37-connected.pqgcpb > receipts/linked-netlist-sha256.txt
           cat receipts/construction.json
+      - name: Reuse exact V37 physical circuit with coherent Merkle fixtures
+        run: |
+          d=sidecar/integrations/flock-gym
+          grep -Fx '61bf81c9135f67cbafc7b317b571a88672c24df217a559810866ba597a4b0328  netlists/v37-connected.pqgcpb' receipts/linked-netlist-sha256.txt
+          node --max-old-space-size=4096 "$d/merkle_binding_v38.mjs" netlists fixtures
+          cp netlists/v38-connected-fixtures.json receipts/
+          node --max-old-space-size=4096 "$d/replay_bound_v38.mjs" netlists > receipts/v38-replay.json
+          cat receipts/v38-replay.json
       - name: Hash linked receipts
         if: always()
         run: |
@@ -183,10 +189,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: enforced-v37-linked
+          name: merkle-v38-linked
           path: receipts/
   native-reference:
-    needs: [enforced-garbling, linked-arithmetic]
+    needs: [merkle-prefix, linked-arithmetic]
     runs-on: ubuntu-latest
     timeout-minutes: 35
     env:
@@ -207,7 +213,7 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          pattern: enforced-v37-*
+          pattern: merkle-v38-*
           path: arm-receipts
           merge-multiple: false
       - uses: dtolnay/rust-toolchain@stable
@@ -217,17 +223,17 @@ jobs:
         run: |
           mkdir -p receipts fixtures
           for arm in l0 l1 l2 linked; do
-            (cd "arm-receipts/enforced-v37-$arm" && sha256sum -c SHA256SUMS)
+            (cd "arm-receipts/merkle-v38-$arm" && sha256sum -c SHA256SUMS)
           done
-          python3 sidecar/integrations/flock-gym/compare_enforced_v37.py prepare arm-receipts fixtures
+          python3 sidecar/integrations/flock-gym/compare_merkle_v38.py prepare arm-receipts fixtures
           git -C flock rev-parse HEAD > receipts/upstream-head.txt
           sha256sum flock/Cargo.lock > receipts/lock.sha256
-          python3 sidecar/integrations/flock-gym/instrument_v37_reference.py flock
+          python3 sidecar/integrations/flock-gym/instrument_v38_reference.py flock
           git -C flock diff --check
-      - name: Compare 64 native cases and three actual source sites
+      - name: Compare 48 native opening cases and three actual source sites
         shell: bash
         run: |
-          export PQGC_V37_FIXTURES="$PWD/fixtures"
+          export PQGC_V38_FIXTURES="$PWD/fixtures"
           set +e
           /usr/bin/time -v cargo bench --locked --manifest-path flock/Cargo.toml -p flock-prover --bench verifier_hash_count --features hash-count,mul-count 2>&1 | tee receipts/native.log
           rc=${PIPESTATUS[0]}
@@ -236,7 +242,7 @@ jobs:
           exit "$rc"
       - name: Audit native parity and disjoint ledger
         run: |
-          python3 sidecar/integrations/flock-gym/compare_enforced_v37.py native arm-receipts receipts/native.log > receipts/comparison.json
+          python3 sidecar/integrations/flock-gym/compare_merkle_v38.py native arm-receipts receipts/native.log > receipts/comparison.json
           cat receipts/comparison.json
       - name: Hash receipts
         if: always()
@@ -246,5 +252,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: enforced-v37-native
+          name: merkle-v38-native
           path: receipts/
