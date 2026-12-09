@@ -1,0 +1,72 @@
+{
+  "schema": "pqgc01b-v34-local-construction/v1",
+  "v33_head": "f9bb52cc9349375dda57db6e84dbe1dc01f71342",
+  "arms": [
+    {
+      "schema": "pqgc01b-original-basis/v34",
+      "lane_major": false,
+      "rotation": 0,
+      "inputs": 5120,
+      "outputs": 2048,
+      "full_calls": 11,
+      "scalar_calls": 8,
+      "base_calls": 16,
+      "gates": 1250883,
+      "ands": 26673,
+      "xors": 1224210,
+      "serialized_bytes": 15018812,
+      "conditional_ciphertext_bytes": 426768,
+      "fixture_cases": 16,
+      "output_bit_assertions": 32768,
+      "assertions": 135273,
+      "source_count_prediction": {
+        "full": 12,
+        "scalar": 8,
+        "base_only": 32,
+        "native_base": 84,
+        "prior_ands": 49716
+      },
+      "candidate_saving_bytes": 368688
+    },
+    {
+      "schema": "pqgc01b-original-basis/v34",
+      "lane_major": true,
+      "rotation": 9,
+      "inputs": 5120,
+      "outputs": 2048,
+      "full_calls": 11,
+      "scalar_calls": 8,
+      "base_calls": 16,
+      "gates": 1250883,
+      "ands": 26673,
+      "xors": 1224210,
+      "serialized_bytes": 15018812,
+      "conditional_ciphertext_bytes": 426768,
+      "fixture_cases": 16,
+      "output_bit_assertions": 32768,
+      "assertions": 135273,
+      "source_count_prediction": {
+        "full": 12,
+        "scalar": 8,
+        "base_only": 32,
+        "native_base": 84,
+        "prior_ands": 49716
+      },
+      "candidate_saving_bytes": 368688
+    }
+  ],
+  "binding": {
+    "global_inputs": 18884,
+    "assertions": 18886,
+    "combined_gates": 69530072,
+    "combined_ands": 2157198,
+    "combined_ciphertext_bytes": 34515168
+  },
+  "ledger": {
+    "verified_v33_bytes": 1080126864,
+    "prospective_v34_bytes": 1079758176,
+    "saving": 368688,
+    "source_count_verified": false
+  },
+  "scope": "Exact locally evaluated primitive compositions and independent packed gate replay. No native V34 source counter or actual garbling."
+}
