@@ -1,0 +1,386 @@
+{
+  "schema": "pqgc01b-v41-hosted-archived-log/v1",
+  "head": "9c4119fb72cb5a2c29c5ff11dce2a1c97193ef2f",
+  "run": 48430007406,
+  "run_url": "https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48430007406",
+  "jobs": [
+    {
+      "id": 148753759889,
+      "name": "full-transcript",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 148755117517,
+      "name": "native-connected",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "root_rust_ci": {
+    "run": 48430007465,
+    "run_url": "https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48430007465",
+    "jobs": [
+      {
+        "id": 148753760233,
+        "name": "test",
+        "status": "completed",
+        "conclusion": "success",
+        "checks": [
+          {
+            "name": "Run cargo fmt --all -- --check",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run cargo test --all-targets",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run cargo clippy --all-targets -- -D warnings",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run cargo run --quiet --bin inspect_tx -- fixtures/mainnet/2033435de7ce307341231e818ed937cd3a5e8597381fd83a7e5b0234f61b38d3.hex",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "passed_tests": 21,
+    "failed_tests": 0
+  },
+  "artifacts": [
+    {
+      "id": 16346937309,
+      "name": "transcript-v41-native",
+      "size_in_bytes": 2114201,
+      "github_reported_zip_digest": "sha256:7fb04e42accb8a1fe80630ad7fe824cc8668c7592aa71c17ab86f099654693a2",
+      "independent_zip_rehash": true,
+      "independent_zip_sha256": "7fb04e42accb8a1fe80630ad7fe824cc8668c7592aa71c17ab86f099654693a2",
+      "inner_sha256sums": {
+        "verified": true,
+        "entries": 36,
+        "all_artifact_files_covered": true
+      },
+      "artifact_report_log_parity": true,
+      "ciphertext_and_raw_capture_absent": true
+    },
+    {
+      "id": 16344364902,
+      "name": "transcript-v41-garbled",
+      "size_in_bytes": 124405,
+      "github_reported_zip_digest": "sha256:2eb183a0d5b7da4ceb65146bda28d28dd20e092df66cccaa3069860f89764244",
+      "independent_zip_rehash": true,
+      "independent_zip_sha256": "2eb183a0d5b7da4ceb65146bda28d28dd20e092df66cccaa3069860f89764244",
+      "inner_sha256sums": {
+        "verified": true,
+        "entries": 19,
+        "all_artifact_files_covered": true
+      },
+      "artifact_report_log_parity": true,
+      "ciphertext_and_raw_capture_absent": true
+    }
+  ],
+  "source": "Aggregate JSON recovered from successful hosted job logs and matched to downloaded artifact JSON. Both ZIP SHA256 digests and every internal SHA256SUMS entry were independently verified. Construction, dependency, native parser and garbling audit steps passed at the recorded head.",
+  "garbler": {
+    "arm": "full-transcript",
+    "ciphertext_bytes": 79271152,
+    "complete_verifier_garbled": false,
+    "gate_hasher": "AES-CCR",
+    "gates": 33653671,
+    "gsv_rev": "af374b4a5bb5a805ecaea749c61ff446986e8f10",
+    "input_bits": 165824,
+    "label_acquisition_qualified": false,
+    "label_bytes": 16,
+    "malicious_garbling_qualified": false,
+    "median_cached_path_auth_ns": 513990336,
+    "median_evaluate_ns": 1645885323,
+    "median_garble_ns": 2200053385,
+    "median_trace_evaluate_ns": 1712710390,
+    "netlist_sha256": "3e5827bdeb45043bccd6f7e9fb9bddaa53d8848097e87383faa707822d519a7a",
+    "nonfree_gates": 4954447,
+    "output_bits": 33861,
+    "parser_negative_cases": 6,
+    "peak_process_rss_bytes": 892809216,
+    "pq_security_qualified": false,
+    "production_ready": false,
+    "rows": [
+      {
+        "authenticated_input_wires": 165824,
+        "authenticated_output_wires": 33861,
+        "cached_path_auth_ns": 512711698,
+        "ciphertext_blake3": "99a82e6c8b31aa3fbb82c1f2984df553229555cfeaa3f17236ae0c383df498bb",
+        "ciphertext_bytes": 79271152,
+        "ciphertext_merkle_root": "c10e1f1c9eb161481fd0f3b3445faadfc75698d0cb53b3a0689429deeec1b282",
+        "ciphertext_records": 4954447,
+        "ciphertext_sha256": "e2b584c8490bfad6c6641474c249d19596a292af8c58afcaa2723fdee858970e",
+        "cross_session_input_rejected": false,
+        "evaluate_ns": 1638594304,
+        "expected_output_sha256": "5f33be6014dee02fb0a846df163af8733ccba504a3e0b9bcd89265c28b13174f",
+        "garble_ns": 2205618070,
+        "input_sha256": "d6045001bb3892f78462c4d3c2f5549e32dd73bdab1180e39075a06679a8f4d7",
+        "original_path_parity_checks": 4,
+        "seed_replay_and_three_ct_mutations_checked": true,
+        "trace_checkpoint_count": 513,
+        "trace_evaluate_ns": 1692166612,
+        "trial": 0,
+        "wrong_bit_rejected": true,
+        "wrong_index_rejected": true,
+        "wrong_label_rejected": true,
+        "wrong_output_commitment_rejected": true
+      },
+      {
+        "authenticated_input_wires": 165824,
+        "authenticated_output_wires": 33861,
+        "cached_path_auth_ns": 514374170,
+        "ciphertext_blake3": "6b891856c73fe1beaff5ba9303057f90da4d9603162c2fa1b7efb0e3c4715381",
+        "ciphertext_bytes": 79271152,
+        "ciphertext_merkle_root": "a29aee45fc772eace4fe989a8566d3a116a9d8fe95165c8cbeeb1adbcaad6308",
+        "ciphertext_records": 4954447,
+        "ciphertext_sha256": "9d0f35bcbcda37a5c94c00d698ebb973ebd2b1d9f69bddd6d4d77ee764077eb4",
+        "cross_session_input_rejected": true,
+        "evaluate_ns": 1652053186,
+        "expected_output_sha256": "10690fbb378a011005e9b71e828d2d8cbe873f74e9939a4d903d5cd4fffcc423",
+        "garble_ns": 2216806769,
+        "input_sha256": "06cd30def6957242ade209fe922751481340e170d0ddf6854703f2beaf22fc07",
+        "original_path_parity_checks": 4,
+        "seed_replay_and_three_ct_mutations_checked": false,
+        "trace_checkpoint_count": 513,
+        "trace_evaluate_ns": 1713145553,
+        "trial": 1,
+        "wrong_bit_rejected": true,
+        "wrong_index_rejected": true,
+        "wrong_label_rejected": true,
+        "wrong_output_commitment_rejected": true
+      },
+      {
+        "authenticated_input_wires": 165824,
+        "authenticated_output_wires": 33861,
+        "cached_path_auth_ns": 513606503,
+        "ciphertext_blake3": "1fe11a739ef299df9e58d418822ea99a1535a41cf100c492173cd5b8da20f642",
+        "ciphertext_bytes": 79271152,
+        "ciphertext_merkle_root": "558577ac9e9052f13dea873831bafd78f260d6ca6a5f911af3af539374173b75",
+        "ciphertext_records": 4954447,
+        "ciphertext_sha256": "b2c6bc70c1dd7ed9a98d5032ff49658133bcfd245dfb83c72a89e9d01fae1380",
+        "cross_session_input_rejected": true,
+        "evaluate_ns": 1641942755,
+        "expected_output_sha256": "bd4833ef0d753cc3b5bc19a7b15328854282e5e17890c9aa51605e1d6af29734",
+        "garble_ns": 2194488700,
+        "input_sha256": "34dfd50a57dfe13b0ff5561b6190146a351c916cc4236c3f2b88bd83fd9420a7",
+        "original_path_parity_checks": 4,
+        "seed_replay_and_three_ct_mutations_checked": false,
+        "trace_checkpoint_count": 513,
+        "trace_evaluate_ns": 1727510587,
+        "trial": 2,
+        "wrong_bit_rejected": true,
+        "wrong_index_rejected": true,
+        "wrong_label_rejected": true,
+        "wrong_output_commitment_rejected": true
+      },
+      {
+        "authenticated_input_wires": 165824,
+        "authenticated_output_wires": 33861,
+        "cached_path_auth_ns": 516415879,
+        "ciphertext_blake3": "043c98a67a827a4a4b7e90eeaca1796c69abdf1c09a430e3d012957b0c7bbfff",
+        "ciphertext_bytes": 79271152,
+        "ciphertext_merkle_root": "db8232d982a5d1facb91aa25a082c1a8fb000b1eea2187e9e19c888016bc351b",
+        "ciphertext_records": 4954447,
+        "ciphertext_sha256": "9b69b7e1e8597a233589c29c49ff1a352050947a7fdc685b8c8d9b529ac48826",
+        "cross_session_input_rejected": true,
+        "evaluate_ns": 1649827891,
+        "expected_output_sha256": "e0cb51962337e9834623549d8c69c6a9139fb3073171e463cd538cd10495cd66",
+        "garble_ns": 2194351371,
+        "input_sha256": "cd227362b128b78e5ab5b6925c1abcb2f1e2c1c3a6b30681a6d9347f3da3bcee",
+        "original_path_parity_checks": 4,
+        "seed_replay_and_three_ct_mutations_checked": false,
+        "trace_checkpoint_count": 513,
+        "trace_evaluate_ns": 1712275227,
+        "trial": 3,
+        "wrong_bit_rejected": true,
+        "wrong_index_rejected": true,
+        "wrong_label_rejected": true,
+        "wrong_output_commitment_rejected": true
+      }
+    ],
+    "schema": "pqgc01b-full-transcript-garbling/v41",
+    "trace05b_rev": "795666a6ab0912b876aad3ef35b7f9dc187574dc",
+    "trials": 4
+  },
+  "garble_audit": {
+    "schema": "pqgc01b-v41-transcript-garble-audit/v1",
+    "trials": 4,
+    "output_bits_authenticated": 135444,
+    "file_log_parity": true,
+    "input_bits": 165824,
+    "output_bits": 33861,
+    "gates": 33653671,
+    "nonfree_gates": 4954447,
+    "ciphertext_bytes": 79271152,
+    "netlist_sha256": "3e5827bdeb45043bccd6f7e9fb9bddaa53d8848097e87383faa707822d519a7a",
+    "median_evaluate_ns": 1645885323,
+    "peak_process_rss_bytes": 892809216
+  },
+  "native_audit": {
+    "schema": "pqgc01b-v41-native-linked-audit/v1",
+    "actual_transcript_garblings": 4,
+    "native_replay": {
+      "schema": "pqgc01b-native-connected-replay/v41",
+      "nativeTraceRows": 666,
+      "nativeOps": 657,
+      "nativePowChecks": 109,
+      "nativeStateSnapshots": 7,
+      "prefixTraceRows": 92,
+      "prefixOps": 90,
+      "prefixPowChecks": 29,
+      "prefixHashRows": 117,
+      "suffixHashRows": 401,
+      "fullHashRows": 518,
+      "prefixSampledWords": 43,
+      "independentPrefixHistogramParity": true,
+      "archivedHashHistogramParity": true,
+      "archivedNativeProfilesChecked": 3,
+      "nativeTraceByteChecks": 30448,
+      "actualSourceSites": 3,
+      "actualQueryChecks": 220,
+      "actualCapBitChecks": 32768,
+      "statementCapAliasByteChecks": 2048,
+      "nativeSourceCount": 612,
+      "sharedNativeInputBits": 1241540,
+      "compactExternalBits": 1344448,
+      "externalIncomingCvBits": 0,
+      "transcriptInputBits": 165824,
+      "transcriptOutputBits": 33861,
+      "derivedBits": 16580,
+      "derivedPrefixCvBits": 256,
+      "derivedPrefixChallengeBits": 5504,
+      "derivedRhoBits": 1920,
+      "derivedHandoffBits": 256,
+      "pendingJoinBits": 256,
+      "transcriptGateChecks": 33653671,
+      "arithmeticGateChecks": 144752989,
+      "merkleGateChecks": 193069463,
+      "transcriptNetlistSha256": "3e5827bdeb45043bccd6f7e9fb9bddaa53d8848097e87383faa707822d519a7a",
+      "arithmeticNetlistSha256": "61bf81c9135f67cbafc7b317b571a88672c24df217a559810866ba597a4b0328",
+      "actualClaimBitChecks": 256,
+      "nativePhysicalOutputBitChecks": 135444,
+      "savedFixtureOutputBitChecks": 135444,
+      "savedFixtureKinds": [
+        "honest",
+        "prefix_nonce",
+        "statement_cap",
+        "zerocheck_final_a"
+      ],
+      "cases": [
+        {
+          "kind": "honest",
+          "pow": 1,
+          "arith": 1,
+          "merkle": 1,
+          "accept": 1,
+          "mutation": null,
+          "input_sha256": "654540994b6ddcbfe29caa7faec9217ca998df4876e1952abeedcd3d7ba2b987",
+          "transcript_input_sha256": "0b7c02427285a66c9652ce4522aea6002797fa244172a7499ea1b8774aa9c983",
+          "transcript_output_sha256": "07ab23efa04753fa8f6cd8f6f9c47f4ee0f092bcb96cf47af66670da0066ab1c",
+          "arithmetic_output_sha256": "e341b9c902defba0ba7bb7c9e8aa2fca60d5825d8b26d5d94cedc76d63674e56"
+        },
+        {
+          "kind": "prefix_nonce",
+          "pow": 0,
+          "arith": 0,
+          "merkle": 0,
+          "accept": 0,
+          "mutation": {
+            "source": "nonce_zc_initial",
+            "bit": 0,
+            "search_trials": 1
+          },
+          "input_sha256": "2a29f2f1cecd0f7ea33d0c1290a563bb0b357f6d016f35fc5249d5f78049f87b",
+          "transcript_input_sha256": "089dcb275375e261966f16b3e19ca89c3a9011b5397801f9809da5f02d14e8a5",
+          "transcript_output_sha256": "3def68434e915f7cde3e8ee3431e5f642548d8cdd25994e10ed63528421fe821",
+          "arithmetic_output_sha256": "22127cbd516de10a688252d9a84e88f5f3b58515781ac336179e7ef4c1ae5fe0"
+        },
+        {
+          "kind": "statement_cap",
+          "pow": 0,
+          "arith": 0,
+          "merkle": 0,
+          "accept": 0,
+          "mutation": {
+            "source": "cap0",
+            "bit": 0,
+            "search_trials": 1
+          },
+          "input_sha256": "a0506f9203f3d790930553960a7e409bce659c5f96df7601bad510664776beb0",
+          "transcript_input_sha256": "3adf84264aed84d5cba8fa0dd5dcaa5768b36c5255906131677ac8539f436c32",
+          "transcript_output_sha256": "a14928a7912edc542b5d221f8eb35b0a3ba8b28c802a36115c1906f0af97e451",
+          "arithmetic_output_sha256": "9c15a3e8c38b1a7a92296a507e6b88e0f7aa13647d43c8948f4126a6218b0423"
+        },
+        {
+          "kind": "zerocheck_final_a",
+          "pow": 0,
+          "arith": 0,
+          "merkle": 0,
+          "accept": 0,
+          "mutation": {
+            "source": "zc_final_a",
+            "bit": 0,
+            "search_trials": 1
+          },
+          "input_sha256": "151e1233b01d7373e6f9ac9cfc508c409bd628b4fc59eeb2d345335447f4e085",
+          "transcript_input_sha256": "a040a4d267d2497c1397360a06b3567f22976a5e319e53b9bd6187bfa23de845",
+          "transcript_output_sha256": "9c1a73493afd205cab556ad243eab55a06dc0db9678238361722c5ba4d27eea6",
+          "arithmetic_output_sha256": "dd657e1e31646456697c6afd7d772654a4e1e69d54850fdaed847ce6553ecb52"
+        }
+      ],
+      "prefix_trace_sha256": "81fc579ae35c0e3f40b2942dfe6d0bf91a24ab757a56d21e2fd5539b78942e4c",
+      "merged_trace_sha256": "d64512ce7cddb248b20f8b431744bfeaeca8412ef618a96a656763219a7f7146",
+      "native_trace_sha256": "51b0fcda5d083f8357ae3105c4aa9c73fe446f1c43c42de16b6f132d0d0bb3f8",
+      "scope": "Fixed 256-block Slim/chain Mixed transcript from the constant IV, all 109 PoW predicates, exact statement cap alias and connected V38/V37 replay. Ring-switch, merged/assist endpoints and earlier PIOP arithmetic acceptance remain external."
+    },
+    "native_parser_controls": {
+      "schema": "pqgc01b-native-replay-parser-negatives/v41",
+      "cases": [
+        {
+          "kind": "constant_iv",
+          "rejected": true,
+          "exit": 1,
+          "error": "constant IV prefix start",
+          "seconds": 0.437,
+          "stderr_sha256": "9eb9c8ef25e4b84f802664cd92662fbc157ed5a6a925d1c7afaad7e9a7e3a466"
+        },
+        {
+          "kind": "statement_cap_alias",
+          "rejected": true,
+          "exit": 1,
+          "error": "native source alias cap0",
+          "seconds": 0.454,
+          "stderr_sha256": "8816859cd4f1bd36f98591e78b266a3b6ecf64e4259935391d32cc8fda4a9ab4"
+        },
+        {
+          "kind": "public_geometry",
+          "rejected": true,
+          "exit": 1,
+          "error": "registered native prefix geometry",
+          "seconds": 0.439,
+          "stderr_sha256": "4edc4025ce01fe5465aaf56a6ef6486257d59f65a9568e37951f18467e4c2c44"
+        },
+        {
+          "kind": "prefix_histogram",
+          "rejected": true,
+          "exit": 1,
+          "error": "independent native prefix histogram parity",
+          "seconds": 0.491,
+          "stderr_sha256": "b4c48d3aa6a98ce5d00cdd3912fd64ace1b522ed5faac9b6fc92f9bd0a597fe9"
+        }
+      ],
+      "rejected": 4,
+      "source_script_sha256": "69909359442746efff8db04cc6c6af033d905ff4edf8362044261f542b8a61f8",
+      "negative_script_sha256": "4fa084240dc16bb8168466c4c9b391cb5d4bd3411721c63f1d333e4728d1811e",
+      "original_native_trace_unchanged": true,
+      "original_native_files_unchanged": true
+    },
+    "conditional_candidate_bytes": 1077187136,
+    "scope": "Constant-IV/domain through full fixed-shape transcript, shared statement cap and actual native proof through modular V38 replay. Earlier, ring-switch, merged and assist arithmetic equalities remain external."
+  },
+  "scope": "Hosted reproduction of the fixed 256-block Mixed transcript from the constant IV and domain, four standalone transcript garblings, all 109 PoW predicates, the shared statement cap and actual native proof through modular V38/V37 replay. Earlier, ring-switch, merged and assist arithmetic equalities remain external; complete-verifier, malicious-garbling, label-acquisition and PQ-security qualifications remain false."
+}

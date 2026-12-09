@@ -17,7 +17,8 @@ NAMES = [
     "instrument_v41_reference.py", "transcript_capture_v41.rs",
     "native_transcript_v41.rs", "pqgc01b_transcript_v41_garble.rs",
     "replay_native_v41.mjs", "negative_native_v41.py", "compare_transcript_v41.py",
-    "native_v40_receipt.json", "native_v41_local_receipt.json", "make_bundle_v41.py",
+    "native_v40_receipt.json", "native_v41_local_receipt.json", "native_v41_receipt.json",
+    "make_bundle_v41.py",
 ]
 paths = [ROOT / "AGENTS.md", ROOT / ".github/workflows/pqgc01b-flock.yml"]
 paths += [HERE / name for name in NAMES]

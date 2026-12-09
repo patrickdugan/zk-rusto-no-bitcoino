@@ -82,9 +82,25 @@ All four locked garbler executions passed. The [aggregate local receipt](native_
 
 Each session authenticated 165,824 input wires and 33,861 output wires. Six parser controls passed, along with wrong-bit, wrong-label, wrong-index and wrong-output-commitment rejection. The last three sessions rejected labels from another session. The first session reproduced its ciphertext from the recorded seed and rejected the registered ciphertext mutation, truncation and append cases. Ordinary and GateTrace evaluations matched all expected output bits.
 
-Local builds used Rust 1.100.1 with locked dependencies. The native benchmark, physical construction, connected replay, dependency controls and both receipt audits passed. The V41 hosted workflow is registered for the research branch; its result is tracked separately from these local measurements. V40's hosted garbling and native replay are archived in [native_v40_receipt.json](native_v40_receipt.json).
+Local builds used Rust 1.100.1 with locked dependencies. The native benchmark, physical construction, connected replay, dependency controls and both receipt audits passed. The V41 hosted workflow passed at commit `9c4119fb72cb5a2c29c5ff11dce2a1c97193ef2f`; its measurements appear below. V40's hosted garbling and native replay are archived in [native_v40_receipt.json](native_v40_receipt.json).
 
 Raw native traces, proof rows and authentication paths remain in the disposable run directory. Committed receipts contain hashes and aggregate verdicts. The hosted workflow uploads these aggregates and reproducible synthetic fixtures while excluding raw native captures and ciphertext files.
+
+## Hosted reproduction
+
+[Run 48430007406](https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48430007406) passed both `full-transcript` and `native-connected` at [`9c4119fb72cb5a2c29c5ff11dce2a1c97193ef2f`](https://github.com/patrickdugan/zk-rusto-no-bitcoino/tree/9c4119fb72cb5a2c29c5ff11dce2a1c97193ef2f). [Rust CI 48430007465](https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48430007465) passed formatting, all-target tests, Clippy with warnings denied and the transaction fixture inspection.
+
+| Hosted measurement | Result |
+| --- | ---: |
+| Actual transcript garblings | 4 |
+| Median garbling | 2,200,053,385 ns |
+| Median ordinary evaluation | 1,645,885,323 ns |
+| Median GateTrace evaluation | 1,712,710,390 ns |
+| Median input authentication | 513,990,336 ns |
+| Peak process RSS | 892,809,216 bytes |
+| Ciphertext in each garbling | 79,271,152 bytes |
+
+The hosted native replay reproduced the local event, byte, source and gate counts, including all 518 hash rows and 109 nonce predicates. Its four acceptance cases and malformed-capture controls matched the local results. Both artifact ZIPs were downloaded and independently rehashed; their internal `SHA256SUMS` files also passed. [native_v41_receipt.json](native_v41_receipt.json) archives the measured results and artifact verification. The source bundle includes the hosted receipt alongside the local observations.
 
 ## Reproduce
 

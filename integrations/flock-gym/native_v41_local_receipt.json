@@ -378,5 +378,6 @@
     "integrations/flock-gym/transcript_capture_v41.rs": "98effa80e6968842041d9e27844a5e641fc1ea6b86639562f0dae11bd97fa9b3",
     ".github/workflows/pqgc01b-flock.yml": "5a59a97b2f4303d091f3cf913c7695c35d6579de532bce75460aa9107b42ca38"
   },
-  "scope": "Actual local synthetic native proof, fixed-registry full transcript from constant IV, four fresh standalone transcript garblings and physical modular V38/V37 replay. Remaining arithmetic acceptance and whole-verifier/security qualification stay open. Hosted reproduction is recorded separately."
+  "scope": "Actual local synthetic native proof, fixed-registry full transcript from constant IV, four fresh standalone transcript garblings and physical modular V38/V37 replay. Remaining arithmetic acceptance and whole-verifier/security qualification stay open. Hosted reproduction is recorded separately.",
+  "source_commit": "9c4119fb72cb5a2c29c5ff11dce2a1c97193ef2f"
 }
