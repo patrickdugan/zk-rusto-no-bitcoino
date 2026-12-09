@@ -85,5 +85,5 @@ function boundOpening(lib,leafBytes,emit){
  if(emit)emit(leafBytes,raw,JSON.stringify({schema:"pqgc01b-bound-opening-fixtures/v24",leaf_bytes:leafBytes,domain_hex:hex(domain),cases},null,2)+"\n");
  return receipt;
 }
-const d=process.argv[2];if(d)mkdirSync(d,{recursive:true});const emit=d?(n,net,fixtures)=>{writeFileSync(d+"/bound"+n+".pqgctb",net);writeFileSync(d+"/bound"+n+"-fixtures.json",fixtures);}:null;
+const d=process.argv[2];if(d)mkdirSync(d,{recursive:true});const emit=d?(n,net,fixtures)=>{writeFileSync(d+"/bound"+n+".pqgctb",net);writeFileSync(d+"/bound"+n+"-fixtures.json",fixtures);const r=JSON.parse(fixtures);writeFileSync(d+"/bound"+n+"-fixtures.tsv",r.cases.map(c=>[c.name,c.accept,Number(c.proof_pow_ok),Number(c.membership_ok),c.query,c.input_hex,c.output_hex].join("\t")).join("\n")+"\n");}:null;
 console.log(JSON.stringify({schema:"pqgc01b-bound-opening/v24",arms:[256,736].map(n=>boundOpening(hashShapeLibrary(),n,emit))},null,2));
