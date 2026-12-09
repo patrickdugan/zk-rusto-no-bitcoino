@@ -100,7 +100,8 @@ def native(root,log):
     assert lines.count("PQGC_V33_NATIVE_DONE 64")==1
     entries=[s.split()[1:] for s in lines if s.startswith("PQGC_V33_NATIVE ")]
     assert len(entries)==64
-    by={(m,int(i)):(x,y) for m,i,x,y in entries};assert len(by)==64
+    assert all(len(r)==5 and r[4]=="564" for r in entries)
+    by={(m,int(i)):(x,y) for m,i,x,y,_ in entries};assert len(by)==64
     arms=[]
     for arm in ARMS:
         d=root/f"final-arithmetic-v33-{arm}";ni,no,ng,nf,_=expected(arm,d)
@@ -111,7 +112,13 @@ def native(root,log):
         assert c["trials"]==16 and c["honest_accepts"]==c["wrong_claim_rejects"]==8
         assert c["gates"]==ng and c["nonfree_gates"]==nf and c["ciphertext_bytes"]==16*nf
         arms.append(c)
-    print(json.dumps({"schema":"pqgc01b-v33-final-arithmetic-comparison/v1","native_flock_cases":64,"actual_garbling_trials":64,"native_reference_parity":True,"connected_output_bits_authenticated":4112,"prior_conditional_verifier_bytes":1082470464,"no_new_whole_verifier_discount":True,"arms":arms,"scope":"Complete connected induced-context and OOD/outer/claim arithmetic with supplied original B basis and transcript inputs. Not complete proof acceptance or security qualification."},indent=2))
+    ledger=read(HERE/"final_tail_source_ledger_v33.json")
+    assert ledger["expected_original_base_muls"]==564
+    assert ledger["original_conditional_ands"]==75*1443+144*1350
+    assert ledger["direct_circuit_ands"]==arms[0]["nonfree_gates"]
+    assert ledger["conditional_additional_saving_bytes"]==16*(ledger["original_conditional_ands"]-ledger["direct_circuit_ands"])
+    assert ledger["prior_conditional_bytes"]==prev["comparison"]["conditional_candidate_bytes"]
+    print(json.dumps({"schema":"pqgc01b-v33-final-arithmetic-comparison/v1","native_flock_cases":64,"actual_garbling_trials":64,"native_reference_parity":True,"connected_output_bits_authenticated":4112,"prior_conditional_verifier_bytes":1082470464,"source_base_muls_checked_per_case":564,"conditional_tail_saving_bytes":ledger["conditional_additional_saving_bytes"],"conditional_candidate_bytes":ledger["prospective_conditional_bytes"],"arms":arms,"scope":"Complete connected induced-context and OOD/outer/claim arithmetic with supplied original B basis and transcript inputs. Not complete proof acceptance or security qualification."},indent=2))
 if __name__=="__main__":
     if sys.argv[1]=="garble":assert len(sys.argv)==5;garble(sys.argv[2],Path(sys.argv[3]),Path(sys.argv[4]))
     elif sys.argv[1]=="prepare":assert len(sys.argv)==4;prepare(Path(sys.argv[2]),Path(sys.argv[3]))
