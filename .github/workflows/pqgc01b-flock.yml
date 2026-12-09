@@ -1,4 +1,4 @@
-name: PQGC-01B Flock connected running claim V36
+name: PQGC-01B Flock enforced consistency sums V37
 on:
   push:
     branches: [research/pqgc01b-flock]
@@ -9,11 +9,11 @@ on:
 permissions:
   contents: read
 jobs:
-  final-arithmetic:
+  enforced-garbling:
     strategy:
       fail-fast: false
       matrix:
-        arm: [connected]
+        level: [0, 1, 2]
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -21,7 +21,7 @@ jobs:
       CARGO_BUILD_JOBS: '4'
       CUDA_VISIBLE_DEVICES: ''
       CARGO_TERM_COLOR: never
-      ARM: ${{ matrix.arm }}
+      LEVEL: ${{ matrix.level }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,6 +38,76 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: 1.100.1
+      - name: Reproduce level circuit and exact local receipt
+        run: |
+          mkdir -p receipts netlists
+          d=sidecar/integrations/flock-gym
+          node --max-old-space-size=4096 "$d/mixed1443_bristol.mjs" netlists/f256.bristol > receipts/f256-construction.json
+          diff -u "$d/mixed1443_bristol_receipt.json" receipts/f256-construction.json
+          node --max-old-space-size=4096 "$d/enforced_sum_v37.mjs" "$LEVEL" netlists netlists/f256.bristol > receipts/construction.json
+          cp "netlists/enforced-l$LEVEL-fixtures.json" receipts/
+          python3 - "$d" "$LEVEL" <<'PY'
+          import json,sys
+          from pathlib import Path
+          assert json.loads(Path("receipts/construction.json").read_text())==json.loads((Path(sys.argv[1])/"enforced_sum_v37_receipt.json").read_text())["arms"][int(sys.argv[2])]
+          PY
+          sha256sum netlists/*.bristol netlists/*.pqgcpb > receipts/netlist-sha256.txt
+      - name: Verify pins and build locked streaming garbler
+        shell: bash
+        run: |
+          git -C sidecar rev-parse HEAD > receipts/sidecar-head.txt
+          test "$(git -C trace05b rev-parse HEAD)" = 795666a6ab0912b876aad3ef35b7f9dc187574dc
+          pkg=trace05b/integrations/bitvm3-nova/whir-bitvm
+          grep -F 'af374b4a5bb5a805ecaea749c61ff446986e8f10' "$pkg/Cargo.toml" "$pkg/Cargo.lock" > receipts/garbler-pin.txt
+          sha256sum "$pkg/Cargo.lock" > receipts/lock.sha256
+          rustc -Vv > receipts/toolchain.txt
+          lscpu > receipts/cpu.txt
+          cp sidecar/integrations/flock-gym/pqgc01b_enforced_v37_garble.rs "$pkg/src/bin/pqgc01b_enforced_v37_garble.rs"
+          export CARGO_TARGET_DIR="$PWD/target-garbler"
+          set +e
+          /usr/bin/time -v cargo build --release --locked --manifest-path "$pkg/Cargo.toml" --bin pqgc01b_enforced_v37_garble 2>&1 | tee receipts/build.log
+          rc=${PIPESTATUS[0]}
+          echo "$rc" > receipts/build.exit
+          sha256sum -c receipts/lock.sha256 || exit 1
+          exit "$rc"
+      - name: Measure actual component garbling on eight distinct fixtures
+        shell: bash
+        run: |
+          arm="enforced-l$LEVEL"
+          sha256sum -c receipts/netlist-sha256.txt
+          set +e
+          /usr/bin/time -v target-garbler/release/pqgc01b_enforced_v37_garble "$arm" "netlists/$arm.pqgcpb" "receipts/$arm-fixtures.json" receipts 2>&1 | tee receipts/run.log
+          rc=${PIPESTATUS[0]}
+          echo "$rc" > receipts/run.exit
+          rm -f receipts/temporary*.ct
+          exit "$rc"
+      - name: Audit component receipts
+        run: |
+          python3 sidecar/integrations/flock-gym/compare_enforced_v37.py garble "$LEVEL" receipts netlists > receipts/comparison.json
+          cat receipts/comparison.json
+      - name: Hash receipts
+        if: always()
+        run: |
+          mkdir -p receipts
+          (cd receipts && find . -type f ! -name SHA256SUMS ! -name '*.ct' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: enforced-v37-l${{ matrix.level }}
+          path: |
+            receipts/
+            !receipts/**/*.ct
+  linked-arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: sidecar
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Reproduce exact primitive netlists
         run: |
           mkdir -p receipts netlists
@@ -87,70 +157,38 @@ jobs:
           cp netlists/isolated-claim-fixtures.json netlists/bound-claim-fixtures.json receipts/
           node --max-old-space-size=4096 "$d/connect_claim_v36.mjs" netlists > receipts/construction.json
           rm netlists/slim-residual-l*.pqgcpb netlists/direct.pqgcpb netlists/dense.pqgcpb netlists/lane.pqgcpb netlists/v35-connected.pqgcpb netlists/running.pqgcpb
-          cp "netlists/$ARM-fixtures.json" receipts/
-          sha256sum netlists/*.bristol "netlists/$ARM.pqgcpb" > receipts/netlist-sha256.txt
-          python3 -m py_compile "$d/compare_claim_v36.py" "$d/instrument_v36_reference.py"
-      - name: Verify pins and install isolated benchmark
+          cp netlists/connected-fixtures.json receipts/v36-connected-fixtures.json
+          mv netlists/connected.pqgcpb netlists/v36-connected.pqgcpb
+          sha256sum netlists/v36-connected.pqgcpb > receipts/v36-netlist-sha256.txt
+          grep -Fx 'd57b8b887b7df831b0ddde751647f9dda3b2132eaed53259d11dda14f662497e  netlists/v36-connected.pqgcpb' receipts/v36-netlist-sha256.txt
+          python3 -m py_compile "$d/compare_enforced_v37.py" "$d/instrument_v37_reference.py"
+      - name: Link three enforced sums into verified V36 physical circuit
         run: |
-          git -C sidecar rev-parse HEAD > receipts/sidecar-head.txt
-          git -C trace05b rev-parse HEAD > receipts/trace05b-head.txt
-          test "$(cat receipts/trace05b-head.txt)" = 795666a6ab0912b876aad3ef35b7f9dc187574dc
-          sha256sum -c receipts/netlist-sha256.txt
-          rustc -Vv > receipts/toolchain.txt
-          cargo -V >> receipts/toolchain.txt
-          lscpu > receipts/cpu.txt
-          pkg=trace05b/integrations/bitvm3-nova/whir-bitvm
-          grep -F 'af374b4a5bb5a805ecaea749c61ff446986e8f10' "$pkg/Cargo.toml" "$pkg/Cargo.lock" > receipts/garbler-pin.txt
-          sha256sum "$pkg/Cargo.lock" > receipts/lock.sha256
-          python3 - "$pkg" <<'PY'
-          import sys
+          d=sidecar/integrations/flock-gym
+          node --max-old-space-size=4096 "$d/enforced_sum_v37.mjs" all netlists netlists/f256.bristol > receipts/enforced-construction.json
+          python3 - "$d" <<'PY'
+          import json,sys
           from pathlib import Path
-          s=Path("sidecar/integrations/flock-gym/pqgc01b_final_tail_garble.rs").read_text()
-          a='"connected"=>(18884,257,68279189,2130525)'
-          assert s.count(a)==1
-          s=s.replace(a,'"connected"=>(30916,257,72617850,2221902)')
-          assert s.count("70_000_000")==1
-          (Path(sys.argv[1])/"src/bin/pqgc01b_final_tail_garble.rs").write_text(s.replace("70_000_000","73_000_000"))
+          assert json.loads(Path("receipts/enforced-construction.json").read_text())==json.loads((Path(sys.argv[1])/"enforced_sum_v37_receipt.json").read_text())["arms"]
           PY
-      - name: Build locked streaming garbler
-        shell: bash
-        run: |
-          export CARGO_TARGET_DIR="$PWD/target-garbler"
-          set +e
-          /usr/bin/time -v cargo build --release --locked --manifest-path trace05b/integrations/bitvm3-nova/whir-bitvm/Cargo.toml --bin pqgc01b_final_tail_garble 2>&1 | tee receipts/build.log
-          rc=${PIPESTATUS[0]}
-          echo "$rc" > receipts/build.exit
-          sha256sum -c receipts/lock.sha256 || exit 1
-          exit "$rc"
-      - name: Measure arithmetic circuit and paired incorrect claims
-        shell: bash
-        run: |
-          set +e
-          /usr/bin/time -v target-garbler/release/pqgc01b_final_tail_garble "$ARM" "netlists/$ARM.pqgcpb" "receipts/$ARM-fixtures.json" receipts 2>&1 | tee receipts/run.log
-          rc=${PIPESTATUS[0]}
-          echo "$rc" > receipts/run.exit
-          rm -f receipts/temporary*.ct
-          exit "$rc"
-      - name: Audit actual ciphertexts and fixture outputs
-        run: |
-          python3 sidecar/integrations/flock-gym/compare_claim_v36.py garble receipts netlists > receipts/comparison.json
-          cat receipts/comparison.json
-      - name: Hash receipts
+          node --max-old-space-size=4096 "$d/connect_enforced_v37.mjs" netlists > receipts/construction.json
+          cp netlists/enforced-l*-fixtures.json netlists/v37-connected-fixtures.json receipts/
+          sha256sum netlists/enforced-l*.pqgcpb netlists/v36-connected.pqgcpb netlists/v37-connected.pqgcpb > receipts/linked-netlist-sha256.txt
+          cat receipts/construction.json
+      - name: Hash linked receipts
         if: always()
         run: |
           mkdir -p receipts
-          (cd receipts && find . -type f ! -name '*.ct' ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          (cd receipts && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: final-arithmetic-v36-${{ matrix.arm }}
-          path: |
-            receipts/
-            !receipts/**/*.ct
-  native-final-reference:
-    needs: final-arithmetic
+          name: enforced-v37-linked
+          path: receipts/
+  native-reference:
+    needs: [enforced-garbling, linked-arithmetic]
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     env:
       CARGO_BUILD_JOBS: '4'
       RAYON_NUM_THREADS: '4'
@@ -169,38 +207,38 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          pattern: final-arithmetic-v36-*
+          pattern: enforced-v37-*
           path: arm-receipts
           merge-multiple: false
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: 1.100.1
-      - name: Verify receipts and expose pinned arithmetic routines
+      - name: Audit fixture and linked receipt hashes
         run: |
           mkdir -p receipts fixtures
-          for arm in connected; do
-            (cd "arm-receipts/final-arithmetic-v36-$arm" && sha256sum -c SHA256SUMS)
+          for arm in l0 l1 l2 linked; do
+            (cd "arm-receipts/enforced-v37-$arm" && sha256sum -c SHA256SUMS)
           done
-          python3 sidecar/integrations/flock-gym/compare_claim_v36.py prepare arm-receipts/final-arithmetic-v36-connected fixtures
+          python3 sidecar/integrations/flock-gym/compare_enforced_v37.py prepare arm-receipts fixtures
           git -C flock rev-parse HEAD > receipts/upstream-head.txt
           sha256sum flock/Cargo.lock > receipts/lock.sha256
-          python3 sidecar/integrations/flock-gym/instrument_v36_reference.py flock
+          python3 sidecar/integrations/flock-gym/instrument_v37_reference.py flock
           git -C flock diff --check
-      - name: Compare 48 native fixtures and actual running claim source site
+      - name: Compare 64 native cases and three actual source sites
         shell: bash
         run: |
-          export PQGC_V36_FIXTURES="$PWD/fixtures"
+          export PQGC_V37_FIXTURES="$PWD/fixtures"
           set +e
           /usr/bin/time -v cargo bench --locked --manifest-path flock/Cargo.toml -p flock-prover --bench verifier_hash_count --features hash-count,mul-count 2>&1 | tee receipts/native.log
           rc=${PIPESTATUS[0]}
           echo "$rc" > receipts/native.exit
           sha256sum -c receipts/lock.sha256 || exit 1
           exit "$rc"
-      - name: Audit actual garbled outputs against pristine native arithmetic
+      - name: Audit native parity and disjoint ledger
         run: |
-          python3 sidecar/integrations/flock-gym/compare_claim_v36.py native arm-receipts/final-arithmetic-v36-connected receipts/native.log > receipts/comparison.json
+          python3 sidecar/integrations/flock-gym/compare_enforced_v37.py native arm-receipts receipts/native.log > receipts/comparison.json
           cat receipts/comparison.json
-      - name: Hash reports
+      - name: Hash receipts
         if: always()
         run: |
           mkdir -p receipts
@@ -208,5 +246,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: final-arithmetic-native-reference-v36
+          name: enforced-v37-native
           path: receipts/
