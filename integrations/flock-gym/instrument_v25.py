@@ -33,12 +33,12 @@ seg=once(seg,"    true\n}", """    #[cfg(feature="hash-count")]
         }
         let unique_leaves=queries.iter().copied().collect::<BTreeSet<_>>().len();
         let unique_nodes:Vec<usize>=(1..=path_len).map(|j|{
-            queries.iter().map(|q|q>>j).collect::<BTreeSet<_>>().len()
+            queries.iter().map(|&q|q>>j).collect::<BTreeSet<_>>().len()
         }).collect();
-        let used_cap=queries.iter().map(|q|q>>path_len).collect::<BTreeSet<_>>().len();
+        let used_cap=queries.iter().map(|&q|q>>path_len).collect::<BTreeSet<_>>().len();
         let mut levels=PQGC_CAP_LEVELS.lock().unwrap();
         assert!(levels.len()<16);
-        levels.push(format!("{{{{}}}}", [
+        levels.push(format!("{{{}}}", [
             format!("\\\"d\\\":{}",d),
             format!("\\\"q\\\":{}",queries.len()),
             format!("\\\"cap_depth\\\":{}",c1),
@@ -52,7 +52,7 @@ seg=once(seg,"    true\n}", """    #[cfg(feature="hash-count")]
         ].join(",")));
     }
     true
-}""".replace('format!("{{{{}}}}"','format!("{{{}}}"'))
+}"""
 s=s[:a]+seg+s[b:]
 p.write_text(s)
 p=root/"crates/flock-prover/benches/verifier_hash_count.rs"
