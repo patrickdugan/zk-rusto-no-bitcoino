@@ -1,0 +1,16 @@
+{
+  "schema": "pqgc01b-v25-cap-garbling-cancelled/v1",
+  "head": "a9d493e6de167fbf156dda072dc3a681cdc11cc6",
+  "run": 48219379575,
+  "job": 148015662747,
+  "conclusion": "cancelled",
+  "step": "Measure complete Slim L0 cap endpoint acceptance",
+  "configured_timeout_minutes": 35,
+  "error": "The operation was canceled.",
+  "compiled_release": true,
+  "completed_trial_summary": false,
+  "artifact": 16246449174,
+  "github_reported_zip_digest": "sha256:4c47fa803405c76c331895704cf9a1ef6fe22ec619e8fa380ea84e178e826ad6",
+  "independent_zip_rehash": false,
+  "diagnosis": "The V25 harness calls prove_published_wire for all 62,080 inputs; pinned merkle_prove_from_leaves clones and rehashes all levels for each path. This is quadratic in input count. It is a source-confirmed scalability defect, not a measured attribution of all elapsed time."
+}
