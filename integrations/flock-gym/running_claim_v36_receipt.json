@@ -1,0 +1,62 @@
+{
+  "schema": "pqgc01b-v36-local/v1",
+  "isolated": {
+    "schema": "pqgc01b-running-claim/v36",
+    "inputs": 17024,
+    "outputs": 256,
+    "gates": 3087778,
+    "ands": 64704,
+    "xors": 3023074,
+    "serialized_bytes": 37054384,
+    "conditional_ciphertext_bytes": 1035264,
+    "full_calls": 28,
+    "scalar_calls": 15,
+    "base_calls": 36,
+    "rounds": 14,
+    "messages": 21,
+    "arithmetic_live_messages": 20,
+    "folds": 6,
+    "checkpoint_bit_checks": 57344,
+    "final_bit_checks": 4096,
+    "assertions": 3251718
+  },
+  "bound": {
+    "schema": "pqgc01b-running-claim/v36",
+    "inputs": 17024,
+    "outputs": 256,
+    "gates": 3087778,
+    "ands": 64704,
+    "xors": 3023074,
+    "serialized_bytes": 37054384,
+    "conditional_ciphertext_bytes": 1035264,
+    "full_calls": 28,
+    "scalar_calls": 15,
+    "base_calls": 36,
+    "rounds": 14,
+    "messages": 21,
+    "arithmetic_live_messages": 20,
+    "folds": 6,
+    "checkpoint_bit_checks": 57344,
+    "final_bit_checks": 4096,
+    "assertions": 3251718
+  },
+  "connected": {
+    "inputs": 30916,
+    "outputs": 257,
+    "gates": 72617850,
+    "ands": 2221902,
+    "conditional_ciphertext_bytes": 35550432,
+    "positive": 8,
+    "negative": 8,
+    "mutation_start": 29892,
+    "mutation_width": 256
+  },
+  "ledger": {
+    "prior": 1079758176,
+    "original_ands": 72804,
+    "new_ands": 64704,
+    "saving": 129600,
+    "prospective": 1079628576
+  },
+  "scope": "Exact standalone recurrence and replay with V35 shared inputs; native and full linked physical verification pending."
+}
