@@ -1,0 +1,80 @@
+{
+  "schema": "pqgc01b-final-residual-tail/v33",
+  "mode": "direct",
+  "inputs": 20352,
+  "outputs": 257,
+  "layout": {
+    "basis_words": 16,
+    "induced_l0_words": 16,
+    "induced_l1_words": 16,
+    "induced_l2_base_words": 8,
+    "initial_challenge_words": 12,
+    "recursive_challenge_words": 16,
+    "ood_point_words": 49,
+    "ood_beta_words": 5,
+    "consistency_beta_words": 3,
+    "final_yr_words": 16,
+    "claim_words": 2
+  },
+  "ood_points": [
+    15,
+    10,
+    10,
+    7,
+    7
+  ],
+  "ood_groups": [
+    0,
+    1,
+    1,
+    2,
+    2
+  ],
+  "coordinate_levels": [
+    4,
+    4
+  ],
+  "initial_challenges": 6,
+  "gate_count": 7348111,
+  "nonfree_gates": 156150,
+  "xor_gates": 7191961,
+  "serialized_bytes": 88178384,
+  "ciphertext_bytes_16": 2498400,
+  "calls": {
+    "base": 92,
+    "full": 65,
+    "scalar": 50
+  },
+  "phases": {
+    "scales": {
+      "ands": 1443,
+      "xors": 77292
+    },
+    "initial_basis": {
+      "ands": 11544,
+      "xors": 616208
+    },
+    "ood": {
+      "ands": 100176,
+      "xors": 4360690
+    },
+    "consistency": {
+      "ands": 31188,
+      "xors": 1518748
+    },
+    "final_dot": {
+      "ands": 11544,
+      "xors": 618256
+    },
+    "acceptance": {
+      "ands": 255,
+      "xors": 767
+    }
+  },
+  "parsed_cases": 16,
+  "honest_accepts": 8,
+  "wrong_claim_rejects": 8,
+  "output_bit_assertions": 4112,
+  "assertions": 106779,
+  "scope": "Final arithmetic tail over supplied B residual and induced context vectors; challenges and final proof words must bind to enclosing verifier. Output acceptance is the residual claim equality only, plus diagnostic computed claim."
+}
