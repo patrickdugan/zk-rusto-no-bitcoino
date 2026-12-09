@@ -1,4 +1,4 @@
-name: PQGC-01B Flock complete induced residual contexts
+name: PQGC-01B Flock connected final residual arithmetic
 on:
   push:
     branches: [research/pqgc01b-flock]
@@ -9,19 +9,19 @@ on:
 permissions:
   contents: read
 jobs:
-  residual-garbling:
+  final-arithmetic:
     strategy:
       fail-fast: false
       matrix:
-        level: [0, 1, 2]
+        arm: [direct, grouped, dot-first, connected]
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     env:
       RAYON_NUM_THREADS: '4'
       CARGO_BUILD_JOBS: '4'
       CUDA_VISIBLE_DEVICES: ''
       CARGO_TERM_COLOR: never
-      LEVEL: ${{ matrix.level }}
+      ARM: ${{ matrix.arm }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,7 +38,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: 1.100.1
-      - name: Reproduce exact base and extension multiplier primitives
+      - name: Reproduce exact primitive netlists
         run: |
           mkdir -p receipts netlists
           d=sidecar/integrations/flock-gym
@@ -46,16 +46,39 @@ jobs:
           diff -u "$d/mixed675_bristol_receipt.json" receipts/f128-construction.json
           node --max-old-space-size=4096 "$d/mixed1443_bristol.mjs" netlists/f256.bristol > receipts/f256-construction.json
           diff -u "$d/mixed1443_bristol_receipt.json" receipts/f256-construction.json
-      - name: Stream complete expanded residual and check exact receipt
+      - name: Expand exact final arithmetic and linked contexts
         run: |
           d=sidecar/integrations/flock-gym
-          arm="slim-residual-l$LEVEL"
-          node --max-old-space-size=4096 "$d/complete_residual_v32.mjs" "$LEVEL" netlists netlists/f128.bristol netlists/f256.bristol > receipts/construction.json
-          diff -u "$d/complete_residual_v32_l${LEVEL}_receipt.json" receipts/construction.json
-          cp "netlists/$arm-fixtures.json" receipts/
-          sha256sum netlists/*.bristol "netlists/$arm.pqgcpb" > receipts/netlist-sha256.txt
-          python3 -m py_compile "$d/compare_residual_v32.py" "$d/instrument_v32_reference.py"
-      - name: Verify pins and install isolated complete residual benchmark
+          if [ "$ARM" = connected ]; then
+            node "$d/bind_residual_v33.mjs" > receipts/binding.json
+            diff -u "$d/bind_residual_v33_receipt.json" receipts/binding.json
+            node "$d/connected_fixtures_v33.mjs" > receipts/fixture-certificate.json
+            diff -u "$d/connected_fixtures_v33_receipt.json" receipts/fixture-certificate.json
+            for l in 0 1 2; do
+              node --max-old-space-size=4096 "$d/complete_residual_v32.mjs" "$l" netlists netlists/f128.bristol netlists/f256.bristol > "receipts/context-$l.json"
+              diff -u "$d/complete_residual_v32_l${l}_receipt.json" "receipts/context-$l.json"
+              python3 - "$d" "$l" <<'PY'
+          import json,sys,hashlib
+          from pathlib import Path
+          d,l=sys.argv[1:]
+          old=json.loads((Path(d)/f"native_v32_l{l}_receipt.json").read_text())
+          with open(f"netlists/slim-residual-l{l}.pqgcpb","rb") as f:
+              actual=hashlib.file_digest(f,"sha256").hexdigest()
+          assert actual==old["comparison"]["netlist_sha256"]
+          PY
+            done
+            node --max-old-space-size=4096 "$d/final_residual_v33.mjs" direct netlists netlists/f128.bristol netlists/f256.bristol > receipts/direct-construction.json
+            diff -u "$d/final_residual_v33_direct_receipt.json" receipts/direct-construction.json
+            node --max-old-space-size=4096 "$d/connect_residual_v33.mjs" netlists > receipts/construction.json
+            rm netlists/slim-residual-l*.pqgcpb netlists/direct.pqgcpb
+          else
+            node --max-old-space-size=4096 "$d/final_residual_v33.mjs" "$ARM" netlists netlists/f128.bristol netlists/f256.bristol > receipts/construction.json
+            diff -u "$d/final_residual_v33_${ARM}_receipt.json" receipts/construction.json
+          fi
+          cp "netlists/$ARM-fixtures.json" receipts/
+          sha256sum netlists/*.bristol "netlists/$ARM.pqgcpb" > receipts/netlist-sha256.txt
+          python3 -m py_compile "$d/compare_tail_v33.py" "$d/instrument_v33_reference.py"
+      - name: Verify pins and install isolated benchmark
         run: |
           git -C sidecar rev-parse HEAD > receipts/sidecar-head.txt
           git -C trace05b rev-parse HEAD > receipts/trace05b-head.txt
@@ -67,30 +90,29 @@ jobs:
           pkg=trace05b/integrations/bitvm3-nova/whir-bitvm
           grep -F 'af374b4a5bb5a805ecaea749c61ff446986e8f10' "$pkg/Cargo.toml" "$pkg/Cargo.lock" > receipts/garbler-pin.txt
           sha256sum "$pkg/Cargo.lock" > receipts/lock.sha256
-          cp sidecar/integrations/flock-gym/pqgc01b_complete_residual_garble.rs "$pkg/src/bin/pqgc01b_complete_residual_garble.rs"
+          cp sidecar/integrations/flock-gym/pqgc01b_final_tail_garble.rs "$pkg/src/bin/pqgc01b_final_tail_garble.rs"
       - name: Build locked streaming garbler
         shell: bash
         run: |
           export CARGO_TARGET_DIR="$PWD/target-garbler"
           set +e
-          /usr/bin/time -v cargo build --release --locked --manifest-path trace05b/integrations/bitvm3-nova/whir-bitvm/Cargo.toml --bin pqgc01b_complete_residual_garble 2>&1 | tee receipts/build.log
+          /usr/bin/time -v cargo build --release --locked --manifest-path trace05b/integrations/bitvm3-nova/whir-bitvm/Cargo.toml --bin pqgc01b_final_tail_garble 2>&1 | tee receipts/build.log
           rc=${PIPESTATUS[0]}
           echo "$rc" > receipts/build.exit
           sha256sum -c receipts/lock.sha256 || exit 1
           exit "$rc"
-      - name: Measure complete residual context
+      - name: Measure arithmetic circuit and paired incorrect claims
         shell: bash
         run: |
           set +e
-          arm="slim-residual-l$LEVEL"
-          /usr/bin/time -v target-garbler/release/pqgc01b_complete_residual_garble "$arm" "netlists/$arm.pqgcpb" receipts 2>&1 | tee receipts/run.log
+          /usr/bin/time -v target-garbler/release/pqgc01b_final_tail_garble "$ARM" "netlists/$ARM.pqgcpb" "receipts/$ARM-fixtures.json" receipts 2>&1 | tee receipts/run.log
           rc=${PIPESTATUS[0]}
           echo "$rc" > receipts/run.exit
           rm -f receipts/temporary*.ct
           exit "$rc"
-      - name: Audit exact gate counts, ciphertext and fixtures
+      - name: Audit actual ciphertexts and fixture outputs
         run: |
-          python3 sidecar/integrations/flock-gym/compare_residual_v32.py garbling "$LEVEL" receipts netlists > receipts/comparison.json
+          python3 sidecar/integrations/flock-gym/compare_tail_v33.py garble "$ARM" receipts netlists > receipts/comparison.json
           cat receipts/comparison.json
       - name: Hash receipts
         if: always()
@@ -100,12 +122,12 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: residual-level-v32-${{ matrix.level }}
+          name: final-arithmetic-v33-${{ matrix.arm }}
           path: |
             receipts/
             !receipts/**/*.ct
-  native-residual-reference:
-    needs: residual-garbling
+  native-final-reference:
+    needs: final-arithmetic
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -126,34 +148,36 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          pattern: residual-level-v32-*
-          path: context-receipts
+          pattern: final-arithmetic-v33-*
+          path: arm-receipts
           merge-multiple: false
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: 1.100.1
-      - name: Check exact context receipts and install diagnostic wrapper
+      - name: Verify receipts and expose pinned arithmetic routines
         run: |
-          mkdir -p receipts
-          for level in 0 1 2; do
-            (cd "context-receipts/residual-level-v32-$level" && sha256sum -c SHA256SUMS)
+          mkdir -p receipts fixtures
+          for arm in direct grouped dot-first connected; do
+            (cd "arm-receipts/final-arithmetic-v33-$arm" && sha256sum -c SHA256SUMS)
           done
+          python3 sidecar/integrations/flock-gym/compare_tail_v33.py prepare arm-receipts fixtures
           git -C flock rev-parse HEAD > receipts/upstream-head.txt
           sha256sum flock/Cargo.lock > receipts/lock.sha256
-          python3 sidecar/integrations/flock-gym/instrument_v32_reference.py flock
+          python3 sidecar/integrations/flock-gym/instrument_v33_reference.py flock
           git -C flock diff --check
-      - name: Call pristine upstream induced residual function on all 48 fixtures
+      - name: Compare all 64 cases with original Flock helpers
         shell: bash
         run: |
+          export PQGC_V33_FIXTURES="$PWD/fixtures"
           set +e
           /usr/bin/time -v cargo bench --locked --manifest-path flock/Cargo.toml -p flock-prover --bench verifier_hash_count --features hash-count 2>&1 | tee receipts/native.log
           rc=${PIPESTATUS[0]}
           echo "$rc" > receipts/native.exit
           sha256sum -c receipts/lock.sha256 || exit 1
           exit "$rc"
-      - name: Audit direct native and actual garbled outputs
+      - name: Audit actual garbled outputs against pristine native arithmetic
         run: |
-          python3 sidecar/integrations/flock-gym/compare_residual_v32.py native context-receipts receipts/native.log > receipts/comparison.json
+          python3 sidecar/integrations/flock-gym/compare_tail_v33.py native arm-receipts receipts/native.log > receipts/comparison.json
           cat receipts/comparison.json
       - name: Hash reports
         if: always()
@@ -163,5 +187,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: complete-residual-native-reference-v32
+          name: final-arithmetic-native-reference-v33
           path: receipts/
