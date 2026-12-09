@@ -1,0 +1,2446 @@
+{
+  "all_verified_full_ciphertext_and_output_commitment": true,
+  "code_root": "2ac9369ae9defeffdb95e43a0bed9847ffd44bf4bf1740d6ebde557567c7386d",
+  "fresh_os_rng_randomness": true,
+  "funded_verdict_binding": false,
+  "panel_a_35arm_heldout_zoo_1r_05": {
+    "arms": 35,
+    "fixture_id": "zoo_1r_05",
+    "fresh_garblings": 70,
+    "proof_sha256": "ac31be9d182e2e3c35bca934198402c49d38da30dda208089dd1e9a0591c4911",
+    "public_inputs_sha256": "0c1ca5a295ea475dcd9aaa737f6b686cb6336822859f77f015fddda3800cd7e8",
+    "reference_steps": 7198227,
+    "rows": [
+      {
+        "arms": [
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 1582469,
+                "ciphertext_merkle_root": "94409336b2e6a0714a2dc402d75efde1182ab74b7c8b9e494dc0a348c2f7e8f7",
+                "ciphertext_sha256": "7ffeb582037f1a2ac04b5913e6bab00cdf68343f147b8f8dfd676c24c265ca8d",
+                "evaluate_seconds": 0.394268369,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.367289805,
+                "measured_ciphertext_bytes": 25319504,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 0.838767242,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 1582469,
+                "ciphertext_merkle_root": "fd172ad129c99b09c1e736e1e1797d8fc3fe4f1d06dc6e4bc12a3291e8384ac9",
+                "ciphertext_sha256": "4b9d6d56f9f9b095254e62d3bcdccdef3962c4d5237ed2213d78f615af0e0add",
+                "evaluate_seconds": 0.330661371,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.378397035,
+                "measured_ciphertext_bytes": 25319504,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 0.780133425,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 25319504,
+            "measured_ciphertext_bytes_per_garbling": 25319504,
+            "mode": "generic",
+            "plain_nonfree_gates": 1582469
+          }
+        ],
+        "kind": 0,
+        "kind_name": "poseidon2-w16",
+        "opcode": 0,
+        "opcode_name": "N/A",
+        "pc": 4547,
+        "step": 1003797
+      },
+      {
+        "arms": [
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3153191,
+                "ciphertext_merkle_root": "5c86636812ca6c37273b1d6b45a0b2d2999461d4c8d433fe7e059bf0b3f46762",
+                "ciphertext_sha256": "aff92450bce86a7f4a5b41e87e4c9fc1ed7afa740c6812243d40d7616e09a4d8",
+                "evaluate_seconds": 0.71117584,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.657658475,
+                "measured_ciphertext_bytes": 50451056,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.51543666,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3153191,
+                "ciphertext_merkle_root": "29d07c06344ab6a61acdf429ee9403901097aeae1d79a504679ee19ba15ce757",
+                "ciphertext_sha256": "ea91895d9f311833f7df9ec886b718e251fc72f6205227fd4a6362f30b72d74b",
+                "evaluate_seconds": 0.606168971,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.740992086,
+                "measured_ciphertext_bytes": 50451056,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.5071387299999999,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 50451072,
+            "measured_ciphertext_bytes_per_garbling": 50451056,
+            "mode": "generic",
+            "plain_nonfree_gates": 3153192
+          }
+        ],
+        "kind": 1,
+        "kind_name": "poseidon2-w24",
+        "opcode": 0,
+        "opcode_name": "N/A",
+        "pc": 52652,
+        "step": 1435191
+      },
+      {
+        "arms": [
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 1467800,
+                "ciphertext_merkle_root": "744317a290eb1bafbeba7e67233d6835f587d6343d2a0182d075711ee7300d2e",
+                "ciphertext_sha256": "12a45cbbf2dd55bc0439c6e54f51c7e54f3cec14eae94ea8f1cf12d5b78289eb",
+                "evaluate_seconds": 0.358118617,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.338926966,
+                "measured_ciphertext_bytes": 23484800,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 0.763067427,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 1467800,
+                "ciphertext_merkle_root": "ee16d3dbf3ca394b1e7c7dba721e634e9d55282258ce15294bd35098f009b3f7",
+                "ciphertext_sha256": "8c9b83f23d18fc48780cf1d219950e3988c61dcd1856e4dadaaf5bb2cf97b7a9",
+                "evaluate_seconds": 0.336938065,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.398816243,
+                "measured_ciphertext_bytes": 23484800,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 0.81211708,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 23484800,
+            "measured_ciphertext_bytes_per_garbling": 23484800,
+            "mode": "generic",
+            "plain_nonfree_gates": 1467800
+          }
+        ],
+        "kind": 2,
+        "kind_name": "quintic-arith",
+        "opcode": 3,
+        "opcode_name": "N/A",
+        "pc": 6821,
+        "step": 1006621
+      },
+      {
+        "arms": [
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 1229907,
+                "ciphertext_merkle_root": "ee7717f23b9b7bbb1451b225c850bf350da19cd0fa2f1e98076edfbda74d3daf",
+                "ciphertext_sha256": "f2db6c6c2104a030e0f2d98d71761b1f0b05635394c3ba23d81f1e58c5c3ec68",
+                "evaluate_seconds": 0.219726312,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.252985578,
+                "measured_ciphertext_bytes": 19678512,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 0.526910889,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 1229907,
+                "ciphertext_merkle_root": "527831be7ba3ad4af4f2b472776f57fe72e8ad18181b233c44e75444b47c63f4",
+                "ciphertext_sha256": "dc8fd3fc015262a09d8e17a958505b2b900f918c36ddf0d763c5c2d3198dc855",
+                "evaluate_seconds": 0.231299796,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.262802337,
+                "measured_ciphertext_bytes": 19678512,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 0.544944033,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 19678512,
+            "measured_ciphertext_bytes_per_garbling": 19678512,
+            "mode": "generic",
+            "plain_nonfree_gates": 1229907
+          }
+        ],
+        "kind": 3,
+        "kind_name": "whir-fold",
+        "opcode": 0,
+        "opcode_name": "N/A",
+        "pc": 10658,
+        "step": 1013840
+      },
+      {
+        "arms": [
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2212211,
+                "ciphertext_merkle_root": "a74e4dd11928727c3c5cc6e7288755b37c351f6f38e37f762d4bc5b338a74fb4",
+                "ciphertext_sha256": "5062cdb385eef74f027c7ec5448ad474f800e6c2a5f7b17201446a6399e9e5fc",
+                "evaluate_seconds": 0.620013721,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.523346083,
+                "measured_ciphertext_bytes": 35395376,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.2533753939999999,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2212211,
+                "ciphertext_merkle_root": "34d6fa4f78af29d0db4ab7177a957eb927bf7eb097bdfbe085fc7b8029fdecee",
+                "ciphertext_sha256": "9c01f205b5e06e30725e7461f82b97cf69227ad1e49cab2b932e0cad9ac52de6",
+                "evaluate_seconds": 0.404048388,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.499331125,
+                "measured_ciphertext_bytes": 35395376,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 0.997469799,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 35395376,
+            "measured_ciphertext_bytes_per_garbling": 35395376,
+            "mode": "generic",
+            "plain_nonfree_gates": 2212211
+          }
+        ],
+        "kind": 4,
+        "kind_name": "merkle-opening",
+        "opcode": 0,
+        "opcode_name": "N/A",
+        "pc": 53011,
+        "step": 1672152
+      },
+      {
+        "arms": [
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "b16305a6deffd2d95295fb7fc11acbbac568fcd8933573ac8688c7fe36008dad",
+                "ciphertext_sha256": "097c67761d9fde2924495e5d54af1d5b41def59b1daa34395381f0a1801fee67",
+                "evaluate_seconds": 0.637624715,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.73712482,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.560561871,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "4e187ac4a198eca613e5b79c9be8f44b81d63beb8fe4e2b89dbb1cf788e16465",
+                "ciphertext_sha256": "be9678be3f41a555fb25b6229aec4a8fc50ae94421055ce4e80206a5e2d61a52",
+                "evaluate_seconds": 0.679926562,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.679605901,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.5524181750000001,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 51917008,
+            "measured_ciphertext_bytes_per_garbling": 51916960,
+            "mode": "generic",
+            "plain_nonfree_gates": 3244813
+          },
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2489377,
+                "ciphertext_merkle_root": "0ff750293f59450c346235262c120af1f907f681d6b503daff87800d1392604b",
+                "ciphertext_sha256": "cab7c9fc8e385daa8f37a38211bd00ace36c98966776e7518530e8b8f98ee290",
+                "evaluate_seconds": 0.508617567,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.536848892,
+                "measured_ciphertext_bytes": 39830032,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.166251742,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2489377,
+                "ciphertext_merkle_root": "c25eebdee5dc359903c980dae412b0b30eb8cd5504c82e1f26648f4baf4b6609",
+                "ciphertext_sha256": "aa9ba8553d1677e3b4fd045e4284f40f5c56359d9020605d489232ff3f481df0",
+                "evaluate_seconds": 0.513454201,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.571631369,
+                "measured_ciphertext_bytes": 39830032,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.211745651,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 39830080,
+            "measured_ciphertext_bytes_per_garbling": 39830032,
+            "mode": "rom_pinned",
+            "plain_nonfree_gates": 2489380
+          }
+        ],
+        "kind": 5,
+        "kind_name": "mem-and-transcript",
+        "opcode": 0,
+        "opcode_name": "PROOF_READ_WORD",
+        "pc": 17,
+        "step": 17
+      },
+      {
+        "arms": [
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "4b043a90e8833ff478774ea03878229f65257a275e61db66754eeed414ddfd80",
+                "ciphertext_sha256": "87e4fbefe8b146b5b45bd5c4c2d34f30fb52644021b400d68773f87d6e9be818",
+                "evaluate_seconds": 0.601371001,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.678175037,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.447745237,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "e4b80e53dcf846fde0ed116eba67883acbabc6b5164a963af78c55964ca46a4d",
+                "ciphertext_sha256": "a71ee9bc3380abf132b2125678385d8a54f5b1d6fec309b48d86d612bf867b74",
+                "evaluate_seconds": 0.620775054,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.738565023,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.535256068,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 51917008,
+            "measured_ciphertext_bytes_per_garbling": 51916960,
+            "mode": "generic",
+            "plain_nonfree_gates": 3244813
+          },
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2489377,
+                "ciphertext_merkle_root": "e9d0fe4679678e691d242c4a60feb00e32b2cbe17b8859a499f0a3bdb38cd89a",
+                "ciphertext_sha256": "1db17dc151de1fe83abf1d247b6d5d8e0a88a0aee7c3337f722947013201dde0",
+                "evaluate_seconds": 0.553865736,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.519494687,
+                "measured_ciphertext_bytes": 39830032,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.226032325,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2489377,
+                "ciphertext_merkle_root": "11e59a98bee4429299bfb4b053ba58830552b1e09f4e576c99e012f5324cc7c6",
+                "ciphertext_sha256": "a68be6d34369913944394acdd9659d6da5d99eab0f24cf757ec4b98f62bd25fb",
+                "evaluate_seconds": 0.450249102,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.599606226,
+                "measured_ciphertext_bytes": 39830032,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.1739528049999999,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 39830080,
+            "measured_ciphertext_bytes_per_garbling": 39830032,
+            "mode": "rom_pinned",
+            "plain_nonfree_gates": 2489380
+          }
+        ],
+        "kind": 5,
+        "kind_name": "mem-and-transcript",
+        "opcode": 1,
+        "opcode_name": "PROOF_READ_AT",
+        "pc": 52599,
+        "step": 1435138
+      },
+      {
+        "arms": [
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "5ef9ce06c935fd54b39a52b0cd632088d8109ad3da1e639bd6d2e92beec2a1dd",
+                "ciphertext_sha256": "d7d1d5069a63864e431db7a656a4ba016be4752a48f759a6d0e2ea6f393c3a0f",
+                "evaluate_seconds": 0.704940515,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.694631043,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.623790131,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "fe9e488fb9a1962b0c36b021aed67f62cd4a016e2805187adbadcdbb713a2d9f",
+                "ciphertext_sha256": "9525abb3f6bef171ede57826118c4196a1cf30647613d0faf080c54d5633fc2a",
+                "evaluate_seconds": 0.548919191,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.679108715,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.374842006,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 51917008,
+            "measured_ciphertext_bytes_per_garbling": 51916960,
+            "mode": "generic",
+            "plain_nonfree_gates": 3244813
+          },
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2489377,
+                "ciphertext_merkle_root": "6a686ac5e53b76a41e2517a9c5c1304a870cc1080e0823a503de1a066a25f66b",
+                "ciphertext_sha256": "64cb040e7e44abefb8e88b869906d37bb3ab53a204a5afe88e90e0f8895a6d66",
+                "evaluate_seconds": 0.559945575,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.638726268,
+                "measured_ciphertext_bytes": 39830032,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.329616714,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2489377,
+                "ciphertext_merkle_root": "ec25f5dce8496af9b021f7402eacb5cfc68f8519cd2b7d5e9fe81e6d5bfcff4d",
+                "ciphertext_sha256": "8da489da7b3abe2f2c38b99e31cfe3d5de961315644dcc076ce9bc3e1a119d79",
+                "evaluate_seconds": 0.460410143,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.539086906,
+                "measured_ciphertext_bytes": 39830032,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.134873495,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 39830080,
+            "measured_ciphertext_bytes_per_garbling": 39830032,
+            "mode": "rom_pinned",
+            "plain_nonfree_gates": 2489380
+          }
+        ],
+        "kind": 5,
+        "kind_name": "mem-and-transcript",
+        "opcode": 2,
+        "opcode_name": "MEM_LOAD",
+        "pc": 2161,
+        "step": 25957
+      },
+      {
+        "arms": [
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "62444b6f5e4ffbb76ec09aacfd57eec8db78fa150d02fa39fcb38e8aa7a7aa3d",
+                "ciphertext_sha256": "12c9de390b89ecfd1291e47421cff655099172720a7c6ac4107dac61190a6507",
+                "evaluate_seconds": 0.592203063,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.758151997,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.519218499,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "2cc993a4106920c183281760df75659b5b694f8bd208129c63cb7de559e288b7",
+                "ciphertext_sha256": "07007af4cff2e69949c60e1de3d3d1f3dbd4d4bf7c8390ec414743837a41f2ab",
+                "evaluate_seconds": 0.681189175,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.729184874,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.600260266,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 51917008,
+            "measured_ciphertext_bytes_per_garbling": 51916960,
+            "mode": "generic",
+            "plain_nonfree_gates": 3244813
+          },
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2489377,
+                "ciphertext_merkle_root": "28a5ed25afac296cd018292e95f81742735f2a926adbeb08e9a7282ea2d737c0",
+                "ciphertext_sha256": "7ae4a59f61689cb6291b893677c159f10c717b56c7fce1ab868706569d884738",
+                "evaluate_seconds": 0.486013316,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.546678346,
+                "measured_ciphertext_bytes": 39830032,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.164714033,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2489377,
+                "ciphertext_merkle_root": "381907866daa870d9c47e140021d3e92c26277067f99d5549ad58fd8f3eeed9e",
+                "ciphertext_sha256": "0faf334170f66f49711937ac92bc4fdc33b321c059a42cdb6b0b938b33623671",
+                "evaluate_seconds": 0.623597296,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.635245065,
+                "measured_ciphertext_bytes": 39830032,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.394497939,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 39830080,
+            "measured_ciphertext_bytes_per_garbling": 39830032,
+            "mode": "rom_pinned",
+            "plain_nonfree_gates": 2489380
+          }
+        ],
+        "kind": 5,
+        "kind_name": "mem-and-transcript",
+        "opcode": 3,
+        "opcode_name": "MEM_STORE",
+        "pc": 16,
+        "step": 16
+      },
+      {
+        "arms": [
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "67c1f9e0d782f651806cd1a639d6d4edcc4be8da4e53e597c9aa93751cfca7e0",
+                "ciphertext_sha256": "5cf50e9bbe8fccd201f9345b48879da26376bd0e75beab6afdb7df4ce78f7a66",
+                "evaluate_seconds": 0.657049128,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.674734171,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.490812615,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "10127237063e639b76cd6ddac7e24e0c3d6fcb1a8c54a8e2ecf683c48fb03267",
+                "ciphertext_sha256": "fb9e90a85fc8615b5c22eb6123d8956f512eb6eaf9708c9f9018f72d220c4f5d",
+                "evaluate_seconds": 0.608945439,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 1.188054601,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.971327807,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 51917008,
+            "measured_ciphertext_bytes_per_garbling": 51916960,
+            "mode": "generic",
+            "plain_nonfree_gates": 3244813
+          },
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2489377,
+                "ciphertext_merkle_root": "9bbb2d6488b4bd5b444d210fcc04f52fbd552ca467cedb27eef6a73bf1bcabd9",
+                "ciphertext_sha256": "5639e89e1076f4b4c926985a5f022cc56248cda860816986af93812b7174d651",
+                "evaluate_seconds": 0.530475977,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.595917663,
+                "measured_ciphertext_bytes": 39830032,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.251880211,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2489377,
+                "ciphertext_merkle_root": "79e9f6b813d8fd3171e9e1aa32f4179d0183786af3bdfed287677d1bbec0bd0a",
+                "ciphertext_sha256": "555286fab0269b46481f44986b299073bc4558ba5a1d17a47b68e98ef710995f",
+                "evaluate_seconds": 0.465461618,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.544522308,
+                "measured_ciphertext_bytes": 39830032,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.125932309,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 39830080,
+            "measured_ciphertext_bytes_per_garbling": 39830032,
+            "mode": "rom_pinned",
+            "plain_nonfree_gates": 2489380
+          }
+        ],
+        "kind": 5,
+        "kind_name": "mem-and-transcript",
+        "opcode": 4,
+        "opcode_name": "TR_OBSERVE_U0",
+        "pc": 4509,
+        "step": 1003767
+      },
+      {
+        "arms": [
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "1c69b8e380d437e1893ac3c3283290fa5c40fd9f37b1b3ba1b835643b4694010",
+                "ciphertext_sha256": "a652aab20899df4c9f6b431bbde50c5c78e73fd2268cb16017962e5da87c1656",
+                "evaluate_seconds": 0.594131749,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.766417122,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.55770237,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "3a9bbbd845ad6642e7db0cb3d760c83c72229f6f5c4f9f67bed4c48a83e57e4c",
+                "ciphertext_sha256": "1d82dfe765be70f1a071dccd40433ec3d59420de80abcb282db082234d6d25ac",
+                "evaluate_seconds": 0.719047385,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.708101105,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.6542666000000001,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 51917008,
+            "measured_ciphertext_bytes_per_garbling": 51916960,
+            "mode": "generic",
+            "plain_nonfree_gates": 3244813
+          },
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2489377,
+                "ciphertext_merkle_root": "224b64404cec20aac3486c753a8bc2e97a6cf904502ac7a20307150ce863f0eb",
+                "ciphertext_sha256": "07a6095f52bc686e0ac2c0e1fc49e9d8ed52545e180dde1851150907d7769dcf",
+                "evaluate_seconds": 0.497658235,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.541827973,
+                "measured_ciphertext_bytes": 39830032,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.161260183,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2489377,
+                "ciphertext_merkle_root": "db421907c4c1e724465c6c1ba1df4bd97940a4228014cfac486fd808c149305c",
+                "ciphertext_sha256": "ab8776ccda5a2ccd93ff645c6157ae42fd7cf973f8918d5856c76aae4dc5af92",
+                "evaluate_seconds": 0.513679289,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.595510625,
+                "measured_ciphertext_bytes": 39830032,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.238024052,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 39830080,
+            "measured_ciphertext_bytes_per_garbling": 39830032,
+            "mode": "rom_pinned",
+            "plain_nonfree_gates": 2489380
+          }
+        ],
+        "kind": 5,
+        "kind_name": "mem-and-transcript",
+        "opcode": 5,
+        "opcode_name": "TR_SQUEEZE_U0",
+        "pc": 6797,
+        "step": 1006601
+      },
+      {
+        "arms": [
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "622c3d2bef37c36b29ebff10375a3d21f07097fe6238c8ab1fe578a76a8080fa",
+                "ciphertext_sha256": "b0a1cdcbb1680ca58965a3bcf24047e063647d6e866cc94fb1a25ec598506bd9",
+                "evaluate_seconds": 0.657899681,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.65690451,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.477931107,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "18a142803a39b67d85f6ca09277ded7a867485172cf5b5574e82a19512e5ca58",
+                "ciphertext_sha256": "bc43af4381f410e7c6744eff284444e159d11d1c9043fed1b9d30cda1b8362ba",
+                "evaluate_seconds": 0.574829035,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.748187992,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.486800254,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 51917008,
+            "measured_ciphertext_bytes_per_garbling": 51916960,
+            "mode": "generic",
+            "plain_nonfree_gates": 3244813
+          },
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2489377,
+                "ciphertext_merkle_root": "91f5a05f1c7ccab1e4e7eb6aa68dbbcde2eede2ae25dc35918d6b3727a7c32e5",
+                "ciphertext_sha256": "bd866d09ee84c24e85c5118d28a07cb157ee886f30bb18cb75a42d81986f3b60",
+                "evaluate_seconds": 0.6161915,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.538321573,
+                "measured_ciphertext_bytes": 39830032,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.302310807,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2489377,
+                "ciphertext_merkle_root": "b5f9c3b86cd632a22ae786459f76c98c325ed4dbf4f5c0f70082cfcd5339b00c",
+                "ciphertext_sha256": "a140f6cacecce40f38cb78295072740d7b8ac321c07c64cee97346929a7f31fa",
+                "evaluate_seconds": 0.470365039,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.568458331,
+                "measured_ciphertext_bytes": 39830032,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.156943102,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 39830080,
+            "measured_ciphertext_bytes_per_garbling": 39830032,
+            "mode": "rom_pinned",
+            "plain_nonfree_gates": 2489380
+          }
+        ],
+        "kind": 5,
+        "kind_name": "mem-and-transcript",
+        "opcode": 6,
+        "opcode_name": "TR_POW_CHECK",
+        "pc": 51832,
+        "step": 1094384
+      },
+      {
+        "arms": [
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "08f45967b3070ae7889e5b9d18e08a8bf626bd903ff40ffc5ce5a29d9beddd11",
+                "ciphertext_sha256": "104c84f718e5104e47d8b9858ae829ab8ec7f93a2e0e4c854b2560bde27317ce",
+                "evaluate_seconds": 0.78605018,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.876498999,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.869458461,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "c3c8799f5169e399a296d6d9c6eaf62e93919233c421edbda9da4e0ec93aa616",
+                "ciphertext_sha256": "f795733534ce3e6c9ff6fe4974be0df9f56676ab53eea1300829dc32ace43f9b",
+                "evaluate_seconds": 0.761963167,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.700627947,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.624936283,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 51917008,
+            "measured_ciphertext_bytes_per_garbling": 51916960,
+            "mode": "generic",
+            "plain_nonfree_gates": 3244813
+          },
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2489377,
+                "ciphertext_merkle_root": "6cd576521d6ee58397e956427dac76787b89a7588be5f0cbfff90604e3a51bd3",
+                "ciphertext_sha256": "9fd086a7ee73eea6acff1a02b8f02b7d21432e669a90d7bcaa58418134d9190f",
+                "evaluate_seconds": 0.476256422,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.719733903,
+                "measured_ciphertext_bytes": 39830032,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.338216668,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2489377,
+                "ciphertext_merkle_root": "8ac43442283419217e4668aa06da69aaa8337962cb76c40b9e0f87c785fb012d",
+                "ciphertext_sha256": "7c24efdd7d1a51ba83c697da174c226307c8fd6a7a446473d80f1c06ce3be6a8",
+                "evaluate_seconds": 0.59242593,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.55773404,
+                "measured_ciphertext_bytes": 39830032,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.274370255,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 39830080,
+            "measured_ciphertext_bytes_per_garbling": 39830032,
+            "mode": "rom_pinned",
+            "plain_nonfree_gates": 2489380
+          }
+        ],
+        "kind": 5,
+        "kind_name": "mem-and-transcript",
+        "opcode": 7,
+        "opcode_name": "ASSERT_U0_EQ_IMM",
+        "pc": 18,
+        "step": 18
+      },
+      {
+        "arms": [
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "b10064f3ff811e0534f6ea46d31e1a72d78c6f83f538f9583e8c79f30a6cd9c9",
+                "ciphertext_sha256": "6f7a80a900dedc5535380341a9f4e4c9c6fe31fbc17999f4d61ca4ff604d9462",
+                "evaluate_seconds": 0.64493996,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.714532273,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.517245601,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "b7cf73a91adf56a1b8ca5147fd340f62b9f85411cee6614f7d535ead44e2cdc4",
+                "ciphertext_sha256": "8d1fcc1d8bc773d0a047e89013dc943cf811d080ee232cb9b2a6a2b7fe15551c",
+                "evaluate_seconds": 0.657956048,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.776057018,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.6111299749999999,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 51917008,
+            "measured_ciphertext_bytes_per_garbling": 51916960,
+            "mode": "generic",
+            "plain_nonfree_gates": 3244813
+          },
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2489377,
+                "ciphertext_merkle_root": "e3ab62617f380440f93fbfc1fb5150400feb5a47057e74620f04bde6f24d3612",
+                "ciphertext_sha256": "b53dfa6e10e977611b19bc42fbfa1131d00dbdb1fc8b94b6e2aa6f6f8cb411c7",
+                "evaluate_seconds": 0.540047123,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.547653774,
+                "measured_ciphertext_bytes": 39830032,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.239496782,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2489377,
+                "ciphertext_merkle_root": "b7c72248759cda81e3b514aa801bfa4a4ddf198f84ab30e070c591765086ce86",
+                "ciphertext_sha256": "f335f0eae9b59ca5462124da7a848de29959e1ddcadde43727fcd4f90fab0181",
+                "evaluate_seconds": 0.534648005,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.634909523,
+                "measured_ciphertext_bytes": 39830032,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.289749006,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 39830080,
+            "measured_ciphertext_bytes_per_garbling": 39830032,
+            "mode": "rom_pinned",
+            "plain_nonfree_gates": 2489380
+          }
+        ],
+        "kind": 5,
+        "kind_name": "mem-and-transcript",
+        "opcode": 8,
+        "opcode_name": "ASSERT_U_EQ_MEM",
+        "pc": 30,
+        "step": 30
+      },
+      {
+        "arms": [
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "b8706583227e18c744a7cef62988f825920f8b3afc29998942e7d77bca02f21c",
+                "ciphertext_sha256": "58e2e4a7db703af1a63d97419e19407ebdea10eba4b037e51efa121ee21045f8",
+                "evaluate_seconds": 0.742677453,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.766854169,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.675449199,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "f80e2a8fb550330f539691682a3c6bb09d9aec3986e2eb3cff5eaeaa3282e4d5",
+                "ciphertext_sha256": "6167fe19e49ef1d12341a8c387f349a977549518c9f727e3fec415f189a76ba9",
+                "evaluate_seconds": 0.751649372,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.739726513,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.650445573,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 51917008,
+            "measured_ciphertext_bytes_per_garbling": 51916960,
+            "mode": "generic",
+            "plain_nonfree_gates": 3244813
+          },
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2489377,
+                "ciphertext_merkle_root": "a0f9748869d92c575c737f8f338a6ee49d93923fd756a4f7f1cead667cc7b553",
+                "ciphertext_sha256": "381ac3c079821a0b6f27c19fa2770c77a8c7d98c2473766d9a5d785346a5066a",
+                "evaluate_seconds": 0.441792048,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.609814733,
+                "measured_ciphertext_bytes": 39830032,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.1751955490000001,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2489377,
+                "ciphertext_merkle_root": "a2887e276613b88c37f4f53ad04e2cc7e7afd34fa011f72aab4067288a2b22b6",
+                "ciphertext_sha256": "d2aa78ff1a2a61ee1be1a38a04d425fecc147774067429e81e3da95392872605",
+                "evaluate_seconds": 0.545850874,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.57108368,
+                "measured_ciphertext_bytes": 39830032,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.253212556,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 39830080,
+            "measured_ciphertext_bytes_per_garbling": 39830032,
+            "mode": "rom_pinned",
+            "plain_nonfree_gates": 2489380
+          }
+        ],
+        "kind": 5,
+        "kind_name": "mem-and-transcript",
+        "opcode": 9,
+        "opcode_name": "HALT",
+        "pc": 96601,
+        "step": 7198226
+      },
+      {
+        "arms": [
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "9664f6bff0ece558ade7685880f055bfb32f67a2aec865cda89afac2b9028dc3",
+                "ciphertext_sha256": "86285dc135e169b42c44f3b6da5ff564f6936edfdcb36c8b6387bf3beb036246",
+                "evaluate_seconds": 0.645200696,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.71338819,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.5161063270000001,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "046b5b3dc36667e18e3727465d26cfc6804a056df3ca0165e34d4acb77acc3e3",
+                "ciphertext_sha256": "145d593809aec560dbe4cb3ef9e99a05ee1e5ebbf713d4cf424a041f6f24631e",
+                "evaluate_seconds": 0.676294052,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.814772711,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.674159892,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 51917008,
+            "measured_ciphertext_bytes_per_garbling": 51916960,
+            "mode": "generic",
+            "plain_nonfree_gates": 3244813
+          },
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2489377,
+                "ciphertext_merkle_root": "f671b928dbf81db545f9edc66973ec26dcc42561266b7e5b131ca15a0a58e64d",
+                "ciphertext_sha256": "3f60dcf765e72014fc5ca5b445f93362cb8a201e0dce0419007848f1083d4b17",
+                "evaluate_seconds": 0.612117043,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.609156503,
+                "measured_ciphertext_bytes": 39830032,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.393774257,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2489377,
+                "ciphertext_merkle_root": "ab086b604828a2b36c9a7940a3d1f75523cbe7e2791ea02a3bd68284bf1d1ce8",
+                "ciphertext_sha256": "e49168a5a9575117d643bcbaf254f26bab019c4de19a208de85ff3a56f67b7fb",
+                "evaluate_seconds": 0.573149943,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.611884984,
+                "measured_ciphertext_bytes": 39830032,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.31805736,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 39830080,
+            "measured_ciphertext_bytes_per_garbling": 39830032,
+            "mode": "rom_pinned",
+            "plain_nonfree_gates": 2489380
+          }
+        ],
+        "kind": 5,
+        "kind_name": "mem-and-transcript",
+        "opcode": 10,
+        "opcode_name": "SET_CONST_U0",
+        "pc": 1,
+        "step": 1
+      },
+      {
+        "arms": [
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "33f48db3626726bb82cda13cea7836319a84ea6b1ad019652665a4d098890834",
+                "ciphertext_sha256": "0f55fbb046424c54b1a5053420ae92b1910e84831b2ec171792750406696f72e",
+                "evaluate_seconds": 0.893510853,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.783378979,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.870585814,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "dbb038c2b2d7a7ae1d757a93a54e5a7dba6cd76364354ea854d88251ddcbf9a2",
+                "ciphertext_sha256": "38fc96c1b08c6642afb96c9bbd1c2459cfd613dc38fe1f99ad7038783a164cf5",
+                "evaluate_seconds": 1.153027724,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.754930954,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 2.109873966,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 51917008,
+            "measured_ciphertext_bytes_per_garbling": 51916960,
+            "mode": "generic",
+            "plain_nonfree_gates": 3244813
+          },
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 498365,
+                "ciphertext_merkle_root": "8e26e0efbddb8afbb80b913588a5b6cbcdd07a9a5abc917763ed5df518d42a8c",
+                "ciphertext_sha256": "5ba5a51ad128fa0623c394c99e58b6cd8c16107f8cce4235a9e6708306234800",
+                "evaluate_seconds": 0.13661379,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.134062468,
+                "measured_ciphertext_bytes": 7973840,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 0.295800893,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 498365,
+                "ciphertext_merkle_root": "223fcfe9eb9b3eb44953f6d1d5174967254d163155d501ff2b683ed587882ba1",
+                "ciphertext_sha256": "e42d4e7311456fccd10ecef334aa51e31d63c767d0d253c9f3d2249d227c3443",
+                "evaluate_seconds": 0.116167463,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.144569306,
+                "measured_ciphertext_bytes": 7973840,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 0.285579358,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 7973856,
+            "measured_ciphertext_bytes_per_garbling": 7973840,
+            "mode": "rom_pinned",
+            "plain_nonfree_gates": 498366
+          }
+        ],
+        "kind": 5,
+        "kind_name": "mem-and-transcript",
+        "opcode": 11,
+        "opcode_name": "REG_ROUTE",
+        "pc": 0,
+        "step": 0
+      },
+      {
+        "arms": [
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "902410507ec617602c8320d395b0746d058740791853620165bcbd26c13b1b22",
+                "ciphertext_sha256": "ad4ba803477f136e07bd041367d1dab996feddaa2b576bc71529733bea78ab9f",
+                "evaluate_seconds": 0.763241229,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.763462645,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.691732555,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "02a22b0bef61a78edc26410c812c18b68d90d68eae76d9af58dfe3daad9b61a2",
+                "ciphertext_sha256": "9eff3d60a5263052824477561ab21a085ce1ea0f4565fbae5bdc9668b1cdf7d4",
+                "evaluate_seconds": 0.702624464,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.75853431,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.656122029,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 51917008,
+            "measured_ciphertext_bytes_per_garbling": 51916960,
+            "mode": "generic",
+            "plain_nonfree_gates": 3244813
+          },
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2489377,
+                "ciphertext_merkle_root": "41e227d8d1d2b35bf73bfc34e8be8f93993843f42e4f1db10cf1ecbc05e59731",
+                "ciphertext_sha256": "ed70f9e1615471f6c46ba1e91b436e14c66624a67ebfaec2b58660f80d94598a",
+                "evaluate_seconds": 0.618483752,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.649511159,
+                "measured_ciphertext_bytes": 39830032,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.427163559,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2489377,
+                "ciphertext_merkle_root": "46195b52718d3761a0eb3bfaf331e4137df56992227993160ffb3c0b0cbebf47",
+                "ciphertext_sha256": "fddae44bb4beac146434c11d66204d91834dac82d21ca9c16a3ea379b6acc2eb",
+                "evaluate_seconds": 0.689447224,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.787787222,
+                "measured_ciphertext_bytes": 39830032,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.6501994899999999,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 39830080,
+            "measured_ciphertext_bytes_per_garbling": 39830032,
+            "mode": "rom_pinned",
+            "plain_nonfree_gates": 2489380
+          }
+        ],
+        "kind": 5,
+        "kind_name": "mem-and-transcript",
+        "opcode": 12,
+        "opcode_name": "TR_SLOT_IO",
+        "pc": 43546,
+        "step": 1087617
+      },
+      {
+        "arms": [
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "a6faef63bd3e6a3bbf9c49939e57a731be18e4ea46b171478a0f3ae080776677",
+                "ciphertext_sha256": "5354cfadf09f9fd00de129db557558f33dbe26183e4f991a94299be1f0701cbf",
+                "evaluate_seconds": 0.770393676,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.832634886,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.807923878,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "44d5f644161c6ae9fe5b04014821c2bb78bd3a3e8a847f1c4934942907e46dc8",
+                "ciphertext_sha256": "4243fd8914c1c1d815b72017c24b6a408c7e863ac9b3e392d648673ecf0eb160",
+                "evaluate_seconds": 0.862264708,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.80367816,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.844230092,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 51917008,
+            "measured_ciphertext_bytes_per_garbling": 51916960,
+            "mode": "generic",
+            "plain_nonfree_gates": 3244813
+          },
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 493160,
+                "ciphertext_merkle_root": "7308f5b8e91e0f83ca4ed08b2f8d4ea807d9e27a54681cab6d484157990c06a4",
+                "ciphertext_sha256": "0198da79f7cbf1e41930cfc86cf9ad1425ded21b57d77446bfd9bfb09489f792",
+                "evaluate_seconds": 0.140211189,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.137358321,
+                "measured_ciphertext_bytes": 7890560,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 0.307316439,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 493160,
+                "ciphertext_merkle_root": "df305d196ece6e84a47a9568c2544edbdbcf58a7d00fcace64267387eaeebacb",
+                "ciphertext_sha256": "2b3ee85d81a94ac71a04e6ca0349b5787a98be035ae9190ec5b2a8c4acfe0e7f",
+                "evaluate_seconds": 0.132454428,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.125577391,
+                "measured_ciphertext_bytes": 7890560,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 0.279765183,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 7890560,
+            "measured_ciphertext_bytes_per_garbling": 7890560,
+            "mode": "rom_pinned",
+            "plain_nonfree_gates": 493160
+          }
+        ],
+        "kind": 5,
+        "kind_name": "mem-and-transcript",
+        "opcode": 13,
+        "opcode_name": "R_ALU",
+        "pc": 27,
+        "step": 27
+      },
+      {
+        "arms": [
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "dae2c94c8b0637f9725d378cb0875e0d8fdcc8dbe3e1922f4b69ace3d05d445a",
+                "ciphertext_sha256": "62bc59932623c97aa1398fd0ccbe9ed1a277dc2cdb38b40785ed43d3ad2b5143",
+                "evaluate_seconds": 0.750526284,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.829645674,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.786399856,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "0361a7f2794916ed8454e0bc4580162ce16177a6166c2e4ac5f08305e2692df2",
+                "ciphertext_sha256": "4531acf8375361ac2207b0d0af31d185929f8643d91753fcb0aa101d388126ad",
+                "evaluate_seconds": 0.585650435,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.746793614,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.490130081,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 51917008,
+            "measured_ciphertext_bytes_per_garbling": 51916960,
+            "mode": "generic",
+            "plain_nonfree_gates": 3244813
+          },
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 492849,
+                "ciphertext_merkle_root": "6c01010964656335296a3524e20702ea8f8716534d703d4f08d0d853d7c55d9d",
+                "ciphertext_sha256": "5b24e310c59a39e0cd841844996b8042dba9765ce90c04e3988a769b0d865c5b",
+                "evaluate_seconds": 0.099594572,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.117575669,
+                "measured_ciphertext_bytes": 7885584,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 0.238052948,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 492849,
+                "ciphertext_merkle_root": "4d3061d1c815091af8b77764d7c3307a72b617f102df7967c284c2782d44da74",
+                "ciphertext_sha256": "ce51446f1fee38e3c117baa8e6a0f5f6b9d466f20f6a9308af858bb76454daaf",
+                "evaluate_seconds": 0.111928129,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.127834127,
+                "measured_ciphertext_bytes": 7885584,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 0.264360362,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 7885584,
+            "measured_ciphertext_bytes_per_garbling": 7885584,
+            "mode": "rom_pinned",
+            "plain_nonfree_gates": 492849
+          }
+        ],
+        "kind": 5,
+        "kind_name": "mem-and-transcript",
+        "opcode": 14,
+        "opcode_name": "BRANCH",
+        "pc": 28,
+        "step": 28
+      }
+    ],
+    "semantic_family": "F06_heldout_stress_fees",
+    "sites": 20,
+    "split": "held_out",
+    "sum_estimated_ciphertext_bytes_70_runs": 2869590688,
+    "sum_measured_ciphertext_bytes_70_runs": 2869588032,
+    "trace_root": "42a0c31e3fa749a8b5f7dd14ef4546710084b4993e51710d6c77fc8dbc7e09f6"
+  },
+  "panel_b_local_candidates_set_const_and_proof_read": {
+    "fresh_garblings": 24,
+    "rows": [
+      {
+        "arms": [
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "54c8ef7c5ac12f922fa8819b198498945838add1197f017cb6fdefba331e005d",
+                "ciphertext_sha256": "1e132d17d3cfae092319c2455e659f1dbab629ff3b572cadf9971c44c08ff159",
+                "evaluate_seconds": 0.632482056,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.675366599,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.478529712,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "b3ab55d1a3053bfab4dd2216fe67af88f680673afe59d240f9e0cca98acf87be",
+                "ciphertext_sha256": "02c7cbaf0e830dc1a6e85391164d28c0af6c72455c7b09c85c0d9fc486871d4d",
+                "evaluate_seconds": 0.619267252,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.760757942,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.5365946190000002,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 51917008,
+            "measured_ciphertext_bytes_per_garbling": 51916960,
+            "mode": "generic",
+            "plain_nonfree_gates": 3244813
+          },
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2489377,
+                "ciphertext_merkle_root": "974c03f14fe34027bea6c979fa66beb199b40ffd65c9f8a9fb4a1fad57fb1206",
+                "ciphertext_sha256": "66628974f15931b0f281279aa3371466fc19fd3f76529805687f3d82723353b0",
+                "evaluate_seconds": 0.534739644,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.533060775,
+                "measured_ciphertext_bytes": 39830032,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.193995586,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2489377,
+                "ciphertext_merkle_root": "7d42783538373b84238a7f6d23b5765400b3d664a8cbc10890efff1066484483",
+                "ciphertext_sha256": "b36888199d5fdbcbb5ee749bff547f5db8b208f95ac4b097c3f4181b3eebbab3",
+                "evaluate_seconds": 0.461807635,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.61896929,
+                "measured_ciphertext_bytes": 39830032,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.205960592,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 39830080,
+            "measured_ciphertext_bytes_per_garbling": 39830032,
+            "mode": "rom_pinned",
+            "plain_nonfree_gates": 2489380
+          },
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 492002,
+                "ciphertext_merkle_root": "ef52af3b719ec15f760d7ffb3f770a70f1566178e6e68abc5c1984f89bb5e49f",
+                "ciphertext_sha256": "269e9c19764d157a5da74cd2bd39a52641a73d97db0d75e5477e46a2619f5d72",
+                "evaluate_seconds": 0.094193918,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.111461676,
+                "measured_ciphertext_bytes": 7872032,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 0.226584021,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 492002,
+                "ciphertext_merkle_root": "aa626b9d5440d7bb6c17dde9588c14852cf0d58211859e10b85ee1e9a7cb10b7",
+                "ciphertext_sha256": "fa3dc7a8b8b0b4d1d46525982209586fe3922432850af8f4cdf629742e53826e",
+                "evaluate_seconds": 0.113221898,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.121473686,
+                "measured_ciphertext_bytes": 7872032,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 0.25575955,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 7872032,
+            "measured_ciphertext_bytes_per_garbling": 7872032,
+            "mode": "candidate_set_const_u0",
+            "plain_nonfree_gates": 492002
+          }
+        ],
+        "fixture_id": "zoo_1r_00",
+        "opcode_name": "SET_CONST_U0",
+        "pc": 1,
+        "proof_sha256": "39b17c614cc7234ba5e031436e5d9f8c06cac25f4bd22ce03f26dfab2b8e8ae0",
+        "semantic_family": "F01_balanced_par",
+        "split": "calibration",
+        "step": 1,
+        "trace_root": "e9913d3224da455e17dcdcccc8f36654dbd9431b106454650b6de11e84ab08b2"
+      },
+      {
+        "arms": [
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "5439e6611e422d82d39a692f2b5d9ba4139cde5fdda19aa79a01785af49c7927",
+                "ciphertext_sha256": "979e92e1c90551c6d3c7f8274b5a881741c598bfff725a41f2e665ad08a8bd5b",
+                "evaluate_seconds": 0.665930065,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.750884011,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.604092906,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "2ecef4b5e0e6dd8597fbc79e74d4ff4d7697c8dbb7eab30cd1b6242984ec358f",
+                "ciphertext_sha256": "cc366e304f33c66b50d8a550f7101744b1cc3c5e0331d81b6885cde740c8f30a",
+                "evaluate_seconds": 0.698270856,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.699026684,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.6289652540000001,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 51917008,
+            "measured_ciphertext_bytes_per_garbling": 51916960,
+            "mode": "generic",
+            "plain_nonfree_gates": 3244813
+          },
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2489377,
+                "ciphertext_merkle_root": "d19e6d467f3b4ba630df8e3a1634e0da5cea627a1850d9ff00a16b1787808235",
+                "ciphertext_sha256": "9c1d69521f1775602b8c8e52dfd89c44662d790314c7b4af67eedb313c3f4525",
+                "evaluate_seconds": 0.469910015,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.570134457,
+                "measured_ciphertext_bytes": 39830032,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.160594592,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2489377,
+                "ciphertext_merkle_root": "2f584aa6a88a580540c572658ee6ec6e790e71d052644ded131cc51fb8d009e1",
+                "ciphertext_sha256": "4bfaf4dbc676b77ebd35c3cedc27ed50661d17ae22df7ba0e0fa6d8bc891317f",
+                "evaluate_seconds": 0.63177991,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.720485571,
+                "measured_ciphertext_bytes": 39830032,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.488290682,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 39830080,
+            "measured_ciphertext_bytes_per_garbling": 39830032,
+            "mode": "rom_pinned",
+            "plain_nonfree_gates": 2489380
+          },
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 1209705,
+                "ciphertext_merkle_root": "402a037ea6fac4390f2741339ca63b5ffe56e0b9ac7054be237c5fa7dd107ebe",
+                "ciphertext_sha256": "e0f47f83ab7d9413f63f30b896c6d6c94da8a7e8d4ce47b88b83b63cb897d73f",
+                "evaluate_seconds": 0.230266993,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.269393547,
+                "measured_ciphertext_bytes": 19355280,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 0.551408528,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 1209705,
+                "ciphertext_merkle_root": "e12a15e1be516fb86395ef092aa237604895a8695cdc6567978cde40ad215d4d",
+                "ciphertext_sha256": "b8a3016064afacecbb30fc963c2535c29f1a3924883aacf678c7cc13ce99cdf1",
+                "evaluate_seconds": 0.230567358,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.263581433,
+                "measured_ciphertext_bytes": 19355280,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 0.547960278,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 19355296,
+            "measured_ciphertext_bytes_per_garbling": 19355280,
+            "mode": "candidate_proof_read_word",
+            "plain_nonfree_gates": 1209706
+          }
+        ],
+        "fixture_id": "zoo_1r_00",
+        "opcode_name": "PROOF_READ_WORD",
+        "pc": 29,
+        "proof_sha256": "39b17c614cc7234ba5e031436e5d9f8c06cac25f4bd22ce03f26dfab2b8e8ae0",
+        "semantic_family": "F01_balanced_par",
+        "split": "calibration",
+        "step": 34,
+        "trace_root": "e9913d3224da455e17dcdcccc8f36654dbd9431b106454650b6de11e84ab08b2"
+      },
+      {
+        "arms": [
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "d61c74105a0613eb4017149d2719702b89808b2430722f7f8e951f1569252c3a",
+                "ciphertext_sha256": "e5a6c74bd2f730ac8917e284fa847331a3c3f5040e830c56d98641cb2f395401",
+                "evaluate_seconds": 0.596696741,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.711166657,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.466479273,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "e3eef83bc609df23933e74f4b36f69d95f38d3b217cee8bf2d5dc272018945b7",
+                "ciphertext_sha256": "21f3cfeac9c6a75459c19962c905e0b2186f720856e67b52f50bd3451f4a891c",
+                "evaluate_seconds": 0.626983951,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.735561473,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.549117648,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 51917008,
+            "measured_ciphertext_bytes_per_garbling": 51916960,
+            "mode": "generic",
+            "plain_nonfree_gates": 3244813
+          },
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2489377,
+                "ciphertext_merkle_root": "3f4705e3558a441a4288dfc617a88d32b5f8dfa4d0c6abc34971461c804cb88d",
+                "ciphertext_sha256": "af6a812b180b9e1811550afbddc9beb00dc0cb334476e4eae6e26095fca447e2",
+                "evaluate_seconds": 0.606193191,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.521510106,
+                "measured_ciphertext_bytes": 39830032,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.254755778,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2489377,
+                "ciphertext_merkle_root": "61a84dd6da1b4205fa89372dac5d0b02f299fac17dd78ca794b0f66d43e2d3c3",
+                "ciphertext_sha256": "689292986bf955ede9d5ee7b44a8eacf654790305e01ca82ebb17c6a5789ab46",
+                "evaluate_seconds": 0.439854577,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.623542746,
+                "measured_ciphertext_bytes": 39830032,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.1852042,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 39830080,
+            "measured_ciphertext_bytes_per_garbling": 39830032,
+            "mode": "rom_pinned",
+            "plain_nonfree_gates": 2489380
+          },
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 492002,
+                "ciphertext_merkle_root": "6c23553f726916923a90b491a2fdf31a6e620b8b1679b48ed1d1c66a02eddba5",
+                "ciphertext_sha256": "2c7382fe5cdf881ec2b611b745fbc18c61bc71c037edb96f31d202f30395550f",
+                "evaluate_seconds": 0.099977943,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.121811907,
+                "measured_ciphertext_bytes": 7872032,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 0.242381443,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 492002,
+                "ciphertext_merkle_root": "6a3957f57f2c38dccdb60cb5857663e8f6e803a94e00e98e48216a19986f33bb",
+                "ciphertext_sha256": "4736e1c42a47afc6623a03c22266013a2110a7b5cff9b71e18d3d96f30a44c40",
+                "evaluate_seconds": 0.09910928,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.126024401,
+                "measured_ciphertext_bytes": 7872032,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 0.246070018,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 7872032,
+            "measured_ciphertext_bytes_per_garbling": 7872032,
+            "mode": "candidate_set_const_u0",
+            "plain_nonfree_gates": 492002
+          }
+        ],
+        "fixture_id": "zoo_1r_05",
+        "opcode_name": "SET_CONST_U0",
+        "pc": 1,
+        "proof_sha256": "ac31be9d182e2e3c35bca934198402c49d38da30dda208089dd1e9a0591c4911",
+        "semantic_family": "F06_heldout_stress_fees",
+        "split": "held_out",
+        "step": 1,
+        "trace_root": "42a0c31e3fa749a8b5f7dd14ef4546710084b4993e51710d6c77fc8dbc7e09f6"
+      },
+      {
+        "arms": [
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "090023c2b98ae0055ed9ac5a4321dd8e1e1213b824ef4cc8eae43e06a0d43579",
+                "ciphertext_sha256": "b84fbdc21e5665ad0e5c83fe78fd542bf6ece7b0c5f8d2ab32a3be3506db5846",
+                "evaluate_seconds": 0.639953868,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 1.025020139,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.996821874,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 3244810,
+                "ciphertext_merkle_root": "6e4d6df1faa3f36c86deb063573e8be0bea9edae3e26dd243728d686cf007b55",
+                "ciphertext_sha256": "f43d28b0bfd6c8ca0aa98773563a811aa062f943cf89629e177562771866ec7c",
+                "evaluate_seconds": 0.691044372,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.740190022,
+                "measured_ciphertext_bytes": 51916960,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.617678752,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 51917008,
+            "measured_ciphertext_bytes_per_garbling": 51916960,
+            "mode": "generic",
+            "plain_nonfree_gates": 3244813
+          },
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2489377,
+                "ciphertext_merkle_root": "c1e94efb81493dcd367d8364173684c3ac06e15469562d60675789f53f621d66",
+                "ciphertext_sha256": "1e98a57d18a7cbc57f3ca596e4b486809898378020d5d2ceb504cdd126af1bd2",
+                "evaluate_seconds": 0.569772501,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.588304302,
+                "measured_ciphertext_bytes": 39830032,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 1.337850316,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 2489377,
+                "ciphertext_merkle_root": "40855590d9194a65dda3869350f5141636c69a4ecc49dfccca79d5e58587f934",
+                "ciphertext_sha256": "1315da988c165a2a76c2c927bf2643a66e8bf8e7b649b9c130d7e9a01f19e9bc",
+                "evaluate_seconds": 0.689371133,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.86794489,
+                "measured_ciphertext_bytes": 39830032,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 1.8000192529999999,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 39830080,
+            "measured_ciphertext_bytes_per_garbling": 39830032,
+            "mode": "rom_pinned",
+            "plain_nonfree_gates": 2489380
+          },
+          {
+            "controls": [
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 1209705,
+                "ciphertext_merkle_root": "2168b4c9a06cdf08c6997c468fcb385d12a361bb891b43f711438868c0c11891",
+                "ciphertext_sha256": "d6c8414fb26f02a00a14114f879b24da3adfcc0b427b9e6ddd3e7a729b8d706a",
+                "evaluate_seconds": 0.328887393,
+                "expected": true,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.31727068,
+                "measured_ciphertext_bytes": 19355280,
+                "name": "honest",
+                "native": true,
+                "plain_verdict": true,
+                "same_process_fixture": true,
+                "total_seconds": 0.70461201,
+                "verdict": true,
+                "verified_full_ciphertext": true
+              },
+              {
+                "actual_output_commitment_match": true,
+                "ciphertext_count": 1209705,
+                "ciphertext_merkle_root": "0882e4101beef4d6fb69a4743493f6bd998d736ad44e9690b1997bea051f4596",
+                "ciphertext_sha256": "d3113e8092e2a89efec402e760fc48c179dca61ebaf4b71827ad8afbfab7fbcd",
+                "evaluate_seconds": 0.35166251,
+                "expected": false,
+                "fresh_os_rng_randomness": true,
+                "garble_seconds": 0.397705617,
+                "measured_ciphertext_bytes": 19355280,
+                "name": "successor_step",
+                "native": false,
+                "plain_verdict": false,
+                "same_process_fixture": true,
+                "total_seconds": 0.82073722,
+                "verdict": false,
+                "verified_full_ciphertext": true
+              }
+            ],
+            "estimated_ciphertext_bytes": 19355296,
+            "measured_ciphertext_bytes_per_garbling": 19355280,
+            "mode": "candidate_proof_read_word",
+            "plain_nonfree_gates": 1209706
+          }
+        ],
+        "fixture_id": "zoo_1r_05",
+        "opcode_name": "PROOF_READ_WORD",
+        "pc": 29,
+        "proof_sha256": "ac31be9d182e2e3c35bca934198402c49d38da30dda208089dd1e9a0591c4911",
+        "semantic_family": "F06_heldout_stress_fees",
+        "split": "held_out",
+        "step": 34,
+        "trace_root": "42a0c31e3fa749a8b5f7dd14ef4546710084b4993e51710d6c77fc8dbc7e09f6"
+      }
+    ]
+  },
+  "panel_c_macro_8step_zoo_1r_00": {
+    "arms": [
+      {
+        "controls": [
+          {
+            "actual_output_commitment_match": true,
+            "ciphertext_count": 10293243,
+            "ciphertext_merkle_root": "ed2ca414a48d3be3df9d7afafdbbb2bc9d587bbde43ed6c469fa7d2f91e360d0",
+            "ciphertext_sha256": "60ffc6d0897d071d37fa49c0c3aeb90e9a073f1fcf1b41dfcc8a016d1e0ac4fa",
+            "evaluate_seconds": 2.777282798,
+            "expected": true,
+            "fresh_os_rng_randomness": true,
+            "garble_seconds": 3.149002197,
+            "measured_ciphertext_bytes": 164691888,
+            "name": "honest",
+            "same_process_fixture": true,
+            "total_seconds": 6.585109209,
+            "verdict": true,
+            "verified_full_ciphertext": true
+          },
+          {
+            "actual_output_commitment_match": true,
+            "ciphertext_count": 10293243,
+            "ciphertext_merkle_root": "12c96be0beab81b9f306bb3f4dfe1a945bb0c66dcafb51f41f526ace6d53e910",
+            "ciphertext_sha256": "c588307fdd3da89a75730fb309f81b009a20e869e7c7e3911754a13fd1024e90",
+            "evaluate_seconds": 3.811577359,
+            "expected": false,
+            "fresh_os_rng_randomness": true,
+            "garble_seconds": 3.508728771,
+            "measured_ciphertext_bytes": 164691888,
+            "name": "terminal_endpoint",
+            "same_process_fixture": true,
+            "total_seconds": 8.586081772,
+            "verdict": false,
+            "verified_full_ciphertext": true
+          }
+        ],
+        "estimated_ciphertext_bytes": 164692144,
+        "measured_ciphertext_bytes_per_garbling": 164691888,
+        "mode": "baseline_shared_macro_8step",
+        "plain_nonfree_gates": 10293259
+      },
+      {
+        "controls": [
+          {
+            "actual_output_commitment_match": true,
+            "ciphertext_count": 3269559,
+            "ciphertext_merkle_root": "af9045303cd5c162e9dce4228d576374809964df01c923034d7a2aabde7795a2",
+            "ciphertext_sha256": "50bd854bab99c48fb504f76f89265ef6403cba135b6b2b9357626cc2c730d5ec",
+            "evaluate_seconds": 1.163425209,
+            "expected": true,
+            "fresh_os_rng_randomness": true,
+            "garble_seconds": 1.350758522,
+            "measured_ciphertext_bytes": 52312944,
+            "name": "honest",
+            "same_process_fixture": true,
+            "total_seconds": 2.762588589,
+            "verdict": true,
+            "verified_full_ciphertext": true
+          },
+          {
+            "actual_output_commitment_match": true,
+            "ciphertext_count": 3269559,
+            "ciphertext_merkle_root": "390f5c20b3b67af48dfd1c676a35755a1f5cc551b2874a97138120ffdbf3c796",
+            "ciphertext_sha256": "20f3aa6dfac299d7be76a51b1e5a4aaada3a009ba8265f294c153f5d2e6b40d4",
+            "evaluate_seconds": 0.948361503,
+            "expected": false,
+            "fresh_os_rng_randomness": true,
+            "garble_seconds": 1.250770111,
+            "measured_ciphertext_bytes": 52312944,
+            "name": "terminal_endpoint",
+            "same_process_fixture": true,
+            "total_seconds": 2.3993191830000002,
+            "verdict": false,
+            "verified_full_ciphertext": true
+          }
+        ],
+        "estimated_ciphertext_bytes": 52313008,
+        "measured_ciphertext_bytes_per_garbling": 52312944,
+        "mode": "candidate_set_const_macro_8step",
+        "plain_nonfree_gates": 3269563
+      }
+    ],
+    "descriptor_id": "d471edaa995dc01619f28433a3b1cd3b26639b04986b533796789acecccc752e",
+    "fixture_id": "zoo_1r_00",
+    "fresh_garblings": 4,
+    "proof_sha256": "39b17c614cc7234ba5e031436e5d9f8c06cac25f4bd22ce03f26dfab2b8e8ae0",
+    "semantic_family": "F01_balanced_par",
+    "split": "calibration",
+    "trace_root": "e9913d3224da455e17dcdcccc8f36654dbd9431b106454650b6de11e84ab08b2"
+  },
+  "production_ready": false,
+  "program_id": "f1a9174352fcebe64bd0cced6a47f05d075e2c8946b7f435609fc703863985d6",
+  "schema": "whir-gpu-zoo-01/bounded-actual-garbling/v1",
+  "total_fresh_garblings_executed": 98,
+  "total_garbling_and_eval_seconds": 180.905914273,
+  "total_setup_projections_separate": {
+    "interactive_bisection_single_disputed_leaf_max_bytes": 51916960,
+    "linear_whole_trace_unspecialized_generic_bytes_projection": 366586368675168,
+    "max_single_generic_step_measured_bytes": 51916960,
+    "scope": "Separate linear projections from measured single-step costs; NOT whole-proof garbled execution or funded setup measurement"
+  },
+  "vk_sha256": "2c63be2e270271ccb9383ee405a85de095d2f6d381e964d9c54ab24316703271"
+}

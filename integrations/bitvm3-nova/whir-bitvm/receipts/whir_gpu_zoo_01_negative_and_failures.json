@@ -1,0 +1,108 @@
+{
+  "all_negative_controls_rejected": true,
+  "cases": [
+    {
+      "case": "altered_public_input_k1_shard",
+      "error_excerpt": "whir_shard_prover error: cold SPARK verify FAILED: PublicInputMismatch",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "case": "altered_public_input_journal_anchor",
+      "error_excerpt": "whir_shard_prover error: cold SPARK verify FAILED: PublicInputMismatch",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "case": "truncated_proof_encoding",
+      "error_excerpt": "whir_shard_prover error: deser proof: io error: unexpected end of file",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "case": "corrupted_proof_byte",
+      "error_excerpt": "whir_shard_prover error: cold SPARK verify FAILED: WhirVerifyFailed",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "case": "mismatched_vk_shard_against_anchor",
+      "error_excerpt": "whir_shard_prover error: cold SPARK verify FAILED: InvalidPublicInputLength",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "case": "mismatched_relation_micro_against_shz_vk",
+      "error_excerpt": "whir_shard_prover error: cold SPARK micro verify FAILED: InvalidPublicInputLength",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "case": "gpu_vram_cap_64mib_fail_closed",
+      "error_excerpt": "note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+      "exit_code": 101,
+      "rejected": true
+    },
+    {
+      "case": "cpu_binary_refuses_gpu_backend",
+      "error_excerpt": "whir_shard_prover error: GPU backend requested, but whir_shard_prover was compiled without `--features gpu`",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "case": "verifier_role_refuses_gpu_backend",
+      "error_excerpt": "whir_shard_prover error: verifier worker is strictly CPU-only; GPU verification is forbidden",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "case": "key_cache_v3_missing_meta_fail_closed",
+      "error_excerpt": "whir_shard_prover error: key cache binding failure: missing atomic commit metadata '/tmp/whir_zoo_neg_rv7ks08e/bad_cache_missing_meta/anchor_gc1.meta.json' for tag 'anchor_gc1' (refusing partial/unbound cache)",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "case": "swapped_shard_order_8row",
+      "error_excerpt": "shard 0 start_chain discontinuity",
+      "rejected": true
+    },
+    {
+      "case": "cross_batch_shard_substitution",
+      "error_excerpt": "shard 0 start_chain discontinuity",
+      "rejected": true
+    },
+    {
+      "case": "tampered_anchor_totals",
+      "error_excerpt": "anchor final_totals differs from prepared batch",
+      "rejected": true
+    },
+    {
+      "case": "admission_exceeds_6gib_host_ram",
+      "error_excerpt": "concurrent worker RAM (8192 MiB) exceeds total_memory_mib (6144 MiB)",
+      "rejected": true
+    },
+    {
+      "case": "admission_exceeds_vram_budget",
+      "error_excerpt": "free VRAM (12000 MiB) cannot cover GPU workers (12288 MiB) + reserve (1024 MiB)",
+      "rejected": true
+    }
+  ],
+  "preserved_live_events": [
+    {
+      "effective_vram_cap_mib": 211,
+      "event": "live_dynamic_vram_admission_refusal",
+      "note": "Unrelated concurrent host workload occupied 12,077 MiB on RTX 5080; dynamic VRAM admission guard refused GPU launch without CPU fallback.",
+      "observed_device_free_vram_mib": 3839,
+      "observed_device_used_vram_mib": 12077,
+      "outcome": "failed_closed_before_gpu_worker_launch"
+    },
+    {
+      "affected_dir": "zoo_1r_00_rep_gpu_01/shard-000",
+      "event": "wsl_emergency_ro_partial_write_detected_by_cold_verifier",
+      "outcome": "caught_and_rejected_by_pure_cpu_cold_verify",
+      "resolution": "restarted WSL2 after host C: freed >9 GiB, integrity-checked all 104 prior proofs bit-for-bit, regenerated repeated observations cleanly"
+    }
+  ],
+  "schema": "whir-gpu-zoo-01/negative-and-failure-receipts/v1",
+  "total_negative_controls": 15
+}
