@@ -170,7 +170,7 @@ jobs:
         run: |
           export PQGC_V33_FIXTURES="$PWD/fixtures"
           set +e
-          /usr/bin/time -v cargo bench --locked --manifest-path flock/Cargo.toml -p flock-prover --bench verifier_hash_count --features hash-count 2>&1 | tee receipts/native.log
+          /usr/bin/time -v cargo bench --locked --manifest-path flock/Cargo.toml -p flock-prover --bench verifier_hash_count --features hash-count,mul-count 2>&1 | tee receipts/native.log
           rc=${PIPESTATUS[0]}
           echo "$rc" > receipts/native.exit
           sha256sum -c receipts/lock.sha256 || exit 1
