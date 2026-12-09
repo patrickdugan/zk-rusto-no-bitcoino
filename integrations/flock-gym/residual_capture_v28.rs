@@ -1,0 +1,78 @@
+// V28 source-site diagnostic. No native proof semantics or operator counts changed.
+#[cfg(all(feature="hash-count",feature="mul-count"))]
+fn pqgc_residual_snapshot()->Option<(u64,u64,u64,u64,u64)>{
+    use crate::field::gf2_128::op_count::*;
+    use std::sync::atomic::Ordering::Relaxed;
+    if !super::PQGC_CAP_CAPTURE.load(Relaxed){return None;}
+    Some((PQGC_EXT_FULL.load(Relaxed),PQGC_EXT_SCALAR.load(Relaxed),PQGC_EXT_SQUARE.load(Relaxed),PQGC_EXT_FIXED.load(Relaxed),snapshot().native_muls))
+}
+#[cfg(all(feature="hash-count",feature="mul-count"))]
+fn pqgc_residual_capture(
+    before:Option<(u64,u64,u64,u64,u64)>,
+    context:&ConsistencyResidualContext,
+    fixed:usize,
+    residual:usize,
+    sched:&crate::pcs::stratified::LevelSchedule
+){
+    use crate::field::gf2_128::op_count::*;
+    use std::sync::atomic::Ordering::Relaxed;
+    let Some((full,scalar,squares,constants,base))=before else{return;};
+    assert_eq!(PQGC_NOVEL_MODE.load(Relaxed),2);
+    let n=context.log_cols;
+    let q=context.queries.len();
+    let d=sched.log_block_len;
+    assert!(n<=9 && d<=11 && q<=1024 && q>0 && residual<16);
+    assert_eq!(fixed+residual,n);
+    let strata:Vec<_>=sched.query_strata().collect();
+    assert_eq!(strata.len(),q);
+    for (&query,&(c,j)) in context.queries.iter().zip(&strata){
+        assert!(c<=d && query<(1usize<<d));
+        assert_eq!(query>>(d-c),j);
+    }
+    // Compare every circuit-relevant column with the actual warm native map.
+    const EXPECTED:[[F128;11];9]=[
+    [F128::new(0x0000000000000001,0x0000000000000000),F128::new(0x0000000000000002,0x0000000000000000),F128::new(0x0000000000000004,0x0000000000000000),F128::new(0x0000000000000008,0x0000000000000000),F128::new(0x0000000000000010,0x0000000000000000),F128::new(0x0000000000000020,0x0000000000000000),F128::new(0x0000000000000040,0x0000000000000000),F128::new(0x0000000000000080,0x0000000000000000),F128::new(0x0000000000000100,0x0000000000000000),F128::new(0x0000000000000200,0x0000000000000000),F128::new(0x0000000000000400,0x0000000000000000)],
+    [F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000001,0x0000000000000000),F128::new(0x0000000000000006,0x0000000000000000),F128::new(0x000000000000001c,0x0000000000000000),F128::new(0x0000000000000078,0x0000000000000000),F128::new(0x00000000000001f0,0x0000000000000000),F128::new(0x00000000000007e0,0x0000000000000000),F128::new(0x0000000000001fc0,0x0000000000000000),F128::new(0x0000000000007f80,0x0000000000000000),F128::new(0x000000000001ff00,0x0000000000000000),F128::new(0x000000000007fe00,0x0000000000000000)],
+    [F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000001,0x0000000000000000),F128::new(0x0000000000000016,0x0000000000000000),F128::new(0x000000000000017c,0x0000000000000000),F128::new(0x00000000000017b8,0x0000000000000000),F128::new(0x0000000000017a70,0x0000000000000000),F128::new(0x000000000017a0e0,0x0000000000000000),F128::new(0x00000000017a11c0,0x0000000000000000),F128::new(0x0000000017a16380,0x0000000000000000),F128::new(0x000000017a17c700,0x0000000000000000)],
+    [F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000001,0x0000000000000000),F128::new(0x0000000000000116,0x0000000000000000),F128::new(0x000000000001177c,0x0000000000000000),F128::new(0x0000000001176bb8,0x0000000000000000),F128::new(0x00000001176ac270,0x0000000000000000),F128::new(0x000001176ad5d0e0,0x0000000000000000),F128::new(0x0001176ad4aaf1c0,0x0000000000000000),F128::new(0x01176ad4bd50a380,0x0000000000000000)],
+    [F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000001,0x0000000000000000),F128::new(0x0000000000010116,0x0000000000000000),F128::new(0x000000010117177c,0x0000000000000000),F128::new(0x00010117166b6bb8,0x0000000000000000),F128::new(0x0117166a7cd2c270,0x0000000000000001),F128::new(0x166a7dc5a8a5d0e0,0x0000000000010117),F128::new(0x7dc4bfcf044af1c0,0x000000010117166a)],
+    [F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000001,0x0000000000000000),F128::new(0x0000000100010116,0x0000000000000000),F128::new(0x000101170117177c,0x0000000000000001),F128::new(0x0116166b166b6bb8,0x0000000100010117),F128::new(0x177c7dd27cd2c2f7,0x000101170116166a),F128::new(0x6ab8bf32a8225c05,0x0116166a177d7cc5)],
+    [F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000001,0x0000000000000000),F128::new(0x0000000100010116,0x0000000000000001),F128::new(0x00010117011717fb,0x0000000100010117),F128::new(0x011616ec16ece75d,0x00010116011616ec),F128::new(0x17fbf1b0f0bbd473,0x011717fb17faf137)],
+    [F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000001,0x0000000000000000),F128::new(0x0000000100010191,0x0000000000000001),F128::new(0x000101900190db8c,0x0000000100010190),F128::new(0x0191da1cda7323f9,0x000101910191da1c)],
+    [F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000000,0x0000000000000000),F128::new(0x0000000000000001,0x0000000000000000),F128::new(0x0000000100014184,0x0000000000000001),F128::new(0x0001418551e18458,0x0000000100014185)],
+    ];
+    let actual=pqgc_novel_columns();
+    for k in 0..9{for i in 0..11{assert_eq!(actual[k][i],EXPECTED[k][i],"restricted query column");}}
+    let full=PQGC_EXT_FULL.load(Relaxed)-full;
+    let scalar=PQGC_EXT_SCALAR.load(Relaxed)-scalar;
+    assert_eq!(PQGC_EXT_SQUARE.load(Relaxed),squares);
+    assert_eq!(PQGC_EXT_FIXED.load(Relaxed),constants);
+    let base=snapshot().native_muls-base;
+    let words=1usize<<residual;
+    let identity=if fixed>0{q}else{0};
+    let restricted=q*(fixed+words-1);
+    assert_eq!(full,(q*fixed)as u64);
+    assert_eq!(scalar,(restricted+q)as u64);
+    assert!(base>=3*full+2*scalar);
+    let eq_products=base-3*full-2*scalar;
+    assert_eq!(eq_products,(1u64<<context.alpha.len())-1);
+    let mut rows=super::PQGC_RESIDUAL_SHAPES.lock().unwrap();
+    assert!(rows.len()<16);
+    rows.push(format!("{{{}}}",[
+        format!("\"level\":{}",context.start_level),
+        format!("\"q\":{}",q),
+        format!("\"d\":{}",d),
+        format!("\"summand_depths\":{:?}",sched.summand_depths),
+        format!("\"log_cols\":{}",n),
+        format!("\"fixed\":{}",fixed),
+        format!("\"residual_log\":{}",residual),
+        format!("\"full_calls\":{}",full),
+        format!("\"scalar_calls\":{}",scalar),
+        format!("\"restricted_scalar_calls\":{}",restricted),
+        format!("\"identity_full_products\":{}",identity),
+        format!("\"weight_scalar_calls\":{}",q),
+        format!("\"eq_products\":{}",eq_products),
+        format!("\"base_products\":{}",base),
+        format!("\"native_query_columns_checked\":99"),
+    ].join(",")));
+}
