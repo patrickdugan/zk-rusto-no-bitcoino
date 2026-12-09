@@ -55,6 +55,24 @@ Native traces, proof rows and paths stay in the disposable execution directory. 
 
 The local native replay passed: 23,472 byte comparisons across the 567 events and state snapshots, all 220 queries, 32,768 cap bits, complete V38 input coverage and 256 bits of residual-claim parity. Its case verdicts were honest `[1,1,1,1]`, merged nonce `[0,0,0,0]`, assist message `[0,1,1,0]` and inner cap `[0,0,0,0]`, ordered as PoW, arithmetic, Merkle and combined acceptance. The initial native metadata guard caught the incorrect `k_cols = 6` assumption; after correction to seven, the locked run and physical replay passed.
 
+## Hosted reproduction
+
+[Run 48361437989](https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48361437989) passed both `merged-transcript` and `native-connected` at commit `12f8e07c3d3b73422963e3c4ca2f3718f680a65c`. The hosted build reproduced the exact circuit and dependency receipt, ran four actual transcript garblings, captured the native proof and passed the shared-input arithmetic/Merkle replay. The resulting aggregate evidence is archived in [native_v40_receipt.json](native_v40_receipt.json).
+
+| Hosted measurement | Result |
+| --- | ---: |
+| Actual transcript garblings | 4 |
+| Median garbling time | 1,586,996,117 ns |
+| Median ordinary evaluation | 1,276,748,790 ns |
+| Median GateTrace evaluation | 1,303,860,273 ns |
+| Median input authentication | 330,198,229 ns |
+| Peak process RSS | 689,950,720 bytes |
+| Ciphertext per garbling | 60,509,648 bytes |
+
+All six parser controls passed. Each trial authenticated 133,248 input wires and 28,101 output wires, and ordinary and GateTrace evaluations matched the fixture outputs. The hosted native replay checked all 567 protocol events, five state snapshots and 23,472 bytes. It reproduced the complete V38 input, all 220 queries, 32,768 cap bits and 256-bit native residual claim. Its four acceptance cases match the local results above, including the assist mutation that preserves the parent arithmetic and Merkle outputs.
+
+[Root Rust CI 48361438150](https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48361438150) also passed formatting, all-target tests, Clippy with warnings denied and the fixture transaction inspection. The archived receipt records GitHub's ZIP digests for both V40 artifacts; an independent download and rehash of those ZIPs was not performed. Hosted timings and local timings retain separate provenance.
+
 ## Accounting and remaining work
 
 The 205 added hash rows fit within the archived full Slim/chain histogram. That histogram already contributes to the conditional component ledger. V40 adds 144 AND gates for the new nonce predicates and their conjunction with V39. This adds 2,304 bytes to V39's 1,077,183,744-byte ledger, giving **1,077,186,048 bytes**. The existing duplicate target multiplier remains conservatively charged.

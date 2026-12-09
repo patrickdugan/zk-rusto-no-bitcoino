@@ -1,0 +1,18 @@
+{
+  "schema": "pqgc01b-public-transcript-config/v41",
+  "upstream": "d5050a6baaccec3270c0609dd74c9f8d75dd5f24",
+  "domain": "pqgc01b/native-profile/v2",
+  "registry_digest_hex": "fa5c1de6b16dac27f12145d2cac8ccc5d5daa685c9d9cc5afc8681ebc85b6aa6",
+  "counts_hex": "0001000000000000",
+  "profile": "Slim",
+  "transcript": "chain",
+  "fixture": "mixed-boolean-256",
+  "m": 22,
+  "n_log": 8,
+  "k_skip": 6,
+  "boolean_types": 1,
+  "element_types": 0,
+  "zeroed_word_cols": 0,
+  "count": 256,
+  "cap_hashes": 64
+}

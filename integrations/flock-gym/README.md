@@ -1,19 +1,21 @@
 # PQGC-01B — Flock/Ligerito verifier-cost feasibility
 
-Status: TRANSCRIPT_V40_LOCAL_PASS; HOSTED_V40_PENDING; COMPLETE_VERIFIER_UNMEASURED.
+Status: TRANSCRIPT_V41_LOCAL_PASS; HOSTED_V41_PENDING; HOSTED_V40_PASS; COMPLETE_VERIFIER_UNMEASURED.
 Research only. No change to root crate, bridge acceptance, custody, or Bitcoin settlement.
 Base: b1eeb8ccb397d8f50518ea4acbd85ce1badbce56 (main).
 WHIR reference: 795666a6ab0912b876aad3ef35b7f9dc187574dc, integrations/bitvm3-nova/whir-bitvm/TRACE05B.md.
 Flock source: https://github.com/succinctlabs/flock/tree/d5050a6baaccec3270c0609dd74c9f8d75dd5f24
 Separate branch from main because TRACE-05B is closed and diverged from main. No application-specific statement implementation in the sidecar.
 
-## Current result: V40
+## Current result: V41
 
-[MERGED_TRANSCRIPT_V40.md](MERGED_TRANSCRIPT_V40.md) describes the merged opening, assist fork and inner transcript circuit. It derives all 15 rho coordinates and the V39 handoff CV, checks 80 nonce predicates and preserves the pending child digest at the late join. The circuit covers 401 of the archived 518 transcript hash rows. Its four actual local garblings use 60,509,648 bytes each; the conditional full component ledger is 1,077,186,048 bytes.
+[FULL_TRANSCRIPT_V41.md](FULL_TRANSCRIPT_V41.md) records the complete fixed 256-block Slim/chain transcript from the constant BLAKE3 IV and registered public statement. It derives V40's incoming CV, shares the initial cap with cap0, covers all 518 archived hash rows and checks 109 nonce predicates. The physical circuit has 33,653,671 gates and 4,954,447 AND gates. Four actual local garblings each used 79,271,152 ciphertext bytes, with median garbling 2.400 seconds and evaluation 1.936 seconds.
 
-The source bundle includes exact construction receipts, deterministic fixtures, ten source-dependency controls and four executable framing mutants. Native replay reconstructs the shared V38 input from physical transcript outputs and evaluates the existing arithmetic and Merkle components. The incoming merged CV and earlier/ring/assist/merged arithmetic acceptance remain external. The workflow records the hosted gates on each research-code push.
+The native connected replay passed 30,448 captured-byte comparisons, all 220 queries, 32,768 cap bits, the 2,048-byte shared statement cap and the complete 1,241,540-bit V38 vector. Honest acceptance was one; each early-nonce, cap and final-a mutation rejected. Nine single-bit dependency controls and seven framing/source mutants passed. [native_v41_local_receipt.json](native_v41_local_receipt.json) archives the local observations; the workflow reproduces the exact circuit and runs the hosted gates.
 
-[V39's completed hosted results](INNER_TRANSCRIPT_V39.md) and [aggregate receipt](native_v39_receipt.json) remain available. The sections below record the original primitive study and advancement criteria.
+The conditional full component ledger is 1,077,187,136 bytes. Earlier zerocheck/lincheck, ring-switch, merged/assist endpoints and matrix arithmetic obligations remain open. The next proposed module closes the fixed Phi8 zerocheck arithmetic using V41's shared proof inputs and derived challenge outputs.
+
+[V40's completed hosted results](MERGED_TRANSCRIPT_V40.md) and [aggregate receipt](native_v40_receipt.json) are archived at base commit `12f8e07c3d3b73422963e3c4ca2f3718f680a65c`. Both V40 hosted jobs and root Rust CI passed. [V39's completed hosted results](INNER_TRANSCRIPT_V39.md) remain available. The sections below record the original primitive study and advancement criteria.
 
 ## Original primitive reference
 

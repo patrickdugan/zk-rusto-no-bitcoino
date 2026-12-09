@@ -1,0 +1,31 @@
+{
+  "schema": "pqgc01b-v41-reproduction-bundle/v1",
+  "base_commit": "12f8e07c3d3b73422963e3c4ca2f3718f680a65c",
+  "bundle": "sources_v41.zip",
+  "bytes": 73581,
+  "sha256": "0f951ed8268c2dce70c34af32af15e28035e60e73b053e048f1a3a704dd10f70",
+  "member_count": 21,
+  "all_members_rehashed": true,
+  "source_sha256": {
+    ".github/workflows/pqgc01b-flock.yml": "5a59a97b2f4303d091f3cf913c7695c35d6579de532bce75460aa9107b42ca38",
+    "AGENTS.md": "382740c5f73d77d25ce9f6861cfb5e57b51da131f4861e2537f69afcaa987770",
+    "integrations/flock-gym/FULL_TRANSCRIPT_V41.md": "ba6cdecd867625716d69354f4bf0b2901fa7e72f13d743c9e2c32ba517f8d26f",
+    "integrations/flock-gym/MERGED_TRANSCRIPT_V40.md": "eb8096cbb305dea8f7779ad2eb801a82d776da5f7bba3fdfa5642490f0993bd9",
+    "integrations/flock-gym/README.md": "c9f5a7043e4e09e9c1c6e7dc42ed8da358a42d59dbc71c95097540e065abf555",
+    "integrations/flock-gym/compare_transcript_v41.py": "6f18e448b1eb9b31cdc58d5858ae3ba7e6a7e2a04f55c0b54945e3f570c5bd3d",
+    "integrations/flock-gym/dependency_v41.mjs": "008ee93f3bd64138b8e621aa13fa1819418577e1244e5f97f06261e11e7b0156",
+    "integrations/flock-gym/dependency_v41_receipt.json": "c18f6c156191925b056cd9df665b8993d64fa58ba9ead9a14bb532d22ce2d724",
+    "integrations/flock-gym/full_transcript_v41.mjs": "d215e27d672bff5afa0a8d3bbc46d0a4355048cd23cd469ac53e3424c1b64d12",
+    "integrations/flock-gym/full_transcript_v41_receipt.json": "801824506e14d2284c9b960653d540fad248832e820723c6e536f64435efc541",
+    "integrations/flock-gym/instrument_v41_reference.py": "f544d27ec7181e0f5da8d63e838568aa6e4836b2e85e44e4730e2eb01c91b380",
+    "integrations/flock-gym/make_bundle_v41.py": "6c24829186fbc149eddd99337a9dbc908735faf5e71cb00db7966834c4e63116",
+    "integrations/flock-gym/native_transcript_v41.rs": "110ffc44b53952113ccc0c234d87bce8f735422d34d29d50c08e12c85723fa83",
+    "integrations/flock-gym/native_v40_receipt.json": "c0cd93060d2ec240496a71de9d7270a52213309880f2d7f335326d3c793207c4",
+    "integrations/flock-gym/native_v41_local_receipt.json": "0a283199c4c9acd9fd5150af7cd04a904a316a86ab862c72b42bf1b2e72447e2",
+    "integrations/flock-gym/negative_native_v41.py": "4fa084240dc16bb8168466c4c9b391cb5d4bd3411721c63f1d333e4728d1811e",
+    "integrations/flock-gym/pqgc01b_transcript_v41_garble.rs": "fe27c1f53b8f1cb835d8af1e4e53fd7a784a17cf3829a5b36d7fa494c4e976c5",
+    "integrations/flock-gym/public_config_v41.json": "9018bad035969d07b326af35d433f41e77cc0f37c8075ce871fe17c4325719cb",
+    "integrations/flock-gym/replay_native_v41.mjs": "69909359442746efff8db04cc6c6af033d905ff4edf8362044261f542b8a61f8",
+    "integrations/flock-gym/transcript_capture_v41.rs": "98effa80e6968842041d9e27844a5e641fc1ea6b86639562f0dae11bd97fa9b3"
+  }
+}
