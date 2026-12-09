@@ -1,0 +1,163 @@
+{
+  "schema": "pqgc01b-v38-local/v1",
+  "head_v37": "1e8d26d8a634b6f43d202563be7129b42e4b0b7d",
+  "arms": [
+    {
+      "level": 0,
+      "q": 119,
+      "leafBytes": 736,
+      "pathDepth": 5,
+      "capNodes": 64,
+      "prefix": {
+        "inputs": 7173,
+        "outputs": 512,
+        "gates": 1096252,
+        "ands": 163763,
+        "xors": 932489,
+        "bytes": 13157096
+      },
+      "top": {
+        "inputs": 77408,
+        "outputs": 1,
+        "gates": 4883976,
+        "ands": 831551,
+        "xors": 4052425,
+        "bytes": 58607740
+      },
+      "expandedGates": 135337964,
+      "expandedAnds": 20319348,
+      "leafCompressions": 1428,
+      "lowerParentCompressions": 476,
+      "topParentCompressions": 64,
+      "parsedPairBitChecks": 974848,
+      "accepted": 8,
+      "rejected": 8,
+      "negativeKinds": [
+        "row",
+        "sibling",
+        "cap",
+        "query-path",
+        "secondary-row",
+        "cap",
+        "top-sibling",
+        "query-cap"
+      ]
+    },
+    {
+      "level": 1,
+      "q": 60,
+      "leafBytes": 256,
+      "pathDepth": 5,
+      "capNodes": 32,
+      "prefix": {
+        "inputs": 3333,
+        "outputs": 512,
+        "gates": 553460,
+        "ands": 83059,
+        "xors": 470401,
+        "bytes": 6643592
+      },
+      "top": {
+        "inputs": 38956,
+        "outputs": 1,
+        "gates": 2360323,
+        "ands": 383007,
+        "xors": 1977316,
+        "bytes": 28323904
+      },
+      "expandedGates": 35567923,
+      "expandedAnds": 5366547,
+      "leafCompressions": 240,
+      "lowerParentCompressions": 240,
+      "topParentCompressions": 32,
+      "parsedPairBitChecks": 491520,
+      "accepted": 8,
+      "rejected": 8,
+      "negativeKinds": [
+        "row",
+        "sibling",
+        "cap",
+        "query-path",
+        "secondary-row",
+        "cap",
+        "top-sibling",
+        "query-cap"
+      ]
+    },
+    {
+      "level": 2,
+      "q": 41,
+      "leafBytes": 256,
+      "pathDepth": 4,
+      "capNodes": 32,
+      "prefix": {
+        "inputs": 3076,
+        "outputs": 512,
+        "gates": 484242,
+        "ands": 72626,
+        "xors": 411616,
+        "bytes": 5812976
+      },
+      "top": {
+        "inputs": 29205,
+        "outputs": 1,
+        "gates": 2309654,
+        "ands": 366623,
+        "xors": 1943031,
+        "bytes": 27715876
+      },
+      "expandedGates": 22163576,
+      "expandedAnds": 3344289,
+      "leafCompressions": 164,
+      "lowerParentCompressions": 123,
+      "topParentCompressions": 32,
+      "parsedPairBitChecks": 335872,
+      "accepted": 8,
+      "rejected": 8,
+      "negativeKinds": [
+        "row",
+        "sibling",
+        "cap",
+        "query-path",
+        "secondary-row",
+        "cap",
+        "top-sibling",
+        "query-cap"
+      ]
+    }
+  ],
+  "binding": {
+    "inputs": 1241540,
+    "oldInputs": 937668,
+    "sharedRowBits": 907520,
+    "sharedQueryBits": 1220,
+    "capBits": 32768,
+    "siblingBits": 271104,
+    "aliasChecks": 1241768
+  },
+  "fixtures": {
+    "honestPerLevel": 8,
+    "mutatedPerLevel": 8,
+    "repeatedSlotsReconciled": 374,
+    "queryMutations": 6,
+    "combinedReferenceCases": 16,
+    "arithmeticRepairedRowMutations": 2
+  },
+  "merkle": {
+    "gates": 193069465,
+    "ands": 29030186,
+    "conditionalCiphertextBytes": 464482976,
+    "alreadyCharged": true
+  },
+  "connected": {
+    "gates": 337822455,
+    "ands": 36294498,
+    "conditionalCiphertextBytes": 580711968
+  },
+  "ledger": {
+    "prior": 1077170736,
+    "additionalConjunctionBytes": 16,
+    "prospective": 1077170752
+  },
+  "scope": "Full fixed-shape Merkle relation via exact physical prefix and shared top netlist replay on all slots; logical aliases to V37; integrated V37 physical replay and native fixture verification pending. Cap and query provenance still supplied."
+}
