@@ -1,0 +1,10 @@
+{
+  "schema": "pqgc01b-connected-basis-fixtures/v35",
+  "inputs": 18884,
+  "outputs": 257,
+  "fixtures": 16,
+  "correct_claims": 8,
+  "incorrect_claims": 8,
+  "reference_contexts": 48,
+  "checks": 3890
+}

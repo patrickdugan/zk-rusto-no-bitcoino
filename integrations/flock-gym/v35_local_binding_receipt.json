@@ -1,0 +1,19 @@
+{
+  "schema": "pqgc01b-v35-local-binding/v1",
+  "fixture_certificate": {
+    "schema": "pqgc01b-connected-basis-fixtures/v35",
+    "inputs": 18884,
+    "outputs": 257,
+    "fixtures": 16,
+    "correct_claims": 8,
+    "incorrect_claims": 8,
+    "reference_contexts": 48,
+    "checks": 3890
+  },
+  "bound_original_basis_gates_replayed": 1250883,
+  "bound_original_basis_bit_checks": 32768,
+  "combined_gates": 69530072,
+  "combined_ands": 2157198,
+  "conditional_ciphertext_bytes": 34515168,
+  "scope": "Exact V34 physical B replay on new connected fixture inputs. Complete physical netlist linking and Rust garbling remain hosted."
+}
