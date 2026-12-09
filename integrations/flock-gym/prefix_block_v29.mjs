@@ -59,21 +59,40 @@ function concretePrefixBatch(data,register,full,compileLinear,fullRaw,emit){
    for(let s=1;s<mon.length;s++){if(mon[s])continue;const bit=s&-s;mon[s]=prod(mon[s^bit],mon[bit]);}
    const coords=[0,1].map(c=>mon.slice(1).flatMap(v=>v.slice(c*128,(c+1)*128)));
    for(let j=0;j<qCount;j++){
-    const table=[];
+    const tableCoefficients=[];
     for(let q=0;q<patterns;q++){
      const cs=Array.from({length:t},(_,k)=>scalar(j,q<<start,k+start)),coef=Array(1<<t).fill(1n);
      for(let s=1;s<coef.length;s++){const bit=s&-s;coef[s]=mul(coef[s^bit],cs[Math.log2(bit)]);}
+     tableCoefficients.push(coef);
+    }
+    if(mode==="anf"){
+     // Coefficientwise Boolean Möbius transform; each branch coefficient
+     // is a scalar field value and XOR implements addition.
+     const original=tableCoefficients.map(x=>x.slice());
+     for(let b=0;b<lo-start;b++)for(let q=0;q<patterns;q++)if(q>>b&1)for(let s=0;s<1<<t;s++)tableCoefficients[q][s]^=tableCoefficients[q^(1<<b)][s];
+     for(let q=0;q<patterns;q++)for(let s=0;s<1<<t;s++){let v=0n;for(let m=q;;m=(m-1)&q){v^=tableCoefficients[m][s];if(!m)break;}ck(v===original[q][s],"ANF coefficient");}
+    }
+    const table=tableCoefficients.map(coef=>{
      const rows=Array(128).fill(0n);
      for(let s=1;s<coef.length;s++){const map=fixedMap(coef[s]),shift=BigInt(128*(s-1));for(let i=0;i<128;i++)rows[i]^=map[i]<<shift;}
-     table.push(addOne(lin(coords[0],rows).concat(lin(coords[1],rows))));
+     const v=lin(coords[0],rows).concat(lin(coords[1],rows));
+     return coef[0]===1n?addOne(v):v;
+    });
+    if(mode==="anf"){
+     const mons=Array(patterns).fill(0);mons[0]=1;
+     for(let q=1;q<patterns;q++){const bit=q&-q;mons[q]=q===bit?qs[j][start+Math.log2(bit)]:and(mons[q^bit],qs[j][start+Math.log2(bit)]);}
+     let v=table[0];
+     for(let q=1;q<patterns;q++)v=v.map((x,k)=>xor(x,and(table[q][k],mons[q])));
+     outputs.push(...v);
+    }else{
+     let cur=table;
+     for(let b=0;b<lo-start;b++){
+      const nxt=[];
+      for(let i=0;i<cur.length;i+=2){const a=cur[i],z=cur[i+1];nxt.push(a.map((x,k)=>xor(x,and(xor(x,z[k]),qs[j][start+b]))));}
+      cur=nxt;
+     }
+     ck(cur.length===1,"mux output");outputs.push(...cur[0]);
     }
-    let cur=table;
-    for(let b=0;b<lo-start;b++){
-     const nxt=[];
-     for(let i=0;i<cur.length;i+=2){const a=cur[i],z=cur[i+1];nxt.push(a.map((x,k)=>xor(x,and(xor(x,z[k]),qs[j][start+b]))));}
-     cur=nxt;
-    }
-    ck(cur.length===1,"mux output");outputs.push(...cur[0]);
    }
   }
   return {schema:"pqgc01b-prefix-batch-macro/v29",mode,inputs:n,outputs,virtual_wires:next,ops};
@@ -134,9 +153,9 @@ function concretePrefixBatch(data,register,full,compileLinear,fullRaw,emit){
   return {mode,inputs:n,outputs:p.outputs.length,virtual_wires:p.virtual_wires,macro_ops:p.ops.length,full_products:fullCount,linear_maps:linCount,linear_outputs_checked:linearOutputs,and_gates:andCount,xor_gates:xorCount,expanded_gates:andCount+xorCount,ciphertext_bytes_16:16*andCount,parsed_cases:ncases,output_bit_assertions:ncases*p.outputs.length,serialized_program_bytes:raw.length};
  }
  const out=[];
- for(const mode of ["baseline","shared"]){const raw=JSON.stringify(build(mode))+"\n",r=audit(raw,mode);out.push(r);if(emit)emit(mode,raw);}
- ck(out[0].and_gates===qCount*5865&&out[1].and_gates===11*1443+qCount*1792,"registered AND budget");
- return {schema:"pqgc01b-concrete-prefix-batch/v29",profile:"slim",level:0,stratum_depth:6,first_stratum:0,slots:qCount,prefix_interval:[2,6],rows:out,fixture_setup_assertions:preChecks,parsed_macro_assertions:assertions,and_savings:out[0].and_gates-out[1].and_gates,table_savings_bytes_16:16*(out[0].and_gates-out[1].and_gates),scope:"Eight actual-schedule slots with shared challenge inputs; parsed macro circuit executes exact XOR/AND networks and certified full F256 products. Hosted replay additionally evaluates the full emitted F256 netlist at every product site; no actual garbling measurement."};
+ for(const mode of ["baseline","shared","anf"]){const raw=JSON.stringify(build(mode))+"\n",r=audit(raw,mode);out.push(r);if(emit)emit(mode,raw);}
+ ck(out[0].and_gates===qCount*5865&&out[1].and_gates===11*1443+qCount*1792&&out[2].and_gates===11*1443+qCount*1796,"registered AND budget");
+ return {schema:"pqgc01b-concrete-prefix-batch/v29",profile:"slim",level:0,stratum_depth:6,first_stratum:0,slots:qCount,prefix_interval:[2,6],rows:out,fixture_setup_assertions:preChecks,parsed_macro_assertions:assertions,and_savings:out[0].and_gates-out[1].and_gates,table_savings_bytes_16:16*(out[0].and_gates-out[1].and_gates),anf_and_savings:out[0].and_gates-out[2].and_gates,anf_table_savings_bytes_16:16*(out[0].and_gates-out[2].and_gates),scope:"Eight actual-schedule slots, baseline versus shared table and direct Boolean ANF; parsed macro circuit executes exact XOR/AND networks and certified full F256 products. Hosted replay additionally evaluates the full emitted F256 netlist at every product site; no actual garbling measurement."};
 }
 const read=n=>JSON.parse(readFileSync(new URL(n,import.meta.url),"utf8"));const shapes=read("./cap_endpoints_v25_receipt.json").rows;const d=process.argv[2];if(d)mkdirSync(d,{recursive:true});const raw=process.argv[3]?readFileSync(process.argv[3],"utf8"):null;
 console.log(JSON.stringify(concretePrefixBatch(restrictedProbe(mixed675().terms,shapes),read("./prefix_batch_v29_receipt.json"),read("./mixed1443_bristol_receipt.json"),compileLinear,raw,d?(n,s)=>writeFileSync(d+"/prefix-"+n+".json",s):null),null,2));
