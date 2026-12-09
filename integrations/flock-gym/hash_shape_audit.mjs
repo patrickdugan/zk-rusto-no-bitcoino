@@ -13,7 +13,7 @@ const root=process.argv[2],old=read(join(here,"native_v20_receipt.json"));
 requireOk(old.head==="4b6f54eb4b55606e4231212a4f6029fe2df6b0f7"&&old.conclusion==="success"&&old.file_log_audit==="success","V20 archive");
 requireOk(readFileSync(join(root,"hash-profile.exit"),"utf8").trim()==="0","native exit");
 const lines=readFileSync(join(root,"hash-profile.log"),"utf8").split("\n");
-requireOk(lines.includes("PQGC_HASH_SHAPE_CHECK leaves=75 parents=16"),"native B3 tree checks");
+requireOk(lines.includes("PQGC_HASH_SHAPE_CHECK leaves=72 parents=16 empty_rejected=1"),"native B3 tree checks");
 const rows=lines.filter(s=>s.startsWith("PQGC_PROFILE ")).map(s=>JSON.parse(s.slice("PQGC_PROFILE ".length)));
 requireOk(rows.length===12&&old.rows.length===12,"row count");
 const key=r=>[r.profile,r.transcript,r.arithmetic].join("-");
@@ -51,7 +51,7 @@ function compute(r){
  }
  const seenLeaf=new Set();
  for(const {len,count} of r.leaf_shapes){
-   requireOk(integer(len,0,1048576)&&integer(count,1,r.merkle_leaf_calls)&&!seenLeaf.has(len),"leaf metadata");seenLeaf.add(len);
+   requireOk(integer(len,1,1048576)&&integer(count,1,r.merkle_leaf_calls)&&!seenLeaf.has(len),"leaf metadata");seenLeaf.add(len);
    const seq=lib.leafShapes(len),expect=Math.max(1,Math.ceil(len/64))+Math.max(1,Math.ceil(len/1024))-1;
    requireOk(seq.length===expect,"leaf compression count");
    leafCalls+=count;leafRows+=expect*count;
@@ -89,4 +89,4 @@ for(const p of ["fast","slim"])for(const t of ["tree","chain"]){
  const g=reports.filter(r=>r.profile===p&&r.transcript===t);
  requireOk(g.length===3&&g.every(r=>eq(r.leaf_shapes,g[0].leaf_shapes)&&eq(r.chain_shapes,g[0].chain_shapes)&&r.specialized_hash_ands===g[0].specialized_hash_ands),"same-proof shape parity");
 }
-console.log(JSON.stringify({schema:"pqgc01b-hash-shape-comparison/v22",matched_proof_arms:12,exact_v20_replay:true,file_log_parity:true,native_nonroot_leaf_cases:75,native_parent_cases:16,distinct_compiled_shapes:cache.size,parsed_word_assertions:[...cache.values()].reduce((s,r)=>s+r.assertions,0),netlists:[...cache.values()],rows:reports,scope:"Public shape-specialized construction counts on captured native workload. Tree transcript retains generic row costs. No complete verifier circuit, universal shape proof, or new actual hash garbling measurement."},null,2));
+console.log(JSON.stringify({schema:"pqgc01b-hash-shape-comparison/v22",matched_proof_arms:12,exact_v20_replay:true,file_log_parity:true,native_nonroot_leaf_cases:72,native_parent_cases:16,native_empty_leaf_rejected:true,distinct_compiled_shapes:cache.size,parsed_word_assertions:[...cache.values()].reduce((s,r)=>s+r.assertions,0),netlists:[...cache.values()],rows:reports,scope:"Public shape-specialized construction counts on captured native workload. Tree transcript retains generic row costs. No complete verifier circuit, universal shape proof, or new actual hash garbling measurement."},null,2));
