@@ -89,7 +89,7 @@ export function hashShapeLibrary(){
  const ctr=x=>BigInt(x).toString(16).padStart(16,"0");
  const shape=(iv,live,len,flags,counter=0n,out="low")=>({iv,live,len,flags,counter:ctr(counter),out});
  function leafShapes(n){
-  if(!Number.isSafeInteger(n)||n<0||n>1048576)throw Error("leaf length");
+  if(!Number.isSafeInteger(n)||n<=0||n>1048576)throw Error("leaf length");
   const chunks=Math.max(1,Math.ceil(n/1024)),out=[];
   for(let c=0;c<chunks;c++){
    const bytes=Math.min(1024,Math.max(0,n-1024*c)),blocks=Math.max(1,Math.ceil(bytes/64));
@@ -111,4 +111,4 @@ export function hashShapeLibrary(){
  return {compile,parse,reference,evaluate,check,shape,leafShapes,chainShape};
 }
 export function probe(emit){const lib=hashShapeLibrary(),specs=[["parent",{"iv":true,"live":64,"len":64,"flags":4,"counter":"0000000000000000","out":"low"}],["leaf64",{"iv":true,"live":64,"len":64,"flags":3,"counter":"0000000000000000","out":"low"}],["leaf32",{"iv":true,"live":32,"len":32,"flags":3,"counter":"0000000000000000","out":"low"}],["chunk-start",{"iv":true,"live":64,"len":64,"flags":1,"counter":"0000000000000000","out":"low"}],["chunk-middle",{"iv":false,"live":64,"len":64,"flags":0,"counter":"0000000000000000","out":"low"}],["chunk-end",{"iv":false,"live":64,"len":64,"flags":2,"counter":"0000000000000000","out":"low"}],["absorb",{"iv":false,"live":64,"len":64,"flags":64,"counter":"0000000000000000","out":"full"}],["squeeze0",{"iv":false,"live":0,"len":0,"flags":128,"counter":"0000000000000000","out":"full"}],["squeeze16",{"iv":false,"live":16,"len":16,"flags":128,"counter":"0000000000000000","out":"full"}],["squeeze32",{"iv":false,"live":32,"len":32,"flags":128,"counter":"0000000000000000","out":"full"}],["squeeze48",{"iv":false,"live":48,"len":48,"flags":128,"counter":"0000000000000000","out":"full"}],["fused-empty",{"iv":false,"live":8,"len":64,"flags":128,"counter":"f10c501000000010","out":"full"}],["standalone-pow",{"iv":true,"live":40,"len":64,"flags":11,"counter":"0000000000000000","out":"low"}]];let assertions=0;const rows=specs.map(([name,s])=>{const p=lib.compile(s);assertions+=lib.check(s,p,16);if(emit)emit(name,p.text);const {text,...rest}=p;return {name,shape:s,...rest,parsed_cases:16}});return {schema:"pqgc01b-specialized-b3/v22",assertions,rows,scope:"Exact constant-shape compression netlists, independent parsed wrapping-u32 reference; static IV, counter, length, flags and mandated padding only."};}
-if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){const d=process.argv[2];if(d)mkdirSync(d,{recursive:true});console.log(JSON.stringify(probe(d?(n,t)=>writeFileSync(d+"/"+n+".pqgcsh"):null),null,2));}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){const d=process.argv[2];if(d)mkdirSync(d,{recursive:true});console.log(JSON.stringify(probe(d?(n,t)=>writeFileSync(d+"/"+n+".pqgcsh",t):null),null,2));}
