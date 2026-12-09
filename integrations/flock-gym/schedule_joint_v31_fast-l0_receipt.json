@@ -1,0 +1,64 @@
+{
+  "schema": "pqgc01b-schedule-joint-linear/v31",
+  "rows": [
+    {
+      "name": "fast-l0",
+      "profile": "fast",
+      "level": 0,
+      "d": 10,
+      "interval": [
+        1,
+        6
+      ],
+      "slots": 240,
+      "input_bits": 2176,
+      "output_bits": 61440,
+      "monomial_words": 31,
+      "global_variable_bits": 9,
+      "global_nonzero_coefficients": 382,
+      "requested_coefficient_vectors": 2048,
+      "distinct_coefficient_vectors": 1265,
+      "projected_patterns": 2048,
+      "local_rank_sum": 1808,
+      "selector_xors": 0,
+      "monomial_ands": 1152,
+      "previous_slot_ands": 462848,
+      "new_slot_ands": 464000,
+      "nonlinear_premium_ands": 1152,
+      "setup_full_products": 26,
+      "full_ands": 37518,
+      "outer_ands": 464000,
+      "outer_xors": 463088,
+      "full_xors": 2002676,
+      "candidates": [
+        {
+          "mode": "local-only",
+          "basis_vectors": 380,
+          "basis_scalar_entries": 6209,
+          "distinct_fixed_scalar_maps": 4838,
+          "local_xors": 6250000,
+          "basis_combine_xors": 746112,
+          "recombine_xors": 793216,
+          "total_xors": 7789328
+        },
+        {
+          "mode": "global-assisted",
+          "basis_vectors": 380,
+          "basis_scalar_entries": 2800,
+          "distinct_fixed_scalar_maps": 2769,
+          "local_xors": 3733072,
+          "basis_combine_xors": 309760,
+          "recombine_xors": 1640832,
+          "total_xors": 5683664
+        }
+      ],
+      "selected": "global-assisted",
+      "linear_xors_both_coordinates": 11367328,
+      "total_ands": 501518,
+      "total_xors": 13833092,
+      "assertions": 10973147
+    }
+  ],
+  "assertions": 10973147,
+  "scope": "Exact selected V29 interval coefficient networks for all registered slots, including full shared monomial and selector gate accounting. Fallback factors, other residual stages and complete verifier not synthesized."
+}
