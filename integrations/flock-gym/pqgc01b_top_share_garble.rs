@@ -80,7 +80,7 @@ fn parse(s:&str,parent:&str,shared:bool)->Result<Net,String>{
         }else{return Err("operation arity".into());}
     }
     let o:Vec<_>=l.next().ok_or("output")?.split_whitespace().collect();let outputs=numbers(&o)?;
-    if outputs.len()!=1||outputs[0]<2||outputs[0]>=w||w!=nw||l.next().is_some()||pc!=if shared{64}else{119}||ac+10177*pc as u64!=nf||xc+58017*pc as u64!=nx{return Err("expanded ledger".into());}
+    if outputs.len()!=1||outputs[0]<2||outputs[0]>=w||w!=nw||l.next().is_some()||pc!=(if shared{64}else{119})||ac+10177*pc as u64!=nf||xc+58017*pc as u64!=nx{return Err("expanded ledger".into());}
     Ok(Net{ops:rows,parent,ands:nf,gates:nf+nx,inputs:ni,outputs,virtual_wires:nw,shared,hashes:pc})
 }
 fn build<C:CircuitContext>(ctx:&mut C,inputs:&[WireId],net:&Net)->Vec<WireId>{
