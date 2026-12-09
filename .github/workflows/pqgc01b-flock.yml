@@ -1,4 +1,4 @@
-name: PQGC-01B Flock real cap schedule and endpoint circuits
+name: PQGC-01B Flock fixed final-parent sharing
 on:
   push:
     branches: [research/pqgc01b-flock]
@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 jobs:
-  cap-construction:
+  top-sharing-construction:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -19,24 +19,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Compile six exact schedule endpoint circuits and replay fixtures
+      - name: Compile matched final-parent plans for all six schedules
         run: |
           mkdir -p netlists
-          node --max-old-space-size=4096 integrations/flock-gym/cap_endpoints_v25.mjs netlists > netlists/construction.json
-          diff -u integrations/flock-gym/cap_endpoints_v25_receipt.json netlists/construction.json
-          (cd netlists && sha256sum *.pqgccp *-fixtures.json *-wiring.json construction.json > SHA256SUMS)
+          node --max-old-space-size=4096 integrations/flock-gym/top_share_v26.mjs netlists > netlists/construction.json
+          diff -u integrations/flock-gym/top_share_v26_receipt.json netlists/construction.json
+          (cd netlists && sha256sum *.pqgcts parent.pqgcsh fixtures.json construction.json > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
-          name: cap-endpoint-netlists-v25
+          name: top-sharing-netlists-v26
           path: netlists/
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cap-construction-v25
+          name: top-sharing-construction-v26
           path: |
             netlists/construction.json
             netlists/SHA256SUMS
-  native-cap-schedule:
+  native-top-sharing:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -65,6 +65,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p flock/receipts
+          python3 -m py_compile sidecar/integrations/flock-gym/instrument_v25.py sidecar/integrations/flock-gym/instrument_v26.py sidecar/integrations/flock-gym/compare_top_share_v26.py
           git -C sidecar rev-parse HEAD > flock/receipts/sidecar-head.txt
           git -C flock rev-parse HEAD > flock/receipts/upstream-head.txt
           test "$(cat flock/receipts/upstream-head.txt)" = d5050a6baaccec3270c0609dd74c9f8d75dd5f24
@@ -92,6 +93,7 @@ jobs:
           python3 sidecar/integrations/flock-gym/instrument_v20.py flock 2>&1 | tee -a flock/receipts/instrument.log
           python3 sidecar/integrations/flock-gym/instrument_v22.py flock 2>&1 | tee -a flock/receipts/instrument.log
           python3 sidecar/integrations/flock-gym/instrument_v25.py flock 2>&1 | tee -a flock/receipts/instrument.log
+          python3 sidecar/integrations/flock-gym/instrument_v26.py flock 2>&1 | tee -a flock/receipts/instrument.log
           git -C flock diff --check
       - name: Certify installed plans and verify identical full native proofs
         working-directory: flock
@@ -104,11 +106,11 @@ jobs:
           echo "$rc" > receipts/hash-profile.exit
           (cd .. && sha256sum -c flock/receipts/lock.sha256) || exit 1
           exit "$rc"
-      - name: Audit exact V23 replay and real cap geometry
+      - name: Audit exact V23 replay, cap geometry and ordered-child consistency
         working-directory: flock
         run: |
-          python3 ../sidecar/integrations/flock-gym/compare_cap_v25.py native receipts > receipts/cap-comparison.json
-          cat receipts/cap-comparison.json
+          python3 ../sidecar/integrations/flock-gym/compare_top_share_v26.py receipts > receipts/top-sharing-comparison.json
+          cat receipts/top-sharing-comparison.json
       - name: Hash all reports after audit
         if: always()
         working-directory: flock
@@ -117,12 +119,12 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: flock-native-cap-schedule-v25
+          name: flock-native-top-sharing-v26
           path: flock/receipts/
-  bitvm3-cap-garbling:
-    needs: cap-construction
+  bitvm3-top-sharing-garbling:
+    needs: top-sharing-construction
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     env:
       RAYON_NUM_THREADS: '4'
       CARGO_BUILD_JOBS: '4'
@@ -158,29 +160,34 @@ jobs:
           pkg=trace05b/integrations/bitvm3-nova/whir-bitvm
           grep -F 'af374b4a5bb5a805ecaea749c61ff446986e8f10' "$pkg/Cargo.toml" "$pkg/Cargo.lock" > receipts/garbler-pin.txt
           sha256sum "$pkg/Cargo.lock" > receipts/lock.sha256
-          cp sidecar/integrations/flock-gym/pqgc01b_cap_garble.rs "$pkg/src/bin/pqgc01b_cap_garble.rs"
+          cp sidecar/integrations/flock-gym/pqgc01b_top_share_garble.rs "$pkg/src/bin/pqgc01b_top_share_garble.rs"
       - name: Build pinned streaming garbler
         shell: bash
         run: |
           export CARGO_TARGET_DIR="$PWD/target-garbler"
           set +e
-          /usr/bin/time -v cargo build --release --locked --manifest-path trace05b/integrations/bitvm3-nova/whir-bitvm/Cargo.toml --bin pqgc01b_cap_garble 2>&1 | tee receipts/build.log
+          /usr/bin/time -v cargo build --release --locked --manifest-path trace05b/integrations/bitvm3-nova/whir-bitvm/Cargo.toml --bin pqgc01b_top_share_garble 2>&1 | tee receipts/build.log
           rc=${PIPESTATUS[0]}
           echo "$rc" > receipts/build.exit
           sha256sum -c receipts/lock.sha256 || exit 1
           exit "$rc"
-      - name: Measure complete Slim L0 cap endpoint acceptance
+      - name: Measure matched Slim L0 final-parent stages
         shell: bash
         run: |
           set +e
-          /usr/bin/time -v target-garbler/release/pqgc01b_cap_garble netlists/slim-l0.pqgccp netlists/slim-l0-fixtures.json receipts 2>&1 | tee receipts/run.log
-          rc=${PIPESTATUS[0]}
-          echo "$rc" > receipts/run.exit
-          rm -f receipts/temporary*.ct
-          exit "$rc"
-      - name: Audit authenticated outputs and exact query wiring
+          failed=0
+          for arm in baseline shared; do
+            mkdir -p "receipts/$arm"
+            /usr/bin/time -v target-garbler/release/pqgc01b_top_share_garble "$arm" "netlists/$arm.pqgcts" netlists/parent.pqgcsh netlists/fixtures.json "receipts/$arm" 2>&1 | tee "receipts/$arm/run.log"
+            rc=${PIPESTATUS[0]}
+            echo "$rc" > "receipts/$arm/run.exit"
+            rm -f "receipts/$arm/"temporary*.ct
+            if [ "$rc" -ne 0 ]; then failed=1; fi
+          done
+          exit "$failed"
+      - name: Audit matched expanded gate counts and every indexed input proof
         run: |
-          python3 sidecar/integrations/flock-gym/compare_cap_v25.py garbling receipts netlists > receipts/comparison.json
+          python3 sidecar/integrations/flock-gym/compare_top_garble_v26.py receipts netlists > receipts/comparison.json
           cat receipts/comparison.json
       - name: Hash reports
         if: always()
@@ -190,7 +197,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: pqgc01b-cap-garbling-v25
+          name: pqgc01b-top-sharing-garbling-v26
           path: |
             receipts/
             !receipts/**/*.ct
