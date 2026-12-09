@@ -1,0 +1,180 @@
+{
+  "schema": "pqgc01b-merged-transcript-receipt/v40",
+  "upstream": "d5050a6baaccec3270c0609dd74c9f8d75dd5f24",
+  "circuit": {
+    "schema": "pqgc01b-merged-transcript-circuit/v40",
+    "inputs": 133248,
+    "outputs": 28101,
+    "gates": 25731949,
+    "ands": 3781853,
+    "xors": 21950096,
+    "serialized_bytes": 308895816,
+    "conditional_ciphertext_bytes": 60509648,
+    "compressions": 401,
+    "newCompressions": 205,
+    "newHashGates": 13897480,
+    "newHashAnds": 2057330,
+    "newPredicateGates": 288,
+    "newPredicateAnds": 144,
+    "suffixGates": 11834181,
+    "suffixAnds": 1724379,
+    "suffixNetlistSha256": "b68efbf64f833e25f1eda758c77999f5fa5f4847842e5ce81d34e6d7dbedeb89",
+    "gateChecks": 25731949,
+    "hashBitChecks": 419840,
+    "suffixOutputBitChecks": 60180,
+    "outputBitChecks": 112404,
+    "fixtures": 4,
+    "accepted": 1,
+    "newShapeHistogram": [
+      {
+        "shape": {
+          "iv": false,
+          "live": 64,
+          "len": 64,
+          "flags": 64,
+          "counter": "0000000000000000",
+          "out": "full"
+        },
+        "rows": 133,
+        "gates_each": 69380,
+        "ands_each": 10298
+      },
+      {
+        "shape": {
+          "iv": false,
+          "live": 56,
+          "len": 64,
+          "flags": 128,
+          "counter": "f10c504000000003",
+          "out": "full"
+        },
+        "rows": 1,
+        "gates_each": 66844,
+        "ands_each": 9878
+      },
+      {
+        "shape": {
+          "iv": false,
+          "live": 0,
+          "len": 0,
+          "flags": 128,
+          "counter": "0000000000000000",
+          "out": "full"
+        },
+        "rows": 6,
+        "gates_each": 48995,
+        "ands_each": 6938
+      },
+      {
+        "shape": {
+          "iv": false,
+          "live": 8,
+          "len": 64,
+          "flags": 128,
+          "counter": "f10c501000000003",
+          "out": "full"
+        },
+        "rows": 1,
+        "gates_each": 51556,
+        "ands_each": 7358
+      },
+      {
+        "shape": {
+          "iv": false,
+          "live": 8,
+          "len": 64,
+          "flags": 128,
+          "counter": "f10c501000000006",
+          "out": "full"
+        },
+        "rows": 1,
+        "gates_each": 51556,
+        "ands_each": 7358
+      },
+      {
+        "shape": {
+          "iv": false,
+          "live": 56,
+          "len": 64,
+          "flags": 128,
+          "counter": "f10c504000000002",
+          "out": "full"
+        },
+        "rows": 62,
+        "gates_each": 66843,
+        "ands_each": 9878
+      },
+      {
+        "shape": {
+          "iv": false,
+          "live": 40,
+          "len": 64,
+          "flags": 128,
+          "counter": "f10c503000000008",
+          "out": "full"
+        },
+        "rows": 1,
+        "gates_each": 61748,
+        "ands_each": 9038
+      }
+    ]
+  },
+  "netlist_sha256": "2e4fbd353e04cc83e2462cf572b4b9d0a3880a7ef281e4653018e6bae338edf7",
+  "fixtures": [
+    {
+      "kind": "honest",
+      "powPassed": 80,
+      "powChecks": 80,
+      "input_sha256": "a6dc3b816aed9ed8de765a86409a131f6293c1d4123d337093c25c6f1ea414d4",
+      "expected_output_sha256": "3ac010feca5407f436ae57f9478d5239932977c55f6402dd6d09eef1b6ecc90e"
+    },
+    {
+      "kind": "merged_nonce",
+      "powPassed": 18,
+      "powChecks": 80,
+      "input_sha256": "2ebd3db0ef68e5cd1f888b5a947378d76d65cbe9e6ea8214aa73a49051082e01",
+      "expected_output_sha256": "67836de3d774fa2ab1054cd8ac1acce26eb15b612c34157fa3c17d60d3082135"
+    },
+    {
+      "kind": "assist_message",
+      "powPassed": 36,
+      "powChecks": 80,
+      "input_sha256": "8cebd0a8358f30bdbef9ece3b52c7804aa70e765dc492ce8af81e1da5e4ac69f",
+      "expected_output_sha256": "3e31aed1ab0eec6dfae811c42cc82355a1e2ef677525d37da61235befe886e7e"
+    },
+    {
+      "kind": "inner_cap",
+      "powPassed": 67,
+      "powChecks": 80,
+      "input_sha256": "3edc1c4c7cb096ca9c9d2ada979d705afc22dc5ed2ecc3de9f994ccb32977e01",
+      "expected_output_sha256": "5b2cdc5eb62712348fdd9d423e3a1f3cbc952278f9bf8e11f4a6d03ee18f5c88"
+    }
+  ],
+  "syntheticGrindAttempts": 147476,
+  "nativeSchedule": {
+    "events": 567,
+    "traceRows": 574,
+    "stateSnapshots": 5,
+    "powChecks": 80,
+    "derivedRhoBits": 1920,
+    "derivedHandoffBits": 256,
+    "pendingJoinBits": 256,
+    "oldInputs": 1241540,
+    "derivedOldBits": 16580,
+    "compactExternalBits": 1311872
+  },
+  "archivedHashCoverage": {
+    "full": 518,
+    "covered": 401,
+    "remaining": 117,
+    "shapeCountsWithinArchive": true
+  },
+  "ledger": {
+    "prior": 1077183744,
+    "alreadyChargedNewHashAnds": 2057330,
+    "newPredicateAnds": 144,
+    "extraBytes": 2304,
+    "prospective": 1077186048
+  },
+  "scope": "Transcript proof-of-work, challenge provenance and fork/join state only; earlier incoming CV and ring-switch, merged/assist and PIOP arithmetic acceptance remain external. Hosted native replay and actual garbling are separate gates."
+}
