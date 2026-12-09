@@ -68,7 +68,18 @@ jobs:
           done
           node --max-old-space-size=4096 "$d/final_residual_v33.mjs" direct netlists netlists/f128.bristol netlists/f256.bristol > receipts/direct-construction.json
           diff -u "$d/final_residual_v33_direct_receipt.json" receipts/direct-construction.json
-          node --max-old-space-size=4096 "$d/connect_residual_v33.mjs" netlists > receipts/construction.json
+          for mode in dense lane; do
+            node "$d/original_basis_v34.mjs" "$mode" netlists netlists/f128.bristol netlists/f256.bristol > "receipts/$mode-basis.json"
+            cp "netlists/$mode-fixtures.json" receipts/
+          done
+          python3 - "$d" <<'PY'
+          import json,sys
+          from pathlib import Path
+          original=json.loads((Path(sys.argv[1])/"original_basis_v34_receipt.json").read_text())
+          for mode,arm in zip(("dense","lane"),original["arms"],strict=True):
+              assert json.loads(Path(f"receipts/{mode}-basis.json").read_text())==arm
+          PY
+          node --max-old-space-size=4096 "$d/connect_residual_v35.mjs" netlists > receipts/construction.json
           rm netlists/slim-residual-l*.pqgcpb netlists/direct.pqgcpb netlists/dense.pqgcpb netlists/lane.pqgcpb
           cp "netlists/$ARM-fixtures.json" receipts/
           sha256sum netlists/*.bristol "netlists/$ARM.pqgcpb" > receipts/netlist-sha256.txt
@@ -150,7 +161,7 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          pattern: final-arithmetic-v33-*
+          pattern: final-arithmetic-v35-*
           path: arm-receipts
           merge-multiple: false
       - uses: dtolnay/rust-toolchain@stable
@@ -160,7 +171,7 @@ jobs:
         run: |
           mkdir -p receipts fixtures
           for arm in connected; do
-            (cd "arm-receipts/final-arithmetic-v33-$arm" && sha256sum -c SHA256SUMS)
+            (cd "arm-receipts/final-arithmetic-v35-$arm" && sha256sum -c SHA256SUMS)
           done
           python3 sidecar/integrations/flock-gym/compare_basis_v35.py prepare arm-receipts/final-arithmetic-v35-connected fixtures
           git -C flock rev-parse HEAD > receipts/upstream-head.txt
