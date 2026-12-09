@@ -1,0 +1,31 @@
+{
+  "schema": "pqgc01b-final-tail-stream-replay/v33",
+  "rows": [
+    {
+      "mode": "direct",
+      "gates": 7348111,
+      "ands": 156150,
+      "fixtures": 16,
+      "exact_receipt": true,
+      "matched_fixture_bytes": true
+    },
+    {
+      "mode": "grouped",
+      "gates": 7083251,
+      "ands": 157734,
+      "fixtures": 16,
+      "exact_receipt": true,
+      "matched_fixture_bytes": true
+    },
+    {
+      "mode": "dot-first",
+      "gates": 7240701,
+      "ands": 160620,
+      "fixtures": 16,
+      "exact_receipt": true,
+      "matched_fixture_bytes": true
+    }
+  ],
+  "matched_cases": 16,
+  "scope": "In-memory stream sink checks every gate record, exact prior receipts and fixture payload equality; filesystem and Rust measurement pending."
+}
