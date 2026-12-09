@@ -1,0 +1,25 @@
+{
+  "schema": "pqgc01b-v24-native-archive/v1",
+  "head": "fde3d48917a7dcc74241be109162b90acb13f0a7",
+  "run": 48217221998,
+  "job": 148008150515,
+  "conclusion": "success",
+  "native_exit": 0,
+  "file_log_audit": "success",
+  "artifact": 16243309471,
+  "github_reported_zip_digest": "sha256:ec160b760b51ad739071531eeae40a1a6c3df2b1e180edd8801e791d90a0220b",
+  "independent_zip_rehash": false,
+  "rows": [],
+  "comparison": {
+    "schema": "pqgc01b-bound-native-audit/v24",
+    "cases": 48,
+    "challenge_words": 132,
+    "continuation_checks": 33,
+    "rejected_pow": 15,
+    "fixtures_sha256": {
+      "256": "562f0a3e99b1269b3f6ab5d55fd71f7ac0b1b154f1bcf4308a29e4673dbf1750",
+      "736": "2e17a9fcff47027cfc6d24c0ee143e640ec23e4da652bd402a91bfc25ef16289"
+    },
+    "native_reference_passed": true
+  }
+}
