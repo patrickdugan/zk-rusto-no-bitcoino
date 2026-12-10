@@ -1,4 +1,4 @@
-name: PQGC-01B Flock full transcript V41
+name: PQGC-01B Flock connected zerocheck V42
 on:
   push:
     branches: [research/pqgc01b-flock]
@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 jobs:
-  full-transcript:
+  zerocheck-transcript:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -33,7 +33,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: 1.100.1
-      - name: Reproduce exact transcript and local receipt
+      - name: Reproduce transcript, zerocheck and connected circuit
         run: |
           mkdir -p receipts netlists
           d=sidecar/integrations/flock-gym
@@ -41,15 +41,26 @@ jobs:
           diff -u "$d/mixed675_bristol_receipt.json" receipts/f128-construction.json
           node --max-old-space-size=4096 "$d/inner_transcript_v39.mjs" netlists netlists/f128.bristol > receipts/v39-construction.json
           node --max-old-space-size=4096 "$d/merged_transcript_v40.mjs" netlists netlists/inner-transcript.pqgcpb > receipts/v40-construction.json
-          node --max-old-space-size=4096 "$d/full_transcript_v41.mjs" netlists netlists/merged-transcript.pqgcpb > receipts/construction.json
-          cp netlists/full-transcript-fixtures.json receipts/
+          node --max-old-space-size=4096 "$d/full_transcript_v41.mjs" netlists netlists/merged-transcript.pqgcpb > receipts/v41-construction.json
+          node "$d/extension_fragments_v21.mjs" netlists/f128.bristol netlists > receipts/inverse-construction.json
+          diff -u "$d/extension_fragments_v21_receipt.json" receipts/inverse-construction.json
+          node "$d/batch_inverse_v42.mjs" > receipts/batch-inverse.json
+          diff -u "$d/batch_inverse_v42_receipt.json" receipts/batch-inverse.json
+          python3 "$d/ledger_v42.py" > receipts/ledger.json
+          diff -u "$d/ledger_v42_receipt.json" receipts/ledger.json
+          node --max-old-space-size=4096 "$d/zerocheck_v42.mjs" netlists netlists/f128.bristol netlists/inverse6750.bristol > receipts/zerocheck-construction.json
+          node --max-old-space-size=4096 "$d/connect_zerocheck_v42.mjs" netlists netlists/full-transcript.pqgcpb netlists/zerocheck.pqgcpb > receipts/construction.json
+          cp netlists/zerocheck-fixtures.json netlists/zerocheck-transcript-fixtures.json receipts/
+          node "$d/connected_controls_v42.mjs" netlists 64e4122e30f522e56015afb471c1b86bf63564f51e8152bb9fae8732e02a999a > receipts/connected-controls.json
+          diff -u "$d/connected_controls_v42_receipt.json" receipts/connected-controls.json
           node "$d/dependency_v41.mjs" netlists/full-transcript-fixtures.json > receipts/dependency.json
           diff -u "$d/dependency_v41_receipt.json" receipts/dependency.json
-          python3 "$d/make_bundle_v41.py" --check > receipts/sources-bundle.json
+          python3 "$d/make_bundle_v42.py" --check > receipts/sources-bundle.json
           python3 - "$d" <<'PY'
           import json,sys
           from pathlib import Path
-          assert json.loads(Path("receipts/construction.json").read_text())==json.loads((Path(sys.argv[1])/"full_transcript_v41_receipt.json").read_text())["circuit"]
+          for generated, registered in (("v41-construction.json", "full_transcript_v41_receipt.json"), ("zerocheck-construction.json", "zerocheck_v42_receipt.json"), ("construction.json", "connected_zerocheck_v42_receipt.json")):
+              assert json.loads((Path("receipts")/generated).read_text())==json.loads((Path(sys.argv[1])/registered).read_text())["circuit"]
           PY
           sha256sum netlists/*.pqgcpb > receipts/netlist-sha256.txt
       - name: Verify pins and build locked streaming garbler
@@ -62,28 +73,28 @@ jobs:
           sha256sum "$pkg/Cargo.lock" > receipts/lock.sha256
           rustc -Vv > receipts/toolchain.txt
           lscpu > receipts/cpu.txt
-          cp sidecar/integrations/flock-gym/pqgc01b_transcript_v41_garble.rs "$pkg/src/bin/pqgc01b_transcript_v41_garble.rs"
+          cp sidecar/integrations/flock-gym/pqgc01b_zerocheck_v42_garble.rs "$pkg/src/bin/pqgc01b_zerocheck_v42_garble.rs"
           export CARGO_TARGET_DIR="$PWD/target-garbler"
           set +e
-          /usr/bin/time -v cargo build --release --locked --manifest-path "$pkg/Cargo.toml" --bin pqgc01b_transcript_v41_garble 2>&1 | tee receipts/build.log
+          /usr/bin/time -v cargo build --release --locked --manifest-path "$pkg/Cargo.toml" --bin pqgc01b_zerocheck_v42_garble 2>&1 | tee receipts/build.log
           rc=${PIPESTATUS[0]}
           echo "$rc" > receipts/build.exit
           sha256sum -c receipts/lock.sha256 || exit 1
           exit "$rc"
-      - name: Measure actual transcript garbling on four fixtures
+      - name: Measure actual connected garbling on four fixtures
         shell: bash
         run: |
-          arm="full-transcript"
+          arm="zerocheck-transcript"
           sha256sum -c receipts/netlist-sha256.txt
           set +e
-          /usr/bin/time -v target-garbler/release/pqgc01b_transcript_v41_garble "$arm" "netlists/$arm.pqgcpb" "receipts/$arm-fixtures.json" receipts 2>&1 | tee receipts/run.log
+          /usr/bin/time -v target-garbler/release/pqgc01b_zerocheck_v42_garble "$arm" "netlists/$arm.pqgcpb" "receipts/$arm-fixtures.json" receipts 2>&1 | tee receipts/run.log
           rc=${PIPESTATUS[0]}
           echo "$rc" > receipts/run.exit
           rm -f receipts/temporary*.ct
           exit "$rc"
       - name: Audit component receipts
         run: |
-          python3 sidecar/integrations/flock-gym/compare_transcript_v41.py garble receipts netlists > receipts/comparison.json
+          python3 sidecar/integrations/flock-gym/compare_zerocheck_v42.py garble receipts netlists > receipts/comparison.json
           cat receipts/comparison.json
       - name: Hash receipts
         if: always()
@@ -93,12 +104,12 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: transcript-v41-garbled
+          name: zerocheck-v42-garbled
           path: |
             receipts/
             !receipts/**/*.ct
   native-connected:
-    needs: full-transcript
+    needs: zerocheck-transcript
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
@@ -114,7 +125,7 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          name: transcript-v41-garbled
+          name: zerocheck-v42-garbled
           path: garbled-receipts
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -199,7 +210,13 @@ jobs:
           node --max-old-space-size=4096 "$d/merged_transcript_v40.mjs" netlists netlists/inner-transcript.pqgcpb > receipts/merged-transcript-construction.json
           diff -u garbled-receipts/v40-construction.json receipts/merged-transcript-construction.json
           node --max-old-space-size=4096 "$d/full_transcript_v41.mjs" netlists netlists/merged-transcript.pqgcpb > receipts/full-transcript-construction.json
-          diff -u garbled-receipts/construction.json receipts/full-transcript-construction.json
+          diff -u garbled-receipts/v41-construction.json receipts/full-transcript-construction.json
+          node "$d/extension_fragments_v21.mjs" netlists/f128.bristol netlists > receipts/inverse-construction.json
+          diff -u garbled-receipts/inverse-construction.json receipts/inverse-construction.json
+          node --max-old-space-size=4096 "$d/zerocheck_v42.mjs" netlists netlists/f128.bristol netlists/inverse6750.bristol > receipts/zerocheck-construction.json
+          diff -u garbled-receipts/zerocheck-construction.json receipts/zerocheck-construction.json
+          node --max-old-space-size=4096 "$d/connect_zerocheck_v42.mjs" netlists netlists/full-transcript.pqgcpb netlists/zerocheck.pqgcpb > receipts/zerocheck-transcript-construction.json
+          diff -u garbled-receipts/construction.json receipts/zerocheck-transcript-construction.json
           sha256sum -c garbled-receipts/netlist-sha256.txt
       - name: Capture one deterministic actual native proof
         shell: bash
@@ -213,8 +230,10 @@ jobs:
           git -C flock rev-parse HEAD > receipts/upstream-head.txt
           sha256sum flock/Cargo.lock > receipts/lock.sha256
           d=sidecar/integrations/flock-gym
-          python3 -m py_compile "$d/instrument_v41_reference.py" "$d/compare_transcript_v41.py"
-          python3 "$d/instrument_v41_reference.py" flock
+          python3 -m py_compile "$d/instrument_v42_reference.py" "$d/compare_zerocheck_v42.py"
+          python3 "$d/ledger_v42.py" flock > receipts/ledger.json
+          diff -u garbled-receipts/ledger.json receipts/ledger.json
+          python3 "$d/instrument_v42_reference.py" flock
           git -C flock diff --check
           export PQGC_V39_DIR="$PWD/native-synthetic"
           set +e
@@ -223,14 +242,18 @@ jobs:
           echo "$rc" > receipts/native.exit
           sha256sum -c receipts/lock.sha256 || exit 1
           exit "$rc"
-      - name: Replay full actual transcript through V38
+      - name: Replay native zerocheck and transcript through V38
         run: |
           d=sidecar/integrations/flock-gym
-          hash="$(awk '$2 == "netlists/full-transcript.pqgcpb" {print $1}' garbled-receipts/netlist-sha256.txt)"
-          node --max-old-space-size=4096 "$d/replay_native_v41.mjs" native-synthetic netlists netlists/v37-connected.pqgcpb "$hash" > receipts/v41-replay.json
-          python3 "$d/negative_native_v41.py" native-synthetic netlists netlists/v37-connected.pqgcpb "$hash" > receipts/v41-parser-negatives.json
-          python3 "$d/compare_transcript_v41.py" native receipts garbled-receipts > receipts/v41-comparison.json
-          cat receipts/v41-comparison.json
+          hash="$(awk '$2 == "netlists/zerocheck-transcript.pqgcpb" {print $1}' garbled-receipts/netlist-sha256.txt)"
+          old_hash="$(awk '$2 == "netlists/full-transcript.pqgcpb" {print $1}' garbled-receipts/netlist-sha256.txt)"
+          node --max-old-space-size=4096 "$d/replay_native_v42.mjs" native-synthetic netlists netlists/v37-connected.pqgcpb "$hash" > receipts/v42-replay.json
+          node "$d/zerocheck_controls_v42.mjs" native-synthetic netlists 4c31cecb3ce90c34d0613a14d816203310c454e9429e25240da748a642457d79 > receipts/zerocheck-controls.json
+          diff -u "$d/zerocheck_controls_v42_receipt.json" receipts/zerocheck-controls.json
+          python3 "$d/negative_native_v41.py" native-synthetic netlists netlists/v37-connected.pqgcpb "$old_hash" > receipts/v41-parser-negatives.json
+          python3 "$d/negative_native_v42.py" native-synthetic netlists netlists/v37-connected.pqgcpb "$hash" > receipts/v42-parser-negatives.json
+          python3 "$d/compare_zerocheck_v42.py" native receipts garbled-receipts > receipts/v42-comparison.json
+          cat receipts/v42-comparison.json
       - name: Hash aggregate receipts
         if: always()
         run: |
@@ -239,5 +262,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: transcript-v41-native
+          name: zerocheck-v42-native
           path: receipts/

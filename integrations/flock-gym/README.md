@@ -1,21 +1,21 @@
 # PQGC-01B — Flock/Ligerito verifier-cost feasibility
 
-Status: TRANSCRIPT_V41_LOCAL_PASS; HOSTED_V41_PASS; HOSTED_V40_PASS; COMPLETE_VERIFIER_UNMEASURED.
+Status: ZEROCHECK_V42_LOCAL_PASS; HOSTED_V42_PENDING; HOSTED_V41_PASS; COMPLETE_VERIFIER_UNMEASURED.
 Research only. No change to root crate, bridge acceptance, custody, or Bitcoin settlement.
 Base: b1eeb8ccb397d8f50518ea4acbd85ce1badbce56 (main).
 WHIR reference: 795666a6ab0912b876aad3ef35b7f9dc187574dc, integrations/bitvm3-nova/whir-bitvm/TRACE05B.md.
 Flock source: https://github.com/succinctlabs/flock/tree/d5050a6baaccec3270c0609dd74c9f8d75dd5f24
 Separate branch from main because TRACE-05B is closed and diverged from main. No application-specific statement implementation in the sidecar.
 
-## Current result: V41
+## Current result: V42
 
-[FULL_TRANSCRIPT_V41.md](FULL_TRANSCRIPT_V41.md) records the complete fixed 256-block Slim/chain transcript from the constant BLAKE3 IV and registered public statement. It derives V40's incoming CV, shares the initial cap with cap0, covers all 518 archived hash rows and checks 109 nonce predicates. The physical circuit has 33,653,671 gates and 4,954,447 AND gates. Four actual local garblings each used 79,271,152 ciphertext bytes, with median garbling 2.400 seconds and evaluation 1.936 seconds.
+[ZEROCHECK_V42.md](ZEROCHECK_V42.md) records the fixed Phi8 zerocheck physically connected to V41's full transcript. The circuit derives its interpolation challenge and round coordinates from shared observations, compares the proof's final C field with C(z), and enforces the final AB product. It has 38,871,941 gates and 5,098,946 AND gates, using 81,583,136 ciphertext bytes per actual garbling session. Four local sessions passed with median garbling 2.859 seconds and evaluation 2.292 seconds.
 
-The native connected replay passed 30,448 captured-byte comparisons, all 220 queries, 32,768 cap bits, the 2,048-byte shared statement cap and the complete 1,241,540-bit V38 vector. Honest acceptance was one; each early-nonce, cap and final-a mutation rejected. Nine single-bit dependency controls and seven framing/source mutants passed. [native_v41_local_receipt.json](native_v41_local_receipt.json) archives the local observations. [Hosted run 48430007406](https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48430007406) passed both jobs at commit `9c4119fb72cb5a2c29c5ff11dce2a1c97193ef2f`; root Rust CI also passed. [native_v41_receipt.json](native_v41_receipt.json) records the hosted results and independently verified artifact hashes.
+The captured native proof passes the connected circuit and modular V38/V37 replay. A changed final C preserves all transcript, prior arithmetic and Merkle acceptance while the new equality rejects it. All 52 intermediate scalar diagnostics and 36 returned claim words agree with native execution. Independent controls cover all 128 Phi8 nodes and every variable zero-divisor position. The zero-safe batch inverse retains native `inv(0)=0` and adds no inverse witness.
 
-The conditional full component ledger is 1,077,187,136 bytes. Earlier zerocheck/lincheck, ring-switch, merged/assist endpoints and matrix arithmetic obligations remain open. The next proposed module closes the fixed Phi8 zerocheck arithmetic using V41's shared proof inputs and derived challenge outputs.
+The next arithmetic boundary is lincheck. Ring-switch, merged/assist endpoints and matrix discharge also remain open. The replacement audit reduces the full conditional component ledger to 1,074,876,720 bytes. Whole-verifier garbling remains unmeasured.
 
-[V40's completed hosted results](MERGED_TRANSCRIPT_V40.md) and [aggregate receipt](native_v40_receipt.json) are archived at base commit `12f8e07c3d3b73422963e3c4ca2f3718f680a65c`. Both V40 hosted jobs and root Rust CI passed. [V39's completed hosted results](INNER_TRANSCRIPT_V39.md) remain available. The sections below record the original primitive study and advancement criteria.
+[V41's complete transcript report](FULL_TRANSCRIPT_V41.md), [hosted results](native_v41_receipt.json), [V40's report](MERGED_TRANSCRIPT_V40.md) and [V39's report](INNER_TRANSCRIPT_V39.md) retain prior measurements. V41's hosted workflow and root Rust CI passed at `9c4119fb72cb5a2c29c5ff11dce2a1c97193ef2f`. The sections below record the original primitive study and advancement criteria.
 
 ## Original primitive reference
 

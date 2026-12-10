@@ -1,0 +1,185 @@
+{
+  "schema": "pqgc01b-ledger-replacement/v42",
+  "upstream": "d5050a6baaccec3270c0609dd74c9f8d75dd5f24",
+  "unitCiphertextBytesPerAnd": 16,
+  "priorConditionalBytes": 1077187136,
+  "removedZerocheckAnds": 288900,
+  "addedExactArithmeticAnds": 144498,
+  "addedConnectorAnds": 1,
+  "localConnectedDeltaAnds": 144499,
+  "localConnectedDeltaBytes": 2311984,
+  "netReductionAnds": 144401,
+  "netReductionBytes": 2310416,
+  "conditionalFullLedgerBytes": 1074876720,
+  "replacement": [
+    {
+      "component": "Phi8 interpolation",
+      "oldAnds": 85725,
+      "newAnds": 85725
+    },
+    {
+      "component": "Friendly medium ratio products",
+      "oldAnds": 2700,
+      "newAnds": 0
+    },
+    {
+      "component": "Sixteen round products",
+      "oldAnds": 64800,
+      "newAnds": 33750
+    },
+    {
+      "component": "Final A times B",
+      "oldAnds": 675,
+      "newAnds": 675
+    },
+    {
+      "component": "Twenty charged deterministic inverses replaced by one zero-safe batch of nine",
+      "oldAnds": 135000,
+      "newAnds": 24093
+    },
+    {
+      "component": "Two field equalities and two acceptance conjunctions",
+      "oldAnds": 0,
+      "newAnds": 256
+    }
+  ],
+  "legacySourceCount": {
+    "interpolationProducts": 127,
+    "friendlyMediumProducts": 4,
+    "roundProducts": 96,
+    "finalProduct": 1,
+    "noninverseProducts": 228,
+    "friendlyMediumInverses": 4,
+    "friendlyRoundInverses": 7,
+    "outerRoundInverses": 9,
+    "totalInverses": 20,
+    "nativeProductsPerInverse": 255,
+    "nativeInverseProducts": 5100,
+    "rawZerocheckProducts": 5328,
+    "unchangedLincheckProducts": 152,
+    "conservedRawPiopProducts": 5480,
+    "archivedRawPiopProducts": 5480,
+    "remainingUnreplacedNativeInverseCharges": 0
+  },
+  "inverseBranch": {
+    "v20TotalizedWitnessAndsEach": 1057,
+    "v23DeterministicAndsEach": 6750,
+    "v23DeterministicPremiumBytes": 1821760,
+    "selectedBy": "compare_top_share_v26.py: prior conditional_deterministic_inverse_proxy_bytes",
+    "v26DeterministicPriorBytes": 1137766384
+  },
+  "lineage": [
+    {
+      "stage": "V20 field/extension estimate with totalized reciprocal witnesses",
+      "bytes": 1147714528
+    },
+    {
+      "stage": "V23 specialized hash shapes",
+      "deltaBytes": -11769904,
+      "bytes": 1135944624
+    },
+    {
+      "stage": "V23 deterministic inverse branch selected by V26",
+      "deltaBytes": 1821760,
+      "bytes": 1137766384
+    },
+    {
+      "stage": "V25 explicit cap/path predicates",
+      "deltaBytes": 6828016,
+      "bytes": 1144594400
+    },
+    {
+      "stage": "V26 shared top parent hashes",
+      "deltaBytes": -13014464,
+      "bytes": 1131579936
+    },
+    {
+      "stage": "V28 restricted query products",
+      "deltaBytes": -40949616,
+      "bytes": 1090630320
+    },
+    {
+      "stage": "V29 shared prefix products",
+      "deltaBytes": -5735872,
+      "bytes": 1084894448
+    },
+    {
+      "stage": "V31 uniform ANF selector correction",
+      "deltaBytes": 9728,
+      "bytes": 1084904176
+    },
+    {
+      "stage": "V32 complete induced residual",
+      "deltaBytes": -2433712,
+      "bytes": 1082470464
+    },
+    {
+      "stage": "V33 final residual arithmetic",
+      "deltaBytes": -2343600,
+      "bytes": 1080126864
+    },
+    {
+      "stage": "V34 original basis; V35 preserves this budget",
+      "deltaBytes": -368688,
+      "bytes": 1079758176
+    },
+    {
+      "stage": "V36 running claim",
+      "deltaBytes": -129600,
+      "bytes": 1079628576
+    },
+    {
+      "stage": "V37 enforced sum",
+      "deltaBytes": -2457840,
+      "bytes": 1077170736
+    },
+    {
+      "stage": "V38 Merkle conjunction",
+      "deltaBytes": 16,
+      "bytes": 1077170752
+    },
+    {
+      "stage": "V39 transcript/target predicates",
+      "deltaBytes": 12992,
+      "bytes": 1077183744
+    },
+    {
+      "stage": "V40 transcript predicates",
+      "deltaBytes": 2304,
+      "bytes": 1077186048
+    },
+    {
+      "stage": "V41 transcript predicates",
+      "deltaBytes": 1088,
+      "bytes": 1077187136
+    },
+    {
+      "stage": "V42 replaces the charged zerocheck block",
+      "deltaBytes": -2310416,
+      "bytes": 1074876720
+    }
+  ],
+  "nativeSourceSha256": {
+    "crates/flock-core/src/zerocheck.rs": "c9d23367b3769898f90e7dc7d8d8de63990baca98ee8f739b4af10238ab019cb",
+    "crates/flock-core/src/zerocheck/multilinear.rs": "89e2cd63331d53d68c623ec25222a0111f46c2eba203ba8efbb7a5694b387b89",
+    "crates/flock-core/src/zerocheck/univariate_skip_optimized.rs": "68d92106a52be64d91ec8874e6a74d034643f8a2813bc4b683e248e346008e51",
+    "crates/flock-core/src/lincheck/union.rs": "3577ca4d441313423e6c8f4319243cbd7a91d3ddbe5840450dc8164b1f71f5f2",
+    "crates/flock-field/src/gf2_128.rs": "78f6b98e447969f2c1f80bb9aac7b49dd382595202fca477d80f68545b231246"
+  },
+  "localSourceSha256": {
+    "native_profile_v20.rs": "413e209f07fbd4115df3878610996acd735149670f0437d8b93aa2d952dc68f0",
+    "instrument_v3.py": "93da008dc97cc51f4b10330d28cb7717afe05d8e8fc82f53282fc0d66612f942",
+    "interpolation.rs": "cef1cb4449a6e17c49903bac9a1dea8f33622fca9b09f246d11b0c60ee5975a4",
+    "hash_shape_audit.mjs": "2342c984a22d0252c617d3b37982415e9199f71471a8922163393b22fbc08b74",
+    "compare_top_share_v26.py": "a47d703f3e27f3876bf3e5738481c3c04fdd2ce6b6ac9294cf4224217af99e27"
+  },
+  "assertions": {
+    "priorLineageVerified": true,
+    "rawPiopProductSubtotalConserved": true,
+    "allTwentyInversesAttributedToZerocheck": true,
+    "oldInterpolationChargeRetainedOnce": true,
+    "oldZerocheckChargeRemovedBeforeReplacement": true,
+    "currentCircuitCountsVerified": true
+  },
+  "scope": "Conditional full component ledger for fixed Slim/chain rank256. V42 replaces the previously charged zerocheck products and deterministic inverses. Lincheck, matrix, ring-switch, merged and assist charges remain. The complete verifier has not been garbled."
+}
