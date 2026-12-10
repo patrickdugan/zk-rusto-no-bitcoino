@@ -1,0 +1,64 @@
+name: HeckeFolds HF-02
+
+on:
+  pull_request:
+    paths:
+      - 'research/heckefolds/hf02/**'
+      - '.github/workflows/heckefolds-hf02.yml'
+  push:
+    branches:
+      - 'research/heckefolds-*'
+    paths:
+      - 'research/heckefolds/hf02/**'
+      - '.github/workflows/heckefolds-hf02.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-algebra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s research/heckefolds/hf02 -p 'test_*.py' -v
+
+  whir-backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CARGO_TERM_COLOR: never
+      RAYON_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Record toolchain
+        run: rustc --version
+      - name: Build pinned WHIR adapter
+        run: cargo build --release --manifest-path research/heckefolds/hf02/whir_adapter/Cargo.toml
+      - name: Adapter tests
+        run: cargo test --release --manifest-path research/heckefolds/hf02/whir_adapter/Cargo.toml
+      - name: Prepare synthetic word fixtures
+        run: python -m research.heckefolds.hf02.prepare_requests --output-dir /tmp/hf02-requests
+      - name: Run actual commitment and opening proofs
+        run: >-
+          python -m research.heckefolds.hf02.run_whir_suite
+          --binary research/heckefolds/hf02/whir_adapter/target/release/heckefolds-whir-hf02
+          --requests /tmp/hf02-requests
+          --output /tmp/hf02-receipts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hf02-whir-receipts
+          path: |
+            /tmp/hf02-receipts
+            /tmp/hf02-requests
+            research/heckefolds/hf02/whir_adapter/Cargo.lock
+          if-no-files-found: warn
