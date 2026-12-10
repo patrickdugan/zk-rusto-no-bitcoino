@@ -51,35 +51,35 @@ use crate::{
 // Bit Packing / Unpacking Helpers (exact LSB-first wire conventions)
 // ---------------------------------------------------------------------------
 
-fn push_bool(out: &mut Vec<bool>, v: bool) {
+pub(crate) fn push_bool(out: &mut Vec<bool>, v: bool) {
     out.push(v);
 }
 
-fn push_u8(out: &mut Vec<bool>, v: u8) {
+pub(crate) fn push_u8(out: &mut Vec<bool>, v: u8) {
     for i in 0..8 {
         out.push(((v >> i) & 1) == 1);
     }
 }
 
-fn push_u32(out: &mut Vec<bool>, v: u32) {
+pub(crate) fn push_u32(out: &mut Vec<bool>, v: u32) {
     for i in 0..32 {
         out.push(((v >> i) & 1) == 1);
     }
 }
 
-fn push_bytes32(out: &mut Vec<bool>, bs: &[u8; 32]) {
+pub(crate) fn push_bytes32(out: &mut Vec<bool>, bs: &[u8; 32]) {
     for &b in bs {
         push_u8(out, b);
     }
 }
 
-fn push_u32_slice(out: &mut Vec<bool>, xs: &[u32]) {
+pub(crate) fn push_u32_slice(out: &mut Vec<bool>, xs: &[u32]) {
     for &x in xs {
         push_u32(out, x);
     }
 }
 
-fn push_header_v2(out: &mut Vec<bool>, h: &VmHeaderV2) {
+pub(crate) fn push_header_v2(out: &mut Vec<bool>, h: &VmHeaderV2) {
     push_u32(out, h.step_index);
     push_u32(out, h.pc);
     push_u32(out, h.proof_cursor);
@@ -96,7 +96,7 @@ fn push_header_v2(out: &mut Vec<bool>, h: &VmHeaderV2) {
     push_bytes32(out, &h.regs_hash);
 }
 
-fn push_inst_v2(out: &mut Vec<bool>, inst: &InstructionV2) {
+pub(crate) fn push_inst_v2(out: &mut Vec<bool>, inst: &InstructionV2) {
     push_u8(out, inst.kind);
     push_u8(out, inst.sub_op);
     push_u8(out, inst.flags);
@@ -107,7 +107,7 @@ fn push_inst_v2(out: &mut Vec<bool>, inst: &InstructionV2) {
     push_u32(out, inst.branch_pc);
 }
 
-fn push_regs_v2(out: &mut Vec<bool>, r: &VmRegsV2) {
+pub(crate) fn push_regs_v2(out: &mut Vec<bool>, r: &VmRegsV2) {
     for qv in &r.q {
         push_u32_slice(out, qv);
     }
@@ -115,7 +115,7 @@ fn push_regs_v2(out: &mut Vec<bool>, r: &VmRegsV2) {
     push_u32_slice(out, &r.r);
 }
 
-fn push_tr(out: &mut Vec<bool>, t: &NativeDuplexState) {
+pub(crate) fn push_tr(out: &mut Vec<bool>, t: &NativeDuplexState) {
     push_u32_slice(out, &t.sponge);
     push_u32_slice(out, &t.input_buf);
     push_u32_slice(out, &t.output_buf);
@@ -123,45 +123,45 @@ fn push_tr(out: &mut Vec<bool>, t: &NativeDuplexState) {
     push_u8(out, t.output_len);
 }
 
-struct WireReader<'a> {
-    w: &'a [W],
-    pos: usize,
+pub(crate) struct WireReader<'a> {
+    pub(crate) w: &'a [W],
+    pub(crate) pos: usize,
 }
 
 impl<'a> WireReader<'a> {
-    fn new(w: &'a [W]) -> Self {
+    pub(crate) fn new(w: &'a [W]) -> Self {
         Self { w, pos: 0 }
     }
 
-    fn bit(&mut self) -> W {
+    pub(crate) fn bit(&mut self) -> W {
         let v = self.w[self.pos];
         self.pos += 1;
         v
     }
 
-    fn byte(&mut self) -> ByteW {
+    pub(crate) fn byte(&mut self) -> ByteW {
         let out: ByteW = std::array::from_fn(|i| self.w[self.pos + i]);
         self.pos += 8;
         out
     }
 
-    fn word32(&mut self) -> Word32 {
+    pub(crate) fn word32(&mut self) -> Word32 {
         let out: Word32 = std::array::from_fn(|i| self.w[self.pos + i]);
         self.pos += 32;
         out
     }
 
-    fn digest256(&mut self) -> Digest256 {
+    pub(crate) fn digest256(&mut self) -> Digest256 {
         let out: Digest256 = std::array::from_fn(|i| self.w[self.pos + i]);
         self.pos += 256;
         out
     }
 
-    fn word32_arr<const N: usize>(&mut self) -> [Word32; N] {
+    pub(crate) fn word32_arr<const N: usize>(&mut self) -> [Word32; N] {
         std::array::from_fn(|_| self.word32())
     }
 
-    fn header(&mut self) -> HeaderV2Wires {
+    pub(crate) fn header(&mut self) -> HeaderV2Wires {
         HeaderV2Wires {
             step_index: self.word32(),
             pc: self.word32(),
@@ -180,7 +180,7 @@ impl<'a> WireReader<'a> {
         }
     }
 
-    fn inst(&mut self) -> InstV2Wires {
+    pub(crate) fn inst(&mut self) -> InstV2Wires {
         InstV2Wires {
             kind: self.byte(),
             sub_op: self.byte(),
@@ -193,7 +193,7 @@ impl<'a> WireReader<'a> {
         }
     }
 
-    fn regs(&mut self) -> RegsV2Wires {
+    pub(crate) fn regs(&mut self) -> RegsV2Wires {
         RegsV2Wires {
             q: std::array::from_fn(|_| std::array::from_fn(|_| self.word32())),
             u: self.word32_arr::<8>(),
@@ -201,7 +201,7 @@ impl<'a> WireReader<'a> {
         }
     }
 
-    fn tr(&mut self) -> TrWires {
+    pub(crate) fn tr(&mut self) -> TrWires {
         TrWires {
             sponge: self.word32_arr::<16>(),
             input_buf: self.word32_arr::<8>(),
@@ -211,64 +211,65 @@ impl<'a> WireReader<'a> {
         }
     }
 
-    fn assert_exhausted(&self) {
+    pub(crate) fn assert_exhausted(&self) {
         assert_eq!(self.pos, self.w.len(), "V2 step circuit input bit length mismatch");
     }
 }
 
-struct HeaderV2Wires {
-    step_index: Word32,
-    pc: Word32,
-    proof_cursor: Word32,
-    proof_len: Word32,
-    acc_ok: W,
-    halted: W,
-    program_id: Digest256,
-    code_root: Digest256,
-    proof_tape_root: Digest256,
-    statement_vk_root: Digest256,
-    mem_root: Digest256,
-    tr_hash: Digest256,
-    leaf24_hash: Digest256,
-    regs_hash: Digest256,
+#[derive(Clone)]
+pub(crate) struct HeaderV2Wires {
+    pub(crate) step_index: Word32,
+    pub(crate) pc: Word32,
+    pub(crate) proof_cursor: Word32,
+    pub(crate) proof_len: Word32,
+    pub(crate) acc_ok: W,
+    pub(crate) halted: W,
+    pub(crate) program_id: Digest256,
+    pub(crate) code_root: Digest256,
+    pub(crate) proof_tape_root: Digest256,
+    pub(crate) statement_vk_root: Digest256,
+    pub(crate) mem_root: Digest256,
+    pub(crate) tr_hash: Digest256,
+    pub(crate) leaf24_hash: Digest256,
+    pub(crate) regs_hash: Digest256,
 }
 
-struct InstV2Wires {
-    kind: ByteW,
-    sub_op: ByteW,
-    flags: ByteW,
-    aux: ByteW,
-    imm0: Word32,
-    imm1: Word32,
-    next_pc: Word32,
-    branch_pc: Word32,
+pub(crate) struct InstV2Wires {
+    pub(crate) kind: ByteW,
+    pub(crate) sub_op: ByteW,
+    pub(crate) flags: ByteW,
+    pub(crate) aux: ByteW,
+    pub(crate) imm0: Word32,
+    pub(crate) imm1: Word32,
+    pub(crate) next_pc: Word32,
+    pub(crate) branch_pc: Word32,
 }
 
 #[derive(Clone)]
-struct RegsV2Wires {
-    q: [[Word32; 5]; 4],
-    u: [Word32; 8],
-    r: [Word32; 8],
+pub(crate) struct RegsV2Wires {
+    pub(crate) q: [[Word32; 5]; 4],
+    pub(crate) u: [Word32; 8],
+    pub(crate) r: [Word32; 8],
 }
 
 #[derive(Clone)]
-struct TrWires {
-    sponge: [Word32; 16],
-    input_buf: [Word32; 8],
-    output_buf: [Word32; 8],
-    input_len: ByteW,
-    output_len: ByteW,
+pub(crate) struct TrWires {
+    pub(crate) sponge: [Word32; 16],
+    pub(crate) input_buf: [Word32; 8],
+    pub(crate) output_buf: [Word32; 8],
+    pub(crate) input_len: ByteW,
+    pub(crate) output_len: ByteW,
 }
 
 // ---------------------------------------------------------------------------
 // Boolean Arithmetic, Bounds, Canonicality, and Hashing Sub-Gadgets
 // ---------------------------------------------------------------------------
 
-fn const_word32(val: u32) -> Word32 {
+pub(crate) fn const_word32(val: u32) -> Word32 {
     std::array::from_fn(|i| if ((val >> i) & 1) == 1 { TRUE_WIRE } else { FALSE_WIRE })
 }
 
-fn bits_eq<C: CircuitContext>(c: &mut C, a: &[W], b: &[W]) -> W {
+pub(crate) fn bits_eq<C: CircuitContext>(c: &mut C, a: &[W], b: &[W]) -> W {
     assert_eq!(a.len(), b.len());
     let eqs: Vec<W> = a
         .iter()
@@ -281,21 +282,21 @@ fn bits_eq<C: CircuitContext>(c: &mut C, a: &[W], b: &[W]) -> W {
     ff::and_all_safe(c, &eqs)
 }
 
-fn bit_eq<C: CircuitContext>(c: &mut C, a: W, b: W) -> W {
+pub(crate) fn bit_eq<C: CircuitContext>(c: &mut C, a: W, b: W) -> W {
     let d = g::xor(c, a, b);
     g::not(c, d)
 }
 
-fn word32_eq<C: CircuitContext>(c: &mut C, a: &Word32, b: &Word32) -> W {
+pub(crate) fn word32_eq<C: CircuitContext>(c: &mut C, a: &Word32, b: &Word32) -> W {
     bits_eq(c, a, b)
 }
 
-fn byte_eq_const<C: CircuitContext>(c: &mut C, b: &ByteW, val: u8) -> W {
+pub(crate) fn byte_eq_const<C: CircuitContext>(c: &mut C, b: &ByteW, val: u8) -> W {
     let k = const_byte(val);
     bits_eq(c, b, &k)
 }
 
-fn bits_all_zero<C: CircuitContext>(c: &mut C, bits: &[W]) -> W {
+pub(crate) fn bits_all_zero<C: CircuitContext>(c: &mut C, bits: &[W]) -> W {
     if bits.is_empty() {
         return TRUE_WIRE;
     }
@@ -303,11 +304,11 @@ fn bits_all_zero<C: CircuitContext>(c: &mut C, bits: &[W]) -> W {
     g::not(c, any)
 }
 
-fn word32_upper_zero<C: CircuitContext>(c: &mut C, w: &Word32, low_bits: usize) -> W {
+pub(crate) fn word32_upper_zero<C: CircuitContext>(c: &mut C, w: &Word32, low_bits: usize) -> W {
     bits_all_zero(c, &w[low_bits..32])
 }
 
-fn word32_plus_one<C: CircuitContext>(c: &mut C, a: &Word32) -> (Word32, W) {
+pub(crate) fn word32_plus_one<C: CircuitContext>(c: &mut C, a: &Word32) -> (Word32, W) {
     let mut out = [FALSE_WIRE; 32];
     let mut carry = TRUE_WIRE;
     for i in 0..32 {
@@ -318,7 +319,7 @@ fn word32_plus_one<C: CircuitContext>(c: &mut C, a: &Word32) -> (Word32, W) {
 }
 
 /// Checked 32-bit unsigned addition: returns `(sum, overflow_carry)`.
-fn word32_add_checked<C: CircuitContext>(c: &mut C, a: &Word32, b: &Word32) -> (Word32, W) {
+pub(crate) fn word32_add_checked<C: CircuitContext>(c: &mut C, a: &Word32, b: &Word32) -> (Word32, W) {
     let mut out = [FALSE_WIRE; 32];
     let mut carry = FALSE_WIRE;
     for i in 0..32 {
@@ -333,7 +334,7 @@ fn word32_add_checked<C: CircuitContext>(c: &mut C, a: &Word32, b: &Word32) -> (
 
 /// Checked 32-bit unsigned subtraction: returns `(diff, borrow)`.
 /// Note: `borrow == 1` iff `a < b` (unsigned)!
-fn word32_sub_checked<C: CircuitContext>(c: &mut C, a: &Word32, b: &Word32) -> (Word32, W) {
+pub(crate) fn word32_sub_checked<C: CircuitContext>(c: &mut C, a: &Word32, b: &Word32) -> (Word32, W) {
     let mut out = [FALSE_WIRE; 32];
     let mut borrow = FALSE_WIRE;
     for i in 0..32 {
@@ -348,17 +349,17 @@ fn word32_sub_checked<C: CircuitContext>(c: &mut C, a: &Word32, b: &Word32) -> (
     (out, borrow)
 }
 
-fn word32_lt<C: CircuitContext>(c: &mut C, a: &Word32, b: &Word32) -> W {
+pub(crate) fn word32_lt<C: CircuitContext>(c: &mut C, a: &Word32, b: &Word32) -> W {
     let (_, borrow) = word32_sub_checked(c, a, b);
     borrow
 }
 
-fn word32_le<C: CircuitContext>(c: &mut C, a: &Word32, b: &Word32) -> W {
+pub(crate) fn word32_le<C: CircuitContext>(c: &mut C, a: &Word32, b: &Word32) -> W {
     let b_lt_a = word32_lt(c, b, a);
     g::not(c, b_lt_a)
 }
 
-fn word32_is_canonical_koala<C: CircuitContext>(c: &mut C, w: &Word32) -> W {
+pub(crate) fn word32_is_canonical_koala<C: CircuitContext>(c: &mut C, w: &Word32) -> W {
     let msb_zero = g::not(c, w[31]);
     let canon31 = f::is_canonical(c, &w[..31]);
     g::and(c, msb_zero, canon31)
@@ -383,11 +384,11 @@ fn q_to_q_words(qv: &Q) -> [Word32; 5] {
     std::array::from_fn(|i| fe_to_word32(&qv.0[i]))
 }
 
-fn select_word32<C: CircuitContext>(c: &mut C, sel: W, when_0: &Word32, when_1: &Word32) -> Word32 {
+pub(crate) fn select_word32<C: CircuitContext>(c: &mut C, sel: W, when_0: &Word32, when_1: &Word32) -> Word32 {
     std::array::from_fn(|i| g::mux(c, sel, when_0[i], when_1[i]))
 }
 
-fn select_q_words<C: CircuitContext>(
+pub(crate) fn select_q_words<C: CircuitContext>(
     c: &mut C,
     sel: W,
     when_0: &[Word32; 5],
@@ -396,7 +397,7 @@ fn select_q_words<C: CircuitContext>(
     std::array::from_fn(|i| select_word32(c, sel, &when_0[i], &when_1[i]))
 }
 
-fn select_u8_words<C: CircuitContext>(
+pub(crate) fn select_u8_words<C: CircuitContext>(
     c: &mut C,
     sel: W,
     when_0: &[Word32; 8],
@@ -405,7 +406,7 @@ fn select_u8_words<C: CircuitContext>(
     std::array::from_fn(|i| select_word32(c, sel, &when_0[i], &when_1[i]))
 }
 
-fn select_r_reg<C: CircuitContext>(c: &mut C, r: &[Word32; 8], idx_bits: &[W; 3]) -> Word32 {
+pub(crate) fn select_r_reg<C: CircuitContext>(c: &mut C, r: &[Word32; 8], idx_bits: &[W; 3]) -> Word32 {
     let mut out = r[0];
     for k in 1..8usize {
         let mut cond = TRUE_WIRE;
@@ -419,7 +420,7 @@ fn select_r_reg<C: CircuitContext>(c: &mut C, r: &[Word32; 8], idx_bits: &[W; 3]
     out
 }
 
-fn hash_header_v2_circuit<C: CircuitContext>(c: &mut C, h: &HeaderV2Wires) -> Digest256 {
+pub(crate) fn hash_header_v2_circuit<C: CircuitContext>(c: &mut C, h: &HeaderV2Wires) -> Digest256 {
     let mut msg: Vec<ByteW> = Vec::with_capacity(298);
     for &b in TAG_CKPT_V2 {
         msg.push(const_byte(b));
@@ -470,7 +471,7 @@ fn hash_code_inst_v2_circuit<C: CircuitContext>(
     sha256_bytes(c, &msg)
 }
 
-fn hash_regs_v2_circuit<C: CircuitContext>(c: &mut C, r: &RegsV2Wires) -> Digest256 {
+pub(crate) fn hash_regs_v2_circuit<C: CircuitContext>(c: &mut C, r: &RegsV2Wires) -> Digest256 {
     let mut msg: Vec<ByteW> = Vec::with_capacity(165);
     for &b in TAG_REGS_V2 {
         msg.push(const_byte(b));
@@ -490,7 +491,7 @@ fn hash_regs_v2_circuit<C: CircuitContext>(c: &mut C, r: &RegsV2Wires) -> Digest
     sha256_bytes(c, &msg)
 }
 
-fn hash_tr_v2_circuit<C: CircuitContext>(c: &mut C, t: &TrWires) -> Digest256 {
+pub(crate) fn hash_tr_v2_circuit<C: CircuitContext>(c: &mut C, t: &TrWires) -> Digest256 {
     let mut msg: Vec<ByteW> = Vec::with_capacity(150);
     for &b in TAG_TR_V2 {
         msg.push(const_byte(b));
@@ -522,7 +523,7 @@ fn hash_leaf24_v2_circuit<C: CircuitContext>(c: &mut C, s: &[Word32; 24]) -> Dig
     sha256_bytes(c, &msg)
 }
 
-fn hash_tagged_slot_circuit<C: CircuitContext>(
+pub(crate) fn hash_tagged_slot_circuit<C: CircuitContext>(
     c: &mut C,
     tag_byte: u8,
     idx: &Word32,
@@ -1880,11 +1881,11 @@ fn step_circuit_v2_mem_and_transcript_linked<C: CircuitContext>(
 /// proof that the setup party selected the correct circuit for a funded dispute.
 #[derive(Clone, Debug)]
 pub struct PinnedV2RomInstruction {
-    program_id: [u8; 32],
-    code_root: [u8; 32],
-    pc: u32,
-    inst: InstructionV2,
-    code_path: [[u8; 32]; CODE_DEPTH_V2],
+    pub(crate) program_id: [u8; 32],
+    pub(crate) code_root: [u8; 32],
+    pub(crate) pc: u32,
+    pub(crate) inst: InstructionV2,
+    pub(crate) code_path: [[u8; 32]; CODE_DEPTH_V2],
 }
 
 impl PinnedV2RomInstruction {
@@ -1918,7 +1919,7 @@ impl PinnedV2RomInstruction {
 
     // Used by the linked macro constructor to authenticate the generic
     // fallback instructions and the short-path exit instruction.
-    fn checked_any(
+    pub(crate) fn checked_any(
         program: &crate::trace_vm_v2::ProgramImageV2,
         expected_program_id: [u8; 32],
         pc: u32,
@@ -1967,7 +1968,7 @@ impl PinnedV2RomInstruction {
     }
 }
 
-fn pinned_digest_eq<C: CircuitContext>(c: &mut C, actual: &Digest256, expected: &[u8; 32]) -> W {
+pub(crate) fn pinned_digest_eq<C: CircuitContext>(c: &mut C, actual: &Digest256, expected: &[u8; 32]) -> W {
     let constant: Digest256 = std::array::from_fn(|i|
         if (expected[i / 8] >> (i % 8)) & 1 != 0 { TRUE_WIRE } else { FALSE_WIRE });
     bits_eq(c, actual, &constant)
@@ -2591,7 +2592,7 @@ pub fn step_circuit_v2_input_bits(kind: StepKind) -> usize {
     }
 }
 
-struct PlainBitsInV2(Vec<bool>);
+pub(crate) struct PlainBitsInV2(pub(crate) Vec<bool>);
 
 impl CircuitInput for PlainBitsInV2 {
     type WireRepr = Vec<WireId>;
@@ -2754,3 +2755,7 @@ mod trace08g_proof_read_local;
 #[cfg(test)]
 #[path = "whir_gpu_zoo_01_audit.rs"]
 mod whir_gpu_zoo_01_audit;
+
+#[cfg(test)]
+#[path = "whir_gpu_zoo_02_lab.rs"]
+mod whir_gpu_zoo_02_lab;

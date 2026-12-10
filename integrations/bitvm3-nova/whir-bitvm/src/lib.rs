@@ -22,4 +22,6 @@ pub mod trace_vm_v2;
 pub mod spark_program_v2;
 pub mod verifier;
 
+pub mod canonical_ir;
+pub mod macro_compiler_v2;
 pub mod trace04;
