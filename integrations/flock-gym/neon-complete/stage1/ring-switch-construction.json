@@ -1,0 +1,54 @@
+{
+  "schema": "pqgc01b-ring-switch-program-construction/v45",
+  "inputWords": 276,
+  "exportWords": 516,
+  "programOperations": 2342,
+  "removedDeadWordOperations": 1,
+  "opcodeCounts": {
+    "xor": 1130,
+    "multiply": 890,
+    "linear": 12,
+    "constant": 54,
+    "transpose": 256
+  },
+  "perClaimStats": [
+    {
+      "claim": 0,
+      "skipMuls": 62,
+      "claimCheckMuls": 129,
+      "eqMuls": 126,
+      "scMuls": 128,
+      "totalMuls": 445
+    },
+    {
+      "claim": 1,
+      "skipMuls": 62,
+      "claimCheckMuls": 129,
+      "eqMuls": 126,
+      "scMuls": 128,
+      "totalMuls": 445
+    }
+  ],
+  "primitiveProducts": 890,
+  "linearGates": 36922,
+  "equalityGates": 766,
+  "equalityAnds": 254,
+  "ringSwitchConjunctionAnds": 1,
+  "connectedConjunctionAnds": 1,
+  "standaloneGates": 21563689,
+  "standaloneAnds": 601005,
+  "standaloneCiphertextBytes": 9616080,
+  "connectedGates": 842380435,
+  "connectedAnds": 27067205,
+  "connectedCiphertextBytes": 433075280,
+  "connectedInputs": 165952,
+  "connectedOutputs": 132175,
+  "newExternalInputBits": 0,
+  "parentAcceptanceBit": 65994,
+  "predicateBits": {
+    "ring_switch": 66125
+  },
+  "acceptanceBit": 66126,
+  "programBytes": 233815,
+  "programSha256": "ced100f36ced35111a09d1a1872aa66509a64b77959e20f6682e44e25e684824"
+}

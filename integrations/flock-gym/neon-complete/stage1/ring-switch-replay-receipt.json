@@ -1,0 +1,179 @@
+{
+  "schema": "pqgc01b-ring-switch-replay-receipt/v45",
+  "capture_sites": 2,
+  "ordinary_verify_preserved": true,
+  "standalone_cases": 12,
+  "standalone_results": [
+    {
+      "kind": "phi8_node_0",
+      "accept": true,
+      "error": "none",
+      "claim_eq": true
+    },
+    {
+      "kind": "phi8_node_1",
+      "accept": true,
+      "error": "none",
+      "claim_eq": true
+    },
+    {
+      "kind": "phi8_node_31",
+      "accept": true,
+      "error": "none",
+      "claim_eq": true
+    },
+    {
+      "kind": "phi8_node_63",
+      "accept": true,
+      "error": "none",
+      "claim_eq": true
+    },
+    {
+      "kind": "generic_skip_phi128",
+      "accept": true,
+      "error": "none",
+      "claim_eq": true
+    },
+    {
+      "kind": "all_zeros",
+      "accept": true,
+      "error": "none",
+      "claim_eq": true
+    },
+    {
+      "kind": "all_ones",
+      "accept": true,
+      "error": "none",
+      "claim_eq": true
+    },
+    {
+      "kind": "high_bit_single",
+      "accept": true,
+      "error": "none",
+      "claim_eq": true
+    },
+    {
+      "kind": "transpose_basis_0_63",
+      "accept": true,
+      "error": "none",
+      "claim_eq": true
+    },
+    {
+      "kind": "transpose_basis_64_127",
+      "accept": true,
+      "error": "none",
+      "claim_eq": true
+    },
+    {
+      "kind": "standalone_claim_mismatch",
+      "accept": false,
+      "error": "ClaimMismatch",
+      "claim_eq": false
+    },
+    {
+      "kind": "standalone_invalid_grinding",
+      "accept": false,
+      "error": "InvalidGrinding",
+      "claim_eq": true
+    }
+  ],
+  "connected_cases": 5,
+  "connected_results": [
+    {
+      "id": "honest",
+      "category": "honest",
+      "repaired": false,
+      "prior_acceptance": true,
+      "transcript_acceptance": true,
+      "predicate_values": {
+        "ring_switch": true
+      },
+      "acceptance": true,
+      "input_sha256": "d822b8b010d1193c977a92fbfef432cc541a9f6236bd4a8534e97b0370a8b984",
+      "output_sha256": "32659709338411813efb57b3b71196d2e6b250271f17aaad0c5333fb85ca19b7"
+    },
+    {
+      "id": "inherited_reject_final_c",
+      "category": "inherited_reject",
+      "repaired": false,
+      "prior_acceptance": false,
+      "transcript_acceptance": true,
+      "predicate_values": {
+        "ring_switch": true
+      },
+      "acceptance": false,
+      "input_sha256": "fa596979ffa60e33fb936fabc200c4c3490d7d8a506cb4d77f1a1410aa80c7d4",
+      "output_sha256": "5bac4f1c4e30845e6996a8d188df9f21defef9ad1ac0d607cdc9b1921ce074f5"
+    },
+    {
+      "id": "claim_mismatch_ab",
+      "category": "claim_mismatch",
+      "repaired": true,
+      "prior_acceptance": true,
+      "transcript_acceptance": true,
+      "predicate_values": {
+        "ring_switch": false
+      },
+      "acceptance": false,
+      "input_sha256": "be9f58320e4e4f69390742597391019889376755e8ed0f474441c4ca7220558c",
+      "output_sha256": "b42a20f74f775b1a3012a7f61e2e96a7a73823c1af29844ff3f54c6e3f352bb0"
+    },
+    {
+      "id": "claim_mismatch_c",
+      "category": "claim_mismatch",
+      "repaired": true,
+      "prior_acceptance": true,
+      "transcript_acceptance": true,
+      "predicate_values": {
+        "ring_switch": false
+      },
+      "acceptance": false,
+      "input_sha256": "a45f366bf5bd9b3be93b90548020cb87c3e23c54d19f4191ec45dd83396c064c",
+      "output_sha256": "70eaf1feec95df3a794fa64201def2d6e1559fd1d3fd25e95781b5030644f4ba"
+    },
+    {
+      "id": "invalid_grinding_ring0",
+      "category": "invalid_grinding",
+      "repaired": false,
+      "prior_acceptance": false,
+      "transcript_acceptance": false,
+      "predicate_values": {
+        "ring_switch": true
+      },
+      "acceptance": false,
+      "input_sha256": "0c540bb8f3f9ee7d02a336248f25c73e837a9e5ac2051d569f73ef6b07ed1a10",
+      "output_sha256": "dc5cfa7d386ec222a0b4687978569dba1d5fbe66e623ce83bfd1957d0abe3b04"
+    }
+  ],
+  "output_contract": {
+    "schema": "pqgc01b-neon-contract/v1",
+    "stage": "ring_switch",
+    "input_bits": 165952,
+    "output_bits": 132175,
+    "parent_acceptance_bit": 65994,
+    "acceptance_bit": 66126,
+    "predicate_bits": {
+      "ring_switch": 66125
+    },
+    "claim_predicate_bits": {
+      "claim_eq_0": 66123,
+      "claim_eq_1": 66124
+    },
+    "preserved_v44_output_bits": 66123,
+    "new_external_input_bits": 0,
+    "exported_words": 516,
+    "input_contract_sha256": "7754c4e6759270a7ce3819f65a6140f47a3ca8e8b018146afcddcd9c81600fd4"
+  },
+  "output_contract_sha256": "046f709ae4f68bdb0bd745269ee33dcefa283ad81ac60e7da7937a296c647b58",
+  "fixtures_sha256": "3308cb9539a5b204cf21ff78a5379f85ff846bc153a90e5baa7d71d9a08343fb",
+  "binding_aliases": {
+    "ab_claim_bits": "v44_out[49481..51785] (w0=z_skip, w1=x_outer_0, w17=claim_val)",
+    "c_claim_bits": "v44_out[51785..54089] (w0=z_skip, w1=x_outer_0, w17=claim_val)",
+    "ring_values_0": "ext_bytes[4104..6152] (128 F128 words)",
+    "ring_values_1": "ext_bytes[6160..8208] (128 F128 words)",
+    "ring_r_0": "v44_out[17477..18373] (7 F128 words)",
+    "ring_r_1": "v44_out[18373..19269] (7 F128 words)",
+    "parent_acceptance": "v44_out[65994]",
+    "new_external_input_bits": 0
+  }
+}
