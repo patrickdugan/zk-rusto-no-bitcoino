@@ -1,0 +1,434 @@
+{
+  "schema": "pqgc01b-v42-hosted-archived-log/v1",
+  "head": "bbf16bfbafe6e69d62369e2960160286981ccada",
+  "run": 48437158788,
+  "run_url": "https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48437158788",
+  "jobs": [
+    {
+      "id": 148778887999,
+      "name": "zerocheck-transcript",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 148780500744,
+      "name": "native-connected",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "root_rust_ci": {
+    "run": 48437158737,
+    "run_url": "https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48437158737",
+    "jobs": [
+      {
+        "id": 148778888109,
+        "name": "test",
+        "status": "completed",
+        "conclusion": "success",
+        "checks": [
+          {
+            "name": "Run cargo fmt --all -- --check",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run cargo test --all-targets",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run cargo clippy --all-targets -- -D warnings",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run cargo run --quiet --bin inspect_tx -- fixtures/mainnet/2033435de7ce307341231e818ed937cd3a5e8597381fd83a7e5b0234f61b38d3.hex",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "passed_tests": 21,
+    "failed_tests": 0
+  },
+  "artifacts": [
+    {
+      "id": 16350148674,
+      "name": "zerocheck-v42-garbled",
+      "size_in_bytes": 196224,
+      "github_reported_zip_digest": "sha256:d0a2978371eb108ce746e96fbb717028ca5ba42f304fcf4e1cbf72898764fc29",
+      "independent_zip_rehash": true,
+      "independent_zip_sha256": "d0a2978371eb108ce746e96fbb717028ca5ba42f304fcf4e1cbf72898764fc29",
+      "inner_sha256sums": {
+        "verified": true,
+        "entries": 26,
+        "all_artifact_files_covered": true
+      },
+      "artifact_report_log_parity": true,
+      "ciphertext_and_raw_capture_absent": true
+    },
+    {
+      "id": 16348324760,
+      "name": "zerocheck-v42-native",
+      "size_in_bytes": 2124209,
+      "github_reported_zip_digest": "sha256:f01c271a5cb1fd1fd2e6dd614c8896a0f46bdc4004465a3d03fe0707a08ee922",
+      "independent_zip_rehash": true,
+      "independent_zip_sha256": "f01c271a5cb1fd1fd2e6dd614c8896a0f46bdc4004465a3d03fe0707a08ee922",
+      "inner_sha256sums": {
+        "verified": true,
+        "entries": 42,
+        "all_artifact_files_covered": true
+      },
+      "artifact_report_log_parity": true,
+      "ciphertext_and_raw_capture_absent": true
+    }
+  ],
+  "source": "Aggregate JSON recovered from successful hosted job logs and matched to downloaded artifact JSON. Both ZIP SHA256 digests and all 68 internal SHA256SUMS entries were independently verified with verify_artifact.py. Construction, connected and standalone arithmetic controls, ledger, source bundle, native parser and garbling audit gates passed at the recorded head. The native replay exactly matches the local aggregate receipt.",
+  "garbler": {
+    "arm": "zerocheck-transcript",
+    "ciphertext_bytes": 81583136,
+    "complete_verifier_garbled": false,
+    "gate_hasher": "AES-CCR",
+    "gates": 38871941,
+    "gsv_rev": "af374b4a5bb5a805ecaea749c61ff446986e8f10",
+    "input_bits": 165952,
+    "label_acquisition_qualified": false,
+    "label_bytes": 16,
+    "malicious_garbling_qualified": false,
+    "median_cached_path_auth_ns": 485520547,
+    "median_evaluate_ns": 2357014712,
+    "median_garble_ns": 2747594744,
+    "median_trace_evaluate_ns": 2423427440,
+    "netlist_sha256": "64e4122e30f522e56015afb471c1b86bf63564f51e8152bb9fae8732e02a999a",
+    "nonfree_gates": 5098946,
+    "output_bits": 45129,
+    "parser_negative_cases": 6,
+    "peak_process_rss_bytes": 1019899904,
+    "pq_security_qualified": false,
+    "production_ready": false,
+    "rows": [
+      {
+        "authenticated_input_wires": 165952,
+        "authenticated_output_wires": 45129,
+        "cached_path_auth_ns": 486087381,
+        "ciphertext_blake3": "21e807624503af0a92289e3e316bf80ddd8f68344fce409830fa82ca38b33ee7",
+        "ciphertext_bytes": 81583136,
+        "ciphertext_merkle_root": "b340118e6dc192b7e236f9f64cb8e1fa1a80f159ccabe2f811ae2089246ed9c8",
+        "ciphertext_records": 5098946,
+        "ciphertext_sha256": "720a89d69472255af073658791764bd57ec8284cf0254bfb55b0dd2464ddf63d",
+        "cross_session_input_rejected": false,
+        "evaluate_ns": 2351637401,
+        "expected_output_sha256": "ab1cdee15aa7dea4c6c4054f17797ad74cd837f254c79d8b562cffb7cc853e2d",
+        "garble_ns": 2744453178,
+        "input_sha256": "12e6b7e4be2c55eba6ea88cda7a8c1e8dfb47b72d8300f2f6a0ebd2bb9799af1",
+        "original_path_parity_checks": 4,
+        "seed_replay_and_three_ct_mutations_checked": true,
+        "trace_checkpoint_count": 593,
+        "trace_evaluate_ns": 2422337513,
+        "trial": 0,
+        "wrong_bit_rejected": true,
+        "wrong_index_rejected": true,
+        "wrong_label_rejected": true,
+        "wrong_output_commitment_rejected": true
+      },
+      {
+        "authenticated_input_wires": 165952,
+        "authenticated_output_wires": 45129,
+        "cached_path_auth_ns": 486542146,
+        "ciphertext_blake3": "2c06e7da1a01ecf3cc3558da79672aa1d33f5dbcb055e59cc876a4d140b04810",
+        "ciphertext_bytes": 81583136,
+        "ciphertext_merkle_root": "8135dc8b31fd61e8b97b9d361d979f359cb1814fc554e901d783fddc9e65c6d6",
+        "ciphertext_records": 5098946,
+        "ciphertext_sha256": "6ae2ad27a24c2d997abaf762a578ea92a9bf9f0e210ceed0fab10aa676309a75",
+        "cross_session_input_rejected": true,
+        "evaluate_ns": 2357360937,
+        "expected_output_sha256": "66ffb1a88cfdf3d0dbe56c086aa21f34a5cb28d7e06acd4c4c3ff46e5b8d0d9a",
+        "garble_ns": 2773165879,
+        "input_sha256": "bdea0eb041cdb5cb2d682d6d0c55551cb0f27317d7d07f5f6cc57421674a7a92",
+        "original_path_parity_checks": 4,
+        "seed_replay_and_three_ct_mutations_checked": false,
+        "trace_checkpoint_count": 593,
+        "trace_evaluate_ns": 2433345826,
+        "trial": 1,
+        "wrong_bit_rejected": true,
+        "wrong_index_rejected": true,
+        "wrong_label_rejected": true,
+        "wrong_output_commitment_rejected": true
+      },
+      {
+        "authenticated_input_wires": 165952,
+        "authenticated_output_wires": 45129,
+        "cached_path_auth_ns": 484953713,
+        "ciphertext_blake3": "df4c2762e3bac0f7250a1d700980a61742b69114053733dc5e103c86ac94c833",
+        "ciphertext_bytes": 81583136,
+        "ciphertext_merkle_root": "7ba54593c078fddcc909996d2f8d51bca120fd52cfaafa85aa4e7646ee0fe43a",
+        "ciphertext_records": 5098946,
+        "ciphertext_sha256": "1d0e387dc7e65fb4935207261b76aec961a4079ba311218f4db035f954810031",
+        "cross_session_input_rejected": true,
+        "evaluate_ns": 2356668488,
+        "expected_output_sha256": "6a25b3f4a1f07e681b3015a8ad88f285b72a2cdcd85d925966ad0175b88630f9",
+        "garble_ns": 2750736311,
+        "input_sha256": "e3d74084cfd64e158d71541138b98a399732070e9f02d780db7c9e24a1f0c313",
+        "original_path_parity_checks": 4,
+        "seed_replay_and_three_ct_mutations_checked": false,
+        "trace_checkpoint_count": 593,
+        "trace_evaluate_ns": 2419444087,
+        "trial": 2,
+        "wrong_bit_rejected": true,
+        "wrong_index_rejected": true,
+        "wrong_label_rejected": true,
+        "wrong_output_commitment_rejected": true
+      },
+      {
+        "authenticated_input_wires": 165952,
+        "authenticated_output_wires": 45129,
+        "cached_path_auth_ns": 484528202,
+        "ciphertext_blake3": "e85c3c0c49a0e518945af890713d66bd3f33337733e0d49a9ce2fb6b4f9389fa",
+        "ciphertext_bytes": 81583136,
+        "ciphertext_merkle_root": "261dc8b6dfcc362d8e084816440e7659b9e4367a361abece79269cb18cc9e0a3",
+        "ciphertext_records": 5098946,
+        "ciphertext_sha256": "788816bdc5f8524cd27e22f7fe89e0db30f566db6c4405876c6cb156faa72493",
+        "cross_session_input_rejected": true,
+        "evaluate_ns": 2362324805,
+        "expected_output_sha256": "876fa7ad0b5e8b37f7f8aa869899b5583d3093324c8b87c68fb10d51707a31fd",
+        "garble_ns": 2739485154,
+        "input_sha256": "e5dd8e65689cde68c8da1d45e97da581c5bdbfdecf3c9931a9686c733f1a558a",
+        "original_path_parity_checks": 4,
+        "seed_replay_and_three_ct_mutations_checked": false,
+        "trace_checkpoint_count": 593,
+        "trace_evaluate_ns": 2424517368,
+        "trial": 3,
+        "wrong_bit_rejected": true,
+        "wrong_index_rejected": true,
+        "wrong_label_rejected": true,
+        "wrong_output_commitment_rejected": true
+      }
+    ],
+    "schema": "pqgc01b-zerocheck-transcript-garbling/v42",
+    "trace05b_rev": "795666a6ab0912b876aad3ef35b7f9dc187574dc",
+    "trials": 4
+  },
+  "garble_audit": {
+    "schema": "pqgc01b-v42-zerocheck-garble-audit/v1",
+    "trials": 4,
+    "output_bits_authenticated": 180516,
+    "file_log_parity": true,
+    "input_bits": 165952,
+    "output_bits": 45129,
+    "gates": 38871941,
+    "nonfree_gates": 5098946,
+    "ciphertext_bytes": 81583136,
+    "netlist_sha256": "64e4122e30f522e56015afb471c1b86bf63564f51e8152bb9fae8732e02a999a",
+    "median_evaluate_ns": 2357014712,
+    "peak_process_rss_bytes": 1019899904
+  },
+  "native_audit": {
+    "schema": "pqgc01b-v42-native-linked-audit/v1",
+    "actual_connected_garblings": 4,
+    "native_replay": {
+      "schema": "pqgc01b-native-connected-replay/v42",
+      "nativeTraceRows": 666,
+      "nativeOps": 657,
+      "nativePowChecks": 109,
+      "nativeStateSnapshots": 7,
+      "prefixTraceRows": 92,
+      "prefixOps": 90,
+      "prefixPowChecks": 29,
+      "prefixHashRows": 117,
+      "suffixHashRows": 401,
+      "fullHashRows": 518,
+      "prefixSampledWords": 43,
+      "independentPrefixHistogramParity": true,
+      "archivedHashHistogramParity": true,
+      "archivedNativeProfilesChecked": 3,
+      "nativeTraceByteChecks": 30448,
+      "actualSourceSites": 3,
+      "actualQueryChecks": 220,
+      "actualCapBitChecks": 32768,
+      "statementCapAliasByteChecks": 2048,
+      "nativeSourceCount": 613,
+      "sharedNativeInputBits": 1241540,
+      "compactExternalBits": 1344576,
+      "externalIncomingCvBits": 0,
+      "connectedInputBits": 165952,
+      "connectedOutputBits": 45129,
+      "newFinalCProofBits": 128,
+      "derivedBits": 16580,
+      "derivedPrefixCvBits": 256,
+      "derivedPrefixChallengeBits": 5504,
+      "derivedRhoBits": 1920,
+      "derivedHandoffBits": 256,
+      "pendingJoinBits": 256,
+      "connectedGateChecks": 38871941,
+      "transcriptGateChecks": 33653671,
+      "zerocheckGateChecks": 5218269,
+      "arithmeticGateChecks": 144752989,
+      "merkleGateChecks": 193069463,
+      "connectedNetlistSha256": "64e4122e30f522e56015afb471c1b86bf63564f51e8152bb9fae8732e02a999a",
+      "zerocheckNetlistSha256": "4c31cecb3ce90c34d0613a14d816203310c454e9429e25240da748a642457d79",
+      "arithmeticNetlistSha256": "61bf81c9135f67cbafc7b317b571a88672c24df217a559810866ba597a4b0328",
+      "actualClaimBitChecks": 256,
+      "nativePhysicalOutputBitChecks": 180516,
+      "savedFixtureOutputBitChecks": 180516,
+      "savedFixtureKinds": [
+        "honest",
+        "final_c",
+        "zerocheck_final_a",
+        "prefix_nonce"
+      ],
+      "nativeZerocheckProofAliasBytes": 2736,
+      "nativeZerocheckChallengeAliasBytes": 512,
+      "nativeZerocheckDiagnosticWords": 52,
+      "nativeZerocheckClaimWords": 36,
+      "nativeZerocheckBitChecks": 11267,
+      "nativeInterpolationValueChecks": 268,
+      "nativeZeroDenominatorMask": 0,
+      "nativePublicConstantsParity": true,
+      "finalCTranscriptIsolation": true,
+      "finalCConnectedV38Isolation": true,
+      "cases": [
+        {
+          "kind": "honest",
+          "pow": 1,
+          "zerocheck": 1,
+          "cEqual": 1,
+          "abEqual": 1,
+          "arith": 1,
+          "merkle": 1,
+          "accept": 1,
+          "mutation": null,
+          "input_sha256": "7a5dc59c5a77df895b07809d9a631021c28c60f3a05c9d45e8d88450273ded29",
+          "connected_input_sha256": "d822b8b010d1193c977a92fbfef432cc541a9f6236bd4a8534e97b0370a8b984",
+          "connected_output_sha256": "76410ea9049313cc2c0b2fcdafc27d487b01906b508818f71c11a804944b4a88",
+          "zerocheck_output_sha256": "3ffc9519990eb4cdee178eeecd032e28990362c93a5a5da207e0b15ec22b62f6",
+          "arithmetic_output_sha256": "e341b9c902defba0ba7bb7c9e8aa2fca60d5825d8b26d5d94cedc76d63674e56"
+        },
+        {
+          "kind": "final_c",
+          "pow": 1,
+          "zerocheck": 0,
+          "cEqual": 0,
+          "abEqual": 1,
+          "arith": 1,
+          "merkle": 1,
+          "accept": 0,
+          "mutation": {
+            "source": "final_c",
+            "bit": 0,
+            "search_trials": 1
+          },
+          "input_sha256": "a001b42aa519ffe6abdd8479ed652c4e879826b02349c636c1b8a0e210f7f222",
+          "connected_input_sha256": "fa596979ffa60e33fb936fabc200c4c3490d7d8a506cb4d77f1a1410aa80c7d4",
+          "connected_output_sha256": "3f632a68974be4ca87b45050971f8977cf319fd8abc57475a9f30b45400b2799",
+          "zerocheck_output_sha256": "7144ceb8e8610ea5ed47522a1917e08b960fa698a6a1e90d482a409e6630608f",
+          "arithmetic_output_sha256": "e341b9c902defba0ba7bb7c9e8aa2fca60d5825d8b26d5d94cedc76d63674e56"
+        },
+        {
+          "kind": "zerocheck_final_a",
+          "pow": 0,
+          "zerocheck": 0,
+          "cEqual": 1,
+          "abEqual": 0,
+          "arith": 0,
+          "merkle": 0,
+          "accept": 0,
+          "mutation": {
+            "source": "zc_final_a",
+            "bit": 0,
+            "search_trials": 1
+          },
+          "input_sha256": "ec00ef3b590a12f276361e99ae9ceb35e11abb62d8a89c01076220ec0be80934",
+          "connected_input_sha256": "ac94b1d848c16b6d1b26712fd1084a6b27313495b298f8a3b235e73e4527931b",
+          "connected_output_sha256": "7a0708b100024e921b41d684a453407e47e69e12089545cae31e1f0b7b62f879",
+          "zerocheck_output_sha256": "db631b18f73563cc6a69fb95f073505c138c04ee6e25915d800706f44a2db8f2",
+          "arithmetic_output_sha256": "dd657e1e31646456697c6afd7d772654a4e1e69d54850fdaed847ce6553ecb52"
+        },
+        {
+          "kind": "prefix_nonce",
+          "pow": 0,
+          "zerocheck": 0,
+          "cEqual": 0,
+          "abEqual": 0,
+          "arith": 0,
+          "merkle": 0,
+          "accept": 0,
+          "mutation": {
+            "source": "nonce_zc_initial",
+            "bit": 0,
+            "search_trials": 1
+          },
+          "input_sha256": "3eca8ab82196e9c8caa9849a2b69e56434aa44d8f05c57e41ceabdfc6f4b51b4",
+          "connected_input_sha256": "9be653c0a6ef7638fdafbc73161e3ffa3a09c060e17e83c9e2aac0291da1928c",
+          "connected_output_sha256": "c63d051aa84fa14da50b0425bb2d87ed29d707d80c48200ab38774335b37b9d1",
+          "zerocheck_output_sha256": "8abe49b07da40c7c20917bed067558e2bfd37b94db8ecedfdca37cdc70e268ab",
+          "arithmetic_output_sha256": "22127cbd516de10a688252d9a84e88f5f3b58515781ac336179e7ef4c1ae5fe0"
+        }
+      ],
+      "native_zerocheck_sha256": "ea1d58509278cbe12336752e29e3102365902a583465fc2143d9a4b22eaa1f4e",
+      "native_public_constants_sha256": "f4b4c46616a47aa91ba0190f5b0d0473fffbc5a6e1b3006bae44f7b2b87b7845",
+      "prefix_trace_sha256": "81fc579ae35c0e3f40b2942dfe6d0bf91a24ab757a56d21e2fd5539b78942e4c",
+      "merged_trace_sha256": "d64512ce7cddb248b20f8b431744bfeaeca8412ef618a96a656763219a7f7146",
+      "native_trace_sha256": "51b0fcda5d083f8357ae3105c4aa9c73fe446f1c43c42de16b6f132d0d0bb3f8",
+      "scope": "Fixed Phi8 zerocheck arithmetic with final C and AB equalities, all transcript PoW predicates, exact statement cap alias and connected V38/V37 replay. Lincheck, ring-switch and merged/assist endpoint arithmetic acceptance remain external."
+    },
+    "native_parser_controls": {
+      "schema": "pqgc01b-native-replay-parser-negatives/v42",
+      "cases": [
+        {
+          "kind": "final_c_encoding",
+          "rejected": true,
+          "exit": 1,
+          "error": "native final C encoding",
+          "seconds": 0.287,
+          "stderr_sha256": "8183292b9f40891875a25a1bdf424be9923f3115b3e5206196d81306b18992b6"
+        },
+        {
+          "kind": "final_c_claim_alias",
+          "rejected": true,
+          "exit": 1,
+          "error": "native final C claim alias",
+          "seconds": 0.29,
+          "stderr_sha256": "86229f329b3f05599ca1668b74efe350e77e2459f07bd3189a1213c6fce65245"
+        },
+        {
+          "kind": "derived_rho",
+          "rejected": true,
+          "exit": 1,
+          "error": "zerocheck challenge alias zc_r_0",
+          "seconds": 0.366,
+          "stderr_sha256": "31660f065362bb32ef381f2937387bb688d939f7f6546cc5782bfb0c79f22742"
+        },
+        {
+          "kind": "derived_outer",
+          "rejected": true,
+          "exit": 1,
+          "error": "zerocheck challenge alias zc_outer",
+          "seconds": 0.369,
+          "stderr_sha256": "7ae73aa1ec38acd222d2cfa90b1bc9d88c3f4400fd8b4013fb9e67b9ce31275b"
+        },
+        {
+          "kind": "public_friendly",
+          "rejected": true,
+          "exit": 1,
+          "error": "native friendly challenge",
+          "seconds": 0.301,
+          "stderr_sha256": "7f0b5294b83995923bbc4fb131043369dbba8a84b60b763ec446db6653945a8b"
+        },
+        {
+          "kind": "geometry",
+          "rejected": true,
+          "exit": 1,
+          "error": "native zerocheck schema/geometry",
+          "seconds": 0.303,
+          "stderr_sha256": "96bb69b37bd021db5d35999a62f99d66ab0ce34c29c7a7afdabadad20eed128a"
+        }
+      ],
+      "rejected": 6,
+      "source_script_sha256": "7a6c3b3920125e5593a5ab14d8d23696f857bbdf61e2822ea6e33667d5d5fcd4",
+      "negative_script_sha256": "cf593a4ef87a600665af1e1f2e08269585f84fcede44ad2b2098a3a566af3478",
+      "original_native_trace_unchanged": true,
+      "original_native_files_unchanged": true
+    },
+    "prior_parser_control_count": 4,
+    "scope": "Fixed Phi8 zerocheck, full transcript and modular V38/V37 replay. Lincheck, ring-switch, merged/assist endpoints and matrix arithmetic remain open."
+  },
+  "scope": "Hosted reproduction of the physically connected fixed-profile V41 transcript and Phi8 zerocheck arithmetic, four fresh connected garblings, all 109 transcript PoW predicates, shared proof/challenge wiring, final C and AB equalities, and actual native proof through modular V38/V37 replay. Lincheck, ring-switch, merged/assist and matrix arithmetic obligations remain open; complete-verifier, malicious-garbling, label-acquisition and PQ-security qualifications remain false."
+}

@@ -130,6 +130,26 @@ The six parser controls pass. Each session checks wrong-bit, wrong-label, wrong-
 
 The garbler remains pinned to sidecar commit `795666a6ab0912b876aad3ef35b7f9dc187574dc` and GSV revision `af374b4a5bb5a805ecaea749c61ff446986e8f10`. The local runtime used Rust 1.100.1 and Node 24.22.3. Hosted construction uses Node 22.
 
+## Hosted reproduction
+
+[Run 48437158788](https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48437158788) passed the `zerocheck-transcript` and `native-connected` jobs at [code commit `bbf16bfbafe6e69d62369e2960160286981ccada`](https://github.com/patrickdugan/zk-rusto-no-bitcoino/tree/bbf16bfbafe6e69d62369e2960160286981ccada). [Rust CI 48437158737](https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48437158737) passed formatting, 21 tests, Clippy with warnings denied and the transaction fixture inspection.
+
+| Hosted measurement | Result |
+| --- | ---: |
+| Actual connected garblings | 4 |
+| Ciphertext in each garbling | 81,583,136 bytes |
+| Median garbling | 2,747,594,744 ns |
+| Median ordinary evaluation | 2,357,014,712 ns |
+| Median GateTrace evaluation | 2,423,427,440 ns |
+| Median cached input authentication | 485,520,547 ns |
+| Peak process RSS | 1,019,899,904 bytes |
+
+Hosted construction reproduced both registered netlist hashes and every synthetic fixture. The repaired-final-A control, independent arithmetic edge cases, zero-safe inverse probe, ten malformed native captures and native connected replay passed. All 52 scalar diagnostics and 36 returned claim words agree with the pinned verifier.
+
+Both hosted artifact ZIPs were downloaded and independently rehashed against GitHub's reported digests. Their internal `SHA256SUMS` files cover every artifact member and passed verification. The [hosted receipt](native_v42_receipt.json) records measured results, job identities and artifact integrity. Raw native captures and ciphertext files remain outside these artifacts.
+
+The source archive includes the hosted receipt. Its archive update changes reports and reproduction packaging; measured circuit sources and the workflow retain the bytes tested at the code commit above.
+
 ## Reproduce
 
 Run from the sidecar root on the pinned V41 base `16663b6fda0189005eb9e15a5466bc8218328bf2` with the V42 source overlay applied. Use a disposable directory for generated circuits and native captures.

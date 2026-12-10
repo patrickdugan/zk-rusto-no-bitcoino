@@ -1,6 +1,6 @@
 # PQGC-01B — Flock/Ligerito verifier-cost feasibility
 
-Status: ZEROCHECK_V42_LOCAL_PASS; HOSTED_V42_PENDING; HOSTED_V41_PASS; COMPLETE_VERIFIER_UNMEASURED.
+Status: ZEROCHECK_V42_LOCAL_PASS; HOSTED_V42_PASS; HOSTED_V41_PASS; COMPLETE_VERIFIER_UNMEASURED.
 Research only. No change to root crate, bridge acceptance, custody, or Bitcoin settlement.
 Base: b1eeb8ccb397d8f50518ea4acbd85ce1badbce56 (main).
 WHIR reference: 795666a6ab0912b876aad3ef35b7f9dc187574dc, integrations/bitvm3-nova/whir-bitvm/TRACE05B.md.
@@ -12,6 +12,8 @@ Separate branch from main because TRACE-05B is closed and diverged from main. No
 [ZEROCHECK_V42.md](ZEROCHECK_V42.md) records the fixed Phi8 zerocheck physically connected to V41's full transcript. The circuit derives its interpolation challenge and round coordinates from shared observations, compares the proof's final C field with C(z), and enforces the final AB product. It has 38,871,941 gates and 5,098,946 AND gates, using 81,583,136 ciphertext bytes per actual garbling session. Four local sessions passed with median garbling 2.859 seconds and evaluation 2.292 seconds.
 
 The captured native proof passes the connected circuit and modular V38/V37 replay. A changed final C preserves all transcript, prior arithmetic and Merkle acceptance while the new equality rejects it. All 52 intermediate scalar diagnostics and 36 returned claim words agree with native execution. Independent controls cover all 128 Phi8 nodes and every variable zero-divisor position. The zero-safe batch inverse retains native `inv(0)=0` and adds no inverse witness.
+
+[Hosted V42 run 48437158788](https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48437158788) passed both jobs at `bbf16bfbafe6e69d62369e2960160286981ccada`. Rust CI passed 21 tests, formatting and Clippy. [native_v42_receipt.json](native_v42_receipt.json) archives the results and independently verified artifact hashes.
 
 The next arithmetic boundary is lincheck. Ring-switch, merged/assist endpoints and matrix discharge also remain open. The replacement audit reduces the full conditional component ledger to 1,074,876,720 bytes. Whole-verifier garbling remains unmeasured.
 

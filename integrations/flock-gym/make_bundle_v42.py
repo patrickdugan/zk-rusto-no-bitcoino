@@ -22,7 +22,7 @@ NAMES = [
     "replay_native_v42.mjs", "negative_native_v42.py", "compare_zerocheck_v42.py",
     "connected_garbling_v42_local_receipt.json", "native_v42_local_receipt.json",
     "native_v42_capture_receipt.json", "native_v42_parser_receipt.json",
-    "native_v42_audit_receipt.json", "workflow_v42_review.json",
+    "native_v42_audit_receipt.json", "native_v42_receipt.json", "workflow_v42_review.json",
     "ledger_v42.py", "ledger_v42_receipt.json", "make_bundle_v42.py",
 ]
 
