@@ -1,0 +1,3338 @@
+{
+  "adaptive_trace": {
+    "accept_count": 101,
+    "challenge_count": 101
+  },
+  "base_commit": "b1eeb8ccb397d8f50518ea4acbd85ce1badbce56",
+  "challenge_reuse": {
+    "field": 101,
+    "fixed_input_sha256_for_reproduction": "db3e5cfc8a6e858a621d12e2feef5f54bcf15ec346d3542622ae158d80f0c565",
+    "independent_accept_count": 101,
+    "independent_pair_count": 10201,
+    "left_errors": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "left_trace": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "right_errors": [
+      [
+        100,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "right_trace": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        100,
+        0
+      ],
+      [
+        11,
+        7
+      ]
+    ],
+    "same_challenge_accept_count": 101,
+    "same_challenge_pair_count": 101,
+    "steps": 2
+  },
+  "completeness": {
+    "cases": [
+      {
+        "accepting_challenges": 101,
+        "fast_dense_matrix_products": 1,
+        "fast_terminal_matches": true,
+        "field": 101,
+        "operator": "hecke_T2",
+        "steps": 1
+      },
+      {
+        "accepting_challenges": 101,
+        "fast_dense_matrix_products": 2,
+        "fast_terminal_matches": true,
+        "field": 101,
+        "operator": "hecke_T2",
+        "steps": 2
+      },
+      {
+        "accepting_challenges": 101,
+        "fast_dense_matrix_products": 4,
+        "fast_terminal_matches": true,
+        "field": 101,
+        "operator": "hecke_T2",
+        "steps": 8
+      },
+      {
+        "accepting_challenges": 101,
+        "fast_dense_matrix_products": 5,
+        "fast_terminal_matches": true,
+        "field": 101,
+        "operator": "hecke_T2",
+        "steps": 16
+      },
+      {
+        "accepting_challenges": 101,
+        "fast_dense_matrix_products": 7,
+        "fast_terminal_matches": true,
+        "field": 101,
+        "operator": "hecke_T2",
+        "steps": 64
+      },
+      {
+        "accepting_challenges": 257,
+        "fast_dense_matrix_products": 1,
+        "fast_terminal_matches": true,
+        "field": 257,
+        "operator": "hecke_T2",
+        "steps": 1
+      },
+      {
+        "accepting_challenges": 257,
+        "fast_dense_matrix_products": 2,
+        "fast_terminal_matches": true,
+        "field": 257,
+        "operator": "hecke_T2",
+        "steps": 2
+      },
+      {
+        "accepting_challenges": 257,
+        "fast_dense_matrix_products": 4,
+        "fast_terminal_matches": true,
+        "field": 257,
+        "operator": "hecke_T2",
+        "steps": 8
+      },
+      {
+        "accepting_challenges": 257,
+        "fast_dense_matrix_products": 5,
+        "fast_terminal_matches": true,
+        "field": 257,
+        "operator": "hecke_T2",
+        "steps": 16
+      },
+      {
+        "accepting_challenges": 257,
+        "fast_dense_matrix_products": 7,
+        "fast_terminal_matches": true,
+        "field": 257,
+        "operator": "hecke_T2",
+        "steps": 64
+      },
+      {
+        "accepting_challenges": 101,
+        "fast_dense_matrix_products": 1,
+        "fast_terminal_matches": true,
+        "field": 101,
+        "operator": "hecke_T3",
+        "steps": 1
+      },
+      {
+        "accepting_challenges": 101,
+        "fast_dense_matrix_products": 2,
+        "fast_terminal_matches": true,
+        "field": 101,
+        "operator": "hecke_T3",
+        "steps": 2
+      },
+      {
+        "accepting_challenges": 101,
+        "fast_dense_matrix_products": 4,
+        "fast_terminal_matches": true,
+        "field": 101,
+        "operator": "hecke_T3",
+        "steps": 8
+      },
+      {
+        "accepting_challenges": 101,
+        "fast_dense_matrix_products": 5,
+        "fast_terminal_matches": true,
+        "field": 101,
+        "operator": "hecke_T3",
+        "steps": 16
+      },
+      {
+        "accepting_challenges": 101,
+        "fast_dense_matrix_products": 7,
+        "fast_terminal_matches": true,
+        "field": 101,
+        "operator": "hecke_T3",
+        "steps": 64
+      },
+      {
+        "accepting_challenges": 257,
+        "fast_dense_matrix_products": 1,
+        "fast_terminal_matches": true,
+        "field": 257,
+        "operator": "hecke_T3",
+        "steps": 1
+      },
+      {
+        "accepting_challenges": 257,
+        "fast_dense_matrix_products": 2,
+        "fast_terminal_matches": true,
+        "field": 257,
+        "operator": "hecke_T3",
+        "steps": 2
+      },
+      {
+        "accepting_challenges": 257,
+        "fast_dense_matrix_products": 4,
+        "fast_terminal_matches": true,
+        "field": 257,
+        "operator": "hecke_T3",
+        "steps": 8
+      },
+      {
+        "accepting_challenges": 257,
+        "fast_dense_matrix_products": 5,
+        "fast_terminal_matches": true,
+        "field": 257,
+        "operator": "hecke_T3",
+        "steps": 16
+      },
+      {
+        "accepting_challenges": 257,
+        "fast_dense_matrix_products": 7,
+        "fast_terminal_matches": true,
+        "field": 257,
+        "operator": "hecke_T3",
+        "steps": 64
+      },
+      {
+        "accepting_challenges": 101,
+        "fast_dense_matrix_products": 1,
+        "fast_terminal_matches": true,
+        "field": 101,
+        "operator": "generic_matrix",
+        "steps": 1
+      },
+      {
+        "accepting_challenges": 101,
+        "fast_dense_matrix_products": 2,
+        "fast_terminal_matches": true,
+        "field": 101,
+        "operator": "generic_matrix",
+        "steps": 2
+      },
+      {
+        "accepting_challenges": 101,
+        "fast_dense_matrix_products": 4,
+        "fast_terminal_matches": true,
+        "field": 101,
+        "operator": "generic_matrix",
+        "steps": 8
+      },
+      {
+        "accepting_challenges": 101,
+        "fast_dense_matrix_products": 5,
+        "fast_terminal_matches": true,
+        "field": 101,
+        "operator": "generic_matrix",
+        "steps": 16
+      },
+      {
+        "accepting_challenges": 101,
+        "fast_dense_matrix_products": 7,
+        "fast_terminal_matches": true,
+        "field": 101,
+        "operator": "generic_matrix",
+        "steps": 64
+      },
+      {
+        "accepting_challenges": 257,
+        "fast_dense_matrix_products": 1,
+        "fast_terminal_matches": true,
+        "field": 257,
+        "operator": "generic_matrix",
+        "steps": 1
+      },
+      {
+        "accepting_challenges": 257,
+        "fast_dense_matrix_products": 2,
+        "fast_terminal_matches": true,
+        "field": 257,
+        "operator": "generic_matrix",
+        "steps": 2
+      },
+      {
+        "accepting_challenges": 257,
+        "fast_dense_matrix_products": 4,
+        "fast_terminal_matches": true,
+        "field": 257,
+        "operator": "generic_matrix",
+        "steps": 8
+      },
+      {
+        "accepting_challenges": 257,
+        "fast_dense_matrix_products": 5,
+        "fast_terminal_matches": true,
+        "field": 257,
+        "operator": "generic_matrix",
+        "steps": 16
+      },
+      {
+        "accepting_challenges": 257,
+        "fast_dense_matrix_products": 7,
+        "fast_terminal_matches": true,
+        "field": 257,
+        "operator": "generic_matrix",
+        "steps": 64
+      }
+    ],
+    "challenge_checks": 5370,
+    "trace_count": 30
+  },
+  "date": "2026-12-11",
+  "experiment": "HF-01",
+  "field_size_trap": {
+    "accept_count": 17,
+    "challenge_count": 17,
+    "degree": 17,
+    "field": 17,
+    "nonzero_polynomial": "X^17-X"
+  },
+  "hecke": {
+    "arithmetic": "exact Python integers",
+    "delta12": {
+      "dimension": 1,
+      "eigenvalue_coefficient_identities": 96,
+      "relations": {
+        "tau4_equals_tau2_squared_minus_2pow11": true,
+        "tau6_equals_tau2_tau3": true,
+        "tau8_equals_tau2_tau4_minus_2pow11_tau2": true,
+        "tau9_equals_tau3_squared_minus_3pow11": true
+      },
+      "tau": {
+        "1": 1,
+        "10": -115920,
+        "11": 534612,
+        "12": -370944,
+        "2": -24,
+        "3": 252,
+        "4": -1472,
+        "5": 4830,
+        "6": -6048,
+        "7": -16744,
+        "8": 84480,
+        "9": -113643
+      },
+      "weight": 12
+    },
+    "q_expansion_max_degree": 144,
+    "s24": {
+      "T2_characteristic_polynomial_low_to_high": [
+        -20468736,
+        -1080,
+        1
+      ],
+      "b_for_T2": 8388608,
+      "basis": [
+        "Delta * E4^3",
+        "Delta^2"
+      ],
+      "basis_coefficients_q0_through_q8": [
+        [
+          0,
+          1,
+          696,
+          162252,
+          12831808,
+          34188270,
+          -882400608,
+          -833380744,
+          25487347200
+        ],
+        [
+          0,
+          0,
+          1,
+          -48,
+          1080,
+          -15040,
+          143820,
+          -985824,
+          4857920
+        ]
+      ],
+      "characteristic_three": {
+        "T2": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "equals_nilpotent_Jordan_block": true,
+        "field": 3,
+        "nonzero": true,
+        "square_zero": true
+      },
+      "check_through": 16,
+      "coefficient_identities": 192,
+      "dimension": 2,
+      "e4_normalization": "constant coefficient one",
+      "matrices": {
+        "2": [
+          [
+            696,
+            1
+          ],
+          [
+            20736000,
+            384
+          ]
+        ],
+        "3": [
+          [
+            162252,
+            -48
+          ],
+          [
+            -995328000,
+            177228
+          ]
+        ],
+        "4": [
+          [
+            12831808,
+            1080
+          ],
+          [
+            22394880000,
+            12494848
+          ]
+        ],
+        "6": [
+          [
+            -882400608,
+            143820
+          ],
+          [
+            2982251520000,
+            -927272448
+          ]
+        ],
+        "8": [
+          [
+            25487347200,
+            4857920
+          ],
+          [
+            100733829120000,
+            23971676160
+          ]
+        ],
+        "9": [
+          [
+            -20041723323,
+            -16295040
+          ],
+          [
+            -337893949440000,
+            -14957670843
+          ]
+        ]
+      },
+      "nonpivot_coefficient_identities": 168,
+      "relations": {
+        "T2_T3_commute": true,
+        "T2_T3_equals_T6": true,
+        "T2_T4_equals_T8_plus_2pow23_T2": true,
+        "T2_squared_equals_1080_T2_plus_20468736_I": true,
+        "T2_squared_equals_T4_plus_2pow23_I": true,
+        "T3_T2_equals_T6": true,
+        "T3_equals_195660_I_minus_48_T2": true,
+        "T3_squared_equals_T9_plus_3pow23_I": true
+      },
+      "weight": 24
+    },
+    "schema": "heckefolds.hf01.hecke-fixtures.v1",
+    "source": "https://www.wstein.org/books/modform/modform/level_one.html"
+  },
+  "mutations": {
+    "accepting_root_count_histogram": {
+      "0": 6,
+      "1": 90
+    },
+    "challenge_checks": 9696,
+    "maximum_accepting_root_count": 1,
+    "trace_count": 96,
+    "trace_hashes_sha256": "da97a98e7562f60a460c6abf5a5d78334949cef56330ac6cbf3054d9bfba2859"
+  },
+  "operator_application_accounting": {
+    "accounting_scope": "A applications only; whole trace remains available and weighted sums must be computed or authenticated",
+    "batched_A_applications": 1,
+    "batched_trace_field_words": 132,
+    "direct_A_applications": 64,
+    "same_for_hecke_and_generic_fixed_A": true,
+    "steps": 64
+  },
+  "public_terminal_baseline": {
+    "dense_matrix_products": 21,
+    "dense_scalar_multiplications_in_matrix_products": 1344,
+    "final_top_half_matvec_scalar_multiplications": 8,
+    "scope": "Public fixed recurrence endpoint only; no submitted trace authentication",
+    "steps": 1048576,
+    "terminal": [
+      81,
+      63
+    ],
+    "transfer_dimension": 4
+  },
+  "quotient_words": {
+    "characteristic_three": {
+      "families": {
+        "generic_commuting_control": {
+          "base_matrix_mod_field": [
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "cases": [
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 0,
+              "generator_3_count": 1,
+              "length": 1,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 0
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 2,
+              "generator_3_count": 1,
+              "length": 3,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 1
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 3,
+              "generator_3_count": 2,
+              "length": 5,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 2
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 2,
+              "generator_3_count": 5,
+              "length": 7,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 3
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 3,
+              "generator_3_count": 6,
+              "length": 9,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 4
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 7,
+              "generator_3_count": 4,
+              "length": 11,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 5
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 5,
+              "generator_3_count": 8,
+              "length": 13,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 6
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 11,
+              "generator_3_count": 4,
+              "length": 15,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 7
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 7,
+              "generator_3_count": 10,
+              "length": 17,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 8
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 5,
+              "generator_3_count": 14,
+              "length": 19,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 9
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 10,
+              "generator_3_count": 11,
+              "length": 21,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 10
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 13,
+              "generator_3_count": 10,
+              "length": 23,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 11
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 9,
+              "generator_3_count": 16,
+              "length": 25,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 12
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 15,
+              "generator_3_count": 12,
+              "length": 27,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 13
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 17,
+              "generator_3_count": 12,
+              "length": 29,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 14
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 17,
+              "generator_3_count": 14,
+              "length": 31,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 15
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 18,
+              "generator_3_count": 15,
+              "length": 33,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 16
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 21,
+              "generator_3_count": 14,
+              "length": 35,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 17
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 18,
+              "generator_3_count": 19,
+              "length": 37,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 18
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 29,
+              "generator_3_count": 10,
+              "length": 39,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 19
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 22,
+              "generator_3_count": 19,
+              "length": 41,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 20
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 21,
+              "generator_3_count": 22,
+              "length": 43,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 21
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 22,
+              "generator_3_count": 23,
+              "length": 45,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 22
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 23,
+              "generator_3_count": 24,
+              "length": 47,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 23
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 18,
+              "generator_3_count": 31,
+              "length": 49,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 24
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 27,
+              "generator_3_count": 24,
+              "length": 51,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 25
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 37,
+              "generator_3_count": 16,
+              "length": 53,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 26
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 28,
+              "generator_3_count": 27,
+              "length": 55,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 27
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 25,
+              "generator_3_count": 32,
+              "length": 57,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 28
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 35,
+              "generator_3_count": 24,
+              "length": 59,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 29
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 25,
+              "generator_3_count": 36,
+              "length": 61,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 30
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 43,
+              "generator_3_count": 21,
+              "length": 64,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 31
+            }
+          ],
+          "characteristic_polynomial_low_to_high_over_integers": [
+            1,
+            -3,
+            1
+          ],
+          "grouped_power_vs_sequential_dense_checks": 32,
+          "quotient_dimension": 2,
+          "quotient_vs_sequential_dense_checks": 32,
+          "second_matrix_mod_field": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "hecke": {
+          "base_matrix_mod_field": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "cases": [
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 0,
+              "generator_3_count": 1,
+              "length": 1,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 0
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 2,
+              "generator_3_count": 1,
+              "length": 3,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 1
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 3,
+              "generator_3_count": 2,
+              "length": 5,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 2
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 2,
+              "generator_3_count": 5,
+              "length": 7,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 3
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 3,
+              "generator_3_count": 6,
+              "length": 9,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 4
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 7,
+              "generator_3_count": 4,
+              "length": 11,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 5
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 5,
+              "generator_3_count": 8,
+              "length": 13,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 6
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 11,
+              "generator_3_count": 4,
+              "length": 15,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 7
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 7,
+              "generator_3_count": 10,
+              "length": 17,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 8
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 5,
+              "generator_3_count": 14,
+              "length": 19,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 9
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 10,
+              "generator_3_count": 11,
+              "length": 21,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 10
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 13,
+              "generator_3_count": 10,
+              "length": 23,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 11
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 9,
+              "generator_3_count": 16,
+              "length": 25,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 12
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 15,
+              "generator_3_count": 12,
+              "length": 27,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 13
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 17,
+              "generator_3_count": 12,
+              "length": 29,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 14
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 17,
+              "generator_3_count": 14,
+              "length": 31,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 15
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 18,
+              "generator_3_count": 15,
+              "length": 33,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 16
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 21,
+              "generator_3_count": 14,
+              "length": 35,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 17
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 18,
+              "generator_3_count": 19,
+              "length": 37,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 18
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 29,
+              "generator_3_count": 10,
+              "length": 39,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 19
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 22,
+              "generator_3_count": 19,
+              "length": 41,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 20
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 21,
+              "generator_3_count": 22,
+              "length": 43,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 21
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 22,
+              "generator_3_count": 23,
+              "length": 45,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 22
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 23,
+              "generator_3_count": 24,
+              "length": 47,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 23
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 18,
+              "generator_3_count": 31,
+              "length": 49,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 24
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 27,
+              "generator_3_count": 24,
+              "length": 51,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 25
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 37,
+              "generator_3_count": 16,
+              "length": 53,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 26
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 28,
+              "generator_3_count": 27,
+              "length": 55,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 27
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 25,
+              "generator_3_count": 32,
+              "length": 57,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 28
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 35,
+              "generator_3_count": 24,
+              "length": 59,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 29
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 25,
+              "generator_3_count": 36,
+              "length": 61,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 30
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "generator_2_count": 43,
+              "generator_3_count": 21,
+              "length": 64,
+              "quotient_coefficients": [
+                0,
+                0
+              ],
+              "word_index": 31
+            }
+          ],
+          "characteristic_polynomial_low_to_high_over_integers": [
+            -20468736,
+            -1080,
+            1
+          ],
+          "grouped_power_vs_sequential_dense_checks": 32,
+          "quotient_dimension": 2,
+          "quotient_vs_sequential_dense_checks": 32,
+          "second_matrix_mod_field": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "field": 3,
+      "interpretation": "exact public-word equality experiment; no performance or commitment claim",
+      "maximum_word_length": 64,
+      "minimum_word_length": 1,
+      "schema": "heckefolds.hf01.quotient-words.v1",
+      "total_word_letters": 1025,
+      "word_count": 32,
+      "word_generation": "LCG32 seed 0x48463031; a=1664525; c=1013904223; top bit selects generator",
+      "words": [
+        "3",
+        "232",
+        "23232",
+        "3333322",
+        "323333232",
+        "32332232222",
+        "3223333222333",
+        "232223232232222",
+        "23223332332232333",
+        "3332333333223323332",
+        "222333333323222332322",
+        "32223333222222323323322",
+        "3323233333222323333323232",
+        "333222332322223223333232222",
+        "32222333222322233223323233222",
+        "3223233222233323322223322323232",
+        "323323323332322222333222322232232",
+        "22333222333223232332223232222322232",
+        "2333332332332232223223333223322322322",
+        "223223332223322232332222222222222223222",
+        "23323332333322232322322222222332332223332",
+        "3332222222332332333233232223233223332332322",
+        "332323232332333332232333322223223232322322223",
+        "32322233233333222223322222333322323233332232332",
+        "3333333333333333332333232223232222332223233332222",
+        "232222233322222322233323332223323323223333232222333",
+        "23222223222322323233322223322222322222222322322333222",
+        "3233333222223332333323232333223232232222323223222333222",
+        "233322232223223332233322333333222222332233332333332323323",
+        "32222222233223233333233322322222232322232233332222223223233",
+        "3323323233332322223233323333333322333323233222322322233222333",
+        "2223232232233232223322332222323322222223222232332232222223322223"
+      ]
+    },
+    "field_101": {
+      "families": {
+        "generic_commuting_control": {
+          "base_matrix_mod_field": [
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "cases": [
+            {
+              "dense_product": [
+                [
+                  28,
+                  53
+                ],
+                [
+                  53,
+                  76
+                ]
+              ],
+              "generator_2_count": 0,
+              "generator_3_count": 1,
+              "length": 1,
+              "quotient_coefficients": [
+                23,
+                53
+              ],
+              "word_index": 0
+            },
+            {
+              "dense_product": [
+                [
+                  97,
+                  89
+                ],
+                [
+                  89,
+                  8
+                ]
+              ],
+              "generator_2_count": 2,
+              "generator_3_count": 1,
+              "length": 3,
+              "quotient_coefficients": [
+                20,
+                89
+              ],
+              "word_index": 1
+            },
+            {
+              "dense_product": [
+                [
+                  6,
+                  47
+                ],
+                [
+                  47,
+                  60
+                ]
+              ],
+              "generator_2_count": 3,
+              "generator_3_count": 2,
+              "length": 5,
+              "quotient_coefficients": [
+                13,
+                47
+              ],
+              "word_index": 2
+            },
+            {
+              "dense_product": [
+                [
+                  87,
+                  9
+                ],
+                [
+                  9,
+                  78
+                ]
+              ],
+              "generator_2_count": 2,
+              "generator_3_count": 5,
+              "length": 7,
+              "quotient_coefficients": [
+                69,
+                9
+              ],
+              "word_index": 3
+            },
+            {
+              "dense_product": [
+                [
+                  11,
+                  27
+                ],
+                [
+                  27,
+                  85
+                ]
+              ],
+              "generator_2_count": 3,
+              "generator_3_count": 6,
+              "length": 9,
+              "quotient_coefficients": [
+                58,
+                27
+              ],
+              "word_index": 4
+            },
+            {
+              "dense_product": [
+                [
+                  17,
+                  95
+                ],
+                [
+                  95,
+                  23
+                ]
+              ],
+              "generator_2_count": 7,
+              "generator_3_count": 4,
+              "length": 11,
+              "quotient_coefficients": [
+                29,
+                95
+              ],
+              "word_index": 5
+            },
+            {
+              "dense_product": [
+                [
+                  6,
+                  10
+                ],
+                [
+                  10,
+                  97
+                ]
+              ],
+              "generator_2_count": 5,
+              "generator_3_count": 8,
+              "length": 13,
+              "quotient_coefficients": [
+                87,
+                10
+              ],
+              "word_index": 6
+            },
+            {
+              "dense_product": [
+                [
+                  48,
+                  77
+                ],
+                [
+                  77,
+                  72
+                ]
+              ],
+              "generator_2_count": 11,
+              "generator_3_count": 4,
+              "length": 15,
+              "quotient_coefficients": [
+                96,
+                77
+              ],
+              "word_index": 7
+            },
+            {
+              "dense_product": [
+                [
+                  28,
+                  46
+                ],
+                [
+                  46,
+                  83
+                ]
+              ],
+              "generator_2_count": 7,
+              "generator_3_count": 10,
+              "length": 17,
+              "quotient_coefficients": [
+                37,
+                46
+              ],
+              "word_index": 8
+            },
+            {
+              "dense_product": [
+                [
+                  48,
+                  65
+                ],
+                [
+                  65,
+                  84
+                ]
+              ],
+              "generator_2_count": 5,
+              "generator_3_count": 14,
+              "length": 19,
+              "quotient_coefficients": [
+                19,
+                65
+              ],
+              "word_index": 9
+            },
+            {
+              "dense_product": [
+                [
+                  17,
+                  75
+                ],
+                [
+                  75,
+                  43
+                ]
+              ],
+              "generator_2_count": 10,
+              "generator_3_count": 11,
+              "length": 21,
+              "quotient_coefficients": [
+                69,
+                75
+              ],
+              "word_index": 10
+            },
+            {
+              "dense_product": [
+                [
+                  18,
+                  46
+                ],
+                [
+                  46,
+                  73
+                ]
+              ],
+              "generator_2_count": 13,
+              "generator_3_count": 10,
+              "length": 23,
+              "quotient_coefficients": [
+                27,
+                46
+              ],
+              "word_index": 11
+            },
+            {
+              "dense_product": [
+                [
+                  15,
+                  5
+                ],
+                [
+                  5,
+                  10
+                ]
+              ],
+              "generator_2_count": 9,
+              "generator_3_count": 16,
+              "length": 25,
+              "quotient_coefficients": [
+                5,
+                5
+              ],
+              "word_index": 12
+            },
+            {
+              "dense_product": [
+                [
+                  78,
+                  94
+                ],
+                [
+                  94,
+                  85
+                ]
+              ],
+              "generator_2_count": 15,
+              "generator_3_count": 12,
+              "length": 27,
+              "quotient_coefficients": [
+                92,
+                94
+              ],
+              "word_index": 13
+            },
+            {
+              "dense_product": [
+                [
+                  66,
+                  18
+                ],
+                [
+                  18,
+                  48
+                ]
+              ],
+              "generator_2_count": 17,
+              "generator_3_count": 12,
+              "length": 29,
+              "quotient_coefficients": [
+                30,
+                18
+              ],
+              "word_index": 14
+            },
+            {
+              "dense_product": [
+                [
+                  24,
+                  91
+                ],
+                [
+                  91,
+                  34
+                ]
+              ],
+              "generator_2_count": 17,
+              "generator_3_count": 14,
+              "length": 31,
+              "quotient_coefficients": [
+                44,
+                91
+              ],
+              "word_index": 15
+            },
+            {
+              "dense_product": [
+                [
+                  89,
+                  48
+                ],
+                [
+                  48,
+                  41
+                ]
+              ],
+              "generator_2_count": 18,
+              "generator_3_count": 15,
+              "length": 33,
+              "quotient_coefficients": [
+                94,
+                48
+              ],
+              "word_index": 16
+            },
+            {
+              "dense_product": [
+                [
+                  0,
+                  71
+                ],
+                [
+                  71,
+                  30
+                ]
+              ],
+              "generator_2_count": 21,
+              "generator_3_count": 14,
+              "length": 35,
+              "quotient_coefficients": [
+                60,
+                71
+              ],
+              "word_index": 17
+            },
+            {
+              "dense_product": [
+                [
+                  37,
+                  5
+                ],
+                [
+                  5,
+                  32
+                ]
+              ],
+              "generator_2_count": 18,
+              "generator_3_count": 19,
+              "length": 37,
+              "quotient_coefficients": [
+                27,
+                5
+              ],
+              "word_index": 18
+            },
+            {
+              "dense_product": [
+                [
+                  75,
+                  71
+                ],
+                [
+                  71,
+                  4
+                ]
+              ],
+              "generator_2_count": 29,
+              "generator_3_count": 10,
+              "length": 39,
+              "quotient_coefficients": [
+                34,
+                71
+              ],
+              "word_index": 19
+            },
+            {
+              "dense_product": [
+                [
+                  50,
+                  34
+                ],
+                [
+                  34,
+                  16
+                ]
+              ],
+              "generator_2_count": 22,
+              "generator_3_count": 19,
+              "length": 41,
+              "quotient_coefficients": [
+                83,
+                34
+              ],
+              "word_index": 20
+            },
+            {
+              "dense_product": [
+                [
+                  67,
+                  11
+                ],
+                [
+                  11,
+                  56
+                ]
+              ],
+              "generator_2_count": 21,
+              "generator_3_count": 22,
+              "length": 43,
+              "quotient_coefficients": [
+                45,
+                11
+              ],
+              "word_index": 21
+            },
+            {
+              "dense_product": [
+                [
+                  13,
+                  79
+                ],
+                [
+                  79,
+                  35
+                ]
+              ],
+              "generator_2_count": 22,
+              "generator_3_count": 23,
+              "length": 45,
+              "quotient_coefficients": [
+                57,
+                79
+              ],
+              "word_index": 22
+            },
+            {
+              "dense_product": [
+                [
+                  39,
+                  33
+                ],
+                [
+                  33,
+                  6
+                ]
+              ],
+              "generator_2_count": 23,
+              "generator_3_count": 24,
+              "length": 47,
+              "quotient_coefficients": [
+                74,
+                33
+              ],
+              "word_index": 23
+            },
+            {
+              "dense_product": [
+                [
+                  37,
+                  29
+                ],
+                [
+                  29,
+                  8
+                ]
+              ],
+              "generator_2_count": 18,
+              "generator_3_count": 31,
+              "length": 49,
+              "quotient_coefficients": [
+                80,
+                29
+              ],
+              "word_index": 24
+            },
+            {
+              "dense_product": [
+                [
+                  100,
+                  36
+                ],
+                [
+                  36,
+                  64
+                ]
+              ],
+              "generator_2_count": 27,
+              "generator_3_count": 24,
+              "length": 51,
+              "quotient_coefficients": [
+                28,
+                36
+              ],
+              "word_index": 25
+            },
+            {
+              "dense_product": [
+                [
+                  33,
+                  44
+                ],
+                [
+                  44,
+                  90
+                ]
+              ],
+              "generator_2_count": 37,
+              "generator_3_count": 16,
+              "length": 53,
+              "quotient_coefficients": [
+                46,
+                44
+              ],
+              "word_index": 26
+            },
+            {
+              "dense_product": [
+                [
+                  28,
+                  95
+                ],
+                [
+                  95,
+                  34
+                ]
+              ],
+              "generator_2_count": 28,
+              "generator_3_count": 27,
+              "length": 55,
+              "quotient_coefficients": [
+                40,
+                95
+              ],
+              "word_index": 27
+            },
+            {
+              "dense_product": [
+                [
+                  49,
+                  54
+                ],
+                [
+                  54,
+                  96
+                ]
+              ],
+              "generator_2_count": 25,
+              "generator_3_count": 32,
+              "length": 57,
+              "quotient_coefficients": [
+                42,
+                54
+              ],
+              "word_index": 28
+            },
+            {
+              "dense_product": [
+                [
+                  100,
+                  66
+                ],
+                [
+                  66,
+                  34
+                ]
+              ],
+              "generator_2_count": 35,
+              "generator_3_count": 24,
+              "length": 59,
+              "quotient_coefficients": [
+                69,
+                66
+              ],
+              "word_index": 29
+            },
+            {
+              "dense_product": [
+                [
+                  66,
+                  62
+                ],
+                [
+                  62,
+                  4
+                ]
+              ],
+              "generator_2_count": 25,
+              "generator_3_count": 36,
+              "length": 61,
+              "quotient_coefficients": [
+                43,
+                62
+              ],
+              "word_index": 30
+            },
+            {
+              "dense_product": [
+                [
+                  12,
+                  25
+                ],
+                [
+                  25,
+                  88
+                ]
+              ],
+              "generator_2_count": 43,
+              "generator_3_count": 21,
+              "length": 64,
+              "quotient_coefficients": [
+                63,
+                25
+              ],
+              "word_index": 31
+            }
+          ],
+          "characteristic_polynomial_low_to_high_over_integers": [
+            1,
+            -3,
+            1
+          ],
+          "grouped_power_vs_sequential_dense_checks": 32,
+          "quotient_dimension": 2,
+          "quotient_vs_sequential_dense_checks": 32,
+          "second_matrix_mod_field": [
+            [
+              28,
+              53
+            ],
+            [
+              53,
+              76
+            ]
+          ]
+        },
+        "hecke": {
+          "base_matrix_mod_field": [
+            [
+              90,
+              1
+            ],
+            [
+              94,
+              81
+            ]
+          ],
+          "cases": [
+            {
+              "dense_product": [
+                [
+                  46,
+                  53
+                ],
+                [
+                  33,
+                  74
+                ]
+              ],
+              "generator_2_count": 0,
+              "generator_3_count": 1,
+              "length": 1,
+              "quotient_coefficients": [
+                23,
+                53
+              ],
+              "word_index": 0
+            },
+            {
+              "dense_product": [
+                [
+                  80,
+                  11
+                ],
+                [
+                  24,
+                  82
+                ]
+              ],
+              "generator_2_count": 2,
+              "generator_3_count": 1,
+              "length": 3,
+              "quotient_coefficients": [
+                100,
+                11
+              ],
+              "word_index": 1
+            },
+            {
+              "dense_product": [
+                [
+                  40,
+                  24
+                ],
+                [
+                  34,
+                  26
+                ]
+              ],
+              "generator_2_count": 3,
+              "generator_3_count": 2,
+              "length": 5,
+              "quotient_coefficients": [
+                1,
+                24
+              ],
+              "word_index": 2
+            },
+            {
+              "dense_product": [
+                [
+                  79,
+                  25
+                ],
+                [
+                  27,
+                  56
+                ]
+              ],
+              "generator_2_count": 2,
+              "generator_3_count": 5,
+              "length": 7,
+              "quotient_coefficients": [
+                51,
+                25
+              ],
+              "word_index": 3
+            },
+            {
+              "dense_product": [
+                [
+                  97,
+                  71
+                ],
+                [
+                  8,
+                  64
+                ]
+              ],
+              "generator_2_count": 3,
+              "generator_3_count": 6,
+              "length": 9,
+              "quotient_coefficients": [
+                70,
+                71
+              ],
+              "word_index": 4
+            },
+            {
+              "dense_product": [
+                [
+                  9,
+                  26
+                ],
+                [
+                  20,
+                  78
+                ]
+              ],
+              "generator_2_count": 7,
+              "generator_3_count": 4,
+              "length": 11,
+              "quotient_coefficients": [
+                93,
+                26
+              ],
+              "word_index": 5
+            },
+            {
+              "dense_product": [
+                [
+                  20,
+                  65
+                ],
+                [
+                  50,
+                  41
+                ]
+              ],
+              "generator_2_count": 5,
+              "generator_3_count": 8,
+              "length": 13,
+              "quotient_coefficients": [
+                28,
+                65
+              ],
+              "word_index": 6
+            },
+            {
+              "dense_product": [
+                [
+                  35,
+                  93
+                ],
+                [
+                  56,
+                  6
+                ]
+              ],
+              "generator_2_count": 11,
+              "generator_3_count": 4,
+              "length": 15,
+              "quotient_coefficients": [
+                48,
+                93
+              ],
+              "word_index": 7
+            },
+            {
+              "dense_product": [
+                [
+                  58,
+                  56
+                ],
+                [
+                  12,
+                  59
+                ]
+              ],
+              "generator_2_count": 7,
+              "generator_3_count": 10,
+              "length": 17,
+              "quotient_coefficients": [
+                68,
+                56
+              ],
+              "word_index": 8
+            },
+            {
+              "dense_product": [
+                [
+                  15,
+                  65
+                ],
+                [
+                  50,
+                  36
+                ]
+              ],
+              "generator_2_count": 5,
+              "generator_3_count": 14,
+              "length": 19,
+              "quotient_coefficients": [
+                23,
+                65
+              ],
+              "word_index": 9
+            },
+            {
+              "dense_product": [
+                [
+                  81,
+                  61
+                ],
+                [
+                  78,
+                  37
+                ]
+              ],
+              "generator_2_count": 10,
+              "generator_3_count": 11,
+              "length": 21,
+              "quotient_coefficients": [
+                45,
+                61
+              ],
+              "word_index": 10
+            },
+            {
+              "dense_product": [
+                [
+                  45,
+                  45
+                ],
+                [
+                  89,
+                  44
+                ]
+              ],
+              "generator_2_count": 13,
+              "generator_3_count": 10,
+              "length": 23,
+              "quotient_coefficients": [
+                35,
+                45
+              ],
+              "word_index": 11
+            },
+            {
+              "dense_product": [
+                [
+                  89,
+                  89
+                ],
+                [
+                  84,
+                  96
+                ]
+              ],
+              "generator_2_count": 9,
+              "generator_3_count": 16,
+              "length": 25,
+              "quotient_coefficients": [
+                58,
+                89
+              ],
+              "word_index": 12
+            },
+            {
+              "dense_product": [
+                [
+                  87,
+                  8
+                ],
+                [
+                  45,
+                  15
+                ]
+              ],
+              "generator_2_count": 15,
+              "generator_3_count": 12,
+              "length": 27,
+              "quotient_coefficients": [
+                74,
+                8
+              ],
+              "word_index": 13
+            },
+            {
+              "dense_product": [
+                [
+                  39,
+                  43
+                ],
+                [
+                  2,
+                  56
+                ]
+              ],
+              "generator_2_count": 17,
+              "generator_3_count": 12,
+              "length": 29,
+              "quotient_coefficients": [
+                7,
+                43
+              ],
+              "word_index": 14
+            },
+            {
+              "dense_product": [
+                [
+                  37,
+                  84
+                ],
+                [
+                  18,
+                  89
+                ]
+              ],
+              "generator_2_count": 17,
+              "generator_3_count": 14,
+              "length": 31,
+              "quotient_coefficients": [
+                52,
+                84
+              ],
+              "word_index": 15
+            },
+            {
+              "dense_product": [
+                [
+                  1,
+                  9
+                ],
+                [
+                  38,
+                  21
+                ]
+              ],
+              "generator_2_count": 18,
+              "generator_3_count": 15,
+              "length": 33,
+              "quotient_coefficients": [
+                100,
+                9
+              ],
+              "word_index": 16
+            },
+            {
+              "dense_product": [
+                [
+                  52,
+                  19
+                ],
+                [
+                  69,
+                  83
+                ]
+              ],
+              "generator_2_count": 21,
+              "generator_3_count": 14,
+              "length": 35,
+              "quotient_coefficients": [
+                59,
+                19
+              ],
+              "word_index": 17
+            },
+            {
+              "dense_product": [
+                [
+                  17,
+                  83
+                ],
+                [
+                  25,
+                  78
+                ]
+              ],
+              "generator_2_count": 18,
+              "generator_3_count": 19,
+              "length": 37,
+              "quotient_coefficients": [
+                21,
+                83
+              ],
+              "word_index": 18
+            },
+            {
+              "dense_product": [
+                [
+                  9,
+                  86
+                ],
+                [
+                  4,
+                  43
+                ]
+              ],
+              "generator_2_count": 29,
+              "generator_3_count": 10,
+              "length": 39,
+              "quotient_coefficients": [
+                46,
+                86
+              ],
+              "word_index": 19
+            },
+            {
+              "dense_product": [
+                [
+                  84,
+                  88
+                ],
+                [
+                  91,
+                  100
+                ]
+              ],
+              "generator_2_count": 22,
+              "generator_3_count": 19,
+              "length": 41,
+              "quotient_coefficients": [
+                42,
+                88
+              ],
+              "word_index": 20
+            },
+            {
+              "dense_product": [
+                [
+                  37,
+                  73
+                ],
+                [
+                  95,
+                  87
+                ]
+              ],
+              "generator_2_count": 21,
+              "generator_3_count": 22,
+              "length": 43,
+              "quotient_coefficients": [
+                32,
+                73
+              ],
+              "word_index": 21
+            },
+            {
+              "dense_product": [
+                [
+                  97,
+                  69
+                ],
+                [
+                  22,
+                  82
+                ]
+              ],
+              "generator_2_count": 22,
+              "generator_3_count": 23,
+              "length": 45,
+              "quotient_coefficients": [
+                48,
+                69
+              ],
+              "word_index": 22
+            },
+            {
+              "dense_product": [
+                [
+                  87,
+                  62
+                ],
+                [
+                  71,
+                  34
+                ]
+              ],
+              "generator_2_count": 23,
+              "generator_3_count": 24,
+              "length": 47,
+              "quotient_coefficients": [
+                62,
+                62
+              ],
+              "word_index": 23
+            },
+            {
+              "dense_product": [
+                [
+                  6,
+                  94
+                ],
+                [
+                  49,
+                  69
+                ]
+              ],
+              "generator_2_count": 18,
+              "generator_3_count": 31,
+              "length": 49,
+              "quotient_coefficients": [
+                30,
+                94
+              ],
+              "word_index": 24
+            },
+            {
+              "dense_product": [
+                [
+                  45,
+                  43
+                ],
+                [
+                  2,
+                  62
+                ]
+              ],
+              "generator_2_count": 27,
+              "generator_3_count": 24,
+              "length": 51,
+              "quotient_coefficients": [
+                13,
+                43
+              ],
+              "word_index": 25
+            },
+            {
+              "dense_product": [
+                [
+                  26,
+                  46
+                ],
+                [
+                  82,
+                  16
+                ]
+              ],
+              "generator_2_count": 37,
+              "generator_3_count": 16,
+              "length": 53,
+              "quotient_coefficients": [
+                27,
+                46
+              ],
+              "word_index": 26
+            },
+            {
+              "dense_product": [
+                [
+                  35,
+                  56
+                ],
+                [
+                  12,
+                  36
+                ]
+              ],
+              "generator_2_count": 28,
+              "generator_3_count": 27,
+              "length": 55,
+              "quotient_coefficients": [
+                45,
+                56
+              ],
+              "word_index": 27
+            },
+            {
+              "dense_product": [
+                [
+                  9,
+                  88
+                ],
+                [
+                  91,
+                  25
+                ]
+              ],
+              "generator_2_count": 25,
+              "generator_3_count": 32,
+              "length": 57,
+              "quotient_coefficients": [
+                68,
+                88
+              ],
+              "word_index": 28
+            },
+            {
+              "dense_product": [
+                [
+                  87,
+                  0
+                ],
+                [
+                  0,
+                  87
+                ]
+              ],
+              "generator_2_count": 35,
+              "generator_3_count": 24,
+              "length": 59,
+              "quotient_coefficients": [
+                87,
+                0
+              ],
+              "word_index": 29
+            },
+            {
+              "dense_product": [
+                [
+                  41,
+                  13
+                ],
+                [
+                  10,
+                  25
+                ]
+              ],
+              "generator_2_count": 25,
+              "generator_3_count": 36,
+              "length": 61,
+              "quotient_coefficients": [
+                83,
+                13
+              ],
+              "word_index": 30
+            },
+            {
+              "dense_product": [
+                [
+                  66,
+                  15
+                ],
+                [
+                  97,
+                  32
+                ]
+              ],
+              "generator_2_count": 43,
+              "generator_3_count": 21,
+              "length": 64,
+              "quotient_coefficients": [
+                29,
+                15
+              ],
+              "word_index": 31
+            }
+          ],
+          "characteristic_polynomial_low_to_high_over_integers": [
+            -20468736,
+            -1080,
+            1
+          ],
+          "grouped_power_vs_sequential_dense_checks": 32,
+          "quotient_dimension": 2,
+          "quotient_vs_sequential_dense_checks": 32,
+          "second_matrix_mod_field": [
+            [
+              46,
+              53
+            ],
+            [
+              33,
+              74
+            ]
+          ]
+        }
+      },
+      "field": 101,
+      "interpretation": "exact public-word equality experiment; no performance or commitment claim",
+      "maximum_word_length": 64,
+      "minimum_word_length": 1,
+      "schema": "heckefolds.hf01.quotient-words.v1",
+      "total_word_letters": 1025,
+      "word_count": 32,
+      "word_generation": "LCG32 seed 0x48463031; a=1664525; c=1013904223; top bit selects generator",
+      "words": [
+        "3",
+        "232",
+        "23232",
+        "3333322",
+        "323333232",
+        "32332232222",
+        "3223333222333",
+        "232223232232222",
+        "23223332332232333",
+        "3332333333223323332",
+        "222333333323222332322",
+        "32223333222222323323322",
+        "3323233333222323333323232",
+        "333222332322223223333232222",
+        "32222333222322233223323233222",
+        "3223233222233323322223322323232",
+        "323323323332322222333222322232232",
+        "22333222333223232332223232222322232",
+        "2333332332332232223223333223322322322",
+        "223223332223322232332222222222222223222",
+        "23323332333322232322322222222332332223332",
+        "3332222222332332333233232223233223332332322",
+        "332323232332333332232333322223223232322322223",
+        "32322233233333222223322222333322323233332232332",
+        "3333333333333333332333232223232222332223233332222",
+        "232222233322222322233323332223323323223333232222333",
+        "23222223222322323233322223322222322222222322322333222",
+        "3233333222223332333323232333223232232222323223222333222",
+        "233322232223223332233322333333222222332233332333332323323",
+        "32222222233223233333233322322222232322232233332222223223233",
+        "3323323233332322223233323333333322333323233222322322233222333",
+        "2223232232233232223322332222323322222223222232332232222223322223"
+      ]
+    }
+  },
+  "scope": "Exact algebra with visible witnesses; commitment authentication and zero knowledge remain unimplemented",
+  "status": "ALGEBRA_VERIFIED_PROTOCOL_OPEN",
+  "tight_degree_bound": {
+    "accept_count": 15,
+    "accepting_challenges": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "challenge_count": 101,
+    "degree": 15,
+    "field": 101,
+    "nonzero_domain_accept_count": 15,
+    "nonzero_domain_challenge_count": 100,
+    "steps": 16
+  },
+  "zero_challenge_endpoint_trap": {
+    "multiplied_identity": [
+      0,
+      0
+    ],
+    "residual": [
+      1,
+      0
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+name: HeckeFolds HF-01
+
+on:
+  pull_request:
+    paths:
+      - 'research/heckefolds/**'
+      - '.github/workflows/heckefolds-hf01.yml'
+  push:
+    branches:
+      - 'research/heckefolds-*'
+    paths:
+      - 'research/heckefolds/**'
+      - '.github/workflows/heckefolds-hf01.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-algebra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify recurrence and Hecke fixtures
+        run: python -m unittest discover -s research/heckefolds -p 'test_*.py' -v
+      - name: Replay deterministic receipt
+        run: python -m research.heckefolds.study --check research/heckefolds/receipt.json
+      - name: Verify reproducibility manifest
+        working-directory: research/heckefolds
+        run: |
+          sha256sum -c SHA256SUMS
+          sha256sum -c hf01-bundle.sha256
+      - name: Compare archive with checked out sources
+        run: python -m research.heckefolds.package_bundle --check
