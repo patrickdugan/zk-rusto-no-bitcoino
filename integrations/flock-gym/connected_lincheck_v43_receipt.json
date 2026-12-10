@@ -1,0 +1,761 @@
+{
+  "schema": "pqgc01b-connected-lincheck-registration/v43",
+  "base_commit": "d9352edb5ae5a884536385f23cb0fb4d89cf180a",
+  "upstream": "d5050a6baaccec3270c0609dd74c9f8d75dd5f24",
+  "circuit": {
+    "schema": "pqgc01b-lincheck-transcript-circuit/v43",
+    "inputs": 165952,
+    "outputs": 65993,
+    "gates": 40837988,
+    "ands": 5152946,
+    "xors": 35685042,
+    "serialized_bytes": 490319852,
+    "conditional_ciphertext_bytes": 82447136,
+    "priorGates": 38871941,
+    "priorAnds": 5098946,
+    "lincheckGates": 1966047,
+    "lincheckAnds": 54000,
+    "conjunctionAnds": 0,
+    "priorNetlistSha256": "64e4122e30f522e56015afb471c1b86bf63564f51e8152bb9fae8732e02a999a",
+    "lincheckNetlistSha256": "e419a9baa3e303bf0349de3c6aad6b400effdfb97c6a9c30c653eb082796c24a",
+    "sharedProofBits": 10240,
+    "derivedZerocheckClaimBits": 4608,
+    "derivedChallengeBits": 1408,
+    "newExternalInputBits": 0,
+    "gateChecks": 40837988,
+    "priorOutputBitChecks": 180516,
+    "lincheckOutputBitChecks": 83456,
+    "outputBitChecks": 263972,
+    "fixtures": 4,
+    "upstreamAccepted": 3,
+    "acceptanceSemantics": "Existing V42 transcript and zerocheck acceptance only",
+    "matrixAssertionWords": 93,
+    "matrixDischargePending": true
+  },
+  "netlist_sha256": "16f92736cc2e24b38e5f8eb77d1fe90f0d1821dc08d27b4c88bd03355efa0fcc",
+  "fixtures": [
+    {
+      "trial": 0,
+      "kind": "honest",
+      "accept": 1,
+      "pow": 1,
+      "c_equal": 1,
+      "ab_equal": 1,
+      "matrix_discharge_pending": true,
+      "mutation": null,
+      "input_sha256": "12e6b7e4be2c55eba6ea88cda7a8c1e8dfb47b72d8300f2f6a0ebd2bb9799af1",
+      "expected_output_sha256": "1a2103d2cf25efe9bfda570c06bc32a920a0319f1caf70236bb22f8a458aeb13"
+    },
+    {
+      "trial": 1,
+      "kind": "final_c",
+      "accept": 0,
+      "pow": 1,
+      "c_equal": 0,
+      "ab_equal": 1,
+      "matrix_discharge_pending": true,
+      "mutation": {
+        "source": "final_c",
+        "proofBits": 1,
+        "regrind": false,
+        "nonceSources": 0,
+        "nonceBits": 0,
+        "changedSources": [
+          {
+            "name": "final_c",
+            "bits": 1
+          }
+        ]
+      },
+      "input_sha256": "bdea0eb041cdb5cb2d682d6d0c55551cb0f27317d7d07f5f6cc57421674a7a92",
+      "expected_output_sha256": "bae7ccd5909d9790c2b47f225ba23db0d2ae1975c8cbe26aef77fa39cbfb60b1"
+    },
+    {
+      "trial": 2,
+      "kind": "lincheck_round_regrind",
+      "accept": 1,
+      "pow": 1,
+      "c_equal": 1,
+      "ab_equal": 1,
+      "matrix_discharge_pending": true,
+      "mutation": {
+        "source": "lc_one_0",
+        "proofBits": 1,
+        "regrind": true,
+        "nonceSources": 86,
+        "nonceBits": 209,
+        "changedSources": [
+          {
+            "name": "lc_one_0",
+            "bits": 1
+          },
+          {
+            "name": "nonce_lc_r_0",
+            "bits": 1
+          },
+          {
+            "name": "nonce_lc_r_1",
+            "bits": 2
+          },
+          {
+            "name": "nonce_lc_r_2",
+            "bits": 2
+          },
+          {
+            "name": "nonce_lc_r_3",
+            "bits": 3
+          },
+          {
+            "name": "nonce_lc_r_4",
+            "bits": 3
+          },
+          {
+            "name": "nonce_lc_r_5",
+            "bits": 2
+          },
+          {
+            "name": "nonce_lc_r_6",
+            "bits": 3
+          },
+          {
+            "name": "nonce_lc_r_7",
+            "bits": 1
+          },
+          {
+            "name": "nonce_lc_skip",
+            "bits": 4
+          },
+          {
+            "name": "nonce_ring_r_0",
+            "bits": 1
+          },
+          {
+            "name": "nonce_ring_r_1",
+            "bits": 1
+          },
+          {
+            "name": "nonce_merged_gamma",
+            "bits": 5
+          },
+          {
+            "name": "nonce_merged_r_0",
+            "bits": 1
+          },
+          {
+            "name": "nonce_merged_r_1",
+            "bits": 2
+          },
+          {
+            "name": "nonce_merged_r_2",
+            "bits": 1
+          },
+          {
+            "name": "nonce_merged_r_3",
+            "bits": 2
+          },
+          {
+            "name": "nonce_merged_r_4",
+            "bits": 3
+          },
+          {
+            "name": "nonce_merged_r_5",
+            "bits": 1
+          },
+          {
+            "name": "nonce_merged_r_6",
+            "bits": 2
+          },
+          {
+            "name": "nonce_merged_r_7",
+            "bits": 3
+          },
+          {
+            "name": "nonce_merged_r_8",
+            "bits": 2
+          },
+          {
+            "name": "nonce_merged_r_9",
+            "bits": 2
+          },
+          {
+            "name": "nonce_merged_r_10",
+            "bits": 2
+          },
+          {
+            "name": "nonce_merged_r_11",
+            "bits": 1
+          },
+          {
+            "name": "nonce_merged_r_12",
+            "bits": 2
+          },
+          {
+            "name": "nonce_merged_r_13",
+            "bits": 2
+          },
+          {
+            "name": "nonce_merged_r_14",
+            "bits": 4
+          },
+          {
+            "name": "nonce_assist_gamma",
+            "bits": 5
+          },
+          {
+            "name": "nonce_assist_r_0",
+            "bits": 1
+          },
+          {
+            "name": "nonce_assist_r_1",
+            "bits": 2
+          },
+          {
+            "name": "nonce_assist_r_2",
+            "bits": 1
+          },
+          {
+            "name": "nonce_assist_r_4",
+            "bits": 3
+          },
+          {
+            "name": "nonce_assist_r_5",
+            "bits": 3
+          },
+          {
+            "name": "nonce_assist_r_6",
+            "bits": 1
+          },
+          {
+            "name": "nonce_assist_r_7",
+            "bits": 2
+          },
+          {
+            "name": "nonce_assist_r_8",
+            "bits": 2
+          },
+          {
+            "name": "nonce_assist_r_9",
+            "bits": 1
+          },
+          {
+            "name": "nonce_assist_r_10",
+            "bits": 1
+          },
+          {
+            "name": "nonce_assist_r_11",
+            "bits": 2
+          },
+          {
+            "name": "nonce_assist_r_13",
+            "bits": 2
+          },
+          {
+            "name": "nonce_assist_r_14",
+            "bits": 1
+          },
+          {
+            "name": "nonce_anchor_r_0",
+            "bits": 1
+          },
+          {
+            "name": "nonce_anchor_r_1",
+            "bits": 1
+          },
+          {
+            "name": "nonce_anchor_r_2",
+            "bits": 3
+          },
+          {
+            "name": "nonce_anchor_r_3",
+            "bits": 2
+          },
+          {
+            "name": "nonce_anchor_r_4",
+            "bits": 1
+          },
+          {
+            "name": "nonce_anchor_r_5",
+            "bits": 1
+          },
+          {
+            "name": "nonce_anchor_r_6",
+            "bits": 2
+          },
+          {
+            "name": "nonce_anchor_r_7",
+            "bits": 1
+          },
+          {
+            "name": "nonce_anchor_r_8",
+            "bits": 3
+          },
+          {
+            "name": "nonce_anchor_r_9",
+            "bits": 2
+          },
+          {
+            "name": "nonce_anchor_r_10",
+            "bits": 3
+          },
+          {
+            "name": "nonce_anchor_r_11",
+            "bits": 3
+          },
+          {
+            "name": "nonce_anchor_r_12",
+            "bits": 3
+          },
+          {
+            "name": "nonce_anchor_r_13",
+            "bits": 2
+          },
+          {
+            "name": "nonce_anchor_r_14",
+            "bits": 1
+          },
+          {
+            "name": "nonce_anchor_r_15",
+            "bits": 1
+          },
+          {
+            "name": "nonce_anchor_r_16",
+            "bits": 2
+          },
+          {
+            "name": "nonce_anchor_r_17",
+            "bits": 1
+          },
+          {
+            "name": "nonce_anchor_r_18",
+            "bits": 1
+          },
+          {
+            "name": "nonce_anchor_r_19",
+            "bits": 1
+          },
+          {
+            "name": "nonce_anchor_r_20",
+            "bits": 1
+          },
+          {
+            "name": "nonce_anchor_r_21",
+            "bits": 2
+          },
+          {
+            "name": "nonce_anchor_r_22",
+            "bits": 3
+          },
+          {
+            "name": "nonce_anchor_r_23",
+            "bits": 2
+          },
+          {
+            "name": "nonce_anchor_r_25",
+            "bits": 2
+          },
+          {
+            "name": "nonce_anchor_r_26",
+            "bits": 1
+          },
+          {
+            "name": "nonce_anchor_r_27",
+            "bits": 3
+          },
+          {
+            "name": "nonce_anchor_r_28",
+            "bits": 2
+          },
+          {
+            "name": "nonce_anchor_r_29",
+            "bits": 2
+          },
+          {
+            "name": "nonce_anchor_r_30",
+            "bits": 2
+          },
+          {
+            "name": "nonce_anchor_r_31",
+            "bits": 2
+          },
+          {
+            "name": "nonce_beta0",
+            "bits": 5
+          },
+          {
+            "name": "nonce_beta1",
+            "bits": 1
+          },
+          {
+            "name": "nonce_beta2",
+            "bits": 5
+          },
+          {
+            "name": "nonce_query0",
+            "bits": 10
+          },
+          {
+            "name": "nonce_alpha0",
+            "bits": 5
+          },
+          {
+            "name": "nonce_consistency_beta0",
+            "bits": 2
+          },
+          {
+            "name": "nonce_beta3",
+            "bits": 6
+          },
+          {
+            "name": "nonce_beta4",
+            "bits": 3
+          },
+          {
+            "name": "nonce_query1",
+            "bits": 8
+          },
+          {
+            "name": "nonce_alpha1",
+            "bits": 3
+          },
+          {
+            "name": "nonce_consistency_beta1",
+            "bits": 1
+          },
+          {
+            "name": "nonce_query2",
+            "bits": 9
+          },
+          {
+            "name": "nonce_alpha2",
+            "bits": 7
+          },
+          {
+            "name": "nonce_consistency_beta2",
+            "bits": 2
+          }
+        ]
+      },
+      "input_sha256": "d8aeae66628bcc4984bb80c96df9593ee0711306c6c61ae667174f3d7a4c68de",
+      "expected_output_sha256": "7ced6d60b8e1f24ba1854d982a57b70b301bb5435ae84503dc131aab0ff9084c"
+    },
+    {
+      "trial": 3,
+      "kind": "lincheck_partial_regrind",
+      "accept": 1,
+      "pow": 1,
+      "c_equal": 1,
+      "ab_equal": 1,
+      "matrix_discharge_pending": true,
+      "mutation": {
+        "source": "lc_z_partial",
+        "proofBits": 1,
+        "regrind": true,
+        "nonceSources": 68,
+        "nonceBits": 162,
+        "changedSources": [
+          {
+            "name": "lc_z_partial",
+            "bits": 1
+          },
+          {
+            "name": "nonce_lc_skip",
+            "bits": 3
+          },
+          {
+            "name": "nonce_ring_r_0",
+            "bits": 1
+          },
+          {
+            "name": "nonce_merged_gamma",
+            "bits": 4
+          },
+          {
+            "name": "nonce_merged_r_0",
+            "bits": 3
+          },
+          {
+            "name": "nonce_merged_r_1",
+            "bits": 3
+          },
+          {
+            "name": "nonce_merged_r_3",
+            "bits": 1
+          },
+          {
+            "name": "nonce_merged_r_4",
+            "bits": 2
+          },
+          {
+            "name": "nonce_merged_r_5",
+            "bits": 2
+          },
+          {
+            "name": "nonce_merged_r_6",
+            "bits": 2
+          },
+          {
+            "name": "nonce_merged_r_9",
+            "bits": 4
+          },
+          {
+            "name": "nonce_merged_r_11",
+            "bits": 1
+          },
+          {
+            "name": "nonce_merged_r_12",
+            "bits": 2
+          },
+          {
+            "name": "nonce_merged_r_13",
+            "bits": 2
+          },
+          {
+            "name": "nonce_merged_r_14",
+            "bits": 4
+          },
+          {
+            "name": "nonce_assist_gamma",
+            "bits": 2
+          },
+          {
+            "name": "nonce_assist_r_0",
+            "bits": 1
+          },
+          {
+            "name": "nonce_assist_r_1",
+            "bits": 1
+          },
+          {
+            "name": "nonce_assist_r_2",
+            "bits": 4
+          },
+          {
+            "name": "nonce_assist_r_3",
+            "bits": 1
+          },
+          {
+            "name": "nonce_assist_r_4",
+            "bits": 2
+          },
+          {
+            "name": "nonce_assist_r_5",
+            "bits": 2
+          },
+          {
+            "name": "nonce_assist_r_6",
+            "bits": 1
+          },
+          {
+            "name": "nonce_assist_r_7",
+            "bits": 1
+          },
+          {
+            "name": "nonce_assist_r_8",
+            "bits": 1
+          },
+          {
+            "name": "nonce_assist_r_10",
+            "bits": 1
+          },
+          {
+            "name": "nonce_assist_r_11",
+            "bits": 2
+          },
+          {
+            "name": "nonce_assist_r_12",
+            "bits": 1
+          },
+          {
+            "name": "nonce_assist_r_13",
+            "bits": 3
+          },
+          {
+            "name": "nonce_assist_r_14",
+            "bits": 3
+          },
+          {
+            "name": "nonce_anchor_r_3",
+            "bits": 1
+          },
+          {
+            "name": "nonce_anchor_r_4",
+            "bits": 2
+          },
+          {
+            "name": "nonce_anchor_r_5",
+            "bits": 1
+          },
+          {
+            "name": "nonce_anchor_r_6",
+            "bits": 1
+          },
+          {
+            "name": "nonce_anchor_r_7",
+            "bits": 1
+          },
+          {
+            "name": "nonce_anchor_r_8",
+            "bits": 2
+          },
+          {
+            "name": "nonce_anchor_r_9",
+            "bits": 2
+          },
+          {
+            "name": "nonce_anchor_r_10",
+            "bits": 1
+          },
+          {
+            "name": "nonce_anchor_r_11",
+            "bits": 2
+          },
+          {
+            "name": "nonce_anchor_r_12",
+            "bits": 1
+          },
+          {
+            "name": "nonce_anchor_r_13",
+            "bits": 2
+          },
+          {
+            "name": "nonce_anchor_r_14",
+            "bits": 1
+          },
+          {
+            "name": "nonce_anchor_r_15",
+            "bits": 1
+          },
+          {
+            "name": "nonce_anchor_r_16",
+            "bits": 1
+          },
+          {
+            "name": "nonce_anchor_r_17",
+            "bits": 1
+          },
+          {
+            "name": "nonce_anchor_r_18",
+            "bits": 1
+          },
+          {
+            "name": "nonce_anchor_r_19",
+            "bits": 1
+          },
+          {
+            "name": "nonce_anchor_r_21",
+            "bits": 1
+          },
+          {
+            "name": "nonce_anchor_r_22",
+            "bits": 1
+          },
+          {
+            "name": "nonce_anchor_r_23",
+            "bits": 2
+          },
+          {
+            "name": "nonce_anchor_r_24",
+            "bits": 1
+          },
+          {
+            "name": "nonce_anchor_r_25",
+            "bits": 3
+          },
+          {
+            "name": "nonce_anchor_r_26",
+            "bits": 1
+          },
+          {
+            "name": "nonce_anchor_r_29",
+            "bits": 2
+          },
+          {
+            "name": "nonce_anchor_r_31",
+            "bits": 2
+          },
+          {
+            "name": "nonce_beta0",
+            "bits": 4
+          },
+          {
+            "name": "nonce_beta1",
+            "bits": 3
+          },
+          {
+            "name": "nonce_beta2",
+            "bits": 5
+          },
+          {
+            "name": "nonce_query0",
+            "bits": 9
+          },
+          {
+            "name": "nonce_alpha0",
+            "bits": 2
+          },
+          {
+            "name": "nonce_consistency_beta0",
+            "bits": 5
+          },
+          {
+            "name": "nonce_beta3",
+            "bits": 5
+          },
+          {
+            "name": "nonce_beta4",
+            "bits": 2
+          },
+          {
+            "name": "nonce_query1",
+            "bits": 9
+          },
+          {
+            "name": "nonce_alpha1",
+            "bits": 4
+          },
+          {
+            "name": "nonce_consistency_beta1",
+            "bits": 3
+          },
+          {
+            "name": "nonce_query2",
+            "bits": 7
+          },
+          {
+            "name": "nonce_alpha2",
+            "bits": 5
+          },
+          {
+            "name": "nonce_consistency_beta2",
+            "bits": 4
+          }
+        ]
+      },
+      "input_sha256": "b0eee06435a2fff9fcd89d52f7b00965f9fa7cc9d1d35c1b57b9b7656d693be4",
+      "expected_output_sha256": "37e09e512ce6d9076c05ef128089cc12798b646bcdd6f50ecacf94a98cae8511"
+    }
+  ],
+  "input_layout": {
+    "existing_v42_bytes": 20744,
+    "new_external_input_bits": 0,
+    "shared_proof_field_words": 80,
+    "derived_zerocheck_claim_words": 36,
+    "derived_challenge_words": 11
+  },
+  "output_layout": {
+    "v42_upstream_accept_bit": 0,
+    "v42_output_bits": 45129,
+    "lincheck_start_bit": 45129,
+    "lincheck_output_words": 163,
+    "ab_claim_start_bit": 49481,
+    "c_claim_start_bit": 51785,
+    "matrix_assertion_start_bit": 54089,
+    "matrix_assertion_words": 93,
+    "new_acceptance_bits": 0
+  },
+  "acceptance": {
+    "semantics": "Existing V42 transcript and zerocheck acceptance only",
+    "matrix_discharge_pending": true,
+    "complete_verifier_garbled": false
+  }
+}

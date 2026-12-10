@@ -1,0 +1,88 @@
+{
+  "schema": "pqgc01b-native-lincheck-capture/v43",
+  "upstream_commit": "d5050a6baaccec3270c0609dd74c9f8d75dd5f24",
+  "passed": true,
+  "exit": 0,
+  "nativeSites": 1,
+  "matrixSites": 1,
+  "outgoingSites": 1,
+  "ringSites": 1,
+  "nativeProofAliasBytes": 1368,
+  "nativeChallengeAliasBytes": 176,
+  "nativeZerocheckClaimAliasWords": 36,
+  "standaloneInputWords": 127,
+  "standaloneOutputWords": 163,
+  "matrixAssertionWords": 93,
+  "outgoingClaimWords": 36,
+  "ringClaimAliasWords": 36,
+  "matrixCombWords": 64,
+  "nativeRealMatrixEquality": true,
+  "reportedMatrixPairWords": 2,
+  "registeredCircuitColumns": 16384,
+  "registeredConstantPin": 11706,
+  "matrixNnz": [
+    27251212,
+    17191286,
+    16384
+  ],
+  "interpolationNodeChecks": 64,
+  "interpolationGenericChecks": 6,
+  "actualInterpolationNodeIndex": -1,
+  "nativeControls": {
+    "schema": "pqgc01b-native-lincheck-controls/v43",
+    "reported_pair_mutation_bit": 0,
+    "reported_pair_mutation_accepted": true,
+    "outgoing_claims_unchanged": true,
+    "reported_pair_length_rejected": true,
+    "capture_sites": 1,
+    "matrix_sites": 1,
+    "outgoing_sites": 1,
+    "ring_sites": 1
+  },
+  "captures": {
+    "lincheck43.json": {
+      "bytes": 33961,
+      "sha256": "ca3c0f9b5d1d609c8d221ff7f7e54e486d9dd559cd55e25e24551229d6b7f383"
+    },
+    "lincheck43-native-controls.json": {
+      "bytes": 259,
+      "sha256": "47a2eb111cbc8a034f01e9d1a713c9f6ff0fcefda61aee695ade61cc0a68857e"
+    },
+    "zerocheck42.json": {
+      "bytes": 23734,
+      "sha256": "ea1d58509278cbe12336752e29e3102365902a583465fc2143d9a4b22eaa1f4e"
+    },
+    "zerocheck42-public.json": {
+      "bytes": 703,
+      "sha256": "f4b4c46616a47aa91ba0190f5b0d0473fffbc5a6e1b3006bae44f7b2b87b7845"
+    },
+    "trace41-prefix.tsv": {
+      "bytes": 14749,
+      "sha256": "81fc579ae35c0e3f40b2942dfe6d0bf91a24ab757a56d21e2fd5539b78942e4c"
+    },
+    "trace40.tsv": {
+      "bytes": 51932,
+      "sha256": "d64512ce7cddb248b20f8b431744bfeaeca8412ef618a96a656763219a7f7146"
+    }
+  },
+  "timing": {
+    "wall_seconds": 209.202712,
+    "user_seconds": 418.542569,
+    "system_seconds": 31.590994,
+    "maxrss_kib": 1265544,
+    "exit": 0
+  },
+  "attempts": [
+    {
+      "stage": "launcher",
+      "exit": 127,
+      "error": "taskset: failed to execute /usr/bin/time: No such file or directory",
+      "proofExecuted": false
+    },
+    {
+      "stage": "nativeCapture",
+      "exit": 0
+    }
+  ],
+  "scope": "Fixed Phi8 union lincheck diagnostics, outgoing claims and native real matrix endpoint. V43 arithmetic exports the matrix assertion as a pending obligation and adds no acceptance predicate."
+}

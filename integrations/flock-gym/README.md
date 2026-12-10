@@ -1,13 +1,23 @@
 # PQGC-01B — Flock/Ligerito verifier-cost feasibility
 
-Status: ZEROCHECK_V42_LOCAL_PASS; HOSTED_V42_PASS; HOSTED_V41_PASS; COMPLETE_VERIFIER_UNMEASURED.
+Status: LINCHECK_V43_LOCAL_PASS; HOSTED_V43_PENDING; MATRIX_DISCHARGE_PENDING; COMPLETE_VERIFIER_UNMEASURED.
 Research only. No change to root crate, bridge acceptance, custody, or Bitcoin settlement.
 Base: b1eeb8ccb397d8f50518ea4acbd85ce1badbce56 (main).
 WHIR reference: 795666a6ab0912b876aad3ef35b7f9dc187574dc, integrations/bitvm3-nova/whir-bitvm/TRACE05B.md.
 Flock source: https://github.com/succinctlabs/flock/tree/d5050a6baaccec3270c0609dd74c9f8d75dd5f24
 Separate branch from main because TRACE-05B is closed and diverged from main. No application-specific statement implementation in the sidecar.
 
-## Current result: V42
+## Current result: V43
+
+[LINCHECK_V43.md](LINCHECK_V43.md) records the fixed Phi8 lincheck computation connected to V42's proof, transcript and computed zerocheck wires. It derives the AB/C ring claims and exports all 93 scalar inputs needed by the ordinary native matrix check. The new module uses 80 field multiplications, adds 54,000 AND gates and takes zero new external input bits.
+
+The connected circuit has 40,837,988 gates and 5,152,946 AND gates, with 82,447,136 ciphertext bytes per garbling session. Four local sessions passed; median garbling took 3.038 seconds and evaluation 2.455 seconds. Independent physical controls cover 137 standalone cases and four connected cases. Native capture checks the real matrix endpoint and all 36 outgoing ring-intake words.
+
+**Output bit zero retains V42's transcript and zerocheck acceptance.** Lincheck emits the pending matrix assertion for a later stage. Repaired round and partial-value mutations can preserve that acceptance bit while changing the outstanding claim, which the controls record explicitly. Ordinary native verification reconstructs the matrix contribution from the actual matrices.
+
+The audited replacement saves 777,600 bytes in the full conditional component ledger, bringing it to 1,074,099,120 bytes. Its matrix charge remains included. The present matrix construction requires at least 776,463,080 gates before further sums, equality and transcript work; the next physical stage needs streaming or segmentation to bound its memory use. Ring-switch and merged/assist endpoint checks also remain open.
+
+## Prior result: V42
 
 [ZEROCHECK_V42.md](ZEROCHECK_V42.md) records the fixed Phi8 zerocheck physically connected to V41's full transcript. The circuit derives its interpolation challenge and round coordinates from shared observations, compares the proof's final C field with C(z), and enforces the final AB product. It has 38,871,941 gates and 5,098,946 AND gates, using 81,583,136 ciphertext bytes per actual garbling session. Four local sessions passed with median garbling 2.859 seconds and evaluation 2.292 seconds.
 

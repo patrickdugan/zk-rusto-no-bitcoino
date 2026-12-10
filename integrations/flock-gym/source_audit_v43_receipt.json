@@ -1,0 +1,219 @@
+{
+  "schema": "pqgc01b-lincheck-source-review/v43",
+  "upstream": "d5050a6baaccec3270c0609dd74c9f8d75dd5f24",
+  "reviewedSourceSha256": {
+    "lincheck_v43.mjs": "d97d8749e822d315548baec0e85810b4a51a5faf35cbea461681ff73f049f573",
+    "connect_lincheck_v43.mjs": "037d1c4f370c76cf78a2ad477c31600f87431b0788d4dd9ed96e90d7fa409b08",
+    "instrument_v43_reference.py": "55d2793003d55ada8b6270afc5ab8f129fffe7c57f0efbd4fa5a145122f9a61f",
+    "lincheck_capture_v43.rs": "e9a4d0ef0cd3bbf526647b8ae15e6a4e0f610512f91692cfffead5b0bd47d1d4",
+    "native_lincheck_v43.rs": "75dae5b930ac64471c7813375a109ee378120b54cb6d75a49b1d324024b68e7d",
+    "replay_native_v43.mjs": "b1d6c4e82f4cbcbb5280dd63a21df411fbb8a42b1b487f8cb33c83b08c9a9aad",
+    "negative_native_v43.py": "fd389def2ef73e74389262c2721d938cddbaf231df10c548e00aaf746ee9d4dd"
+  },
+  "nativeSourceSha256": {
+    "crates/flock-core/src/lincheck/union.rs": "3577ca4d441313423e6c8f4319243cbd7a91d3ddbe5840450dc8164b1f71f5f2",
+    "crates/flock-core/src/lincheck.rs": "d65d022407f08e538eb64e1b6325147ad8031f43aad3396178c82acdee873957",
+    "crates/flock-core/src/union.rs": "4c01ffeb3b7ae121db62ad9aa1b1d25bbf7f83a89a39d275de459552f06b1a13",
+    "crates/flock-core/src/verifier.rs": "e795ef97e73c8b7681d69086edae59fa647cc18abc9aae3e567ed94ecc63dd72",
+    "crates/flock-core/src/pcs.rs": "6e18dfd27fef0f3954efac6548063dd07faae03fcd2830912653919b1b777b35",
+    "crates/flock-core/src/zerocheck/multilinear.rs": "89e2cd63331d53d68c623ec25222a0111f46c2eba203ba8efbb7a5694b387b89"
+  },
+  "fixedGeometry": {
+    "m": 22,
+    "k_skip": 6,
+    "n_log": 8,
+    "col_vars": 14,
+    "rounds": 8,
+    "n_skip": 64,
+    "boolean_types": 1,
+    "element_types": 0,
+    "counts": [
+      256
+    ],
+    "circuit_cols": [
+      16384
+    ],
+    "const_pin_cols": [
+      11706
+    ],
+    "matrix_rows": [
+      16384,
+      16384,
+      16384
+    ],
+    "matrix_cols": [
+      16384,
+      16384,
+      16384
+    ],
+    "matrix_nnz": [
+      27251212,
+      17191286,
+      16384
+    ],
+    "useful_bits": 11707,
+    "slot_offset": 0,
+    "slot_prefix": 0,
+    "slot_prefix_bits": 0,
+    "checks_linear_rows": false,
+    "zeroed_word_cols": [],
+    "n_linear": 0,
+    "nonce_count": 11,
+    "eta": null
+  },
+  "arithmetic": {
+    "fieldEncoding": "F128 polynomial basis, little-endian lo64 then hi64; modulus x^128+x^7+x^2+x+1",
+    "initialTarget": "alpha*A + B + beta; full count makes pin_eval exactly one",
+    "nativeRound": "e0=running+e1; c1=e0+e1+einf; next=einf*r*r+c1*r+e0",
+    "physicalRound": "next=running+e1+running*r+einf*(r^2+r)",
+    "outgoingEvaluation": "Phi8 Lagrange interpolation of z_partial at lc_skip over nodes phi8(0..63)",
+    "initialProducts": 1,
+    "roundProducts": 16,
+    "interpolationProducts": 63,
+    "totalProducts": 80,
+    "ands": 54000,
+    "rr": "reverse(lc_r0..lc_r7)",
+    "x_inner": "[mlv0,mlv9..mlv15]",
+    "x_outer": "[mlv1..mlv8]",
+    "abAddressClaim": "[lc_skip,rr0,x_outer8,rr1..rr7,w]",
+    "cAddressClaim": "[zc_z,r_rest16,C]"
+  },
+  "standaloneInputWords": 127,
+  "standaloneOutputWords": 163,
+  "matrixOutputMap": [
+    {
+      "relativeWord": 0,
+      "count": 1,
+      "meaning": "alpha"
+    },
+    {
+      "relativeWord": 1,
+      "count": 1,
+      "meaning": "beta"
+    },
+    {
+      "relativeWord": 2,
+      "count": 1,
+      "meaning": "zc_z"
+    },
+    {
+      "relativeWord": 3,
+      "count": 8,
+      "meaning": "x_inner"
+    },
+    {
+      "relativeWord": 11,
+      "count": 8,
+      "meaning": "rr"
+    },
+    {
+      "relativeWord": 19,
+      "count": 64,
+      "meaning": "z_partial"
+    },
+    {
+      "relativeWord": 83,
+      "count": 8,
+      "meaning": "pin_point=x_outer"
+    },
+    {
+      "relativeWord": 91,
+      "count": 1,
+      "meaning": "pin_eval=1"
+    },
+    {
+      "relativeWord": 92,
+      "count": 1,
+      "meaning": "target=running8"
+    }
+  ],
+  "connectedAliases": {
+    "proofOneByte": "2752+40*i, i=0..7",
+    "proofInfinityByte": "2768+40*i, i=0..7",
+    "partialByte": 3072,
+    "zerocheckClaimOutputBit": 40521,
+    "alphaOutputBit": 32453,
+    "betaOutputBit": 32581,
+    "roundOutputBit": "32709+128*i, i=0..7",
+    "skipOutputBit": 33733,
+    "lincheckOutputBit": 45129,
+    "matrixOutputBit": 54089,
+    "pendingTargetOutputBit": 65865,
+    "newExternalInputBits": 0
+  },
+  "acceptance": {
+    "newAcceptanceGates": 0,
+    "connectedBitZero": "Existing V42 acceptance",
+    "originalV42OutputBitsRetained": 45129,
+    "pendingNativeEquality": "MatrixAssertion::check compares target with inner_product(real comb_partial64,z_partial64)",
+    "reportedMatrixEvalScalars": "Ordinary native check ignores values; proof vector length is fixed to one pair",
+    "fullLincheckAcceptanceClosed": false,
+    "realMatrixComputationPresentInPhysicalV43": false,
+    "matrixOracleValuesAreCircuitInputs": false
+  },
+  "nativeInstrumentationReview": {
+    "originalRoundArithmeticPreserved": true,
+    "actualChallengerSamplesCaptured": true,
+    "all1368ProofAndNonceBytesAliasedToPrefixTrace": true,
+    "all176ChallengeBytesAliasedToPrefixTrace": true,
+    "zerocheckClaimComesFromActualV42Capture": true,
+    "matrixRhsComputedOnceAtOriginalCheck": true,
+    "originalMatrixEqualityPreserved": true,
+    "capturedOutgoingClaimsMatchActualRingIntake": true,
+    "diagnosticInterpolationRunsAfterRecordedVerification": true,
+    "nativeCaptureSha256": "ca3c0f9b5d1d609c8d221ff7f7e54e486d9dd559cd55e25e24551229d6b7f383",
+    "nativeControlSha256": "47a2eb111cbc8a034f01e9d1a713c9f6ff0fcefda61aee695ade61cc0a68857e",
+    "reportedPairBitMutationAcceptedWithUnchangedClaims": true,
+    "reportedPairLengthMutationRejected": true
+  },
+  "resourceEstimate": {
+    "nativeProducts": 31575,
+    "phi8WeightProducts": 62,
+    "rowTensorProducts": 11801,
+    "rankContractionProducts": 19712,
+    "conditionalAnds": 21313125,
+    "balancedDagBitXors": 11276160,
+    "rankCoefficientBitXors": 6629120,
+    "minimumGatesUsingCurrentPrimitives": 776463080,
+    "minimumGateRecordBytesUsingCurrentPrimitives": 9317556960,
+    "resourceEstimateScope": "Current 24,024-gate multiplication primitive plus archived transpose and coefficient XOR schedules. Tensor additions, contraction sums, equality, and connected transcript are additional."
+  },
+  "ledgerReview": {
+    "priorConditionalBytes": 1074876720,
+    "removedProducts": 152,
+    "removedAnds": 102600,
+    "addedProducts": 80,
+    "addedAnds": 54000,
+    "savingBytes": 777600,
+    "conditionalFullLedgerBytes": 1074099120,
+    "matrixChargeRemainsSeparate": true
+  },
+  "controlReceipts": {
+    "lincheck_controls_v43_receipt.json": "f524e6516da52d313a34d8159d0db166ac59752a9843e166d8fc9c78e2794f89",
+    "connected_controls_v43_receipt.json": "c8d6633aa6cba39794ea721544f02743dfd3e1c6dbe4515613ef15353718836a",
+    "ledger_v43_receipt.json": "7ef9180b05caaa17420f0fb769b5a40d2c4702550e9f737fd947e8e70e304234"
+  },
+  "findings": {
+    "blockingDefects": [],
+    "fixedSourceArithmeticEquivalent": true,
+    "sourceBindingsEquivalent": true,
+    "completeRealMatrixCheckInputsExported": true,
+    "pendingAcceptanceScopePreserved": true,
+    "resourceEstimateLimitedToCurrentRegisteredPrimitiveRoute": true
+  },
+  "nativeReplayReview": {
+    "compactSourcesRepackedAfterEveryRegrind": true,
+    "mutatedCompactTranscriptInputRoundTripChecked": true,
+    "unchangedOpeningRowsAndPathsRetained": true,
+    "prior45129BitsExtractedIndividually": true,
+    "appended20864BitsExtractedFromUnalignedBit45129": true,
+    "standaloneInputsReconstructedFromPhysicalPriorOutputs": true,
+    "all127NativeInputWordsCompared": true,
+    "all163NativeOutputWordsCompared": true,
+    "matrixOracleExcludedFromPhysicalInputs": true,
+    "separateRetainedV38V37AcceptanceScopePreserved": true,
+    "parserCases": 8,
+    "parserCasesRequireExactGuardAndEmptyStdout": true,
+    "parserCasesUseDisposableFilesAndProtectOriginalCaptures": true
+  }
+}

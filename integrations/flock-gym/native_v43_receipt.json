@@ -1,0 +1,28 @@
+{
+  "schema": "pqgc01b-v43-hosted-provenance/v1",
+  "status": "pending_publication",
+  "base_commit": "d9352edb5ae5a884536385f23cb0fb4d89cf180a",
+  "upstream_commit": "d5050a6baaccec3270c0609dd74c9f8d75dd5f24",
+  "local_construction": "passed",
+  "local_garbling_trials": 4,
+  "local_garbling_status": "passed",
+  "local_native_capture": "passed",
+  "matrix_discharge_pending": true,
+  "acceptance_semantics": "Existing V42 transcript and zerocheck acceptance only",
+  "complete_verifier_garbled": false,
+  "scope": "Hosted provenance is filled after the committed V43 workflow completes. Local aggregate receipts record the completed construction, native capture, controls and garbling.",
+  "local_native_replay": "passed",
+  "local_parser_controls": {
+    "v41": 4,
+    "v42": 6,
+    "v43": 8
+  },
+  "local_independent_physical_cases": {
+    "standalone": 137,
+    "connected": 4
+  },
+  "local_comparator_modes": {
+    "garble": "passed",
+    "native": "passed"
+  }
+}
