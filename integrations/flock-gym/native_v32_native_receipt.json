@@ -1,0 +1,357 @@
+{
+  "schema": "pqgc01b-v32-native-archive/v1",
+  "head": "a98bfcea2d5179248e804adddaa2e15cfd8ac74d",
+  "run": 48265690843,
+  "job": 148172807914,
+  "conclusion": "success",
+  "native_exit": 0,
+  "artifact": 16264464408,
+  "github_reported_zip_digest": "sha256:da7411cc049cdb2c73834b2697866d7615a2b502b7b96a3b3cb60fa2d50e5a42",
+  "independent_zip_rehash": false,
+  "rows": [
+    [
+      "slim-residual-l0",
+      "0",
+      "db6f6097124dc8eaba5c36f64fdc1e3e44201b6c0f3fd6a11fbab4b38657ad6b",
+      "d577b6dfa736657f93c3223b466c256c988d5eb5f02cc27ad47f92c1406f7dd2"
+    ],
+    [
+      "slim-residual-l0",
+      "1",
+      "7032fb9ee0a1e2ed2c45fe60efc7495ddf942312ec4272bdefb453fe4bb5b643",
+      "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1"
+    ],
+    [
+      "slim-residual-l0",
+      "2",
+      "6d0b622c17f02d10fe5d7b5fba364f40790f2c89dd8bad630502871ab7c9bd0d",
+      "108685849a9e51762d99a216af8d575473848cbfdd254dcfec5ca7f284e86053"
+    ],
+    [
+      "slim-residual-l0",
+      "3",
+      "d14d39c8a2025453848662dd6b71de2dc8cca212858423e57c0edb3e23e15df1",
+      "d5da9d03e3c81ecf9442de56a553be0deddc3af1d5f076817aa0b441172888a0"
+    ],
+    [
+      "slim-residual-l0",
+      "4",
+      "c62feda8afc162babcb882146356b34a96a5eca1e362970f2b12f70c4282d184",
+      "de564b4c2afd9931cbbdb95ba4bdfa83b5731688e9ab4067b79067ab362fc534"
+    ],
+    [
+      "slim-residual-l0",
+      "5",
+      "7d1455e4d54188617196b975296abec1fda65b8a34c55dd490069f3969a01771",
+      "0bb0a15db0de477b3db81f98f7d60468731a85d4561633ef0a87e70929a203a0"
+    ],
+    [
+      "slim-residual-l0",
+      "6",
+      "6af2f05a704f040ab149cee74894b9a6c67bbdec683988bc5fe9cdcdc84d441c",
+      "ca920ef1ecf335bcbde6e990f36ef3e64fd1bd12d09b4dd9748ab285d1cea21f"
+    ],
+    [
+      "slim-residual-l0",
+      "7",
+      "1007e8ef3a5e48609ad933a12ed31ee32987556565cf73059d135783b7a131cb",
+      "a82091fcd56646292cfeec85790d1277914692e5861cfddce4d9ae2c80fbfe98"
+    ],
+    [
+      "slim-residual-l0",
+      "8",
+      "46572e01a53b642ae574910d55d4cdd69424c2f056c1bbd3529eeb2edde65fb8",
+      "03965015c998b8ddb3d6f5938c88234343c8d1fd4707332cf2bd72ef990dfdf8"
+    ],
+    [
+      "slim-residual-l0",
+      "9",
+      "19a25a466e74fd6a63516ce7d5e2da1d602a092321258e2439b569a050463ad7",
+      "4155245af184f255dd557a9ef693600092b67a1aeb8672a5da5b954d9d332e26"
+    ],
+    [
+      "slim-residual-l0",
+      "10",
+      "3e4571c5f2b4aa8d64823e7ad94fa80e79ec55ad08450c84322059921729183b",
+      "9f598adfd94143c94fc1d82547de9078e31c82bcf04114257f5a88c690682dcb"
+    ],
+    [
+      "slim-residual-l0",
+      "11",
+      "6be420eac933cbae5779aa3c11e89a460333761cb04bb1fc5fe4df84de996c76",
+      "0bbdbcf0ad097c336a57d9735266712863fc4a485d82ec205bc4eb052b54d6aa"
+    ],
+    [
+      "slim-residual-l0",
+      "12",
+      "3d08a40f3dd508951b80d8193ec00c4fb2297b984c07598b734e28467e035cea",
+      "08796dd48320f0b78fadd7dc334f5a09da177bfcd528aadd84803b9d43a890e5"
+    ],
+    [
+      "slim-residual-l0",
+      "13",
+      "acb5a83242d97d84883110da88cbc00a939c8df423698a508aeb60ffef2bf5e0",
+      "1f2cb367e8cfd263df31325dfa4d3a35062b6abd93b2f535ff44523dde5eeede"
+    ],
+    [
+      "slim-residual-l0",
+      "14",
+      "157a53fc67da9ff7f141c27e93941cecede25b1ad433785db23b7b30cb508759",
+      "e1654c63da489302b7f2f9308bc7699de1fa8b152b5c97208b7f969e97a736b8"
+    ],
+    [
+      "slim-residual-l0",
+      "15",
+      "dfec8d3d640027ad6ed804b3b208e5d773553f5562bc94a0178d0b0b05e86196",
+      "ad492e3398197d82ca72961d9e5da1f4c3c8d9d210ddb1567aac456b5df7e430"
+    ],
+    [
+      "slim-residual-l1",
+      "0",
+      "22b94c6893bfc091be2a9f454a045184df6c0398cffa2b4e90c0065dd6eeb1b0",
+      "d577b6dfa736657f93c3223b466c256c988d5eb5f02cc27ad47f92c1406f7dd2"
+    ],
+    [
+      "slim-residual-l1",
+      "1",
+      "9510b40201b929cf4c38b61bf4398613bc99c903a3da39f9e83bd5d9630cb5a8",
+      "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1"
+    ],
+    [
+      "slim-residual-l1",
+      "2",
+      "04a7affb3b055dc5493611d33cbc4a7cb52c919c06dfbe2b007e93eb1bb34107",
+      "7906e2725d2ffbe514f03774fde5caca4f2ce27faa4c34ec46db627a39e324e9"
+    ],
+    [
+      "slim-residual-l1",
+      "3",
+      "b7d25f426460b26f019155fd2e321470d722b1b5823151bd6489b927fca74c91",
+      "c16716d250c486f1a594ba0fd8f9ce4b78d95b834efdf38c4b02104c76af82b6"
+    ],
+    [
+      "slim-residual-l1",
+      "4",
+      "578b51c6e42fce2d7da553a775dd0570fe8d5c65f82af748cdafd0431fc20db2",
+      "bb8653877a9238dd1b891b1159398ab480775a0695d1dcaf907d4877e1ff4ff0"
+    ],
+    [
+      "slim-residual-l1",
+      "5",
+      "423b7be91e82c647d2ff04ee16903221a3497df3e58108477cfafb6dc5cf0c65",
+      "880428c8fd9065a27aa84263d011c1a985f59d62d91fec0db6f01811d6764b2a"
+    ],
+    [
+      "slim-residual-l1",
+      "6",
+      "b543ecbfb1023b1bb009fd8c6b290cb93ad314056a8658db3e90ae361c8854db",
+      "76c72e5cccedd54fa52237341d66cbfdaf254f0e0b9badaf16d371afd64fe1ba"
+    ],
+    [
+      "slim-residual-l1",
+      "7",
+      "2d1757019ea4b8645fdd636615b4872755c5381aa40e0b266abeaf0ec7c3a2c7",
+      "fe7bd03a6930a56ef969710f91ce4878cc1e68fde026bc5f1c6e7aa4ca65f08d"
+    ],
+    [
+      "slim-residual-l1",
+      "8",
+      "b22f301fdea1379195004eab6c2258300b60e41cd77c8f781d297c69870840bc",
+      "c37e0ae89af8c9eb2b07bcc98dbbc271458c3326c0619160d19e1b1bc1eeb956"
+    ],
+    [
+      "slim-residual-l1",
+      "9",
+      "26e5a3e4c0830de839147b6a66cf416edfac74ae5dddbc0517b62b83298108a3",
+      "02b324807985e396f063d2d43754e2d3fbd4bc0ef4622fbf119504b4d4f7591c"
+    ],
+    [
+      "slim-residual-l1",
+      "10",
+      "5203fa3b90a66b8fcf2a9abfa3dbe3227d95699ba7191c22975454e274a1cd6f",
+      "68eb04eb4d28d962e19e76935d0bca0c2c6d84f3b670cfa4a4fcf1987df7a471"
+    ],
+    [
+      "slim-residual-l1",
+      "11",
+      "baba1e375a4e172a5ae1aedb5253be9b12b623b84d4b7ea2923dbff26d3fae75",
+      "74a115e996b5040c8341e44afec69a0b78fa74beea91c3c292632a02bc291276"
+    ],
+    [
+      "slim-residual-l1",
+      "12",
+      "d010104a2f9dad8ae99337ce850e78342e650398669f71434dcdf87b91f44063",
+      "a34611bb328c8ae561a0a34a39e7188f4e85dbcf35086ea63f978c1a0d44810f"
+    ],
+    [
+      "slim-residual-l1",
+      "13",
+      "a1d98e7c6fcd9f2996283cd7faa8e71895f32476bcbca1ff7d53e1cf2b888d27",
+      "8b5e368bd5e83c1d07c991a595de9cac840acdfcadbc02d985d354fc6be8d107"
+    ],
+    [
+      "slim-residual-l1",
+      "14",
+      "e7cd8710910991fb450e0b5703f6cf66aa5afffb74992e53205bd4de01545275",
+      "df27c39786843c9435b706439de49e51d2197c97ba30091a7513db50e2a4eeaf"
+    ],
+    [
+      "slim-residual-l1",
+      "15",
+      "73748cce8e6d7b5b3aa587991b0926267d548137b536cdcf67469cd25d4dae99",
+      "4adb0cf2f0e43a92f3e76e0b4d1b29da01964b63e3f5d9568357fb1628755c37"
+    ],
+    [
+      "slim-residual-l2",
+      "0",
+      "6edd9f6f9cc92cded36e6c4a580933f9c9f1b90562b46903b806f21902a1a54f",
+      "d577b6dfa736657f93c3223b466c256c988d5eb5f02cc27ad47f92c1406f7dd2"
+    ],
+    [
+      "slim-residual-l2",
+      "1",
+      "ce14c5bb39e8bf7b72e616a9b97818061232b1b196ea8752bc98626dd8973187",
+      "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1"
+    ],
+    [
+      "slim-residual-l2",
+      "2",
+      "d70d5c38f8d4e8db9bc94f5bd4220b5c451e61d442931e0189e2a8982ca159a2",
+      "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1"
+    ],
+    [
+      "slim-residual-l2",
+      "3",
+      "0ed30668f93656c6da46c0a8a12d311d117f40208cd5ffc42c6f64d764ef9bfe",
+      "a7fa16f60bd7778ab9499bab25c282a397b0229b36d0b42badaa63d5d68c851d"
+    ],
+    [
+      "slim-residual-l2",
+      "4",
+      "1dbdf9cbcfc4c221e2f85c7ffa69ad49dec6ed39a93d9ef2e6376b32e77011eb",
+      "312ba4191dba4802798a26f0e77bb4c4aaf2feb51f297b404792e85346dc714f"
+    ],
+    [
+      "slim-residual-l2",
+      "5",
+      "a624d58386c3ebc74e1a0f754688eb05213574b1046697784784345511c2b1d2",
+      "5dabd69946b190190e1f0c874b119792052aee0303e8366921894f187352d3d2"
+    ],
+    [
+      "slim-residual-l2",
+      "6",
+      "7f8855f7171de6a29de69d5a6d13a78bdd444189651315d6b099ee23c914d7f2",
+      "50149c68b65fddd6c72ab7ef942663a9c5afb14176b6ee064944df3d0de643d4"
+    ],
+    [
+      "slim-residual-l2",
+      "7",
+      "4682e4ceec5a3edb8b5e9fd1a7c71e5260d5a5b3178c54f88863e8789484ccad",
+      "a7329d45b3cbb478040e348b0e036186479e4b607bfcda3c30f6ba21c2b27323"
+    ],
+    [
+      "slim-residual-l2",
+      "8",
+      "fd0f0734169a9706ae19c662b2b6aeec9a5b36e87392ec5d2f496826541ab74a",
+      "744f06c19a4a650b2b0b8060c432fd05456e0d47df795eb9e858f1f0c9f38ebe"
+    ],
+    [
+      "slim-residual-l2",
+      "9",
+      "2bc591630b9994fba012499e009cffb79872a24200777ee48eec6e4f0d576493",
+      "81bc0a66abf3cc10027759148d8895ee93bdfec8a266fe671a0559e235f99cef"
+    ],
+    [
+      "slim-residual-l2",
+      "10",
+      "35798a9ebc3c793a3b1931f81fbf10dc4e9d6b1f5eabcfc2f97f3fefa2000fa8",
+      "073e81aeeba9c1810727dfac1fc2b04e5ce16c189dc930fa72cb3ed7f74a5bef"
+    ],
+    [
+      "slim-residual-l2",
+      "11",
+      "e0276ed7ef197b5d4e820b67fa1e323927e8257dbee5851bdbb4671e4b38b9c0",
+      "e967c31c319d77cacf14459d01b67d525e1350ca02e0909348489fc434944875"
+    ],
+    [
+      "slim-residual-l2",
+      "12",
+      "591a02bf2de0f5ac5d4ede0d1262ed00140bb3ec87c54dd98c7a341dc09acac5",
+      "d5df620954e1a5d87f6082843a5426d57e43518672a3eaadea652ce1a33b06a3"
+    ],
+    [
+      "slim-residual-l2",
+      "13",
+      "ef1e5acb9e8b0c56e54a593f51b4b0ae2e2fddaa0718683a07ba2c1f899aa179",
+      "c9a80f6c274e0cdb023181987c17a4aad24aa3cb3a559565159f6a57dbbe6108"
+    ],
+    [
+      "slim-residual-l2",
+      "14",
+      "e7e57838341766c6b24e83eb790eaff2485b3215854e0c5035975657ea10cdc2",
+      "27c25f4a5515cd3f145fc0d12ac1409456fecae149e130e3ee3fc2249d048e4c"
+    ],
+    [
+      "slim-residual-l2",
+      "15",
+      "2df479d965b4a9d48ebb5dbe35ba63f35fdf8d7a8d8a5dae2aa8ec5af3d08eb8",
+      "7533c9ee708427ecb87f8f4fc4d0ad65f029caaaaf970add1e72b07a57a4e43d"
+    ]
+  ],
+  "comparison": {
+    "schema": "pqgc01b-complete-residual-comparison/v32",
+    "native_flock_cases": 48,
+    "actual_garbling_trials": 48,
+    "native_reference_parity": true,
+    "total_authenticated_output_bits": 98304,
+    "totals": {
+      "ands": 1974375,
+      "xors": 58956703,
+      "table_bytes": 31590000,
+      "additional_saving_bytes": 2433712
+    },
+    "conditional_candidate_bytes": 1082470464,
+    "arms": [
+      {
+        "schema": "pqgc01b-residual-garble-audit/v32",
+        "arm": "slim-residual-l0",
+        "trials": 16,
+        "authenticated_input_paths": 49968,
+        "authenticated_output_bits": 32768,
+        "cross_language_fixture_parity": true,
+        "file_log_parity": true,
+        "netlist_sha256": "d29040c011b1f811ef9e31ccf94201ee7d23501052cca974f50d1e313f80c15d",
+        "ciphertext_bytes": 20171200,
+        "median_evaluate_ns": 2643048073,
+        "peak_process_rss_bytes": 1059094528
+      },
+      {
+        "schema": "pqgc01b-residual-garble-audit/v32",
+        "arm": "slim-residual-l1",
+        "trials": 16,
+        "authenticated_input_paths": 30080,
+        "authenticated_output_bits": 32768,
+        "cross_language_fixture_parity": true,
+        "file_log_parity": true,
+        "netlist_sha256": "0d7b7eff753b216a4ce79b8f99b06e8a73818e17d1dba11b639f620f9c05aed6",
+        "ciphertext_bytes": 9233488,
+        "median_evaluate_ns": 810758136,
+        "peak_process_rss_bytes": 472408064
+      },
+      {
+        "schema": "pqgc01b-residual-garble-audit/v32",
+        "arm": "slim-residual-l2",
+        "trials": 16,
+        "authenticated_input_paths": 15248,
+        "authenticated_output_bits": 32768,
+        "cross_language_fixture_parity": true,
+        "file_log_parity": true,
+        "netlist_sha256": "9d9a2ee228c376845dcae6f7e9b84a3fecac05624ac1020ec0176518743d693c",
+        "ciphertext_bytes": 2185312,
+        "median_evaluate_ns": 71529855,
+        "peak_process_rss_bytes": 79364096
+      }
+    ],
+    "scope": "Three complete induced residual contexts, not the OOD/outer-scaled residual combination or full verifier."
+  }
+}

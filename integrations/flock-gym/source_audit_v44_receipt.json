@@ -1,0 +1,364 @@
+{
+  "schema": "pqgc01b-matrix-source-audit/v44",
+  "passed": true,
+  "upstream": "d5050a6baaccec3270c0609dd74c9f8d75dd5f24",
+  "nativeSourceSha256": {
+    "crates/flock-core/src/lincheck/union.rs": "3577ca4d441313423e6c8f4319243cbd7a91d3ddbe5840450dc8164b1f71f5f2",
+    "crates/flock-core/src/lincheck.rs": "d65d022407f08e538eb64e1b6325147ad8031f43aad3396178c82acdee873957",
+    "crates/flock-field/src/gf2_128.rs": "78f6b98e447969f2c1f80bb9aac7b49dd382595202fca477d80f68545b231246",
+    "crates/flock-field/src/phi8.rs": "442fff740ad2371e980a684e93a070b5b858929531b0ae5a0f7f016c2f2ecb9d",
+    "crates/flock-core/src/r1cs.rs": "25617e890d9fc637ef44001db0c6cd18426c4899539e6d8b3acbe01237d507d6"
+  },
+  "localSourceSha256": {
+    "source_audit_v44.py": "bf7570baf74f04f40c48f707e7f565a9cc261d09c54aa7699c012b06faa8155e",
+    "ledger_v44.py": "3f3fba5b4add1840d5c66781b4d2ced1c5fb46cb619a0139e78d0cf8ae3c118b",
+    "ledger_v44_receipt.json": "736b7cd87a3df1df649567b1e004858dee0ad75ca52e1b00c16585252f102aad",
+    "matrix_program_v44.mjs": "94f7cc22e74bde52944e9785f88a7817cbf906796ebc7e96be60d80b3ebc480d",
+    "matrix_program_v44_receipt.json": "7b726b88f4f75706e86cd0cdda041e714f02556d352cd43be111e95ed5bf67fe",
+    "matrix_controls_v44.mjs": "df643b8147909f39f60b93e083f2759d96ecec040ec012b11ef125a8d65979ae",
+    "matrix_controls_v44_receipt.json": "f3251da1edf547b54a692e7bfa4f8bc7afcdf2fa76934c6f40141068a95ade18",
+    "connected_matrix_controls_v44.mjs": "786a7cf5a3b2aa8cf8a1825ee2cb13d97925a145e5b01b2064659bd8163327c4",
+    "connected_matrix_controls_v44_receipt.json": "45662cc03572fc7f08e76c0789ff4a655bb75baf728bb9e42fbd860eedddfde7",
+    "matrix_hostile_v44.py": "a6bfd0310982bf65271607574eff02a9704609e27765f80e0a4e41215d751fc4",
+    "matrix_hostile_v44_receipt.json": "9f7e06c6b18c5bbe7d3ecca0b3d02fe5f4a2c937a6a5952b56b720f9d6ac72fd",
+    "instrument_v44_reference.py": "ae6cd55c0b2433b0ceaab040bf332a25e2676d2a3eb81bf8cafb829b8e087bb8",
+    "matrix_capture_v44.rs": "45058d914b72ef2e2e2d494385d858f03b0d3b563fb45c89e97e2d1a0bceeaec",
+    "native_matrix_v44.rs": "9f29aa619f773c2491d17499bdf054bb8588b186824ba643d8d2636e78f65f90",
+    "capture_native_v44_receipt.py": "7aabad9b391b6bc81235a1db6ea402658cf020cc7ac0f1f556a9f17a687a94b5",
+    "native_v44_capture_receipt.json": "866703f6f83d2ac05cecab8237543513f15deb616c527c7cdc6d539591273456",
+    "replay_native_v44.mjs": "cebff19fb0adf1f88652591a6b02f40ec379ae2b90b717470b69a39122844a6c",
+    "native_v44_replay_receipt.json": "efc0691ae28ed0d968372fd9e34ea5d44c5d9e329da1b47ef5c04505a3f02531",
+    "pqgc01b_matrix_v44_garble.rs": "02ad819e7cdae79bcfe782cfda481a232e5153236dab796c3eedb319ce96cea3",
+    "compare_matrix_v44.py": "01c42b3c599a2de421f2f35a1ea2e1894e7224f1fe7d3adb63a8b3ac8b491cd3",
+    "time_command_v44.py": "fa21f094af8635486fc9ffcc6b2cc2c6c152c952280773aaf46cbe3a1fa390ca"
+  },
+  "nativeSourceRanges": {
+    "ordinaryMatrixCheck": [
+      944,
+      1001
+    ],
+    "reportedEvaluationRoute": [
+      879,
+      938
+    ],
+    "slotMarginals": [
+      316,
+      398
+    ],
+    "unionCombPartial": [
+      151,
+      181
+    ]
+  },
+  "ordinaryMatrixFormula": {
+    "field": "GF(2^128), polynomial x^128+x^7+x^2+x+1, little-endian words",
+    "rowWeights": "u[s+64*h] = LagrangeS(z_skip)[s] * eq(x_inner_rest)[h]",
+    "comb": "comb[c] = alpha * (A^T*u)[c] + (B^T*u)[c] + beta * [c=11706]",
+    "partial": "comb_partial[s] = sum_h eq(rr)[h] * comb[s+64*h]",
+    "acceptance": "target = sum_s comb_partial[s] * z_partial[s]",
+    "skipDomain": "Phi8 nodes 0 through 63",
+    "coordinateOrder": "LSB-first; rr is already reversed by V43",
+    "matrixWidth": 16384,
+    "matrixNnz": [
+      27251212,
+      17191286,
+      16384
+    ],
+    "constantPin": 11706,
+    "pinCombIndex": 58,
+    "pinHighIndex": 182,
+    "pinRankBlock": 45,
+    "pinRankLocalColumn": 186,
+    "pinRankCoefficientIndex": 373,
+    "pinTerm": "beta * eq(rr)[182] * z_partial[58]",
+    "fullCount": 256,
+    "nu": 8,
+    "slotPrefixBits": 0,
+    "eta": null,
+    "zeroedWordColumns": [],
+    "matrixCRead": false,
+    "reportedMatrixEvaluationsRead": false,
+    "pinPointRead": false,
+    "pinEvaluationRead": false
+  },
+  "packet": {
+    "words": 93,
+    "bytes": 1488,
+    "nativeReadWords": 84,
+    "ignoredWords": [
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91
+    ],
+    "connectedBitStart": 54089,
+    "connectedBitEnd": 65993,
+    "mapping": [
+      {
+        "name": "alpha",
+        "first": 0,
+        "count": 1
+      },
+      {
+        "name": "beta",
+        "first": 1,
+        "count": 1
+      },
+      {
+        "name": "Phi8 skip point",
+        "first": 2,
+        "count": 1
+      },
+      {
+        "name": "row coordinates",
+        "first": 3,
+        "count": 8
+      },
+      {
+        "name": "reversed lincheck column coordinates",
+        "first": 11,
+        "count": 8
+      },
+      {
+        "name": "partial witness",
+        "first": 19,
+        "count": 64
+      },
+      {
+        "name": "unused pin point",
+        "first": 83,
+        "count": 8
+      },
+      {
+        "name": "unused pin evaluation",
+        "first": 91,
+        "count": 1
+      },
+      {
+        "name": "target",
+        "first": 92,
+        "count": 1
+      }
+    ]
+  },
+  "programAudit": {
+    "programSha256": "0f2206c6b6a86360848d158052c1ff1d53a9cd3d8d9bfa9c5599b972bc51ea01",
+    "operations": 198839,
+    "removedDeadWordOperations": 2735,
+    "maxWordFanout": 5883,
+    "opcodeCounts": {
+      "xor": 167204,
+      "multiply": 31575,
+      "linear": 6,
+      "constant": 54
+    },
+    "products": {
+      "phi8Weights": 62,
+      "rowTensor": 11801,
+      "rankBasis": 19156,
+      "alphaSeed": 64,
+      "innerTensor": 384,
+      "outerEquality": 62,
+      "activeSlices": 45,
+      "pin": 1,
+      "rankBody": 19712,
+      "total": 31575
+    },
+    "tensorSchedule": {
+      "liveRows": 11707,
+      "prefixMask": 248,
+      "prefixBits": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "remainingOrder": [
+        1,
+        2,
+        0
+      ],
+      "sharedEqualityProducts": 30,
+      "seedProducts": 1472,
+      "expansionProducts": [
+        1472,
+        2944,
+        5883
+      ],
+      "totalProducts": 11801,
+      "baselineProducts": 16320,
+      "sharedAllProducts": 11961,
+      "optimalityScope": "Minimum within the shared-prefix and one-coordinate expansion family."
+    },
+    "rankSchedule": {
+      "width": 256,
+      "basis": 19156,
+      "refs": 70946,
+      "coefficientWordXors": 51790,
+      "activeSlices": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "alphaBeforeInnerTensor": true,
+      "interleaving": "even: alpha*z; odd: z",
+      "innerCoordinates": [
+        0,
+        1
+      ],
+      "outerCoordinates": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "outerInitialPairUsesNoProduct": true,
+      "pinColumn": 11706,
+      "pinBlock": 45,
+      "pinLocalColumn": 186,
+      "pinCoefficientIndex": 373,
+      "pinCoefficientUsesUnscaledZ": true
+    },
+    "fixedLinearBasisChecks": 768,
+    "noDeadOperationsAfterPruning": true
+  },
+  "nativeAndOracleEvidence": {
+    "ordinaryNativeCases": 21,
+    "nativeCalls": 27,
+    "acceptedCases": 17,
+    "rejectedCases": 4,
+    "ignoredWordInvarianceCases": 9,
+    "independentCombWordChecks": 1408,
+    "programCaseChecks": 21,
+    "forwardSymbolicRows": 32768,
+    "balancedSymbolicColumns": 32768,
+    "rankSymbolicForms": 32768,
+    "connectedCases": 4,
+    "connectedFlags": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ]
+  },
+  "productionRunnerReview": {
+    "registeredProgramDigestEnforced": true,
+    "registeredPrimitiveAndPrefixDigestsEnforced": true,
+    "programByteCap": 67108864,
+    "wordOperationCap": 500000,
+    "wordFanoutCap": 32000,
+    "expandedGateCap": 1100000000,
+    "productionHostileCases": 27,
+    "validProgramBoundaryControls": 1,
+    "singleGsvSessionAcrossChildren": true,
+    "usesPinnedGsvChildCircuitAndCreditsApi": true,
+    "labelReleaseAndNoSkippedAndsAsserted": true,
+    "linearBitLayout": "0=false, 1=true, 2..129=input bits, 130+=XOR gate outputs",
+    "matrixEqualityBit": 65993,
+    "combinedAcceptanceBit": 65994,
+    "priorAcceptanceBitPreserved": 0,
+    "matrixRhsStartBit": 65995,
+    "connectedOutputBits": 66123
+  },
+  "ledger": {
+    "priorBytes": 1074099120,
+    "matrixProductsPreserved": 31575,
+    "addedEqualityAnds": 127,
+    "addedConnectorAnds": 1,
+    "addedBytes": 2048,
+    "conditionalFullBytes": 1074101168
+  },
+  "preservedV43Bundle": {
+    "sha256": "6b4f59f6e39cb895eaa7ecdb1f04d255c2dea9cd0d7f84e2832cc42e525ee7ff",
+    "memberCount": 32,
+    "allMembersRehashed": true
+  },
+  "futureOuterTableReduction": {
+    "applied": false,
+    "currentProducts": 62,
+    "sparseProducts": 46,
+    "savedProducts": 16,
+    "coordinateOrderWithinRr2To7": [
+      4,
+      5,
+      1,
+      2,
+      3,
+      0
+    ],
+    "prospectiveTotalMatrixProducts": 31559,
+    "scope": "Same active outer equality weights under a different public coordinate expansion order. Current V44 keeps the archived 62-product rank schedule."
+  },
+  "limitations": [
+    "Standalone equality accepts a supplied target recomputed for changed matrix inputs. Connected V43 output wires provide the required derivation of those inputs.",
+    "Packet words83..91 remain unused by this ordinary check. Their role in other verifier routes creates no additional matrix predicate here.",
+    "The source audit establishes a fixed matrix statement. Remaining ring-switch, merged and assist endpoint checks are separate obligations.",
+    "Actual garbling, measured label storage and elapsed resources have dedicated execution receipts. This source audit records the checked program and runner contract."
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "schema": "pqgc01b-native-replay-parser-negatives/v43",
+  "cases": [
+    {
+      "kind": "round_pairs_encoding",
+      "rejected": true,
+      "exit": 1,
+      "error": "native lincheck encoding round_pairs",
+      "seconds": 0.734,
+      "stderr_sha256": "7753b2db6d22575b3b986109b5e71a19dc486669ea49e34d12ba4c3964921c08"
+    },
+    {
+      "kind": "proof_source_alias",
+      "rejected": true,
+      "exit": 1,
+      "error": "lincheck proof alias lc_one_0",
+      "seconds": 0.447,
+      "stderr_sha256": "502709adaaac39cd0b2162a7014a0b027df0f11d396ef83df023bf66072a2109"
+    },
+    {
+      "kind": "derived_rho",
+      "rejected": true,
+      "exit": 1,
+      "error": "lincheck challenge alias lc_r_0",
+      "seconds": 1.731,
+      "stderr_sha256": "0d64236ee2148ecadcb1b96309919f03d414f188a40799065df6f74209618c43"
+    },
+    {
+      "kind": "zerocheck_claim_alias",
+      "rejected": true,
+      "exit": 1,
+      "error": "native lincheck zerocheck claim alias",
+      "seconds": 1.527,
+      "stderr_sha256": "267cf2c3c86d88eafafa85853952471476ce87924364a16bd67b9119078699a8"
+    },
+    {
+      "kind": "matrix_output_alias",
+      "rejected": true,
+      "exit": 1,
+      "error": "native lincheck matrix output alias",
+      "seconds": 1.808,
+      "stderr_sha256": "a0e84bb65615262399ae8ed0a70cc9e0b6eafb915483efab6b942bdeec508a8d"
+    },
+    {
+      "kind": "ring_claim_alias",
+      "rejected": true,
+      "exit": 1,
+      "error": "native lincheck ring aliases",
+      "seconds": 1.672,
+      "stderr_sha256": "4a9c381d4133434354649945501c390d173b2d1c9c75a23c2665cebba823f23d"
+    },
+    {
+      "kind": "matrix_rhs",
+      "rejected": true,
+      "exit": 1,
+      "error": "native captured real matrix endpoint",
+      "seconds": 1.658,
+      "stderr_sha256": "c30b79bd3fcdae9a9b9a60e7872a9149faff303b70928e38123703ee91b3dc5f"
+    },
+    {
+      "kind": "geometry",
+      "rejected": true,
+      "exit": 1,
+      "error": "registered native lincheck geometry",
+      "seconds": 0.485,
+      "stderr_sha256": "ed1da0ee7c8b4661ce176552715ba1bdc4d339c9aa0480c1e860d07d7e3369f3"
+    }
+  ],
+  "rejected": 8,
+  "source_script_sha256": "b1d6c4e82f4cbcbb5280dd63a21df411fbb8a42b1b487f8cb33c83b08c9a9aad",
+  "negative_script_sha256": "fd389def2ef73e74389262c2721d938cddbaf231df10c548e00aaf746ee9d4dd",
+  "original_native_trace_unchanged": true,
+  "original_native_files_unchanged": true
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "pqgc01b-complete-induced-residual/v32",
+  "name": "slim-residual-l2",
+  "level": 2,
+  "q": 41,
+  "log_cols": 3,
+  "fixed": 0,
+  "alpha_words": 6,
+  "inputs": 953,
+  "outputs": 2048,
+  "gate_count": 2263983,
+  "nonfree_gates": 136582,
+  "xor_gates": 2127401,
+  "serialized_bytes": 27176012,
+  "ciphertext_bytes_16": 2185312,
+  "prior_v31_ands": 287339,
+  "additional_saving_ands": 150757,
+  "additional_saving_bytes": 2412112,
+  "remaining_restricted_sites": 287,
+  "remaining_full_sites": 0,
+  "weight_sites": 0,
+  "base_only_suffix_sites": 287,
+  "eq_products": 62,
+  "shared_slots": 0,
+  "high_coordinate_zero": true,
+  "phases": {
+    "weights": {
+      "ands": 41850,
+      "xors": 1455702
+    },
+    "suffix": {
+      "ands": 94732,
+      "xors": 629715
+    },
+    "accumulation": {
+      "ands": 0,
+      "xors": 41984
+    }
+  },
+  "parsed_fixture_lanes": 16,
+  "output_bit_assertions": 32768,
+  "assertions": 136503,
+  "scope": "Complete induced_basis_at_residual output for this fixed Slim source context, including alpha equality weights, all prefix factors and eight suffix sums. Input challenges and query bits require enclosing transcript binding. Excludes OOD and outer consistency scaling, and final verifier acceptance."
+}

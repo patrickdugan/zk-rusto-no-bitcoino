@@ -1,0 +1,1492 @@
+{
+  "schema": "pqgc01b-v43-hosted-archived-log/v1",
+  "status": "passed",
+  "head": "dafc47bacc87c24aacf3ee95b87cf8eb2e603341",
+  "code_tree": "8ba8ba585dd5c8cf8aeab5b2e48aa79bd0ef89b9",
+  "run": 48464660854,
+  "run_url": "https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48464660854",
+  "jobs": [
+    {
+      "id": 148873505319,
+      "name": "lincheck-transcript",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run dtolnay/rust-toolchain@stable",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Reproduce transcript, zerocheck and lincheck claims",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify pins and build locked streaming garbler",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Measure actual connected garbling on four fixtures",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Audit component receipts",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Hash receipts",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 148874525358,
+      "name": "native-connected",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run dtolnay/rust-toolchain@stable",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Reproduce exact primitive netlists",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Expand exact final arithmetic and linked contexts",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Link three enforced sums into verified V36 physical circuit",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Regenerate transcript and verify pinned physical netlists",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Capture one deterministic actual native proof",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Replay native lincheck claims and prior arithmetic through V38",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Hash aggregate receipts",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "root_rust_ci": {
+    "run": 48464660907,
+    "run_url": "https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48464660907",
+    "job": {
+      "id": 148873505632,
+      "name": "test",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "checks": {
+      "format": {
+        "command": "cargo fmt --all -- --check",
+        "step_number": 4,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      "tests": {
+        "command": "cargo test --all-targets",
+        "step_number": 5,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      "clippy": {
+        "command": "cargo clippy --all-targets -- -D warnings",
+        "step_number": 6,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      "inspect_tx": {
+        "command": "cargo run --quiet --bin inspect_tx -- fixtures/mainnet/2033435de7ce307341231e818ed937cd3a5e8597381fd83a7e5b0234f61b38d3.hex",
+        "step_number": 7,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    },
+    "tests": {
+      "passed": 21,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0,
+      "group_pass_counts": [
+        0,
+        0,
+        4,
+        4,
+        2,
+        6,
+        5
+      ],
+      "individual_test_names": [
+        "real_mainnet_scripts_cover_direct_and_pushdata1",
+        "bitcoin_core_regtest_segwit_example",
+        "verified_transaction_consumers_get_stable_output_positions",
+        "bitcoin_mainnet_real_tx_matches_txid_and_script",
+        "genesis_single_transaction_inclusion",
+        "two_leaves_and_root_mismatch",
+        "malformed_branches_fail_closed",
+        "odd_width_padding_is_bound",
+        "width_of_the_tree_requires_external_authentication",
+        "full_tree_oracle_metamorphisms_cover_every_position_to_width_32",
+        "concatenates_multiple_pushes_without_protocol_interpretation",
+        "empty_op_return",
+        "malformed_scripts_fail_closed",
+        "direct_and_pushdata_encodings_preserve_opaque_bytes",
+        "preserves_unknown_marker_without_filtering",
+        "resource_guards_trigger",
+        "native_receipt_round_trip",
+        "changing_public_inputs_invalidates_receipt",
+        "candidate_order_changes_commitment",
+        "commitment_is_deterministic",
+        "scripts_are_bound_to_receipt"
+      ]
+    },
+    "toolchain": {
+      "rustc_observed": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+    },
+    "inspect_tx": {
+      "fixture_txid": "2033435de7ce307341231e818ed937cd3a5e8597381fd83a7e5b0234f61b38d3",
+      "output_txid_matches_fixture": true
+    },
+    "completed_log": {
+      "url": "https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48464660907/job/148873505632",
+      "bytes": 36953,
+      "sha256": "36ffe89a0bfa70cc2f644fae127cc1aab9fa1be548900d6977c0e73a33b81e86",
+      "test_summary_and_individual_count_agree": true
+    }
+  },
+  "artifacts": [
+    {
+      "id": 16362029121,
+      "name": "lincheck-v43-garbled",
+      "size_in_bytes": 355842,
+      "github_reported_zip_digest": "sha256:2105255b7e289c52eb9276009eaa65add254293cf569745652502ca14bab1699",
+      "independent_zip_rehash": true,
+      "independent_zip_sha256": "2105255b7e289c52eb9276009eaa65add254293cf569745652502ca14bab1699",
+      "inner_sha256sums": {
+        "verified": true,
+        "entries": 31,
+        "all_artifact_files_covered": true
+      },
+      "ciphertext_and_raw_capture_absent": true,
+      "artifact_report_job_log_parity": true
+    },
+    {
+      "id": 16363750229,
+      "name": "lincheck-v43-native",
+      "size_in_bytes": 2140574,
+      "github_reported_zip_digest": "sha256:0ecda9c3abb07c8439b2c9326b9bd0a8ea64670c77a01f198290e4890451c319",
+      "independent_zip_rehash": true,
+      "independent_zip_sha256": "0ecda9c3abb07c8439b2c9326b9bd0a8ea64670c77a01f198290e4890451c319",
+      "inner_sha256sums": {
+        "verified": true,
+        "entries": 46,
+        "all_artifact_files_covered": true
+      },
+      "ciphertext_and_raw_capture_absent": true,
+      "artifact_report_job_log_parity": true
+    }
+  ],
+  "source": "Aggregate JSON extracted from completed hosted job logs and matched to downloaded artifact JSON. Both ZIP digests and all 77 internal SHA256SUMS entries were independently verified with verify_artifact_v43.py. Both comparator modes were rerun against downloaded receipts. The hosted native replay exactly matches the local aggregate.",
+  "garbler": {
+    "acceptance_semantics": "Output bit 0 is V42 transcript and zerocheck acceptance; V43 exports derived claims and MatrixAssertion fields for a separate matrix discharge.",
+    "arm": "lincheck-transcript",
+    "ciphertext_bytes": 82447136,
+    "complete_verifier_garbled": false,
+    "expected_upstream_accept_flags": [
+      1,
+      0,
+      1,
+      1
+    ],
+    "fixture_kinds": [
+      "honest",
+      "final_c",
+      "lincheck_round_regrind",
+      "lincheck_partial_regrind"
+    ],
+    "gate_hasher": "AES-CCR",
+    "gates": 40837988,
+    "gsv_rev": "af374b4a5bb5a805ecaea749c61ff446986e8f10",
+    "input_bits": 165952,
+    "label_acquisition_qualified": false,
+    "label_bytes": 16,
+    "malicious_garbling_qualified": false,
+    "matrix_discharge_pending": true,
+    "median_cached_path_auth_ns": 365813630,
+    "median_evaluate_ns": 1637666331,
+    "median_garble_ns": 2072511190,
+    "median_trace_evaluate_ns": 1724272974,
+    "netlist_sha256": "16f92736cc2e24b38e5f8eb77d1fe90f0d1821dc08d27b4c88bd03355efa0fcc",
+    "nonfree_gates": 5152946,
+    "output_bits": 65993,
+    "parser_negative_cases": 6,
+    "peak_process_rss_bytes": 1077506048,
+    "pq_security_qualified": false,
+    "production_ready": false,
+    "rows": [
+      {
+        "authenticated_input_wires": 165952,
+        "authenticated_output_wires": 65993,
+        "cached_path_auth_ns": 361802281,
+        "ciphertext_blake3": "e36da7f3129f4ec7661e26935c4bc146e5d9b61034799193ecd7099f835af8a4",
+        "ciphertext_bytes": 82447136,
+        "ciphertext_merkle_root": "da7194de8d3e357e8f5c44fa6fe219ab53556589affc55bda316b7765dab1842",
+        "ciphertext_records": 5152946,
+        "ciphertext_sha256": "b59065598bd90f10f85ef5eb6b0ddb4505a2a596cbaacb1b48b97464d4cdfa4d",
+        "cross_session_input_rejected": false,
+        "evaluate_ns": 1632473923,
+        "expected_output_sha256": "1a2103d2cf25efe9bfda570c06bc32a920a0319f1caf70236bb22f8a458aeb13",
+        "garble_ns": 2107946583,
+        "input_sha256": "12e6b7e4be2c55eba6ea88cda7a8c1e8dfb47b72d8300f2f6a0ebd2bb9799af1",
+        "original_path_parity_checks": 4,
+        "seed_replay_and_three_ct_mutations_checked": true,
+        "trace_checkpoint_count": 623,
+        "trace_evaluate_ns": 1699247907,
+        "trial": 0,
+        "upstream_accept": true,
+        "wrong_bit_rejected": true,
+        "wrong_index_rejected": true,
+        "wrong_label_rejected": true,
+        "wrong_output_commitment_rejected": true
+      },
+      {
+        "authenticated_input_wires": 165952,
+        "authenticated_output_wires": 65993,
+        "cached_path_auth_ns": 363579206,
+        "ciphertext_blake3": "a0781dffa1bac9f79f58aa2e0838313782c403bf7717071ce6625a02e592e663",
+        "ciphertext_bytes": 82447136,
+        "ciphertext_merkle_root": "287ac684113d09d8060d27bee9d0a920d43ab058d70754c249f06b49b981c38f",
+        "ciphertext_records": 5152946,
+        "ciphertext_sha256": "a7d5f288a653eb981784ca45885a9408f6321517212a6c9b1214da9df2b705a8",
+        "cross_session_input_rejected": true,
+        "evaluate_ns": 1629515454,
+        "expected_output_sha256": "bae7ccd5909d9790c2b47f225ba23db0d2ae1975c8cbe26aef77fa39cbfb60b1",
+        "garble_ns": 2068013088,
+        "input_sha256": "bdea0eb041cdb5cb2d682d6d0c55551cb0f27317d7d07f5f6cc57421674a7a92",
+        "original_path_parity_checks": 4,
+        "seed_replay_and_three_ct_mutations_checked": false,
+        "trace_checkpoint_count": 623,
+        "trace_evaluate_ns": 1733114937,
+        "trial": 1,
+        "upstream_accept": false,
+        "wrong_bit_rejected": true,
+        "wrong_index_rejected": true,
+        "wrong_label_rejected": true,
+        "wrong_output_commitment_rejected": true
+      },
+      {
+        "authenticated_input_wires": 165952,
+        "authenticated_output_wires": 65993,
+        "cached_path_auth_ns": 373283260,
+        "ciphertext_blake3": "07301e1c03b1db8dbf08426c3501fefb7e07ef2699e3f88f9f3590cb7cbca9d6",
+        "ciphertext_bytes": 82447136,
+        "ciphertext_merkle_root": "f67a4f1ccda875df5947a400cdbdd29251a9749ba0aea8b98bdc8febbd611711",
+        "ciphertext_records": 5152946,
+        "ciphertext_sha256": "23953d041adb4b5f3c0b9a20eaf30fae62fa9bab4d17ea7662a19aaf7be57189",
+        "cross_session_input_rejected": true,
+        "evaluate_ns": 1706815621,
+        "expected_output_sha256": "7ced6d60b8e1f24ba1854d982a57b70b301bb5435ae84503dc131aab0ff9084c",
+        "garble_ns": 2061768174,
+        "input_sha256": "d8aeae66628bcc4984bb80c96df9593ee0711306c6c61ae667174f3d7a4c68de",
+        "original_path_parity_checks": 4,
+        "seed_replay_and_three_ct_mutations_checked": false,
+        "trace_checkpoint_count": 623,
+        "trace_evaluate_ns": 1747628127,
+        "trial": 2,
+        "upstream_accept": true,
+        "wrong_bit_rejected": true,
+        "wrong_index_rejected": true,
+        "wrong_label_rejected": true,
+        "wrong_output_commitment_rejected": true
+      },
+      {
+        "authenticated_input_wires": 165952,
+        "authenticated_output_wires": 65993,
+        "cached_path_auth_ns": 368048055,
+        "ciphertext_blake3": "caac045b8d9461abe66b7cee8f01d3d16c6a927856845e7afd429cf7c77339f9",
+        "ciphertext_bytes": 82447136,
+        "ciphertext_merkle_root": "c10a0a25e333d46e2e422209242037cdbdadaf8daaa73dffd64aca1344186872",
+        "ciphertext_records": 5152946,
+        "ciphertext_sha256": "7d97a83852d2e282488ceee85d2888db776e63bedbf45004d5a9d8fdc862e1a4",
+        "cross_session_input_rejected": true,
+        "evaluate_ns": 1642858739,
+        "expected_output_sha256": "37e09e512ce6d9076c05ef128089cc12798b646bcdd6f50ecacf94a98cae8511",
+        "garble_ns": 2077009293,
+        "input_sha256": "b0eee06435a2fff9fcd89d52f7b00965f9fa7cc9d1d35c1b57b9b7656d693be4",
+        "original_path_parity_checks": 4,
+        "seed_replay_and_three_ct_mutations_checked": false,
+        "trace_checkpoint_count": 623,
+        "trace_evaluate_ns": 1715431012,
+        "trial": 3,
+        "upstream_accept": true,
+        "wrong_bit_rejected": true,
+        "wrong_index_rejected": true,
+        "wrong_label_rejected": true,
+        "wrong_output_commitment_rejected": true
+      }
+    ],
+    "schema": "pqgc01b-lincheck-transcript-garbling/v43",
+    "trace05b_rev": "795666a6ab0912b876aad3ef35b7f9dc187574dc",
+    "trials": 4
+  },
+  "garble_audit": {
+    "schema": "pqgc01b-v43-lincheck-garble-audit/v1",
+    "trials": 4,
+    "input_bits_authenticated": 663808,
+    "output_bits_authenticated": 263972,
+    "file_log_parity": true,
+    "fixture_mutation_source_ranges_verified": true,
+    "fixture_mutations": [
+      {
+        "trial": 0,
+        "kind": "honest",
+        "changed_input_bits": 0,
+        "nonce_sources": 0,
+        "nonce_bits": 0,
+        "changed_lincheck_output_bits": 0
+      },
+      {
+        "trial": 1,
+        "kind": "final_c",
+        "changed_input_bits": 1,
+        "nonce_sources": 0,
+        "nonce_bits": 0,
+        "changed_lincheck_output_bits": 0
+      },
+      {
+        "trial": 2,
+        "kind": "lincheck_round_regrind",
+        "changed_input_bits": 210,
+        "nonce_sources": 86,
+        "nonce_bits": 209,
+        "changed_lincheck_output_bits": 2353
+      },
+      {
+        "trial": 3,
+        "kind": "lincheck_partial_regrind",
+        "changed_input_bits": 163,
+        "nonce_sources": 68,
+        "nonce_bits": 162,
+        "changed_lincheck_output_bits": 211
+      }
+    ],
+    "expected_upstream_accept_flags": [
+      1,
+      0,
+      1,
+      1
+    ],
+    "matrix_discharge_pending": true,
+    "acceptance_semantics": "Output bit 0 is V42 transcript and zerocheck acceptance; V43 exports derived claims and MatrixAssertion fields for a separate matrix discharge.",
+    "distinct_ciphertext_sha256_values": 4,
+    "raw_ciphertext_files_remaining": 0,
+    "input_bits": 165952,
+    "output_bits": 65993,
+    "gates": 40837988,
+    "nonfree_gates": 5152946,
+    "ciphertext_bytes": 82447136,
+    "netlist_sha256": "16f92736cc2e24b38e5f8eb77d1fe90f0d1821dc08d27b4c88bd03355efa0fcc",
+    "median_evaluate_ns": 1637666331,
+    "peak_process_rss_bytes": 1077506048
+  },
+  "native_audit": {
+    "schema": "pqgc01b-v43-native-linked-audit/v1",
+    "actual_connected_garblings": 4,
+    "native_replay": {
+      "schema": "pqgc01b-native-connected-replay/v43",
+      "nativeTraceRows": 666,
+      "nativeOps": 657,
+      "nativePowChecks": 109,
+      "nativeStateSnapshots": 7,
+      "prefixTraceRows": 92,
+      "prefixOps": 90,
+      "prefixPowChecks": 29,
+      "prefixHashRows": 117,
+      "suffixHashRows": 401,
+      "fullHashRows": 518,
+      "prefixSampledWords": 43,
+      "independentPrefixHistogramParity": true,
+      "archivedHashHistogramParity": true,
+      "archivedNativeProfilesChecked": 3,
+      "nativeTraceByteChecks": 30448,
+      "actualSourceSites": 3,
+      "actualQueryChecks": 220,
+      "actualCapBitChecks": 32768,
+      "statementCapAliasByteChecks": 2048,
+      "nativeSourceCount": 613,
+      "sharedNativeInputBits": 1241540,
+      "compactExternalBits": 1344576,
+      "externalIncomingCvBits": 0,
+      "connectedInputBits": 165952,
+      "connectedOutputBits": 65993,
+      "newFinalCProofBits": 128,
+      "newLincheckExternalInputBits": 0,
+      "derivedBits": 16580,
+      "derivedPrefixCvBits": 256,
+      "derivedPrefixChallengeBits": 5504,
+      "derivedRhoBits": 1920,
+      "derivedHandoffBits": 256,
+      "pendingJoinBits": 256,
+      "connectedGateChecks": 40837988,
+      "connectedAndChecks": 5152946,
+      "priorV42GateChecks": 38871941,
+      "transcriptGateChecks": 33653671,
+      "zerocheckGateChecks": 5218269,
+      "lincheckGateChecks": 1966047,
+      "lincheckAndChecks": 54000,
+      "arithmeticGateChecks": 144752989,
+      "merkleGateChecks": 193069463,
+      "connectedNetlistSha256": "16f92736cc2e24b38e5f8eb77d1fe90f0d1821dc08d27b4c88bd03355efa0fcc",
+      "lincheckNetlistSha256": "e419a9baa3e303bf0349de3c6aad6b400effdfb97c6a9c30c653eb082796c24a",
+      "zerocheckNetlistSha256": "4c31cecb3ce90c34d0613a14d816203310c454e9429e25240da748a642457d79",
+      "arithmeticNetlistSha256": "61bf81c9135f67cbafc7b317b571a88672c24df217a559810866ba597a4b0328",
+      "actualClaimBitChecks": 256,
+      "nativePhysicalOutputBitChecks": 263972,
+      "savedFixtureOutputBitChecks": 263972,
+      "physicalPriorOutputBitChecks": 180516,
+      "nativeStandaloneLincheckOutputBitChecks": 83456,
+      "savedFixtureKinds": [
+        "honest",
+        "final_c",
+        "lincheck_round_regrind",
+        "lincheck_partial_regrind"
+      ],
+      "savedUpstreamAccepted": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "nativeUpstreamAccepted": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "nativeRetainedAccepted": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "nativeZerocheckProofAliasBytes": 2736,
+      "nativeZerocheckChallengeAliasBytes": 512,
+      "nativeZerocheckDiagnosticWords": 52,
+      "nativeZerocheckClaimWords": 36,
+      "nativeZerocheckBitChecks": 11267,
+      "nativeInterpolationValueChecks": 268,
+      "nativeZeroDenominatorMask": 0,
+      "nativePublicConstantsParity": true,
+      "nativeLincheckProofAliasBytes": 1368,
+      "nativeLincheckChallengeAliasBytes": 176,
+      "nativeLincheckZerocheckClaimAliasBytes": 576,
+      "nativeLincheckInputWords": 127,
+      "nativeLincheckOutputWords": 163,
+      "nativeLincheckDiagnosticWords": 34,
+      "nativeLincheckClaimWords": 36,
+      "nativeLincheckMatrixWords": 93,
+      "nativeLincheckRingAliasWords": 36,
+      "nativeLincheckNamedWordChecks": 352,
+      "nativeLincheckInputBitChecks": 16256,
+      "nativeLincheckOutputBitChecks": 20864,
+      "nativeLincheckInterpolationValueChecks": 70,
+      "nativeLincheckNodeIndex": -1,
+      "nativeMatrixCombWords": 64,
+      "nativeCapturedMatrixRhsParity": true,
+      "nativeMatrixNnz": [
+        27251212,
+        17191286,
+        16384
+      ],
+      "reportedPairMutationAccepted": true,
+      "reportedPairMutationPreservesOutgoing": true,
+      "reportedPairLengthRejected": true,
+      "arithmeticAcceptanceBitsAdded": 0,
+      "matrixDischargePending": true,
+      "ringSwitchArithmeticPending": true,
+      "mergedAssistArithmeticPending": true,
+      "finalCTranscriptIsolation": true,
+      "finalCLincheckIsolation": true,
+      "finalCConnectedV38Isolation": true,
+      "cases": [
+        {
+          "kind": "honest",
+          "pow": 1,
+          "zerocheck": 1,
+          "cEqual": 1,
+          "abEqual": 1,
+          "arith": 1,
+          "merkle": 1,
+          "upstreamAccepted": 1,
+          "retainedAccepted": 1,
+          "matrixDischargePending": true,
+          "mutation": null,
+          "input_sha256": "7a5dc59c5a77df895b07809d9a631021c28c60f3a05c9d45e8d88450273ded29",
+          "connected_input_sha256": "d822b8b010d1193c977a92fbfef432cc541a9f6236bd4a8534e97b0370a8b984",
+          "connected_output_sha256": "f2a60843f701e7e61f5988278703415ae170baecd57f2c9708b5a409f17dba79",
+          "lincheck_output_sha256": "a9006d876a54e215487cbb4380e279cdb230f087ca190304ae8365147c6beba8",
+          "zerocheck_output_sha256": "3ffc9519990eb4cdee178eeecd032e28990362c93a5a5da207e0b15ec22b62f6",
+          "arithmetic_output_sha256": "e341b9c902defba0ba7bb7c9e8aa2fca60d5825d8b26d5d94cedc76d63674e56"
+        },
+        {
+          "kind": "final_c",
+          "pow": 1,
+          "zerocheck": 0,
+          "cEqual": 0,
+          "abEqual": 1,
+          "arith": 1,
+          "merkle": 1,
+          "upstreamAccepted": 0,
+          "retainedAccepted": 0,
+          "matrixDischargePending": true,
+          "mutation": {
+            "source": "final_c",
+            "proofBits": 1,
+            "regrind": false,
+            "nonceSources": 0,
+            "nonceBits": 0,
+            "changedSources": [
+              {
+                "name": "final_c",
+                "bits": 1
+              }
+            ]
+          },
+          "input_sha256": "a001b42aa519ffe6abdd8479ed652c4e879826b02349c636c1b8a0e210f7f222",
+          "connected_input_sha256": "fa596979ffa60e33fb936fabc200c4c3490d7d8a506cb4d77f1a1410aa80c7d4",
+          "connected_output_sha256": "7cd89dc0ff89c0ecf98e78aaeb32c4c735d0b6150f0ef71872732a12152451b1",
+          "lincheck_output_sha256": "a9006d876a54e215487cbb4380e279cdb230f087ca190304ae8365147c6beba8",
+          "zerocheck_output_sha256": "7144ceb8e8610ea5ed47522a1917e08b960fa698a6a1e90d482a409e6630608f",
+          "arithmetic_output_sha256": "e341b9c902defba0ba7bb7c9e8aa2fca60d5825d8b26d5d94cedc76d63674e56"
+        },
+        {
+          "kind": "lincheck_round_regrind",
+          "pow": 1,
+          "zerocheck": 1,
+          "cEqual": 1,
+          "abEqual": 1,
+          "arith": 0,
+          "merkle": 0,
+          "upstreamAccepted": 1,
+          "retainedAccepted": 0,
+          "matrixDischargePending": true,
+          "mutation": {
+            "source": "lc_one_0",
+            "proofBits": 1,
+            "regrind": true,
+            "nonceSources": 80,
+            "nonceBits": 196,
+            "changedSources": [
+              {
+                "name": "lc_one_0",
+                "bits": 1
+              },
+              {
+                "name": "nonce_lc_r_1",
+                "bits": 2
+              },
+              {
+                "name": "nonce_lc_r_2",
+                "bits": 1
+              },
+              {
+                "name": "nonce_lc_r_5",
+                "bits": 2
+              },
+              {
+                "name": "nonce_lc_r_6",
+                "bits": 2
+              },
+              {
+                "name": "nonce_lc_r_7",
+                "bits": 2
+              },
+              {
+                "name": "nonce_lc_skip",
+                "bits": 4
+              },
+              {
+                "name": "nonce_ring_r_0",
+                "bits": 1
+              },
+              {
+                "name": "nonce_ring_r_1",
+                "bits": 1
+              },
+              {
+                "name": "nonce_merged_gamma",
+                "bits": 3
+              },
+              {
+                "name": "nonce_merged_r_0",
+                "bits": 2
+              },
+              {
+                "name": "nonce_merged_r_1",
+                "bits": 1
+              },
+              {
+                "name": "nonce_merged_r_2",
+                "bits": 2
+              },
+              {
+                "name": "nonce_merged_r_3",
+                "bits": 2
+              },
+              {
+                "name": "nonce_merged_r_5",
+                "bits": 1
+              },
+              {
+                "name": "nonce_merged_r_6",
+                "bits": 2
+              },
+              {
+                "name": "nonce_merged_r_8",
+                "bits": 1
+              },
+              {
+                "name": "nonce_merged_r_9",
+                "bits": 1
+              },
+              {
+                "name": "nonce_merged_r_10",
+                "bits": 2
+              },
+              {
+                "name": "nonce_merged_r_11",
+                "bits": 2
+              },
+              {
+                "name": "nonce_merged_r_12",
+                "bits": 1
+              },
+              {
+                "name": "nonce_merged_r_13",
+                "bits": 2
+              },
+              {
+                "name": "nonce_merged_r_14",
+                "bits": 2
+              },
+              {
+                "name": "nonce_assist_gamma",
+                "bits": 4
+              },
+              {
+                "name": "nonce_assist_r_0",
+                "bits": 1
+              },
+              {
+                "name": "nonce_assist_r_1",
+                "bits": 3
+              },
+              {
+                "name": "nonce_assist_r_2",
+                "bits": 3
+              },
+              {
+                "name": "nonce_assist_r_3",
+                "bits": 2
+              },
+              {
+                "name": "nonce_assist_r_4",
+                "bits": 1
+              },
+              {
+                "name": "nonce_assist_r_6",
+                "bits": 3
+              },
+              {
+                "name": "nonce_assist_r_7",
+                "bits": 1
+              },
+              {
+                "name": "nonce_assist_r_8",
+                "bits": 1
+              },
+              {
+                "name": "nonce_assist_r_9",
+                "bits": 1
+              },
+              {
+                "name": "nonce_assist_r_10",
+                "bits": 1
+              },
+              {
+                "name": "nonce_assist_r_11",
+                "bits": 3
+              },
+              {
+                "name": "nonce_assist_r_12",
+                "bits": 2
+              },
+              {
+                "name": "nonce_assist_r_13",
+                "bits": 2
+              },
+              {
+                "name": "nonce_assist_r_14",
+                "bits": 2
+              },
+              {
+                "name": "nonce_anchor_r_0",
+                "bits": 1
+              },
+              {
+                "name": "nonce_anchor_r_1",
+                "bits": 1
+              },
+              {
+                "name": "nonce_anchor_r_2",
+                "bits": 3
+              },
+              {
+                "name": "nonce_anchor_r_4",
+                "bits": 1
+              },
+              {
+                "name": "nonce_anchor_r_6",
+                "bits": 2
+              },
+              {
+                "name": "nonce_anchor_r_7",
+                "bits": 2
+              },
+              {
+                "name": "nonce_anchor_r_9",
+                "bits": 1
+              },
+              {
+                "name": "nonce_anchor_r_10",
+                "bits": 1
+              },
+              {
+                "name": "nonce_anchor_r_11",
+                "bits": 3
+              },
+              {
+                "name": "nonce_anchor_r_12",
+                "bits": 1
+              },
+              {
+                "name": "nonce_anchor_r_13",
+                "bits": 1
+              },
+              {
+                "name": "nonce_anchor_r_14",
+                "bits": 1
+              },
+              {
+                "name": "nonce_anchor_r_15",
+                "bits": 2
+              },
+              {
+                "name": "nonce_anchor_r_16",
+                "bits": 2
+              },
+              {
+                "name": "nonce_anchor_r_17",
+                "bits": 1
+              },
+              {
+                "name": "nonce_anchor_r_18",
+                "bits": 4
+              },
+              {
+                "name": "nonce_anchor_r_19",
+                "bits": 1
+              },
+              {
+                "name": "nonce_anchor_r_20",
+                "bits": 1
+              },
+              {
+                "name": "nonce_anchor_r_21",
+                "bits": 2
+              },
+              {
+                "name": "nonce_anchor_r_22",
+                "bits": 2
+              },
+              {
+                "name": "nonce_anchor_r_23",
+                "bits": 1
+              },
+              {
+                "name": "nonce_anchor_r_24",
+                "bits": 1
+              },
+              {
+                "name": "nonce_anchor_r_25",
+                "bits": 1
+              },
+              {
+                "name": "nonce_anchor_r_26",
+                "bits": 1
+              },
+              {
+                "name": "nonce_anchor_r_27",
+                "bits": 3
+              },
+              {
+                "name": "nonce_anchor_r_28",
+                "bits": 3
+              },
+              {
+                "name": "nonce_anchor_r_29",
+                "bits": 2
+              },
+              {
+                "name": "nonce_anchor_r_30",
+                "bits": 2
+              },
+              {
+                "name": "nonce_anchor_r_31",
+                "bits": 1
+              },
+              {
+                "name": "nonce_beta0",
+                "bits": 5
+              },
+              {
+                "name": "nonce_beta1",
+                "bits": 4
+              },
+              {
+                "name": "nonce_beta2",
+                "bits": 6
+              },
+              {
+                "name": "nonce_query0",
+                "bits": 8
+              },
+              {
+                "name": "nonce_alpha0",
+                "bits": 5
+              },
+              {
+                "name": "nonce_consistency_beta0",
+                "bits": 3
+              },
+              {
+                "name": "nonce_beta3",
+                "bits": 5
+              },
+              {
+                "name": "nonce_beta4",
+                "bits": 2
+              },
+              {
+                "name": "nonce_query1",
+                "bits": 7
+              },
+              {
+                "name": "nonce_alpha1",
+                "bits": 6
+              },
+              {
+                "name": "nonce_consistency_beta1",
+                "bits": 3
+              },
+              {
+                "name": "nonce_query2",
+                "bits": 11
+              },
+              {
+                "name": "nonce_alpha2",
+                "bits": 9
+              },
+              {
+                "name": "nonce_consistency_beta2",
+                "bits": 5
+              }
+            ]
+          },
+          "input_sha256": "71556724f735dbc7af8db6b07658a6587df0f000b106e25f7c9db86568eff644",
+          "connected_input_sha256": "a0f2e7316d3563b1ef5710356ad6e9a1543fe140d6ba0de364d7eb47e7e98193",
+          "connected_output_sha256": "e41a0c86db995fe23fca1493b786be30c4346d6685bddc93b88425371101bd0e",
+          "lincheck_output_sha256": "267ec80fd91c2d0613e5de49b9567cb890b2babf2deeb878a4f6fba745beb51d",
+          "zerocheck_output_sha256": "3ffc9519990eb4cdee178eeecd032e28990362c93a5a5da207e0b15ec22b62f6",
+          "arithmetic_output_sha256": "d7935783330e12323472b820054de6f6744e2ff4755c73401ccac3ad0b89bf2d"
+        },
+        {
+          "kind": "lincheck_partial_regrind",
+          "pow": 1,
+          "zerocheck": 1,
+          "cEqual": 1,
+          "abEqual": 1,
+          "arith": 0,
+          "merkle": 0,
+          "upstreamAccepted": 1,
+          "retainedAccepted": 0,
+          "matrixDischargePending": true,
+          "mutation": {
+            "source": "lc_z_partial",
+            "proofBits": 1,
+            "regrind": true,
+            "nonceSources": 72,
+            "nonceBits": 181,
+            "changedSources": [
+              {
+                "name": "lc_z_partial",
+                "bits": 1
+              },
+              {
+                "name": "nonce_lc_skip",
+                "bits": 2
+              },
+              {
+                "name": "nonce_ring_r_0",
+                "bits": 1
+              },
+              {
+                "name": "nonce_ring_r_1",
+                "bits": 2
+              },
+              {
+                "name": "nonce_merged_gamma",
+                "bits": 4
+              },
+              {
+                "name": "nonce_merged_r_0",
+                "bits": 2
+              },
+              {
+                "name": "nonce_merged_r_1",
+                "bits": 2
+              },
+              {
+                "name": "nonce_merged_r_2",
+                "bits": 1
+              },
+              {
+                "name": "nonce_merged_r_3",
+                "bits": 3
+              },
+              {
+                "name": "nonce_merged_r_4",
+                "bits": 1
+              },
+              {
+                "name": "nonce_merged_r_7",
+                "bits": 1
+              },
+              {
+                "name": "nonce_merged_r_8",
+                "bits": 1
+              },
+              {
+                "name": "nonce_merged_r_9",
+                "bits": 2
+              },
+              {
+                "name": "nonce_merged_r_10",
+                "bits": 2
+              },
+              {
+                "name": "nonce_merged_r_11",
+                "bits": 3
+              },
+              {
+                "name": "nonce_merged_r_12",
+                "bits": 1
+              },
+              {
+                "name": "nonce_merged_r_13",
+                "bits": 1
+              },
+              {
+                "name": "nonce_merged_r_14",
+                "bits": 2
+              },
+              {
+                "name": "nonce_assist_gamma",
+                "bits": 4
+              },
+              {
+                "name": "nonce_assist_r_0",
+                "bits": 3
+              },
+              {
+                "name": "nonce_assist_r_1",
+                "bits": 2
+              },
+              {
+                "name": "nonce_assist_r_3",
+                "bits": 3
+              },
+              {
+                "name": "nonce_assist_r_4",
+                "bits": 1
+              },
+              {
+                "name": "nonce_assist_r_5",
+                "bits": 2
+              },
+              {
+                "name": "nonce_assist_r_6",
+                "bits": 2
+              },
+              {
+                "name": "nonce_assist_r_7",
+                "bits": 2
+              },
+              {
+                "name": "nonce_assist_r_8",
+                "bits": 3
+              },
+              {
+                "name": "nonce_assist_r_9",
+                "bits": 2
+              },
+              {
+                "name": "nonce_assist_r_10",
+                "bits": 1
+              },
+              {
+                "name": "nonce_assist_r_11",
+                "bits": 1
+              },
+              {
+                "name": "nonce_assist_r_13",
+                "bits": 2
+              },
+              {
+                "name": "nonce_assist_r_14",
+                "bits": 2
+              },
+              {
+                "name": "nonce_anchor_r_0",
+                "bits": 2
+              },
+              {
+                "name": "nonce_anchor_r_1",
+                "bits": 2
+              },
+              {
+                "name": "nonce_anchor_r_3",
+                "bits": 2
+              },
+              {
+                "name": "nonce_anchor_r_5",
+                "bits": 1
+              },
+              {
+                "name": "nonce_anchor_r_6",
+                "bits": 1
+              },
+              {
+                "name": "nonce_anchor_r_7",
+                "bits": 4
+              },
+              {
+                "name": "nonce_anchor_r_8",
+                "bits": 1
+              },
+              {
+                "name": "nonce_anchor_r_9",
+                "bits": 1
+              },
+              {
+                "name": "nonce_anchor_r_10",
+                "bits": 1
+              },
+              {
+                "name": "nonce_anchor_r_11",
+                "bits": 2
+              },
+              {
+                "name": "nonce_anchor_r_12",
+                "bits": 3
+              },
+              {
+                "name": "nonce_anchor_r_13",
+                "bits": 2
+              },
+              {
+                "name": "nonce_anchor_r_14",
+                "bits": 2
+              },
+              {
+                "name": "nonce_anchor_r_15",
+                "bits": 1
+              },
+              {
+                "name": "nonce_anchor_r_16",
+                "bits": 4
+              },
+              {
+                "name": "nonce_anchor_r_18",
+                "bits": 2
+              },
+              {
+                "name": "nonce_anchor_r_19",
+                "bits": 2
+              },
+              {
+                "name": "nonce_anchor_r_20",
+                "bits": 2
+              },
+              {
+                "name": "nonce_anchor_r_21",
+                "bits": 2
+              },
+              {
+                "name": "nonce_anchor_r_22",
+                "bits": 1
+              },
+              {
+                "name": "nonce_anchor_r_23",
+                "bits": 1
+              },
+              {
+                "name": "nonce_anchor_r_25",
+                "bits": 3
+              },
+              {
+                "name": "nonce_anchor_r_26",
+                "bits": 2
+              },
+              {
+                "name": "nonce_anchor_r_28",
+                "bits": 2
+              },
+              {
+                "name": "nonce_anchor_r_29",
+                "bits": 2
+              },
+              {
+                "name": "nonce_anchor_r_30",
+                "bits": 1
+              },
+              {
+                "name": "nonce_anchor_r_31",
+                "bits": 1
+              },
+              {
+                "name": "nonce_beta0",
+                "bits": 2
+              },
+              {
+                "name": "nonce_beta1",
+                "bits": 4
+              },
+              {
+                "name": "nonce_beta2",
+                "bits": 3
+              },
+              {
+                "name": "nonce_query0",
+                "bits": 9
+              },
+              {
+                "name": "nonce_alpha0",
+                "bits": 5
+              },
+              {
+                "name": "nonce_consistency_beta0",
+                "bits": 5
+              },
+              {
+                "name": "nonce_beta3",
+                "bits": 3
+              },
+              {
+                "name": "nonce_beta4",
+                "bits": 4
+              },
+              {
+                "name": "nonce_query1",
+                "bits": 10
+              },
+              {
+                "name": "nonce_alpha1",
+                "bits": 5
+              },
+              {
+                "name": "nonce_consistency_beta1",
+                "bits": 2
+              },
+              {
+                "name": "nonce_query2",
+                "bits": 8
+              },
+              {
+                "name": "nonce_alpha2",
+                "bits": 6
+              },
+              {
+                "name": "nonce_consistency_beta2",
+                "bits": 4
+              }
+            ]
+          },
+          "input_sha256": "62779e2d4b888827ed2874f1efc4c5933abed6f4f77434ef370ad61e403e591d",
+          "connected_input_sha256": "5c7bd03bc2f71adee29ffd585630d44e33aea33fbcfabe763129afc48ff29376",
+          "connected_output_sha256": "55fdf84d976d075bf553cb76baf4c3498948884e9816ee4589557d6e4f1e0303",
+          "lincheck_output_sha256": "7f7dcb2201a5c3348cd395510d0eceeca9d58c814e999656591fc1788a83cca2",
+          "zerocheck_output_sha256": "3ffc9519990eb4cdee178eeecd032e28990362c93a5a5da207e0b15ec22b62f6",
+          "arithmetic_output_sha256": "bb262de4740f0b6049252fd0dfad9a71ad6f8c2ad9d0d8f7b7d9c207be3f8179"
+        }
+      ],
+      "native_lincheck_sha256": "ca3c0f9b5d1d609c8d221ff7f7e54e486d9dd559cd55e25e24551229d6b7f383",
+      "native_lincheck_controls_sha256": "47a2eb111cbc8a034f01e9d1a713c9f6ff0fcefda61aee695ade61cc0a68857e",
+      "native_zerocheck_sha256": "ea1d58509278cbe12336752e29e3102365902a583465fc2143d9a4b22eaa1f4e",
+      "native_public_constants_sha256": "f4b4c46616a47aa91ba0190f5b0d0473fffbc5a6e1b3006bae44f7b2b87b7845",
+      "prefix_trace_sha256": "81fc579ae35c0e3f40b2942dfe6d0bf91a24ab757a56d21e2fd5539b78942e4c",
+      "merged_trace_sha256": "d64512ce7cddb248b20f8b431744bfeaeca8412ef618a96a656763219a7f7146",
+      "native_trace_sha256": "51b0fcda5d083f8357ae3105c4aa9c73fe446f1c43c42de16b6f132d0d0bb3f8",
+      "scope": "V43 derives fixed Phi8 union lincheck values, AB/C claims and all 93 scalar inputs needed by the ordinary native matrix check from V42 shared sources and outputs. The physical replay retains V42, V38 and V37 checks. The captured native matrix contraction is diagnostic evidence; matrix, ring-switch and merged/assist arithmetic acceptance remain pending."
+    },
+    "native_parser_controls": {
+      "schema": "pqgc01b-native-replay-parser-negatives/v43",
+      "cases": [
+        {
+          "kind": "round_pairs_encoding",
+          "rejected": true,
+          "exit": 1,
+          "error": "native lincheck encoding round_pairs",
+          "seconds": 0.307,
+          "stderr_sha256": "dabf2a0b7c12a78a921904056457c03b355984b9632345d9c552e00ad7b464dd"
+        },
+        {
+          "kind": "proof_source_alias",
+          "rejected": true,
+          "exit": 1,
+          "error": "lincheck proof alias lc_one_0",
+          "seconds": 0.321,
+          "stderr_sha256": "1ec03fb4a70bef51205a909e9351686e85bfe709b17e2cd1b1b619581a514cd3"
+        },
+        {
+          "kind": "derived_rho",
+          "rejected": true,
+          "exit": 1,
+          "error": "lincheck challenge alias lc_r_0",
+          "seconds": 1.022,
+          "stderr_sha256": "163b8c74da8cded5bdbb68300d9d191a22763b83963202b0a409c2b8f7a25bef"
+        },
+        {
+          "kind": "zerocheck_claim_alias",
+          "rejected": true,
+          "exit": 1,
+          "error": "native lincheck zerocheck claim alias",
+          "seconds": 1.019,
+          "stderr_sha256": "0c0f7578e31fbdc9319606fe08f0de45dece177a168022977b0f3ff772210027"
+        },
+        {
+          "kind": "matrix_output_alias",
+          "rejected": true,
+          "exit": 1,
+          "error": "native lincheck matrix output alias",
+          "seconds": 1.012,
+          "stderr_sha256": "8cc9e60b44d70bae3a5fbeb6d93a30feb1d05790f80d7d348fe40b7f1a4ea4c2"
+        },
+        {
+          "kind": "ring_claim_alias",
+          "rejected": true,
+          "exit": 1,
+          "error": "native lincheck ring aliases",
+          "seconds": 1.03,
+          "stderr_sha256": "1b8b19866a7c812ff75cd12727e23214988c7f6cf1f42b48243adb4577db74c5"
+        },
+        {
+          "kind": "matrix_rhs",
+          "rejected": true,
+          "exit": 1,
+          "error": "native captured real matrix endpoint",
+          "seconds": 1.051,
+          "stderr_sha256": "69d29959aa86502ddc6c06917765bdb2d83baf269d17fa586352d1a9ee90ac0a"
+        },
+        {
+          "kind": "geometry",
+          "rejected": true,
+          "exit": 1,
+          "error": "registered native lincheck geometry",
+          "seconds": 0.319,
+          "stderr_sha256": "4bd575091d5fb29d0dbe6f552a6252bd923272f858f3516ad03a6e3f4a4bc575"
+        }
+      ],
+      "rejected": 8,
+      "source_script_sha256": "b1d6c4e82f4cbcbb5280dd63a21df411fbb8a42b1b487f8cb33c83b08c9a9aad",
+      "negative_script_sha256": "fd389def2ef73e74389262c2721d938cddbaf231df10c548e00aaf746ee9d4dd",
+      "original_native_trace_unchanged": true,
+      "original_native_files_unchanged": true
+    },
+    "prior_parser_control_count": 10,
+    "prior_parser_control_counts": {
+      "v41": 4,
+      "v42": 6
+    },
+    "new_parser_control_count": 8,
+    "matrix_discharge_pending": true,
+    "acceptance_semantics": "Output bit 0 is V42 transcript and zerocheck acceptance; V43 exports derived claims and MatrixAssertion fields for a separate matrix discharge.",
+    "scope": "Fixed Phi8 lincheck claim derivation and all 93 scalar inputs needed by the ordinary native MatrixAssertion check, composed with V42 and modular V38/V37 replay. Matrix, ring-switch and merged/assist arithmetic discharge remain pending. Output bit 0 retains upstream V42 transcript and zerocheck acceptance."
+  },
+  "validated_source_bundle": {
+    "base_commit": "d9352edb5ae5a884536385f23cb0fb4d89cf180a",
+    "bytes": 120811,
+    "sha256": "10e5ffd5ce4241de38c3b7aed11f7a4bf56b4e5f0fe0d2ca8a1889844a8ae0aa",
+    "member_count": 32,
+    "all_members_rehashed": true
+  },
+  "measured_source_sha256": {
+    ".github/workflows/pqgc01b-flock.yml": "3536ae2dd339f5a060c385b68fe80b84b3f4a3ebe06a998ded8f533811dd7a1d",
+    "integrations/flock-gym/compare_lincheck_v43.py": "5b959448b0e94c8d8d3594de1dbc3c1db639b4f27ad0c40bda606a3995a469f9",
+    "integrations/flock-gym/connect_lincheck_v43.mjs": "037d1c4f370c76cf78a2ad477c31600f87431b0788d4dd9ed96e90d7fa409b08",
+    "integrations/flock-gym/connected_controls_v43.mjs": "8e8a414ab32ac2d4ed0c528b7a5f16a0b5e7ac2747080a18bba694d33a2e0b0b",
+    "integrations/flock-gym/instrument_v43_reference.py": "55d2793003d55ada8b6270afc5ab8f129fffe7c57f0efbd4fa5a145122f9a61f",
+    "integrations/flock-gym/ledger_v43.py": "81a6bd175c8a81949a1a9e07495dd09e460e0c075dc28c3128be7b499f18f89c",
+    "integrations/flock-gym/lincheck_capture_v43.rs": "e9a4d0ef0cd3bbf526647b8ae15e6a4e0f610512f91692cfffead5b0bd47d1d4",
+    "integrations/flock-gym/lincheck_controls_v43.mjs": "c90b6b14bd4f1d660dbc0f64bcbbba542de6de7cfcf6962cf3dcfd0b0409cd5d",
+    "integrations/flock-gym/lincheck_v43.mjs": "d97d8749e822d315548baec0e85810b4a51a5faf35cbea461681ff73f049f573",
+    "integrations/flock-gym/make_bundle_v43.py": "966a008e453fc205db4338eca0ca4842c4947ea70d221442e4377f6d2c2cd122",
+    "integrations/flock-gym/native_lincheck_v43.rs": "75dae5b930ac64471c7813375a109ee378120b54cb6d75a49b1d324024b68e7d",
+    "integrations/flock-gym/negative_native_v43.py": "fd389def2ef73e74389262c2721d938cddbaf231df10c548e00aaf746ee9d4dd",
+    "integrations/flock-gym/pqgc01b_lincheck_v43_garble.rs": "90ea51e033e09c6773723ab24056d15784b0f12d9ca00104c87b819fb44c156b",
+    "integrations/flock-gym/replay_native_v43.mjs": "b1d6c4e82f4cbcbb5280dd63a21df411fbb8a42b1b487f8cb33c83b08c9a9aad",
+    "integrations/flock-gym/verify_artifact_v43.py": "fb6fd802b8ea07e3eaa8ef30efcadb337278a3db278f69d2235508d13dd88001"
+  },
+  "checks": {
+    "workflow_both_jobs_passed": true,
+    "root_rust_ci_passed": true,
+    "independent_artifact_zip_rehashes": 2,
+    "internal_checksum_entries_verified": 77,
+    "all_artifact_files_covered": true,
+    "artifact_report_job_log_parity": true,
+    "hosted_native_matches_local_exactly": true,
+    "standalone_controls_match_local": true,
+    "connected_controls_match_local": true,
+    "ledger_matches_local": true,
+    "both_comparator_modes_reaudited": true,
+    "raw_native_capture_and_ciphertexts_absent": true,
+    "measured_sources_and_workflow_unchanged": true
+  },
+  "matrix_discharge_pending": true,
+  "acceptance_semantics": "Output bit 0 is V42 transcript and zerocheck acceptance; V43 exports derived claims and MatrixAssertion fields for a separate matrix discharge.",
+  "conditional_full_component_ledger_bytes": 1074099120,
+  "complete_verifier_garbled": false,
+  "scope": "Fixed Phi8 lincheck claim derivation physically joined to the full transcript and zerocheck. All 93 scalar inputs for the ordinary native matrix check are exported. Matrix discharge, ring-switch and merged/assist endpoint acceptance remain separately scoped."
+}

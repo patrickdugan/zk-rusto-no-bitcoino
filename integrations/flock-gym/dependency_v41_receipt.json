@@ -1,0 +1,355 @@
+{
+  "schema": "pqgc01b-v41-transcript-dependency/v1",
+  "scope": "Fixed 256-block Slim/chain Mixed transcript. Deterministic synthetic input dependencies and framing defects; native arithmetic acceptance remains separate.",
+  "inputBits": 165824,
+  "outputBits": 33861,
+  "compactExternalBits": 1344448,
+  "honestInputSha256": "d6045001bb3892f78462c4d3c2f5549e32dd73bdab1180e39075a06679a8f4d7",
+  "honestOutputSha256": "5f33be6014dee02fb0a846df163af8733ccba504a3e0b9bcd89265c28b13174f",
+  "fullTranscriptSourceSha256": "d215e27d672bff5afa0a8d3bbc46d0a4355048cd23cd469ac53e3424c1b64d12",
+  "publicConfig": {
+    "domain": "pqgc01b/native-profile/v2",
+    "registryDigest": "fa5c1de6b16dac27f12145d2cac8ccc5d5daa685c9d9cc5afc8681ebc85b6aa6",
+    "countsHex": "0001000000000000"
+  },
+  "sourceAudit": {
+    "operationCount": 90,
+    "inputSources": 612,
+    "newSourceBytes": 4104,
+    "inputBytes": 20728,
+    "prefixPowChecks": 29,
+    "totalPowChecks": 109,
+    "prefixFieldWords": 43,
+    "prefixPowBits": 68,
+    "predicateAnds": 68,
+    "predicateXors": 68,
+    "sharedCap": {
+      "bytes": 2048,
+      "offset": 14840,
+      "v40Offset": 10768,
+      "oldStart": 937668
+    },
+    "v40SourceOffsetShift": 4072,
+    "outputOffsets": {
+      "derived": 1,
+      "handoff": 16581,
+      "endCV": 16837,
+      "target": 17093,
+      "pendingRun": 17221,
+      "aux": 17477,
+      "prefixCV": 28101,
+      "prefixAux": 28357
+    },
+    "sourceMapSha256": "51409c5f0e73fd8012b69e9259cc5a0f142fc21565adc637d5342c22a43b7911",
+    "allPrefixObservationsPlain": true
+  },
+  "honest": {
+    "powPassed": 109,
+    "powChecks": 109,
+    "prefixPowPassed": 29,
+    "prefixPowChecks": 29,
+    "hashRows": 518,
+    "prefixHashRows": 117,
+    "phaseBoundaries": [
+      {
+        "phase": "binding",
+        "rows": 34,
+        "pendingBytes": 48,
+        "scalarRunWords": 0
+      },
+      {
+        "phase": "zerocheck",
+        "rows": 89,
+        "pendingBytes": 0,
+        "scalarRunWords": 2
+      },
+      {
+        "phase": "beforeMergedOpen",
+        "rows": 117,
+        "pendingBytes": 0,
+        "scalarRunWords": 0
+      }
+    ],
+    "prefixHistogram": [
+      {
+        "key": "0000000000000000/0/128",
+        "count": 4
+      },
+      {
+        "key": "0000000000000000/64/64",
+        "count": 84
+      },
+      {
+        "key": "f10c501000000001/64/128",
+        "count": 1
+      },
+      {
+        "key": "f10c502000000006/64/128",
+        "count": 1
+      },
+      {
+        "key": "f10c503000000001/64/128",
+        "count": 1
+      },
+      {
+        "key": "f10c503000000005/64/128",
+        "count": 1
+      },
+      {
+        "key": "f10c503000000007/64/128",
+        "count": 1
+      },
+      {
+        "key": "f10c504000000002/64/128",
+        "count": 24
+      }
+    ],
+    "endPendingBytes": 0,
+    "endScalarRunWords": 2
+  },
+  "singleBitControls": [
+    {
+      "source": "nonce_zc_initial",
+      "region": "prefix",
+      "byteOffset": 0,
+      "bitWithinByte": 0,
+      "firstChangedPrefixSample": "zc_initial",
+      "inputSha256": "06cd30def6957242ade209fe922751481340e170d0ddf6854703f2beaf22fc07",
+      "outputSha256": "10690fbb378a011005e9b71e828d2d8cbe873f74e9939a4d903d5cd4fffcc423",
+      "accepted": false,
+      "powPassed": 26,
+      "powChecks": 109,
+      "sameAsHonest": {
+        "prefixCV": false,
+        "prefixChallenges": false,
+        "rho": false,
+        "mergedHandoff": false,
+        "innerOutput": false,
+        "pendingChildRun": false
+      }
+    },
+    {
+      "source": "cap0",
+      "region": "prefix",
+      "byteOffset": 14840,
+      "bitWithinByte": 0,
+      "firstChangedPrefixSample": "zc_initial",
+      "inputSha256": "34dfd50a57dfe13b0ff5561b6190146a351c916cc4236c3f2b88bd83fd9420a7",
+      "outputSha256": "bd4833ef0d753cc3b5bc19a7b15328854282e5e17890c9aa51605e1d6af29734",
+      "accepted": false,
+      "powPassed": 22,
+      "powChecks": 109,
+      "sameAsHonest": {
+        "prefixCV": false,
+        "prefixChallenges": false,
+        "rho": false,
+        "mergedHandoff": false,
+        "innerOutput": false,
+        "pendingChildRun": false
+      }
+    },
+    {
+      "source": "zc_round1_ab",
+      "region": "prefix",
+      "byteOffset": 8,
+      "bitWithinByte": 0,
+      "firstChangedPrefixSample": "zc_skip",
+      "inputSha256": "9899a9c28baaaf457e3183d989617521359696b8ad4d5357c3c8da7e7d6f826e",
+      "outputSha256": "86ff7b0213e09d4d8d5ca7e7228b3ed913f9a533fdf3947cb1b89c54dc4744e6",
+      "accepted": false,
+      "powPassed": 24,
+      "powChecks": 109,
+      "sameAsHonest": {
+        "prefixCV": false,
+        "prefixChallenges": false,
+        "rho": false,
+        "mergedHandoff": false,
+        "innerOutput": false,
+        "pendingChildRun": false
+      }
+    },
+    {
+      "source": "zc_round1_c",
+      "region": "prefix",
+      "byteOffset": 1032,
+      "bitWithinByte": 0,
+      "firstChangedPrefixSample": "zc_skip",
+      "inputSha256": "2595f18f65e851fcb64a654661e394cab2ced590b74df45eab68f951dbe470ee",
+      "outputSha256": "de6ddd5681060ced3e1d00b63a69776dab1cd6c115b2cc04426029ae7cf19198",
+      "accepted": false,
+      "powPassed": 25,
+      "powChecks": 109,
+      "sameAsHonest": {
+        "prefixCV": false,
+        "prefixChallenges": false,
+        "rho": false,
+        "mergedHandoff": false,
+        "innerOutput": false,
+        "pendingChildRun": false
+      }
+    },
+    {
+      "source": "zc_inf_15",
+      "region": "prefix",
+      "byteOffset": 2680,
+      "bitWithinByte": 0,
+      "firstChangedPrefixSample": "zc_r_15",
+      "inputSha256": "124c41d71654f7751bb08699a55199bd59984ca6a7d987a79924cd70c284802a",
+      "outputSha256": "a874735988682ddf8bb5a5ba29a4a76525940e379cc06f279d75521148a342cb",
+      "accepted": false,
+      "powPassed": 36,
+      "powChecks": 109,
+      "sameAsHonest": {
+        "prefixCV": false,
+        "prefixChallenges": false,
+        "rho": false,
+        "mergedHandoff": false,
+        "innerOutput": false,
+        "pendingChildRun": false
+      }
+    },
+    {
+      "source": "zc_final_a",
+      "region": "prefix",
+      "byteOffset": 2704,
+      "bitWithinByte": 0,
+      "firstChangedPrefixSample": "lc_alpha",
+      "inputSha256": "cd227362b128b78e5ab5b6925c1abcb2f1e2c1c3a6b30681a6d9347f3da3bcee",
+      "outputSha256": "e0cb51962337e9834623549d8c69c6a9139fb3073171e463cd538cd10495cd66",
+      "accepted": false,
+      "powPassed": 34,
+      "powChecks": 109,
+      "sameAsHonest": {
+        "prefixCV": false,
+        "prefixChallenges": false,
+        "rho": false,
+        "mergedHandoff": false,
+        "innerOutput": false,
+        "pendingChildRun": false
+      }
+    },
+    {
+      "source": "zc_final_b",
+      "region": "prefix",
+      "byteOffset": 2720,
+      "bitWithinByte": 0,
+      "firstChangedPrefixSample": "lc_alpha",
+      "inputSha256": "096ba1ac3c1e4707a1c4d9f1256ba120a9cff4a2d918293de5e1acc6b2266879",
+      "outputSha256": "26e669a7c292bab8f1f07a1f130cc5130539dd2bd194cef92f8a75fc72adbdc0",
+      "accepted": false,
+      "powPassed": 36,
+      "powChecks": 109,
+      "sameAsHonest": {
+        "prefixCV": false,
+        "prefixChallenges": false,
+        "rho": false,
+        "mergedHandoff": false,
+        "innerOutput": false,
+        "pendingChildRun": false
+      }
+    },
+    {
+      "source": "lc_z_partial",
+      "region": "prefix",
+      "byteOffset": 3072,
+      "bitWithinByte": 0,
+      "firstChangedPrefixSample": "lc_skip",
+      "inputSha256": "60d84c69fe0eb8a2047746fc4ae41f874aae2fa6b4ffb2809a71b22f08f13e52",
+      "outputSha256": "a55859ec57b449ad79b9be056be15f76286439b5771ffb027a27fd34a3d61369",
+      "accepted": false,
+      "powPassed": 48,
+      "powChecks": 109,
+      "sameAsHonest": {
+        "prefixCV": false,
+        "prefixChallenges": false,
+        "rho": false,
+        "mergedHandoff": false,
+        "innerOutput": false,
+        "pendingChildRun": false
+      }
+    },
+    {
+      "source": "dual_0",
+      "region": "assist",
+      "byteOffset": 8824,
+      "bitWithinByte": 0,
+      "firstChangedPrefixSample": null,
+      "inputSha256": "5dcd541ad07c4ef785098d2f10687cf13f0a59b323fa5251c4d9fb50a394d20b",
+      "outputSha256": "716ffd0c181918a2809500a6b14b3d7c6f31aa0edc1447446ba9f9c082a79813",
+      "accepted": false,
+      "powPassed": 71,
+      "powChecks": 109,
+      "sameAsHonest": {
+        "prefixCV": true,
+        "prefixChallenges": true,
+        "rho": true,
+        "mergedHandoff": true,
+        "innerOutput": true,
+        "pendingChildRun": false
+      }
+    }
+  ],
+  "framingMutants": [
+    {
+      "mutation": "domain_opcode_1_changed_to_label_2",
+      "detection": "full-output mismatch",
+      "differentOutputBits": 16877,
+      "powAccepted": false,
+      "outputSha256": "3cddd3485932e3a36dc89be16f916ae36b6657798ed416f64ebe22a5dbff9071"
+    },
+    {
+      "mutation": "registry_digest_one_bit",
+      "detection": "full-output mismatch",
+      "differentOutputBits": 16892,
+      "powAccepted": false,
+      "outputSha256": "d78ce4efee558a29cd27b8b1695f03ac26e9cdec839b89bd9c4fe26b057ea571"
+    },
+    {
+      "mutation": "public_counts_one_bit",
+      "detection": "full-output mismatch",
+      "differentOutputBits": 17000,
+      "powAccepted": false,
+      "outputSha256": "5b3d52a9723a06474eeb26c33e3f2923f62219d90bb6e4b4da4686c0966a696f"
+    },
+    {
+      "mutation": "final_a_b_order_swapped",
+      "detection": "full-output mismatch",
+      "differentOutputBits": 14840,
+      "powAccepted": false,
+      "outputSha256": "d81b53274ce4f52bdf2474b9e5f4e1cc1c20a6c7d009c911397ca11180712462"
+    },
+    {
+      "mutation": "detached_initial_cap_input",
+      "detection": "shared-cap mutation output mismatch",
+      "addedInputBytes": 2048,
+      "differentOutputBits": 16698,
+      "powAccepted": false,
+      "prefixPreservedByDetachedCopy": true,
+      "sharedPrefixChanged": true,
+      "outputSha256": "563b5989c9a93b972a7c22c31c3ecea08504acd34b4cee7f5ac8e2fd0218afff",
+      "sharedCapOracleOutputSha256": "bd4833ef0d753cc3b5bc19a7b15328854282e5e17890c9aa51605e1d6af29734"
+    },
+    {
+      "mutation": "dropped_final_a_b_run",
+      "detection": "explicit boundary assertion",
+      "assertion": "prefix end shape"
+    },
+    {
+      "mutation": "final_a_slice_before_final_b_scalar",
+      "detection": "explicit boundary assertion",
+      "assertion": "prefix phase boundaries"
+    }
+  ],
+  "assertions": {
+    "independentNativeScheduleMatched": true,
+    "constantIVAndPublicBytesPinned": true,
+    "allV40SourcesAliased": true,
+    "initialCapSharedWithInnerTranscript": true,
+    "finalABRunPreservedUntilLincheckLabel": true,
+    "allOutputSegmentsChecked": true,
+    "allSingleBitControlsRejected": true,
+    "prefixMessagesReachBothLaterBranches": true,
+    "assistMutationPreservesPrefixAndParentSibling": true,
+    "allFramingMutantsDetected": true
+  }
+}

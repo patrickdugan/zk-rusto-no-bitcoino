@@ -1,0 +1,58 @@
+{
+  "schema": "pqgc01b-native-replay-parser-negatives/v42",
+  "cases": [
+    {
+      "kind": "final_c_encoding",
+      "rejected": true,
+      "exit": 1,
+      "error": "native final C encoding",
+      "seconds": 0.541,
+      "stderr_sha256": "553fb166f46b1db04bbfa929fe782b638d4337ee7e371405ec938d0f5ec32570"
+    },
+    {
+      "kind": "final_c_claim_alias",
+      "rejected": true,
+      "exit": 1,
+      "error": "native final C claim alias",
+      "seconds": 0.409,
+      "stderr_sha256": "a8e51454a3f06a9d2f8079ed0b05a782609c5e810ef0a462589182ffc57caf5c"
+    },
+    {
+      "kind": "derived_rho",
+      "rejected": true,
+      "exit": 1,
+      "error": "zerocheck challenge alias zc_r_0",
+      "seconds": 0.472,
+      "stderr_sha256": "87ba7381868317fb35d4e6747418b8f1ab4378bdafc836598a52c13129eb9687"
+    },
+    {
+      "kind": "derived_outer",
+      "rejected": true,
+      "exit": 1,
+      "error": "zerocheck challenge alias zc_outer",
+      "seconds": 0.524,
+      "stderr_sha256": "a09443af0dacacd564e4768d3d20a0096eeed109c0b14be55c130fd46801eac6"
+    },
+    {
+      "kind": "public_friendly",
+      "rejected": true,
+      "exit": 1,
+      "error": "native friendly challenge",
+      "seconds": 0.381,
+      "stderr_sha256": "53d52e1195f556a8cfa10e3a712218c16ac2f641c9b1c20d7d24878c23b66b7d"
+    },
+    {
+      "kind": "geometry",
+      "rejected": true,
+      "exit": 1,
+      "error": "native zerocheck schema/geometry",
+      "seconds": 0.434,
+      "stderr_sha256": "30cc067beeb0f8a49e1ba4deec3eb128572783371d9a954038094993ba5f388c"
+    }
+  ],
+  "rejected": 6,
+  "source_script_sha256": "7a6c3b3920125e5593a5ab14d8d23696f857bbdf61e2822ea6e33667d5d5fcd4",
+  "negative_script_sha256": "cf593a4ef87a600665af1e1f2e08269585f84fcede44ad2b2098a3a566af3478",
+  "original_native_trace_unchanged": true,
+  "original_native_files_unchanged": true
+}

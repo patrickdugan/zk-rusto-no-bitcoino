@@ -1,0 +1,231 @@
+{
+  "schema": "pqgc01b-v40-transcript-dependency/v1",
+  "scope": "Deterministic synthetic transcript reference controls and executable framing mutants; no native arithmetic coverage",
+  "inputBits": 133248,
+  "outputBits": 28101,
+  "compactExternalBits": 1311872,
+  "honestInputSha256": "a6dc3b816aed9ed8de765a86409a131f6293c1d4123d337093c25c6f1ea414d4",
+  "honestOutputSha256": "3ac010feca5407f436ae57f9478d5239932977c55f6402dd6d09eef1b6ecc90e",
+  "mergedTranscriptSourceSha256": "35e76bd5a0c30072c145a54ac049bdb58c46ddfcac6fd938b52bcf93f5eb3b24",
+  "honest": {
+    "powPassed": 80,
+    "powChecks": 80,
+    "endPendingBytes": 0,
+    "endScalarRunWords": 2,
+    "parentCvEqualsInnerEnd": true
+  },
+  "singleBitControls": [
+    {
+      "source": "dual_0",
+      "region": "child",
+      "byteOffset": 4752,
+      "bitWithinByte": 0,
+      "inputSha256": "8cebd0a8358f30bdbef9ece3b52c7804aa70e765dc492ce8af81e1da5e4ac69f",
+      "outputSha256": "3e31aed1ab0eec6dfae811c42cc82355a1e2ef677525d37da61235befe886e7e",
+      "accepted": false,
+      "powPassed": 36,
+      "powChecks": 80,
+      "sameAsHonest": {
+        "rho": true,
+        "handoff": true,
+        "innerOutput": true,
+        "pendingRun": false
+      }
+    },
+    {
+      "source": "nonce_assist_gamma",
+      "region": "child",
+      "byteOffset": 8848,
+      "bitWithinByte": 0,
+      "inputSha256": "3c3f9cbb016d208241f0015fd4a228126e85ec14c0b0c531a238ee6a22b0da9e",
+      "outputSha256": "d08fec1ec683fef74710cdab1012ebfaaa737cc07fcfaa8388533c7a6bd6f270",
+      "accepted": false,
+      "powPassed": 43,
+      "powChecks": 80,
+      "sameAsHonest": {
+        "rho": true,
+        "handoff": true,
+        "innerOutput": true,
+        "pendingRun": false
+      }
+    },
+    {
+      "source": "assist_one_7",
+      "region": "child",
+      "byteOffset": 9136,
+      "bitWithinByte": 0,
+      "inputSha256": "a3d6c98646a7d635c4342771b223e0b4bcb880b0518be98abc661bd69852e5ef",
+      "outputSha256": "723ca721deda9b07e826ef22d8a65c42ce04a0e2c102d970d25f978c0809dcbd",
+      "accepted": false,
+      "powPassed": 51,
+      "powChecks": 80,
+      "sameAsHonest": {
+        "rho": true,
+        "handoff": true,
+        "innerOutput": true,
+        "pendingRun": false
+      }
+    },
+    {
+      "source": "anchor_v",
+      "region": "child",
+      "byteOffset": 9456,
+      "bitWithinByte": 0,
+      "inputSha256": "c08b34d0bb9a96ec46c8f94c2d21f5023296e4feb36c9194413f06865f7678f9",
+      "outputSha256": "2cbc37f9ef6413fcfaec0bd905bc505aa8420bd5a117cecfa81e3fd5ee405ddb",
+      "accepted": false,
+      "powPassed": 53,
+      "powChecks": 80,
+      "sameAsHonest": {
+        "rho": true,
+        "handoff": true,
+        "innerOutput": true,
+        "pendingRun": false
+      }
+    },
+    {
+      "source": "anchor_inf_31",
+      "region": "child",
+      "byteOffset": 10728,
+      "bitWithinByte": 0,
+      "inputSha256": "be8723dd7de1c364c8a3afd3a1264e405b3f5aeed75bbbf7bc683a6b720a0fb2",
+      "outputSha256": "e9c3d58ede7058224485684232d018dc80c80286e3af590987b921f5280db78a",
+      "accepted": false,
+      "powPassed": 79,
+      "powChecks": 80,
+      "sameAsHonest": {
+        "rho": true,
+        "handoff": true,
+        "innerOutput": true,
+        "pendingRun": false
+      }
+    },
+    {
+      "source": "merged_one_0",
+      "region": "parent",
+      "byteOffset": 4152,
+      "bitWithinByte": 0,
+      "inputSha256": "bddc389e07df598c559c9300ed4fa10c353902403a99771a36e3da7dd03572f3",
+      "outputSha256": "021dfbf5c54213c2b05a567597d808bf0ca14a7f1f2dbcaf48080a84c8124f75",
+      "accepted": false,
+      "powPassed": 20,
+      "powChecks": 80,
+      "sameAsHonest": {
+        "rho": false,
+        "handoff": false,
+        "innerOutput": false,
+        "pendingRun": false
+      }
+    },
+    {
+      "source": "merged_inf_14",
+      "region": "parent",
+      "byteOffset": 4728,
+      "bitWithinByte": 0,
+      "inputSha256": "cd81740453f9493726403d056fc3f8c90de7db15479841aa0f48682a168db233",
+      "outputSha256": "c7150e5e0cf8a811574cbd1042a0919af7efef41068a37efe8fe8b50e45d09db",
+      "accepted": false,
+      "powPassed": 30,
+      "powChecks": 80,
+      "sameAsHonest": {
+        "rho": false,
+        "handoff": false,
+        "innerOutput": false,
+        "pendingRun": false
+      }
+    },
+    {
+      "source": "nonce_merged_r_8",
+      "region": "parent",
+      "byteOffset": 4504,
+      "bitWithinByte": 0,
+      "inputSha256": "47dee72e1512a1d9f29348165906ded07de8aad15993eebbcae713adc9875a31",
+      "outputSha256": "2253d93d3c1cfc64412cd2a3c36dc9004dac91321966537249ca3587fb967a8f",
+      "accepted": false,
+      "powPassed": 21,
+      "powChecks": 80,
+      "sameAsHonest": {
+        "rho": false,
+        "handoff": false,
+        "innerOutput": false,
+        "pendingRun": false
+      }
+    },
+    {
+      "source": "ring_values_0",
+      "region": "parent",
+      "byteOffset": 32,
+      "bitWithinByte": 0,
+      "inputSha256": "40df473f7b4d6fe5cf438b2daca016611d3d89c7f716261a6d078d5bd3392147",
+      "outputSha256": "12dbb99efce7f5ffbbfb8a9ef6b35fec7bb446653360b5376d8769cd28baaf6f",
+      "accepted": false,
+      "powPassed": 16,
+      "powChecks": 80,
+      "sameAsHonest": {
+        "rho": false,
+        "handoff": false,
+        "innerOutput": false,
+        "pendingRun": false
+      }
+    },
+    {
+      "source": "cap1",
+      "region": "inner",
+      "byteOffset": 13288,
+      "bitWithinByte": 0,
+      "inputSha256": "3edc1c4c7cb096ca9c9d2ada979d705afc22dc5ed2ecc3de9f994ccb32977e01",
+      "outputSha256": "5b2cdc5eb62712348fdd9d423e3a1f3cbc952278f9bf8e11f4a6d03ee18f5c88",
+      "accepted": false,
+      "powPassed": 67,
+      "powChecks": 80,
+      "sameAsHonest": {
+        "rho": true,
+        "handoff": true,
+        "innerOutput": false,
+        "pendingRun": true
+      }
+    }
+  ],
+  "framingMutants": [
+    {
+      "mutation": "rho_rotate_left_5",
+      "fullOutputMismatchDetected": true,
+      "differentOutputBits": 912,
+      "powAccepted": true,
+      "outputSha256": "5e88e5bd7647046af42fe4ff03db48bb2c2549cb48aa43c73a927819f3d07a60",
+      "pendingRunSha256": "bf349c3d4f5230f84017b8edf92b215223bdda1ccaad257195a29fdf8d677312"
+    },
+    {
+      "mutation": "fork_seed_sample_vec_2",
+      "fullOutputMismatchDetected": true,
+      "differentOutputBits": 10993,
+      "powAccepted": false,
+      "outputSha256": "8c080aedc2dae46d1436e5a5427b0c3b9c175116137566732b3cc8e3f86d6fb4",
+      "pendingRunSha256": "859c491a124f03e34dc5184babe8a2ad2c5536e5b349de1f01561fd681208f14"
+    },
+    {
+      "mutation": "child_merge_before_inner",
+      "fullOutputMismatchDetected": true,
+      "differentOutputBits": 7492,
+      "powAccepted": false,
+      "outputSha256": "c710356d50aba7359738090a672fcc4ed9be63c056edd254c2248d62da50eed5",
+      "pendingRunSha256": "bf349c3d4f5230f84017b8edf92b215223bdda1ccaad257195a29fdf8d677312"
+    },
+    {
+      "mutation": "discard_pending_join_run",
+      "fullOutputMismatchDetected": true,
+      "differentOutputBits": 126,
+      "powAccepted": true,
+      "outputSha256": "5b53a37cd93e90c051f75135af7b5e53483fe0a94f7ea855a7cc7c21679bde59",
+      "pendingRunSha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    }
+  ],
+  "assertions": {
+    "allSingleBitControlsRejected": true,
+    "childMessagesPreserveParentAndInner": true,
+    "parentMessagesReachBothBranches": true,
+    "innerMessagesPreserveChild": true,
+    "allFramingMutantsDetected": true,
+    "acceptOnlyMissesRhoRotationAndDiscardedRun": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "pqgc01b-b3-chain-netlist/v1",
+  "assertions": 2562,
+  "rows": [
+    {
+      "compressions": 1,
+      "input": 896,
+      "outputs": 512,
+      "and_gates": 10298,
+      "xor_gates": 59208,
+      "total_gates": 69506,
+      "wires": 70404,
+      "depth": 2079,
+      "expected_ciphertext_bytes": 164768,
+      "parsed_cases": 34
+    },
+    {
+      "compressions": 4,
+      "input": 2816,
+      "outputs": 2048,
+      "and_gates": 41192,
+      "xor_gates": 236832,
+      "total_gates": 278024,
+      "wires": 280842,
+      "depth": 8109,
+      "expected_ciphertext_bytes": 659072,
+      "parsed_cases": 32
+    }
+  ],
+  "scope": "Generic BLAKE3 compression with dynamic chaining value, message and four parameter words; chained CV with all compression outputs exposed. Static backend false/true constants. Actual garbling pending."
+}

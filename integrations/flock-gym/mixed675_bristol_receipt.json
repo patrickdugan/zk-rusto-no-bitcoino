@@ -1,0 +1,546 @@
+{
+  "schema": "pqgc01b-gf128-crt675-bristol/v1",
+  "inputs": 256,
+  "outputs": 128,
+  "bit_order": "least significant bit first, a then b",
+  "gates": 24024,
+  "wires": 24280,
+  "and_gates": 675,
+  "xor_gates": 23349,
+  "logic_depth": 30,
+  "input_map": {
+    "width": 6,
+    "xors": 6234,
+    "depth": 10
+  },
+  "output_map": {
+    "width": 5,
+    "xors": 7458,
+    "depth": 10
+  },
+  "local_maps": [
+    {
+      "bits": 2,
+      "input": {
+        "width": 2,
+        "xors": 1,
+        "depth": 1
+      },
+      "output": {
+        "width": 2,
+        "xors": 2,
+        "depth": 1
+      }
+    },
+    {
+      "bits": 4,
+      "input": {
+        "width": 2,
+        "xors": 5,
+        "depth": 2
+      },
+      "output": {
+        "width": 3,
+        "xors": 11,
+        "depth": 3
+      }
+    },
+    {
+      "bits": 4,
+      "input": {
+        "width": 2,
+        "xors": 5,
+        "depth": 2
+      },
+      "output": {
+        "width": 3,
+        "xors": 11,
+        "depth": 3
+      }
+    },
+    {
+      "bits": 4,
+      "input": {
+        "width": 2,
+        "xors": 5,
+        "depth": 2
+      },
+      "output": {
+        "width": 2,
+        "xors": 14,
+        "depth": 4
+      }
+    },
+    {
+      "bits": 4,
+      "input": {
+        "width": 2,
+        "xors": 5,
+        "depth": 2
+      },
+      "output": {
+        "width": 2,
+        "xors": 15,
+        "depth": 4
+      }
+    },
+    {
+      "bits": 4,
+      "input": {
+        "width": 2,
+        "xors": 5,
+        "depth": 2
+      },
+      "output": {
+        "width": 2,
+        "xors": 13,
+        "depth": 4
+      }
+    },
+    {
+      "bits": 4,
+      "input": {
+        "width": 2,
+        "xors": 5,
+        "depth": 2
+      },
+      "output": {
+        "width": 2,
+        "xors": 15,
+        "depth": 4
+      }
+    },
+    {
+      "bits": 6,
+      "input": {
+        "width": 3,
+        "xors": 17,
+        "depth": 3
+      },
+      "output": {
+        "width": 3,
+        "xors": 29,
+        "depth": 3
+      }
+    },
+    {
+      "bits": 6,
+      "input": {
+        "width": 3,
+        "xors": 17,
+        "depth": 3
+      },
+      "output": {
+        "width": 3,
+        "xors": 29,
+        "depth": 3
+      }
+    },
+    {
+      "bits": 6,
+      "input": {
+        "width": 3,
+        "xors": 17,
+        "depth": 3
+      },
+      "output": {
+        "width": 6,
+        "xors": 25,
+        "depth": 5
+      }
+    },
+    {
+      "bits": 6,
+      "input": {
+        "width": 3,
+        "xors": 17,
+        "depth": 3
+      },
+      "output": {
+        "width": 3,
+        "xors": 27,
+        "depth": 3
+      }
+    },
+    {
+      "bits": 6,
+      "input": {
+        "width": 3,
+        "xors": 17,
+        "depth": 3
+      },
+      "output": {
+        "width": 3,
+        "xors": 27,
+        "depth": 3
+      }
+    },
+    {
+      "bits": 6,
+      "input": {
+        "width": 3,
+        "xors": 17,
+        "depth": 3
+      },
+      "output": {
+        "width": 6,
+        "xors": 26,
+        "depth": 5
+      }
+    },
+    {
+      "bits": 6,
+      "input": {
+        "width": 3,
+        "xors": 17,
+        "depth": 3
+      },
+      "output": {
+        "width": 3,
+        "xors": 31,
+        "depth": 4
+      }
+    },
+    {
+      "bits": 6,
+      "input": {
+        "width": 3,
+        "xors": 17,
+        "depth": 3
+      },
+      "output": {
+        "width": 3,
+        "xors": 31,
+        "depth": 4
+      }
+    },
+    {
+      "bits": 6,
+      "input": {
+        "width": 3,
+        "xors": 17,
+        "depth": 3
+      },
+      "output": {
+        "width": 3,
+        "xors": 31,
+        "depth": 4
+      }
+    },
+    {
+      "bits": 6,
+      "input": {
+        "width": 3,
+        "xors": 17,
+        "depth": 3
+      },
+      "output": {
+        "width": 6,
+        "xors": 30,
+        "depth": 5
+      }
+    },
+    {
+      "bits": 6,
+      "input": {
+        "width": 3,
+        "xors": 17,
+        "depth": 3
+      },
+      "output": {
+        "width": 3,
+        "xors": 30,
+        "depth": 3
+      }
+    },
+    {
+      "bits": 6,
+      "input": {
+        "width": 3,
+        "xors": 17,
+        "depth": 3
+      },
+      "output": {
+        "width": 6,
+        "xors": 31,
+        "depth": 5
+      }
+    },
+    {
+      "bits": 6,
+      "input": {
+        "width": 3,
+        "xors": 17,
+        "depth": 3
+      },
+      "output": {
+        "width": 3,
+        "xors": 33,
+        "depth": 4
+      }
+    },
+    {
+      "bits": 6,
+      "input": {
+        "width": 3,
+        "xors": 17,
+        "depth": 3
+      },
+      "output": {
+        "width": 6,
+        "xors": 31,
+        "depth": 5
+      }
+    },
+    {
+      "bits": 6,
+      "input": {
+        "width": 3,
+        "xors": 17,
+        "depth": 3
+      },
+      "output": {
+        "width": 6,
+        "xors": 31,
+        "depth": 5
+      }
+    },
+    {
+      "bits": 6,
+      "input": {
+        "width": 3,
+        "xors": 17,
+        "depth": 3
+      },
+      "output": {
+        "width": 3,
+        "xors": 30,
+        "depth": 3
+      }
+    },
+    {
+      "bits": 6,
+      "input": {
+        "width": 3,
+        "xors": 17,
+        "depth": 3
+      },
+      "output": {
+        "width": 3,
+        "xors": 32,
+        "depth": 4
+      }
+    },
+    {
+      "bits": 6,
+      "input": {
+        "width": 3,
+        "xors": 17,
+        "depth": 3
+      },
+      "output": {
+        "width": 3,
+        "xors": 32,
+        "depth": 4
+      }
+    },
+    {
+      "bits": 6,
+      "input": {
+        "width": 3,
+        "xors": 17,
+        "depth": 3
+      },
+      "output": {
+        "width": 3,
+        "xors": 32,
+        "depth": 4
+      }
+    },
+    {
+      "bits": 6,
+      "input": {
+        "width": 3,
+        "xors": 17,
+        "depth": 3
+      },
+      "output": {
+        "width": 3,
+        "xors": 33,
+        "depth": 4
+      }
+    },
+    {
+      "bits": 8,
+      "input": {
+        "width": 4,
+        "xors": 39,
+        "depth": 4
+      },
+      "output": {
+        "width": 3,
+        "xors": 78,
+        "depth": 5
+      }
+    },
+    {
+      "bits": 8,
+      "input": {
+        "width": 4,
+        "xors": 39,
+        "depth": 4
+      },
+      "output": {
+        "width": 3,
+        "xors": 74,
+        "depth": 5
+      }
+    },
+    {
+      "bits": 8,
+      "input": {
+        "width": 4,
+        "xors": 39,
+        "depth": 4
+      },
+      "output": {
+        "width": 4,
+        "xors": 68,
+        "depth": 6
+      }
+    },
+    {
+      "bits": 8,
+      "input": {
+        "width": 4,
+        "xors": 39,
+        "depth": 4
+      },
+      "output": {
+        "width": 3,
+        "xors": 63,
+        "depth": 4
+      }
+    },
+    {
+      "bits": 8,
+      "input": {
+        "width": 4,
+        "xors": 39,
+        "depth": 4
+      },
+      "output": {
+        "width": 3,
+        "xors": 64,
+        "depth": 5
+      }
+    },
+    {
+      "bits": 8,
+      "input": {
+        "width": 4,
+        "xors": 39,
+        "depth": 4
+      },
+      "output": {
+        "width": 3,
+        "xors": 64,
+        "depth": 5
+      }
+    },
+    {
+      "bits": 8,
+      "input": {
+        "width": 4,
+        "xors": 39,
+        "depth": 4
+      },
+      "output": {
+        "width": 3,
+        "xors": 63,
+        "depth": 5
+      }
+    },
+    {
+      "bits": 8,
+      "input": {
+        "width": 4,
+        "xors": 39,
+        "depth": 4
+      },
+      "output": {
+        "width": 3,
+        "xors": 60,
+        "depth": 5
+      }
+    },
+    {
+      "bits": 8,
+      "input": {
+        "width": 4,
+        "xors": 39,
+        "depth": 4
+      },
+      "output": {
+        "width": 3,
+        "xors": 64,
+        "depth": 5
+      }
+    },
+    {
+      "bits": 8,
+      "input": {
+        "width": 4,
+        "xors": 39,
+        "depth": 4
+      },
+      "output": {
+        "width": 3,
+        "xors": 59,
+        "depth": 5
+      }
+    },
+    {
+      "bits": 8,
+      "input": {
+        "width": 4,
+        "xors": 39,
+        "depth": 4
+      },
+      "output": {
+        "width": 3,
+        "xors": 61,
+        "depth": 5
+      }
+    },
+    {
+      "bits": 8,
+      "input": {
+        "width": 4,
+        "xors": 39,
+        "depth": 4
+      },
+      "output": {
+        "width": 3,
+        "xors": 67,
+        "depth": 5
+      }
+    },
+    {
+      "bits": 8,
+      "input": {
+        "width": 4,
+        "xors": 39,
+        "depth": 4
+      },
+      "output": {
+        "width": 3,
+        "xors": 63,
+        "depth": 4
+      }
+    }
+  ],
+  "composed_bilinear_terms_verified": 675,
+  "parsed_evaluation_cases": 400,
+  "scope": "Concrete fixed mixed-degree CRT netlist with exact staged composition and independent parsed evaluation; no actual garbling yet."
+}

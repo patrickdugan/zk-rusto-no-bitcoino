@@ -1,0 +1,16 @@
+{
+  "schema": "pqgc01b-subfield-projection/v1",
+  "baseline": "Slim/chain/butterfly v4",
+  "unclassified_base_products": 103035,
+  "conditional_reciprocal_products": 41,
+  "hash_and_proxy": 35105882,
+  "old_product_ands": 2187,
+  "new_product_ands": 837,
+  "old_conditional_table_bytes_16": 4168529504,
+  "new_conditional_table_bytes_16": 1942087904,
+  "new_conditional_table_bytes_32": 3884175808,
+  "staged_multiplier_xors_per_product": 23713,
+  "projected_multiplier_xors": 2444241188,
+  "complete_gate_count": false,
+  "scope": "Conditional reweighting of v4 operation ledger; no circuit-wide synthesis or measured ciphertext. Reciprocal checks, uninstrumented paths, XOR wire cost, security overhead and data availability remain open."
+}

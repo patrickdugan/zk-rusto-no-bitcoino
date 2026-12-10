@@ -1,0 +1,82 @@
+{
+  "schema": "pqgc01b-ledger-replacement/v43",
+  "upstream": "d5050a6baaccec3270c0609dd74c9f8d75dd5f24",
+  "unitCiphertextBytesPerAnd": 16,
+  "priorConditionalBytes": 1074876720,
+  "removedLincheckProducts": 152,
+  "removedLincheckAnds": 102600,
+  "addedExactLincheckProducts": 80,
+  "addedExactLincheckAnds": 54000,
+  "addedConnectorAnds": 0,
+  "netReductionAnds": 48600,
+  "netReductionBytes": 777600,
+  "conditionalFullLedgerBytes": 1074099120,
+  "replacement": [
+    {
+      "component": "Initial target with full-count pin",
+      "oldProducts": 2,
+      "newProducts": 1,
+      "oldAnds": 1350,
+      "newAnds": 675
+    },
+    {
+      "component": "Eight quadratic round updates",
+      "oldProducts": 24,
+      "newProducts": 16,
+      "oldAnds": 16200,
+      "newAnds": 10800
+    },
+    {
+      "component": "Phi8 interpolation of partial vector",
+      "oldProducts": 126,
+      "newProducts": 63,
+      "oldAnds": 85050,
+      "newAnds": 42525
+    }
+  ],
+  "legacyPiopConservation": {
+    "zerocheckRawProducts": 5328,
+    "lincheckRawProducts": 152,
+    "conservedRawPiopProducts": 5480,
+    "archivedRawPiopProducts": 5480
+  },
+  "unchangedMatrixCharge": {
+    "nativeProducts": 31575,
+    "phi8WeightProducts": 62,
+    "rowTensorProducts": 11801,
+    "rankContractionProducts": 19712,
+    "conditionalAnds": 21313125,
+    "balancedDagBitXors": 11276160,
+    "rankCoefficientBitXors": 6629120,
+    "minimumGatesUsingCurrentPrimitives": 776463080,
+    "minimumGateRecordBytesUsingCurrentPrimitives": 9317556960,
+    "resourceEstimateScope": "Current 24,024-gate multiplication primitive plus archived transpose and coefficient XOR schedules. Tensor additions, contraction sums, equality, and connected transcript are additional."
+  },
+  "acceptance": {
+    "newArithmeticPredicates": 0,
+    "connectedBitZero": "Existing V42 acceptance",
+    "matrixAssertionWords": 93,
+    "matrixDischargePending": true
+  },
+  "priorLedgerReceiptSha256": "345ae40c7121494fa3eb0a658ed9de2a5e1da1596f5a59a3ca919406eca827a7",
+  "nativeSourceSha256": {
+    "crates/flock-core/src/lincheck/union.rs": "3577ca4d441313423e6c8f4319243cbd7a91d3ddbe5840450dc8164b1f71f5f2"
+  },
+  "localSourceSha256": {
+    "ledger_v42.py": "7f238c7d7df76ddfe899a8896335c1b932f80ec8eaf354cfd96d7d816b055407",
+    "instrument_v3.py": "93da008dc97cc51f4b10330d28cb7717afe05d8e8fc82f53282fc0d66612f942",
+    "interpolation.rs": "cef1cb4449a6e17c49903bac9a1dea8f33622fca9b09f246d11b0c60ee5975a4",
+    "lincheck_v43.mjs": "d97d8749e822d315548baec0e85810b4a51a5faf35cbea461681ff73f049f573",
+    "connect_lincheck_v43.mjs": "037d1c4f370c76cf78a2ad477c31600f87431b0788d4dd9ed96e90d7fa409b08"
+  },
+  "assertions": {
+    "v20ThroughV42LineageVerified": true,
+    "rawPiopProductsConserved": true,
+    "oldLincheckChargeReplacedOnce": true,
+    "matrixChargePreserved": true,
+    "currentPhysicalCountsVerified": true,
+    "externalInputWidthUnchanged": true,
+    "acceptancePredicateUnchanged": true
+  },
+  "scope": "Conditional full component ledger for fixed Slim/chain rank256. V43 replaces the succinct lincheck computation and exports the scalar inputs needed by the ordinary native matrix check. Matrix discharge, ring-switch, merged and assist endpoint checks remain separately scoped."
+}

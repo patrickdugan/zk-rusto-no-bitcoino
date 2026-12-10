@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""Exercise V42 arithmetic capture guards using disposable mutations."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import hashlib
+import json
+import re
+import subprocess
+import sys
+import time
+
+
+def check(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+
+def digest(path):
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for block in iter(lambda: f.read(65536), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def bounded(path, limit):
+    check(path.stat().st_size <= limit, f"capture size {path.name}")
+    with path.open("rb") as f:
+        value = f.read(limit + 1)
+    check(len(value) <= limit, f"capture size {path.name}")
+    return value
+
+
+def flipped(value):
+    check(isinstance(value, str) and re.fullmatch(r"[0-9a-f]+", value), "hex mutation")
+    raw = bytearray.fromhex(value)
+    raw[0] ^= 1
+    return raw.hex()
+
+
+def main():
+    check(
+        len(sys.argv) == 5,
+        "usage: negative_native_v42.py SYNTHETIC_NATIVE_DIR "
+        "NETLIST_DIR V37_NETLIST EXPECTED_CONNECTED_SHA256",
+    )
+    native, netdir, arithmetic = [Path(x).resolve(strict=True) for x in sys.argv[1:4]]
+    expected_hash = sys.argv[4]
+    check(native.is_dir() and netdir.is_dir() and arithmetic.is_file(), "input paths")
+    check(re.fullmatch(r"[0-9a-f]{64}", expected_hash) is not None, "digest encoding")
+    replay = Path(__file__).with_name("replay_native_v42.mjs").resolve(strict=True)
+    captures = sorted(p for p in native.iterdir() if p.is_file())
+    baseline = {p.name: digest(p) for p in captures}
+    capture = json.loads(bounded(native / "zerocheck42.json", 32768))
+    public = json.loads(bounded(native / "zerocheck42-public.json", 4096))
+    check(capture["schema"] == "pqgc01b-native-zerocheck/v42" and capture["m"] == 22, "original geometry")
+    check(capture["final_c"] == capture["claim_c"] and len(capture["final_c"]) == 32, "original final C")
+    checks = [
+        ("final_c_encoding", "native final C encoding"),
+        ("final_c_claim_alias", "native final C claim alias"),
+        ("derived_rho", "zerocheck challenge alias zc_r_0"),
+        ("derived_outer", "zerocheck challenge alias zc_outer"),
+        ("public_friendly", "native friendly challenge"),
+        ("geometry", "native zerocheck schema/geometry"),
+    ]
+    results = []
+    with TemporaryDirectory(prefix="pqgc-v42-native-neg-") as temporary:
+        root = Path(temporary)
+        for kind, expected_error in checks:
+            case = root / kind
+            case.mkdir()
+            for path in captures:
+                (case / path.name).symlink_to(path)
+            if kind == "public_friendly":
+                name = "zerocheck42-public.json"
+                changed = public.copy()
+                changed["friendly"] = flipped(changed["friendly"])
+            else:
+                name = "zerocheck42.json"
+                changed = capture.copy()
+                if kind == "final_c_encoding":
+                    changed["final_c"] = changed["final_c"][:-2]
+                elif kind == "final_c_claim_alias":
+                    changed["final_c"] = flipped(changed["final_c"])
+                elif kind == "derived_rho":
+                    changed["round_rhos"] = flipped(changed["round_rhos"])
+                elif kind == "derived_outer":
+                    changed["r_outer"] = flipped(changed["r_outer"])
+                else:
+                    check(kind == "geometry", "registered negative case")
+                    changed["m"] = 23
+            target = case / name
+            check(target.is_symlink(), "temporary capture link")
+            target.unlink()
+            target.write_text(json.dumps(changed) + "\n")
+            started = time.monotonic()
+            try:
+                result = subprocess.run(
+                    ["node", str(replay), str(case), str(netdir), str(arithmetic), expected_hash],
+                    cwd=replay.parent,
+                    capture_output=True,
+                    text=True,
+                    timeout=60,
+                    check=False,
+                )
+            except subprocess.TimeoutExpired:
+                raise RuntimeError(f"{kind}: replay exceeded 60 seconds") from None
+            errors = [line for line in result.stderr.splitlines() if line.startswith("Error: ")]
+            check(
+                result.returncode == 1
+                and errors == ["Error: " + expected_error]
+                and not result.stdout,
+                f"{kind}: expected replay guard was not observed (exit {result.returncode})",
+            )
+            results.append({
+                "kind": kind,
+                "rejected": True,
+                "exit": result.returncode,
+                "error": expected_error,
+                "seconds": round(time.monotonic() - started, 3),
+                "stderr_sha256": hashlib.sha256(result.stderr.encode()).hexdigest(),
+            })
+    after = {p.name: digest(p) for p in native.iterdir() if p.is_file()}
+    check(after == baseline, "original native captures changed")
+    print(json.dumps({
+        "schema": "pqgc01b-native-replay-parser-negatives/v42",
+        "cases": results,
+        "rejected": len(results),
+        "source_script_sha256": digest(replay),
+        "negative_script_sha256": digest(Path(__file__)),
+        "original_native_trace_unchanged": True,
+        "original_native_files_unchanged": True,
+    }, indent=2))
+
+
+if __name__ == "__main__":
+    main()

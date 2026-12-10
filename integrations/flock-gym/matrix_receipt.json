@@ -1,0 +1,9 @@
+{
+  "schema": "pqgc01b-static-matrix-contraction/v1",
+  "cases": 72,
+  "assertions": 288,
+  "baseline_reference_products": 9756,
+  "support_pruned_products": 3721,
+  "grouped_bilinear_products": 4277,
+  "scope": "Synthetic GF128 column supports and pin terms; both rewrites recompute original matrix identity; no actual Flock matrix result until native profiling."
+}

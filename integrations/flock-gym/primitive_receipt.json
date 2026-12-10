@@ -1,0 +1,19 @@
+{
+  "schema": "pqgc01b-primitive-probe/v1",
+  "assertions_passed": 772,
+  "primitive_nonfree_ands": {
+    "gf128_variable_mul": 2187,
+    "gf256_variable_mul": 6561,
+    "gf256_by_gf128_variable_mul": 4374,
+    "blake3_compression": 10298,
+    "add32": 31,
+    "add32_three": 61
+  },
+  "budget_100MB_at_16B": 6250000,
+  "exclusive_budget_ceiling": {
+    "gf128_mul": 2857,
+    "gf256_mul": 952,
+    "blake3_compression": 606
+  },
+  "scope": "Counted primitive reference paths only; GF256-by-GF128 derived from two base products; BLAKE3 KATs single-block only; no native verifier run, no serialized garbling, no complete SNARK or PQ security claim."
+}

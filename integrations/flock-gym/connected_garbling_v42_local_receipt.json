@@ -1,0 +1,411 @@
+{
+  "schema": "pqgc01b-v42-local-connected-garbling/v1",
+  "base_commit": "16663b6fda0189005eb9e15a5466bc8218328bf2",
+  "toolchain": {
+    "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "cargo_build_jobs": 4,
+    "rayon_num_threads": 4,
+    "locked": true,
+    "release": true
+  },
+  "execution": {
+    "garbler_build_exit": 0,
+    "garbler_run_exit": 0,
+    "garbler_comparison_exit": 0,
+    "first_attempt_pass": true,
+    "build_elapsed_seconds": 2.073,
+    "run_elapsed_seconds": 39.951,
+    "wrapper_v41_diff_review_passed": true
+  },
+  "construction": {
+    "schema": "pqgc01b-zerocheck-transcript-circuit/v42",
+    "inputs": 165952,
+    "outputs": 45129,
+    "gates": 38871941,
+    "ands": 5098946,
+    "xors": 33772995,
+    "serialized_bytes": 466643832,
+    "conditional_ciphertext_bytes": 81583136,
+    "transcriptGates": 33653671,
+    "transcriptAnds": 4954447,
+    "zerocheckGates": 5218269,
+    "zerocheckAnds": 144498,
+    "conjunctionAnds": 1,
+    "transcriptNetlistSha256": "3e5827bdeb45043bccd6f7e9fb9bddaa53d8848097e87383faa707822d519a7a",
+    "zerocheckNetlistSha256": "4c31cecb3ce90c34d0613a14d816203310c454e9429e25240da748a642457d79",
+    "sharedProofBits": 20736,
+    "derivedChallengeBits": 3328,
+    "newFinalCProofBits": 128,
+    "auxiliaryWitnessBits": 0,
+    "gateChecks": 38871941,
+    "transcriptOutputBitChecks": 135444,
+    "arithmeticOutputBitChecks": 45068,
+    "outputBitChecks": 180516,
+    "fixtures": 4,
+    "accepted": 1
+  },
+  "zerocheck_construction": {
+    "schema": "pqgc01b-zerocheck-arithmetic/v42",
+    "inputs": 24192,
+    "outputs": 11267,
+    "gates": 5218269,
+    "ands": 144498,
+    "xors": 5073771,
+    "serialized_bytes": 62664320,
+    "conditional_ciphertext_bytes": 2311968,
+    "interpolationProducts": 127,
+    "roundProducts": 51,
+    "batchProducts": 24,
+    "primitiveProducts": 202,
+    "inverseCalls": 1,
+    "inverseAnds": 6750,
+    "zeroDetectionAnds": 1143,
+    "equalityAnds": 254,
+    "conjunctionAnds": 1,
+    "linearGates": 57046,
+    "compiledLinearMaps": [
+      {
+        "name": "T/0",
+        "xors": 0,
+        "width": 2,
+        "depth": 0
+      },
+      {
+        "name": "T/1",
+        "xors": 3690,
+        "width": 6,
+        "depth": 10
+      },
+      {
+        "name": "T/2",
+        "xors": 3699,
+        "width": 6,
+        "depth": 10
+      },
+      {
+        "name": "T/3",
+        "xors": 3691,
+        "width": 6,
+        "depth": 10
+      },
+      {
+        "name": "T/4",
+        "xors": 3694,
+        "width": 6,
+        "depth": 10
+      },
+      {
+        "name": "T/5",
+        "xors": 3687,
+        "width": 6,
+        "depth": 10
+      },
+      {
+        "name": "T/6",
+        "xors": 3691,
+        "width": 6,
+        "depth": 10
+      },
+      {
+        "name": "scale/1cf7a0fe8922c83fd8a5ae31928b4da1",
+        "xors": 3780,
+        "width": 6,
+        "depth": 10
+      },
+      {
+        "name": "scale/dcb364640a222fe6b8330483c2e9848",
+        "xors": 3754,
+        "width": 5,
+        "depth": 9
+      },
+      {
+        "name": "square-plus",
+        "xors": 317,
+        "width": 4,
+        "depth": 3
+      },
+      {
+        "name": "scale/ffdb65d9987f058ca0415e708193f42a",
+        "xors": 3683,
+        "width": 5,
+        "depth": 9
+      },
+      {
+        "name": "scale/3d5bd35c94646a247573da4a5f7710ec",
+        "xors": 3752,
+        "width": 6,
+        "depth": 10
+      },
+      {
+        "name": "scale/44020450758a036626cb812e5dc6f8a5",
+        "xors": 3680,
+        "width": 6,
+        "depth": 9
+      },
+      {
+        "name": "scale/a72ec17764d7ced55e2f716f4ede412e",
+        "xors": 3691,
+        "width": 5,
+        "depth": 9
+      },
+      {
+        "name": "scale/ffffffffffffffffffffffffffffff83",
+        "xors": 1343,
+        "width": 12,
+        "depth": 15
+      },
+      {
+        "name": "scale/3",
+        "xors": 131,
+        "width": 2,
+        "depth": 2
+      },
+      {
+        "name": "scale/5555555555555555555555555555557f",
+        "xors": 1110,
+        "width": 12,
+        "depth": 15
+      },
+      {
+        "name": "scale/5",
+        "xors": 133,
+        "width": 2,
+        "depth": 2
+      },
+      {
+        "name": "scale/eeeeeeeeeeeeeeeeeeeeeeeeeeeeee9a",
+        "xors": 2069,
+        "width": 12,
+        "depth": 15
+      },
+      {
+        "name": "scale/11",
+        "xors": 138,
+        "width": 2,
+        "depth": 3
+      },
+      {
+        "name": "scale/d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3b9",
+        "xors": 2410,
+        "width": 12,
+        "depth": 12
+      },
+      {
+        "name": "scale/101",
+        "xors": 148,
+        "width": 2,
+        "depth": 3
+      }
+    ],
+    "gateChecks": 5218269,
+    "outputBitChecks": 180272,
+    "fixtures": 16,
+    "accepted": 13,
+    "scope": "Fixed Phi8 zerocheck arithmetic, exact native inv(0)=0, computed batch inverses, proof final-C equality and final AB equality. Transcript binding is composed separately."
+  },
+  "fixtures": [
+    {
+      "trial": 0,
+      "kind": "honest",
+      "accept": 1,
+      "pow": 1,
+      "c_equal": 1,
+      "ab_equal": 1,
+      "input_sha256": "12e6b7e4be2c55eba6ea88cda7a8c1e8dfb47b72d8300f2f6a0ebd2bb9799af1",
+      "expected_output_sha256": "ab1cdee15aa7dea4c6c4054f17797ad74cd837f254c79d8b562cffb7cc853e2d"
+    },
+    {
+      "trial": 1,
+      "kind": "final_c",
+      "accept": 0,
+      "pow": 1,
+      "c_equal": 0,
+      "ab_equal": 1,
+      "input_sha256": "bdea0eb041cdb5cb2d682d6d0c55551cb0f27317d7d07f5f6cc57421674a7a92",
+      "expected_output_sha256": "66ffb1a88cfdf3d0dbe56c086aa21f34a5cb28d7e06acd4c4c3ff46e5b8d0d9a"
+    },
+    {
+      "trial": 2,
+      "kind": "zerocheck_final_a",
+      "accept": 0,
+      "pow": 0,
+      "c_equal": 1,
+      "ab_equal": 0,
+      "input_sha256": "e3d74084cfd64e158d71541138b98a399732070e9f02d780db7c9e24a1f0c313",
+      "expected_output_sha256": "6a25b3f4a1f07e681b3015a8ad88f285b72a2cdcd85d925966ad0175b88630f9"
+    },
+    {
+      "trial": 3,
+      "kind": "prefix_nonce",
+      "accept": 0,
+      "pow": 0,
+      "c_equal": 0,
+      "ab_equal": 0,
+      "input_sha256": "e5dd8e65689cde68c8da1d45e97da581c5bdbfdecf3c9931a9686c733f1a558a",
+      "expected_output_sha256": "876fa7ad0b5e8b37f7f8aa869899b5583d3093324c8b87c68fb10d51707a31fd"
+    }
+  ],
+  "garbler": {
+    "arm": "zerocheck-transcript",
+    "ciphertext_bytes": 81583136,
+    "complete_verifier_garbled": false,
+    "gate_hasher": "AES-CCR",
+    "gates": 38871941,
+    "gsv_rev": "af374b4a5bb5a805ecaea749c61ff446986e8f10",
+    "input_bits": 165952,
+    "label_acquisition_qualified": false,
+    "label_bytes": 16,
+    "malicious_garbling_qualified": false,
+    "median_cached_path_auth_ns": 483778079,
+    "median_evaluate_ns": 2292377129,
+    "median_garble_ns": 2859064497,
+    "median_trace_evaluate_ns": 2312502676,
+    "netlist_sha256": "64e4122e30f522e56015afb471c1b86bf63564f51e8152bb9fae8732e02a999a",
+    "nonfree_gates": 5098946,
+    "output_bits": 45129,
+    "parser_negative_cases": 6,
+    "peak_process_rss_bytes": 1018564608,
+    "pq_security_qualified": false,
+    "production_ready": false,
+    "rows": [
+      {
+        "authenticated_input_wires": 165952,
+        "authenticated_output_wires": 45129,
+        "cached_path_auth_ns": 435035878,
+        "ciphertext_blake3": "fcdf2c9d7bad6f23a906c5400ba9c521495493b1561a4c6740371a065b2625ba",
+        "ciphertext_bytes": 81583136,
+        "ciphertext_merkle_root": "674bf8fb101d0dfc9c635cbd46a9b719acad82477de8195658941385904b4540",
+        "ciphertext_records": 5098946,
+        "ciphertext_sha256": "cf72964befca9a61e224c59849955af352bfd43d7aae2739a08a04b0524d39bc",
+        "cross_session_input_rejected": false,
+        "evaluate_ns": 2240507741,
+        "expected_output_sha256": "ab1cdee15aa7dea4c6c4054f17797ad74cd837f254c79d8b562cffb7cc853e2d",
+        "garble_ns": 2880713083,
+        "input_sha256": "12e6b7e4be2c55eba6ea88cda7a8c1e8dfb47b72d8300f2f6a0ebd2bb9799af1",
+        "original_path_parity_checks": 4,
+        "seed_replay_and_three_ct_mutations_checked": true,
+        "trace_checkpoint_count": 593,
+        "trace_evaluate_ns": 2194817875,
+        "trial": 0,
+        "wrong_bit_rejected": true,
+        "wrong_index_rejected": true,
+        "wrong_label_rejected": true,
+        "wrong_output_commitment_rejected": true
+      },
+      {
+        "authenticated_input_wires": 165952,
+        "authenticated_output_wires": 45129,
+        "cached_path_auth_ns": 519794955,
+        "ciphertext_blake3": "7f649a9acabc6aea33dc8a0528f6d5564200f24ad0d878679a887c4f479e9a36",
+        "ciphertext_bytes": 81583136,
+        "ciphertext_merkle_root": "c09c1870d048e13a292a79bdbd5223348fde1edd8c2babb42c78f4d820e4ce50",
+        "ciphertext_records": 5098946,
+        "ciphertext_sha256": "e504ba953d26229075c65dd8148d5fcbaf48435d449992489d66aea43112b75e",
+        "cross_session_input_rejected": true,
+        "evaluate_ns": 2245055717,
+        "expected_output_sha256": "66ffb1a88cfdf3d0dbe56c086aa21f34a5cb28d7e06acd4c4c3ff46e5b8d0d9a",
+        "garble_ns": 2748106549,
+        "input_sha256": "bdea0eb041cdb5cb2d682d6d0c55551cb0f27317d7d07f5f6cc57421674a7a92",
+        "original_path_parity_checks": 4,
+        "seed_replay_and_three_ct_mutations_checked": false,
+        "trace_checkpoint_count": 593,
+        "trace_evaluate_ns": 2290499492,
+        "trial": 1,
+        "wrong_bit_rejected": true,
+        "wrong_index_rejected": true,
+        "wrong_label_rejected": true,
+        "wrong_output_commitment_rejected": true
+      },
+      {
+        "authenticated_input_wires": 165952,
+        "authenticated_output_wires": 45129,
+        "cached_path_auth_ns": 548542848,
+        "ciphertext_blake3": "9bf29918082427f7af1dceb3da92f08585ad21e43c0b3ab543a297d87742a876",
+        "ciphertext_bytes": 81583136,
+        "ciphertext_merkle_root": "4f27b443df6706aa816dcedad6e9a0bfab0b34a3e5f7b12c4d3b196b48c98ed7",
+        "ciphertext_records": 5098946,
+        "ciphertext_sha256": "55efad7de7e20d855f7a040f42f2a5ca6ff1049d8e13ea18e8fb1780a20f4ee5",
+        "cross_session_input_rejected": true,
+        "evaluate_ns": 2339698541,
+        "expected_output_sha256": "6a25b3f4a1f07e681b3015a8ad88f285b72a2cdcd85d925966ad0175b88630f9",
+        "garble_ns": 2872888128,
+        "input_sha256": "e3d74084cfd64e158d71541138b98a399732070e9f02d780db7c9e24a1f0c313",
+        "original_path_parity_checks": 4,
+        "seed_replay_and_three_ct_mutations_checked": false,
+        "trace_checkpoint_count": 593,
+        "trace_evaluate_ns": 2445549047,
+        "trial": 2,
+        "wrong_bit_rejected": true,
+        "wrong_index_rejected": true,
+        "wrong_label_rejected": true,
+        "wrong_output_commitment_rejected": true
+      },
+      {
+        "authenticated_input_wires": 165952,
+        "authenticated_output_wires": 45129,
+        "cached_path_auth_ns": 447761203,
+        "ciphertext_blake3": "8818ef871d047b1ec270d8bc241589c381b6901d652cb8641512214711f53257",
+        "ciphertext_bytes": 81583136,
+        "ciphertext_merkle_root": "ffcfc457166844eaecac7606bf5faff536bec1a48d1046b74dd2496e3b7dcb7c",
+        "ciphertext_records": 5098946,
+        "ciphertext_sha256": "d5856a562988839b0105949fdfe1f1f8c5c5f14ba7eceb05bd4eb4442c04eeb1",
+        "cross_session_input_rejected": true,
+        "evaluate_ns": 2570517898,
+        "expected_output_sha256": "876fa7ad0b5e8b37f7f8aa869899b5583d3093324c8b87c68fb10d51707a31fd",
+        "garble_ns": 2845240866,
+        "input_sha256": "e5dd8e65689cde68c8da1d45e97da581c5bdbfdecf3c9931a9686c733f1a558a",
+        "original_path_parity_checks": 4,
+        "seed_replay_and_three_ct_mutations_checked": false,
+        "trace_checkpoint_count": 593,
+        "trace_evaluate_ns": 2334505860,
+        "trial": 3,
+        "wrong_bit_rejected": true,
+        "wrong_index_rejected": true,
+        "wrong_label_rejected": true,
+        "wrong_output_commitment_rejected": true
+      }
+    ],
+    "schema": "pqgc01b-zerocheck-transcript-garbling/v42",
+    "trace05b_rev": "795666a6ab0912b876aad3ef35b7f9dc187574dc",
+    "trials": 4
+  },
+  "garble_audit": {
+    "schema": "pqgc01b-v42-zerocheck-garble-audit/v1",
+    "trials": 4,
+    "output_bits_authenticated": 180516,
+    "file_log_parity": true,
+    "input_bits": 165952,
+    "output_bits": 45129,
+    "gates": 38871941,
+    "nonfree_gates": 5098946,
+    "ciphertext_bytes": 81583136,
+    "netlist_sha256": "64e4122e30f522e56015afb471c1b86bf63564f51e8152bb9fae8732e02a999a",
+    "median_evaluate_ns": 2292377129,
+    "peak_process_rss_bytes": 1018564608
+  },
+  "additional_audit": {
+    "mutation_source_ranges_verified": true,
+    "final_c_transcript_output_bits_unchanged": 33861,
+    "final_c_other_arithmetic_bits_unchanged": true,
+    "distinct_ciphertext_sha256_values": 4,
+    "raw_ciphertext_files_remaining": 0
+  },
+  "source_sha256": {
+    "integrations/flock-gym/batch_inverse_v42.mjs": "9673134042c435535e13da7e5a7ef099b04ee6734e139c2748368760e3cc2f9d",
+    "integrations/flock-gym/batch_inverse_v42_receipt.json": "5e2f5bacb633cf60715b87dc63558892ad1ee41d8737f357350bd860ac3f2113",
+    "integrations/flock-gym/zerocheck_v42.mjs": "535f3897b4676bc527730308040114af54e26e9107221fea1203c44f6d1bd0e4",
+    "integrations/flock-gym/connect_zerocheck_v42.mjs": "021322ab2a727de8c962641dcac15d157d755cb1b38a3af5a85eac6e2767a2e2",
+    "integrations/flock-gym/pqgc01b_zerocheck_v42_garble.rs": "f5b3794b192a75c836e76123a587db06483d7f629d32f5e0906ae67ceb711514",
+    "integrations/flock-gym/compare_zerocheck_v42.py": "9a45afa16faffaff13db367ce792a56f9b52aabf563f1a145e2056bf61e28ecb"
+  },
+  "receipt_file_sha256": {
+    "construction.json": "279e2cd5593472a35cd13a2331c1c3a1c325d9815da824f88142a1a911f891f5",
+    "zerocheck-construction.json": "45b669182640d31d42da1a20fcb73df98ddec8a3823c8d6c2805aa1fe458914e",
+    "zerocheck-transcript-fixtures.json": "706c28764e9bcb4b51aaeacdb75f5c4e35104f37fbe43ef13e521d6b9c6dd754",
+    "zerocheck-transcript.json": "69202109b75527208ed9171505954f6c8f54b5444d34438198a6469228ba6565",
+    "run.log": "fad371d6c65649e656800fce2ef6a43571b96c45322d780443fb917331b8e97e",
+    "run.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "comparison.json": "912798e77d47767e8e3fd5fef8bca6c89fc02671d508bee32374798c26a06e0e"
+  },
+  "scope": "Four actual local garblings of the physically connected V41 transcript and fixed Phi8 zerocheck arithmetic. Native connected replay and hosted results are recorded separately. Lincheck, ring-switch, merged/assist and matrix arithmetic obligations remain open; whole-verifier and security qualifications remain false."
+}

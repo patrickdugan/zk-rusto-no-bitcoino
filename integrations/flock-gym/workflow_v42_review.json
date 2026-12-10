@@ -1,0 +1,37 @@
+{
+  "schema": "pqgc01b-v42-workflow-review/v1",
+  "status": "PASS_STATIC",
+  "workflow_sha256": "92e030cd2cf37bf51d0297bc0be71bc4fedc343d4af288198404c16005c49a05",
+  "checks": {
+    "workflow_yaml_parsed": true,
+    "bash_run_steps_parsed": 12,
+    "inline_python_blocks_parsed": 4,
+    "referenced_scripts_present": 31,
+    "referenced_receipts_present": 11,
+    "source_pins_match_registered_revisions": true,
+    "rust_toolchain_pinned": true,
+    "garbler_argv_matches_compiled_wrapper": true,
+    "native_replay_four_argument_contract_matches": true,
+    "both_native_parser_harness_argv_match": true,
+    "standalone_control_argv_and_receipt_diff_match": true,
+    "connected_control_argv_and_receipt_diff_match": true,
+    "source_bundle_check_cli_matches": true,
+    "construction_generation_and_comparison_paths_match": true,
+    "artifact_upload_download_names_match": true,
+    "receipt_report_names_match_comparator": true,
+    "netlist_hash_lookups_match_generated_manifest": true,
+    "native_trace_directory_outside_artifacts": true,
+    "ciphertext_excluded_from_artifacts": true,
+    "ledger_cli_modes_match": true,
+    "ledger_reproduction_both_modes_match_exact_receipt": true,
+    "ledger_pinned_native_source_hashes_verified": 5,
+    "ledger_runs_before_native_instrumentation": true,
+    "ledger_cross_job_receipt_diff_matches": true
+  },
+  "issues": [],
+  "scope": "Independent static workflow review and CLI/path audit. Hosted execution and the source-bundle check remain separate gates.",
+  "ledger_source_sha256": {
+    "ledger_v42.py": "7f238c7d7df76ddfe899a8896335c1b932f80ec8eaf354cfd96d7d816b055407",
+    "ledger_v42_receipt.json": "345ae40c7121494fa3eb0a658ed9de2a5e1da1596f5a59a3ca919406eca827a7"
+  }
+}

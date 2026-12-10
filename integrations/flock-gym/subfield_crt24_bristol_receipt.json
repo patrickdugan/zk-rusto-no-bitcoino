@@ -1,0 +1,17 @@
+{
+  "schema": "pqgc01b-gf128-crt24-bristol/v1",
+  "inputs": 256,
+  "outputs": 128,
+  "bit_order": "least significant bit first, a then b",
+  "gates": 24586,
+  "wires": 24842,
+  "and_gates": 744,
+  "xor_gates": 23842,
+  "parsed_evaluation_cases": 400,
+  "composed_bilinear_terms_verified": 744,
+  "output_copy_xors": 129,
+  "byte_input_width": 4,
+  "byte_output_width": 3,
+  "logic_depth_upper": 32,
+  "scope": "Deterministic Bristol Fashion primitive; independent parser/evaluator checks, symbolically checked staged composition; no complete verifier or garbled ciphertext."
+}

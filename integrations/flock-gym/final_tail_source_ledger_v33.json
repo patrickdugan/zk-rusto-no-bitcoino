@@ -1,0 +1,49 @@
+{
+  "schema": "pqgc01b-final-tail-source-ledger/v33",
+  "counts": {
+    "coordinate_folds": {
+      "generic_full": 9,
+      "fixed_full": 9,
+      "scalar": 0
+    },
+    "original_basis_scale": {
+      "generic_full": 8,
+      "fixed_full": 0,
+      "scalar": 0
+    },
+    "ood": {
+      "generic_full": 34,
+      "fixed_full": 0,
+      "scalar": 125
+    },
+    "consistency": {
+      "generic_full": 24,
+      "fixed_full": 0,
+      "scalar": 3
+    },
+    "final_split_dot": {
+      "generic_full": 0,
+      "fixed_full": 8,
+      "scalar": 16
+    }
+  },
+  "original_generic_full": 75,
+  "original_fixed_full": 17,
+  "original_scalar": 144,
+  "expected_original_base_muls": 564,
+  "archived_v28_slim_chain": {
+    "extension_generic_calls": 1102,
+    "extension_fixed_tags": 17,
+    "extension_scalar_calls": 2905,
+    "induced_full": 894,
+    "induced_scalar": 2654,
+    "remaining_generic_after_induced_and_tail": 133,
+    "remaining_scalar_after_induced_and_tail": 107
+  },
+  "original_conditional_ands": 302625,
+  "direct_circuit_ands": 156150,
+  "conditional_additional_saving_bytes": 2343600,
+  "prior_conditional_bytes": 1082470464,
+  "prospective_conditional_bytes": 1080126864,
+  "scope": "Static pinned-source count including all identity products and repeated outer scales; fixed F256 tags already zero in earlier ledger. Requires direct native 564-product check and full composition; no additional discount until source gate passes."
+}

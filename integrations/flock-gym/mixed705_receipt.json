@@ -1,0 +1,134 @@
+{
+  "schema": "pqgc01b-gf128-crt705/v1",
+  "gf16_modulus": 19,
+  "gf16_aes_generator": 92,
+  "degree": 32,
+  "finite_places": 16,
+  "infinity_places": 1,
+  "quadratic_places": [
+    {
+      "b": 1,
+      "c": 8,
+      "root": 162
+    },
+    {
+      "b": 1,
+      "c": 9,
+      "root": 30
+    },
+    {
+      "b": 1,
+      "c": 10,
+      "root": 174
+    },
+    {
+      "b": 1,
+      "c": 11,
+      "root": 18
+    },
+    {
+      "b": 1,
+      "c": 12,
+      "root": 242
+    },
+    {
+      "b": 1,
+      "c": 13,
+      "root": 78
+    },
+    {
+      "b": 1,
+      "c": 14,
+      "root": 254
+    },
+    {
+      "b": 1,
+      "c": 15,
+      "root": 66
+    },
+    {
+      "b": 2,
+      "c": 1,
+      "root": 179
+    },
+    {
+      "b": 2,
+      "c": 2,
+      "root": 178
+    },
+    {
+      "b": 2,
+      "c": 5,
+      "root": 3
+    },
+    {
+      "b": 2,
+      "c": 6,
+      "root": 2
+    },
+    {
+      "b": 2,
+      "c": 9,
+      "root": 14
+    },
+    {
+      "b": 2,
+      "c": 10,
+      "root": 15
+    },
+    {
+      "b": 2,
+      "c": 13,
+      "root": 190
+    },
+    {
+      "b": 2,
+      "c": 14,
+      "root": 191
+    },
+    {
+      "b": 3,
+      "c": 1,
+      "root": 29
+    },
+    {
+      "b": 3,
+      "c": 3,
+      "root": 28
+    },
+    {
+      "b": 3,
+      "c": 4,
+      "root": 17
+    },
+    {
+      "b": 3,
+      "c": 6,
+      "root": 16
+    },
+    {
+      "b": 3,
+      "c": 9,
+      "root": 173
+    },
+    {
+      "b": 3,
+      "c": 11,
+      "root": 172
+    },
+    {
+      "b": 3,
+      "c": 12,
+      "root": 161
+    }
+  ],
+  "extension_basis_rank": 128,
+  "crt_rank": 63,
+  "gf16_ands": 9,
+  "gf256_ands": 24,
+  "nonfree_ands": 705,
+  "field_basis_pairs": 16384,
+  "random_and_edge_pairs": 144,
+  "assertions": 23980,
+  "scope": "Exact mixed-degree GF16 interpolation in pinned GHASH basis; all ordered bilinear basis pairs checked."
+}

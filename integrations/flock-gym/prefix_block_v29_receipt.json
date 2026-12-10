@@ -1,0 +1,72 @@
+{
+  "schema": "pqgc01b-concrete-prefix-batch/v29",
+  "profile": "slim",
+  "level": 0,
+  "stratum_depth": 6,
+  "first_stratum": 0,
+  "slots": 8,
+  "prefix_interval": [
+    2,
+    6
+  ],
+  "rows": [
+    {
+      "mode": "baseline",
+      "inputs": 1064,
+      "outputs": 2048,
+      "virtual_wires": 52346,
+      "macro_ops": 18672,
+      "full_products": 24,
+      "linear_maps": 184,
+      "linear_outputs_checked": 26672,
+      "and_gates": 46920,
+      "xor_gates": 1956258,
+      "expanded_gates": 2003178,
+      "ciphertext_bytes_16": 750720,
+      "parsed_cases": 16,
+      "output_bit_assertions": 32768,
+      "serialized_program_bytes": 2033220
+    },
+    {
+      "mode": "shared",
+      "inputs": 1064,
+      "outputs": 2048,
+      "virtual_wires": 63338,
+      "macro_ops": 43211,
+      "full_products": 11,
+      "linear_maps": 128,
+      "linear_outputs_checked": 16384,
+      "and_gates": 30209,
+      "xor_gates": 5301102,
+      "expanded_gates": 5331311,
+      "ciphertext_bytes_16": 483344,
+      "parsed_cases": 16,
+      "output_bit_assertions": 32768,
+      "serialized_program_bytes": 10765017
+    },
+    {
+      "mode": "anf",
+      "inputs": 1064,
+      "outputs": 2048,
+      "virtual_wires": 48978,
+      "macro_ops": 28851,
+      "full_products": 11,
+      "linear_maps": 128,
+      "linear_outputs_checked": 16384,
+      "and_gates": 30241,
+      "xor_gates": 2857906,
+      "expanded_gates": 2888147,
+      "ciphertext_bytes_16": 483856,
+      "parsed_cases": 16,
+      "output_bit_assertions": 32768,
+      "serialized_program_bytes": 10120681
+    }
+  ],
+  "fixture_setup_assertions": 18,
+  "parsed_macro_assertions": 372017,
+  "and_savings": 16711,
+  "table_savings_bytes_16": 267376,
+  "anf_and_savings": 16679,
+  "anf_table_savings_bytes_16": 266864,
+  "scope": "Eight actual-schedule slots, baseline versus shared table and direct Boolean ANF; parsed macro circuit executes exact XOR/AND networks and certified full F256 products. Hosted replay additionally evaluates the full emitted F256 netlist at every product site; no actual garbling measurement."
+}

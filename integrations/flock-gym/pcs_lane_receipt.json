@@ -1,0 +1,8 @@
+{
+  "schema": "pqgc01b-pcs-lane-factor/v1",
+  "cases": 100,
+  "assertions": 300,
+  "baseline_body_products": 5996,
+  "factored_body_products": 3298,
+  "scope": "GHASH F128 and quadratic F256; exact contraction with fixed lengths, partial/ragged rows, zeros and one challenges; excludes common equality table cost"
+}

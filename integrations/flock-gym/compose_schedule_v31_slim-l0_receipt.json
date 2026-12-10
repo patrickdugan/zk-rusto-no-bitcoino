@@ -1,0 +1,20 @@
+{
+  "schema": "pqgc01b-schedule-expanded/v31",
+  "name": "slim-l0",
+  "interval": [
+    2,
+    6
+  ],
+  "slots": 112,
+  "inputs": 1648,
+  "outputs": 28672,
+  "gates": 5964033,
+  "nonfree_gates": 377329,
+  "xor_gates": 5586704,
+  "serialized_bytes": 71683108,
+  "full_products": 11,
+  "selected_linear_maps": "global-assisted",
+  "parsed_cases": 16,
+  "output_bit_assertions": 458752,
+  "assertions": 541804
+}

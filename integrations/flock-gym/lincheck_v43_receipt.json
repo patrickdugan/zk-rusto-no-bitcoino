@@ -1,0 +1,219 @@
+{
+  "schema": "pqgc01b-lincheck-registration/v43",
+  "base_commit": "d9352edb5ae5a884536385f23cb0fb4d89cf180a",
+  "upstream": "d5050a6baaccec3270c0609dd74c9f8d75dd5f24",
+  "circuit": {
+    "schema": "pqgc01b-lincheck-arithmetic/v43",
+    "inputs": 16256,
+    "outputs": 20864,
+    "gates": 1966047,
+    "ands": 54000,
+    "xors": 1912047,
+    "serialized_bytes": 23676044,
+    "conditional_ciphertext_bytes": 864000,
+    "initialProducts": 1,
+    "roundProducts": 16,
+    "interpolationProducts": 63,
+    "primitiveProducts": 80,
+    "linearGates": 20997,
+    "compiledLinearMaps": [
+      {
+        "name": "square-plus",
+        "xors": 317,
+        "width": 4,
+        "depth": 3
+      },
+      {
+        "name": "T/0",
+        "xors": 0,
+        "width": 2,
+        "depth": 0
+      },
+      {
+        "name": "T/1",
+        "xors": 3690,
+        "width": 6,
+        "depth": 10
+      },
+      {
+        "name": "T/2",
+        "xors": 3699,
+        "width": 6,
+        "depth": 10
+      },
+      {
+        "name": "T/3",
+        "xors": 3691,
+        "width": 6,
+        "depth": 10
+      },
+      {
+        "name": "T/4",
+        "xors": 3694,
+        "width": 6,
+        "depth": 10
+      },
+      {
+        "name": "T/5",
+        "xors": 3687,
+        "width": 6,
+        "depth": 10
+      }
+    ],
+    "gateChecks": 1966047,
+    "outputBitChecks": 333824,
+    "fixtures": 16,
+    "arithmeticAcceptanceBits": 0,
+    "matrixAssertionWords": 93,
+    "matrixDischargePending": true,
+    "scope": "Fixed Phi8 union lincheck replay, reversed semantic challenges, AB/C address claims and all scalar inputs needed by the ordinary native matrix check. Native MatrixAssertion::check remains a separate obligation."
+  },
+  "netlist_sha256": "e419a9baa3e303bf0349de3c6aad6b400effdfb97c6a9c30c653eb082796c24a",
+  "fixtures": [
+    {
+      "trial": 0,
+      "kind": "generic",
+      "input_sha256": "f624847cbb4c35a014826c5dc478c717a7aba9952b3d5fe5f86484ec655572e0",
+      "expected_output_sha256": "1467f5e5c6a08acd00362516318241e176dfb06121c4da2d677d369a73abef7b"
+    },
+    {
+      "trial": 1,
+      "kind": "phi8_0",
+      "input_sha256": "df496470575be81380404fcf00d0d2edae300a6ec342225357f987cf06081c9b",
+      "expected_output_sha256": "9fa6e0194c268ac3722c9da69ac3d73d6243e3d62adc910348d03739ae4856c5"
+    },
+    {
+      "trial": 2,
+      "kind": "phi8_1",
+      "input_sha256": "1fe78be7a8202fbc6357f54d7ea0db4a7fd058b5264098db8a5169b0e2d5c602",
+      "expected_output_sha256": "8a4e70a99eea782210a9ab48addd83f279b117f68f894fa8deda5ba50efaa075"
+    },
+    {
+      "trial": 3,
+      "kind": "phi8_31",
+      "input_sha256": "d404e074fc7dc3ec6238bd780b4c2b52d928304d9aa78b469e122dbf7ab04517",
+      "expected_output_sha256": "06a6483b98792124685c43cc64ff0fd3fa0bc82f1dcab337dc2ad495aa543327"
+    },
+    {
+      "trial": 4,
+      "kind": "phi8_63",
+      "input_sha256": "6ac03dcdadcb8cfdfc997064a4daa9d41bae61442bc84eb4e3fee9645ccfa937",
+      "expected_output_sha256": "86553c7a55b345d3fe294f69269142c1eb367de46f8afb355fd885253659c4de"
+    },
+    {
+      "trial": 5,
+      "kind": "phi8_64",
+      "input_sha256": "d083d49ae5be499cb31cc41f5b5451f7e4f04e8b5fed9c999f7e0ca57bd7dc94",
+      "expected_output_sha256": "522364558b9fbf632cf8fa085afbf1906766c25dd51dc1e1215261c7aa3f0bab"
+    },
+    {
+      "trial": 6,
+      "kind": "all_zero",
+      "input_sha256": "23ba65cb93433b65e7ddcae5f8a7dd2ca232491793848644e625875c6dd6ae43",
+      "expected_output_sha256": "c8d9c102eaf05d3fda1b02dfa6e13fca73b54efedd7e6557532be52782a8ace1"
+    },
+    {
+      "trial": 7,
+      "kind": "alpha_zero",
+      "input_sha256": "ed6b27ae85346495de3c48b7566362bd6c9b9b47c0225bc67140ab4032bfec59",
+      "expected_output_sha256": "51d79aae9d0da876b638861ac76670414812ce1e6fc404760ece33b923dd5c0a"
+    },
+    {
+      "trial": 8,
+      "kind": "beta_zero",
+      "input_sha256": "129599b9dae40f37438d4e07f38f066d052451f96b1e592d5c553589678732ff",
+      "expected_output_sha256": "42e2df53a0ca98240731b22a3ac73f6a03a1c58f366d3f64909e4f2c9eaaf1a5"
+    },
+    {
+      "trial": 9,
+      "kind": "rounds_at_zero",
+      "input_sha256": "421d48f82ac31437c1350bd569060b7211e21d5620f4760677be0d3cd3ef0d81",
+      "expected_output_sha256": "2f59377bfb12c63b508594580f9abd931202ffc3b0e530ba9bf28bf7968c2f2f"
+    },
+    {
+      "trial": 10,
+      "kind": "rounds_at_one",
+      "input_sha256": "aede8be8f8f044739cf8d08bb4a38c14bac9c19ca1b1538951dbe6431bba1078",
+      "expected_output_sha256": "03883415927be3ef05da4b44f136cb12098a93054c1f96dd864e07bdb0bc0009"
+    },
+    {
+      "trial": 11,
+      "kind": "constant_partial",
+      "input_sha256": "c69be1d7b29d872f36a9ab9951fbf07233f7d74037b489c3766adca171195f9a",
+      "expected_output_sha256": "eb91363ed8491f40029fe468df55783c3e320c7841d26bb59c543b87b0649473"
+    },
+    {
+      "trial": 12,
+      "kind": "basis_partial",
+      "input_sha256": "36518416533b9d0f21b474e9e461dacafc5f2e63c072fdfc5b9dc94279be6707",
+      "expected_output_sha256": "89df2859dfaa2b4842cbbbba185c7ac7b8e5c91ba1f064747deea290a85e13bf"
+    },
+    {
+      "trial": 13,
+      "kind": "zero_partial",
+      "input_sha256": "60404a6d753a26e575a94991157962ac72d338758bec3783cd7245898c2c7067",
+      "expected_output_sha256": "7ee57108634c2abd90401be46f03e3a9d0e48a9b2a9091146e2c156bb602d023"
+    },
+    {
+      "trial": 14,
+      "kind": "top_bit_challenges",
+      "input_sha256": "d4d25f0859f7db670c2b825c4c89bcfd768b3aa83307b183be7cc55f8f12be6d",
+      "expected_output_sha256": "3d16d68dbc6b396408dea5a8675b28431f21c3d368f70135d3cd27fcc9259cbc"
+    },
+    {
+      "trial": 15,
+      "kind": "second_generic",
+      "input_sha256": "707d7c79068efbf5b80e77bdf5062cc7e6221d7c33e7494b18ca79d73649224d",
+      "expected_output_sha256": "9058b1745b6bd0031c3ed19f460ab3c733fc81f987b72a7097498608cb5bfb96"
+    }
+  ],
+  "input_layout": {
+    "proof_round_pair_words": 16,
+    "proof_partial_words": 64,
+    "derived_zerocheck_claim_words": 36,
+    "derived_alpha_beta_words": 2,
+    "derived_round_words": 8,
+    "derived_skip_words": 1,
+    "total_words": 127
+  },
+  "output_layout": {
+    "running": {
+      "word": 0,
+      "count": 9
+    },
+    "w": {
+      "word": 9,
+      "count": 1
+    },
+    "rr": {
+      "word": 10,
+      "count": 8
+    },
+    "x_inner": {
+      "word": 18,
+      "count": 8
+    },
+    "x_outer": {
+      "word": 26,
+      "count": 8
+    },
+    "ab_claim": {
+      "word": 34,
+      "count": 18
+    },
+    "c_claim": {
+      "word": 52,
+      "count": 18
+    },
+    "matrix_assertion": {
+      "word": 70,
+      "count": 93
+    },
+    "arithmetic_acceptance_bits": 0
+  },
+  "acceptance": {
+    "semantics": "Arithmetic claim derivation without an acceptance predicate",
+    "matrix_discharge_pending": true,
+    "complete_verifier_garbled": false
+  }
+}

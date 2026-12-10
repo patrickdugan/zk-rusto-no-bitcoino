@@ -1,0 +1,13 @@
+{
+  "schema": "pqgc01b-gf128-bristol/v1",
+  "inputs": 256,
+  "outputs": 128,
+  "bit_order": "least significant bit first, a then b",
+  "gates": 24679,
+  "wires": 24935,
+  "and_gates": 837,
+  "xor_gates": 23842,
+  "parsed_evaluation_cases": 400,
+  "output_copy_xors": 129,
+  "scope": "Deterministic Bristol Fashion primitive; independent parser/evaluator checks, composed symbolic certificate in staged probe; no complete verifier or garbled ciphertext."
+}

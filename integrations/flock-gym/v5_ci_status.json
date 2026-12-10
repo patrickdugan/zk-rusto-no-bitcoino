@@ -1,0 +1,18 @@
+{
+  "schema": "pqgc01b-v5-ci-status/v1",
+  "head": "171c88246c60ae96d199339dee8d47a2af6b3a4f",
+  "run": 48042803938,
+  "conclusion": "success",
+  "primitive_job": 147396201533,
+  "native_job": 147396202077,
+  "root_rust_ci": "success",
+  "primitive_artifact": {
+    "id": 16159112647,
+    "github_reported_zip_digest": "sha256:8182ddd2a596c8942c6fbe295273e5b8340925b37ad864b19853cc5ba994afee"
+  },
+  "native_artifact": {
+    "id": 16159606982,
+    "github_reported_zip_digest": "sha256:b1ccb24e6c2fdeb0f87f24ddcd5630acd6502d71edd82e93a8c1e9e7a1fa42de"
+  },
+  "independent_zip_rehash": false
+}

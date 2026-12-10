@@ -1,0 +1,21 @@
+{
+  "schema": "pqgc01b-row-tensor-dp/v1",
+  "cases": 144,
+  "assertions": 816,
+  "exhaustive_candidate_orders": 9960,
+  "synthetic_baseline_products": 4767,
+  "synthetic_dp_products": 4092,
+  "layout_prediction": {
+    "active_rows": 11707,
+    "baseline_products": 16320,
+    "shared_all_products": 11961,
+    "dp_products": 11801,
+    "shared_prefix_mask": 248,
+    "remaining_order": [
+      1,
+      2,
+      0
+    ]
+  },
+  "scope": "Exact sparse tensor identity and minimum multiplication count within shared-prefix plus one-coordinate expansion family; contiguous layout prediction requires actual CSC native verification."
+}

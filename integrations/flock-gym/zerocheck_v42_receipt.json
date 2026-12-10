@@ -1,0 +1,311 @@
+{
+  "schema": "pqgc01b-zerocheck-registration/v42",
+  "base_commit": "16663b6fda0189005eb9e15a5466bc8218328bf2",
+  "upstream": "d5050a6baaccec3270c0609dd74c9f8d75dd5f24",
+  "circuit": {
+    "schema": "pqgc01b-zerocheck-arithmetic/v42",
+    "inputs": 24192,
+    "outputs": 11267,
+    "gates": 5218269,
+    "ands": 144498,
+    "xors": 5073771,
+    "serialized_bytes": 62664320,
+    "conditional_ciphertext_bytes": 2311968,
+    "interpolationProducts": 127,
+    "roundProducts": 51,
+    "batchProducts": 24,
+    "primitiveProducts": 202,
+    "inverseCalls": 1,
+    "inverseAnds": 6750,
+    "zeroDetectionAnds": 1143,
+    "equalityAnds": 254,
+    "conjunctionAnds": 1,
+    "linearGates": 57046,
+    "compiledLinearMaps": [
+      {
+        "name": "T/0",
+        "xors": 0,
+        "width": 2,
+        "depth": 0
+      },
+      {
+        "name": "T/1",
+        "xors": 3690,
+        "width": 6,
+        "depth": 10
+      },
+      {
+        "name": "T/2",
+        "xors": 3699,
+        "width": 6,
+        "depth": 10
+      },
+      {
+        "name": "T/3",
+        "xors": 3691,
+        "width": 6,
+        "depth": 10
+      },
+      {
+        "name": "T/4",
+        "xors": 3694,
+        "width": 6,
+        "depth": 10
+      },
+      {
+        "name": "T/5",
+        "xors": 3687,
+        "width": 6,
+        "depth": 10
+      },
+      {
+        "name": "T/6",
+        "xors": 3691,
+        "width": 6,
+        "depth": 10
+      },
+      {
+        "name": "scale/1cf7a0fe8922c83fd8a5ae31928b4da1",
+        "xors": 3780,
+        "width": 6,
+        "depth": 10
+      },
+      {
+        "name": "scale/dcb364640a222fe6b8330483c2e9848",
+        "xors": 3754,
+        "width": 5,
+        "depth": 9
+      },
+      {
+        "name": "square-plus",
+        "xors": 317,
+        "width": 4,
+        "depth": 3
+      },
+      {
+        "name": "scale/ffdb65d9987f058ca0415e708193f42a",
+        "xors": 3683,
+        "width": 5,
+        "depth": 9
+      },
+      {
+        "name": "scale/3d5bd35c94646a247573da4a5f7710ec",
+        "xors": 3752,
+        "width": 6,
+        "depth": 10
+      },
+      {
+        "name": "scale/44020450758a036626cb812e5dc6f8a5",
+        "xors": 3680,
+        "width": 6,
+        "depth": 9
+      },
+      {
+        "name": "scale/a72ec17764d7ced55e2f716f4ede412e",
+        "xors": 3691,
+        "width": 5,
+        "depth": 9
+      },
+      {
+        "name": "scale/ffffffffffffffffffffffffffffff83",
+        "xors": 1343,
+        "width": 12,
+        "depth": 15
+      },
+      {
+        "name": "scale/3",
+        "xors": 131,
+        "width": 2,
+        "depth": 2
+      },
+      {
+        "name": "scale/5555555555555555555555555555557f",
+        "xors": 1110,
+        "width": 12,
+        "depth": 15
+      },
+      {
+        "name": "scale/5",
+        "xors": 133,
+        "width": 2,
+        "depth": 2
+      },
+      {
+        "name": "scale/eeeeeeeeeeeeeeeeeeeeeeeeeeeeee9a",
+        "xors": 2069,
+        "width": 12,
+        "depth": 15
+      },
+      {
+        "name": "scale/11",
+        "xors": 138,
+        "width": 2,
+        "depth": 3
+      },
+      {
+        "name": "scale/d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3b9",
+        "xors": 2410,
+        "width": 12,
+        "depth": 12
+      },
+      {
+        "name": "scale/101",
+        "xors": 148,
+        "width": 2,
+        "depth": 3
+      }
+    ],
+    "gateChecks": 5218269,
+    "outputBitChecks": 180272,
+    "fixtures": 16,
+    "accepted": 13,
+    "scope": "Fixed Phi8 zerocheck arithmetic, exact native inv(0)=0, computed batch inverses, proof final-C equality and final AB equality. Transcript binding is composed separately."
+  },
+  "netlist_sha256": "4c31cecb3ce90c34d0613a14d816203310c454e9429e25240da748a642457d79",
+  "fixtures": [
+    {
+      "trial": 0,
+      "kind": "honest",
+      "accept": 1,
+      "c_equal": 1,
+      "ab_equal": 1,
+      "input_sha256": "c5642e1cb6c4a68ad5e1a0f7dc11c912fe5ff5b958699543b2c385ff2eeb16e8",
+      "expected_output_sha256": "b86405014118ce845daa11cf3f4f617622484ca3ce215c92d90c92a3d2a7c4a9"
+    },
+    {
+      "trial": 1,
+      "kind": "final_c",
+      "accept": 0,
+      "c_equal": 0,
+      "ab_equal": 1,
+      "input_sha256": "d64b66b595cca9a445de20251f3970b2bf6a2b51a58b29db1c8054b4764df015",
+      "expected_output_sha256": "748cdc3307a527e72613f39de661fa7a07b9718fe76c84e1d5ec4efe85b691cc"
+    },
+    {
+      "trial": 2,
+      "kind": "final_a",
+      "accept": 0,
+      "c_equal": 1,
+      "ab_equal": 0,
+      "input_sha256": "0566b5b93ddaa61ffc602fed97ad8130b237f9059b76d3d1b715ce74fccff883",
+      "expected_output_sha256": "58f1aefd5bc18831bb627910f0292fc63ad1832688d21ef3ce73c1be0050fc93"
+    },
+    {
+      "trial": 3,
+      "kind": "all_outer_denominators_zero",
+      "accept": 1,
+      "c_equal": 1,
+      "ab_equal": 1,
+      "input_sha256": "c996d8a4f857bd49dd9cb5fdffacce8929b329bf65e6f8a6790ee02c07bf2510",
+      "expected_output_sha256": "d03ebdd634c2709c6fb3e04bffb4dc2c2c0a0f61ac531524110ef644e5af8277"
+    },
+    {
+      "trial": 4,
+      "kind": "one_outer_denominator_zero",
+      "accept": 1,
+      "c_equal": 1,
+      "ab_equal": 1,
+      "input_sha256": "63822c355b7f0eb7ada309db8403766900ab5b75bcda03a0f42392f9af3f3ac4",
+      "expected_output_sha256": "94c8b5065e8207c4c941e9952995e5edd51033705b3d0eba8882333823b5f41d"
+    },
+    {
+      "trial": 5,
+      "kind": "node_s_first",
+      "accept": 1,
+      "c_equal": 1,
+      "ab_equal": 1,
+      "input_sha256": "f39af3b5fe66d75b9eeaa137b7387b41e0b907d799a4e08a7005eaaf2e83c776",
+      "expected_output_sha256": "2855af107c2b5dda491bd87202248f2373c7df18e2e8f77260eac0fd08627dcf"
+    },
+    {
+      "trial": 6,
+      "kind": "node_s_last",
+      "accept": 1,
+      "c_equal": 1,
+      "ab_equal": 1,
+      "input_sha256": "644fc72597332a75abff6e09703b8d28ce34296690b1a4c2a7b5e5b35ff0c634",
+      "expected_output_sha256": "b5fcc53f977550aac977bf7d12ebde2ca768ed7d056c211d1689a9b81b707841"
+    },
+    {
+      "trial": 7,
+      "kind": "node_lambda_first",
+      "accept": 1,
+      "c_equal": 1,
+      "ab_equal": 1,
+      "input_sha256": "447960b0a87f537818a3dfaf30fde47a066951c81f22a1082b3db8358f23df51",
+      "expected_output_sha256": "2c6ae97757120ebf86707366f06124fd1e81e9e6a81125d836a9a58a6c885b61"
+    },
+    {
+      "trial": 8,
+      "kind": "node_lambda_last",
+      "accept": 1,
+      "c_equal": 1,
+      "ab_equal": 1,
+      "input_sha256": "6c1e609c3335d46a2efd9344525debcd9af2e57d22057dd1fbe98d55248da556",
+      "expected_output_sha256": "b2f99a2a39b9e414c244e070cc3b5fe144fd83d7e44e6c42768eac2a9232cab6"
+    },
+    {
+      "trial": 9,
+      "kind": "outside_phi128",
+      "accept": 1,
+      "c_equal": 1,
+      "ab_equal": 1,
+      "input_sha256": "8dce4bf6467bafa3744df8d9ac697be6a577318e6bb02e8491f1e86c43eebd93",
+      "expected_output_sha256": "84c343557b89e13129ec501712932535328b11ccdb10d5c62b37978ef5dbd9eb"
+    },
+    {
+      "trial": 10,
+      "kind": "zero_c_vector",
+      "accept": 1,
+      "c_equal": 1,
+      "ab_equal": 1,
+      "input_sha256": "0dc3f1103c2f2d3fc908f04debca5cfef11040c5b5dd4705b483e38033c2fa83",
+      "expected_output_sha256": "287e382b4f7a2b9618bbdf3ae7f67aad2ac34429d8e4b9f94dd37f283520310d"
+    },
+    {
+      "trial": 11,
+      "kind": "mixed_zero_denominators",
+      "accept": 1,
+      "c_equal": 1,
+      "ab_equal": 1,
+      "input_sha256": "a592ce58efe345355a2c7c6d882f03fc8d909a8beee2a34270a4e334e5307aa9",
+      "expected_output_sha256": "c9c734c2da6b199fa409dc235466286fb85bbfafe7912d8681c83bf647ac7b52"
+    },
+    {
+      "trial": 12,
+      "kind": "zero_denominator_nonzero_numerator",
+      "accept": 1,
+      "c_equal": 1,
+      "ab_equal": 1,
+      "input_sha256": "f0339bf88b29c22d77c578980c3b74dd32f914faccc9c67d37c8fcdec71b1918",
+      "expected_output_sha256": "c55028d780c75cc8ed59d2963108d5b2a1c901cd011a65cd1872dcdc4e8d3425"
+    },
+    {
+      "trial": 13,
+      "kind": "random_second",
+      "accept": 1,
+      "c_equal": 1,
+      "ab_equal": 1,
+      "input_sha256": "c51e27a4ade1736f40b453bea50705c90abd75e5412e98d2b6ea40ec0951c1c9",
+      "expected_output_sha256": "f5106d46b214a361f67ceac8c6e1c71949dc35bbfcf3e5768e7c7bac1aab3f5c"
+    },
+    {
+      "trial": 14,
+      "kind": "random_third",
+      "accept": 1,
+      "c_equal": 1,
+      "ab_equal": 1,
+      "input_sha256": "34768568bc7cf49311af2e7b92856253e0af36118bd63de2042e46064890934e",
+      "expected_output_sha256": "efe9a5cd724e72445f44561a99507097b6e4b26196c37b3dd4bc7a0c2be27cc1"
+    },
+    {
+      "trial": 15,
+      "kind": "last_round_one",
+      "accept": 0,
+      "c_equal": 1,
+      "ab_equal": 0,
+      "input_sha256": "d64a3d3fb609e49780deed31b3fa9e3940e9e831e859bfbea2ac5c27360e0c38",
+      "expected_output_sha256": "7fc922ab96f93cae5619794ace50647d3706a6e16cb9eeb99b33aa43b47eb0fb"
+    }
+  ]
+}

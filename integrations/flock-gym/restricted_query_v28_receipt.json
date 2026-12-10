@@ -1,0 +1,3650 @@
+{
+  "schema": "pqgc01b-restricted-query-scalar/v28",
+  "rows": [
+    {
+      "profile": "slim",
+      "level": 0,
+      "d": 11,
+      "q": 119,
+      "log_cols": 9,
+      "fixed": 6,
+      "residual_log": 3,
+      "restricted_scalar_calls": 1547,
+      "constant_scalar_calls": 832,
+      "identity_full_products": 119,
+      "baseline_scalar_ands": 2088450,
+      "specialized_scalar_ands": 500478,
+      "and_savings": 1759689,
+      "table_savings_bytes_16": 28155024,
+      "details": [
+        {
+          "stratum_depth": 6,
+          "low_bits": 5,
+          "k": 0,
+          "kind": "prefix",
+          "calls": 64,
+          "ands_per_base_product": 352,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 6,
+          "low_bits": 5,
+          "k": 1,
+          "kind": "prefix",
+          "calls": 64,
+          "ands_per_base_product": 416,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 6,
+          "low_bits": 5,
+          "k": 2,
+          "kind": "prefix",
+          "calls": 64,
+          "ands_per_base_product": 384,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 6,
+          "low_bits": 5,
+          "k": 3,
+          "kind": "prefix",
+          "calls": 64,
+          "ands_per_base_product": 256,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 6,
+          "low_bits": 5,
+          "k": 4,
+          "kind": "prefix",
+          "calls": 64,
+          "ands_per_base_product": 128,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 6,
+          "low_bits": 5,
+          "k": 5,
+          "kind": "prefix",
+          "calls": 64,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 6,
+          "low_bits": 5,
+          "k": 6,
+          "kind": "suffix",
+          "calls": 64,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 6,
+          "low_bits": 5,
+          "k": 7,
+          "kind": "suffix",
+          "calls": 128,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 6,
+          "low_bits": 5,
+          "k": 8,
+          "kind": "suffix",
+          "calls": 256,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 5,
+          "low_bits": 6,
+          "k": 0,
+          "kind": "prefix",
+          "calls": 32,
+          "ands_per_base_product": 384,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 5,
+          "low_bits": 6,
+          "k": 1,
+          "kind": "prefix",
+          "calls": 32,
+          "ands_per_base_product": 472,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 5,
+          "low_bits": 6,
+          "k": 2,
+          "kind": "prefix",
+          "calls": 32,
+          "ands_per_base_product": 512,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 5,
+          "low_bits": 6,
+          "k": 3,
+          "kind": "prefix",
+          "calls": 32,
+          "ands_per_base_product": 384,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 5,
+          "low_bits": 6,
+          "k": 4,
+          "kind": "prefix",
+          "calls": 32,
+          "ands_per_base_product": 256,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 5,
+          "low_bits": 6,
+          "k": 5,
+          "kind": "prefix",
+          "calls": 32,
+          "ands_per_base_product": 128,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 5,
+          "low_bits": 6,
+          "k": 6,
+          "kind": "suffix",
+          "calls": 32,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 5,
+          "low_bits": 6,
+          "k": 7,
+          "kind": "suffix",
+          "calls": 64,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 5,
+          "low_bits": 6,
+          "k": 8,
+          "kind": "suffix",
+          "calls": 128,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 4,
+          "low_bits": 7,
+          "k": 0,
+          "kind": "prefix",
+          "calls": 16,
+          "ands_per_base_product": 416,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 4,
+          "low_bits": 7,
+          "k": 1,
+          "kind": "prefix",
+          "calls": 16,
+          "ands_per_base_product": 520,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 4,
+          "low_bits": 7,
+          "k": 2,
+          "kind": "prefix",
+          "calls": 16,
+          "ands_per_base_product": 608,
+          "strategy": "restricted-crt675"
+        },
+        {
+          "stratum_depth": 4,
+          "low_bits": 7,
+          "k": 3,
+          "kind": "prefix",
+          "calls": 16,
+          "ands_per_base_product": 512,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 4,
+          "low_bits": 7,
+          "k": 4,
+          "kind": "prefix",
+          "calls": 16,
+          "ands_per_base_product": 384,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 4,
+          "low_bits": 7,
+          "k": 5,
+          "kind": "prefix",
+          "calls": 16,
+          "ands_per_base_product": 256,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 4,
+          "low_bits": 7,
+          "k": 6,
+          "kind": "suffix",
+          "calls": 16,
+          "ands_per_base_product": 128,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 4,
+          "low_bits": 7,
+          "k": 7,
+          "kind": "suffix",
+          "calls": 32,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 4,
+          "low_bits": 7,
+          "k": 8,
+          "kind": "suffix",
+          "calls": 64,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 2,
+          "low_bits": 9,
+          "k": 0,
+          "kind": "prefix",
+          "calls": 4,
+          "ands_per_base_product": 496,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 2,
+          "low_bits": 9,
+          "k": 1,
+          "kind": "prefix",
+          "calls": 4,
+          "ands_per_base_product": 624,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 2,
+          "low_bits": 9,
+          "k": 2,
+          "kind": "prefix",
+          "calls": 4,
+          "ands_per_base_product": 623,
+          "strategy": "restricted-crt675"
+        },
+        {
+          "stratum_depth": 2,
+          "low_bits": 9,
+          "k": 3,
+          "kind": "prefix",
+          "calls": 4,
+          "ands_per_base_product": 584,
+          "strategy": "restricted-crt675"
+        },
+        {
+          "stratum_depth": 2,
+          "low_bits": 9,
+          "k": 4,
+          "kind": "prefix",
+          "calls": 4,
+          "ands_per_base_product": 634,
+          "strategy": "restricted-crt675"
+        },
+        {
+          "stratum_depth": 2,
+          "low_bits": 9,
+          "k": 5,
+          "kind": "prefix",
+          "calls": 4,
+          "ands_per_base_product": 512,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 2,
+          "low_bits": 9,
+          "k": 6,
+          "kind": "suffix",
+          "calls": 4,
+          "ands_per_base_product": 384,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 2,
+          "low_bits": 9,
+          "k": 7,
+          "kind": "suffix",
+          "calls": 8,
+          "ands_per_base_product": 256,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 2,
+          "low_bits": 9,
+          "k": 8,
+          "kind": "suffix",
+          "calls": 16,
+          "ands_per_base_product": 128,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 1,
+          "low_bits": 10,
+          "k": 0,
+          "kind": "prefix",
+          "calls": 2,
+          "ands_per_base_product": 528,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 1,
+          "low_bits": 10,
+          "k": 1,
+          "kind": "prefix",
+          "calls": 2,
+          "ands_per_base_product": 643,
+          "strategy": "restricted-crt675"
+        },
+        {
+          "stratum_depth": 1,
+          "low_bits": 10,
+          "k": 2,
+          "kind": "prefix",
+          "calls": 2,
+          "ands_per_base_product": 623,
+          "strategy": "restricted-crt675"
+        },
+        {
+          "stratum_depth": 1,
+          "low_bits": 10,
+          "k": 3,
+          "kind": "prefix",
+          "calls": 2,
+          "ands_per_base_product": 584,
+          "strategy": "restricted-crt675"
+        },
+        {
+          "stratum_depth": 1,
+          "low_bits": 10,
+          "k": 4,
+          "kind": "prefix",
+          "calls": 2,
+          "ands_per_base_product": 650,
+          "strategy": "restricted-crt675"
+        },
+        {
+          "stratum_depth": 1,
+          "low_bits": 10,
+          "k": 5,
+          "kind": "prefix",
+          "calls": 2,
+          "ands_per_base_product": 640,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 1,
+          "low_bits": 10,
+          "k": 6,
+          "kind": "suffix",
+          "calls": 2,
+          "ands_per_base_product": 512,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 1,
+          "low_bits": 10,
+          "k": 7,
+          "kind": "suffix",
+          "calls": 4,
+          "ands_per_base_product": 384,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 1,
+          "low_bits": 10,
+          "k": 8,
+          "kind": "suffix",
+          "calls": 8,
+          "ands_per_base_product": 256,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 0,
+          "low_bits": 11,
+          "k": 0,
+          "kind": "prefix",
+          "calls": 1,
+          "ands_per_base_product": 560,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 0,
+          "low_bits": 11,
+          "k": 1,
+          "kind": "prefix",
+          "calls": 1,
+          "ands_per_base_product": 643,
+          "strategy": "restricted-crt675"
+        },
+        {
+          "stratum_depth": 0,
+          "low_bits": 11,
+          "k": 2,
+          "kind": "prefix",
+          "calls": 1,
+          "ands_per_base_product": 623,
+          "strategy": "restricted-crt675"
+        },
+        {
+          "stratum_depth": 0,
+          "low_bits": 11,
+          "k": 3,
+          "kind": "prefix",
+          "calls": 1,
+          "ands_per_base_product": 584,
+          "strategy": "restricted-crt675"
+        },
+        {
+          "stratum_depth": 0,
+          "low_bits": 11,
+          "k": 4,
+          "kind": "prefix",
+          "calls": 1,
+          "ands_per_base_product": 663,
+          "strategy": "restricted-crt675"
+        },
+        {
+          "stratum_depth": 0,
+          "low_bits": 11,
+          "k": 5,
+          "kind": "prefix",
+          "calls": 1,
+          "ands_per_base_product": 658,
+          "strategy": "restricted-crt675"
+        },
+        {
+          "stratum_depth": 0,
+          "low_bits": 11,
+          "k": 6,
+          "kind": "suffix",
+          "calls": 1,
+          "ands_per_base_product": 640,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 0,
+          "low_bits": 11,
+          "k": 7,
+          "kind": "suffix",
+          "calls": 2,
+          "ands_per_base_product": 512,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 0,
+          "low_bits": 11,
+          "k": 8,
+          "kind": "suffix",
+          "calls": 4,
+          "ands_per_base_product": 384,
+          "strategy": "bit-select"
+        }
+      ]
+    },
+    {
+      "profile": "slim",
+      "level": 1,
+      "d": 10,
+      "q": 60,
+      "log_cols": 6,
+      "fixed": 3,
+      "residual_log": 3,
+      "restricted_scalar_calls": 600,
+      "constant_scalar_calls": 128,
+      "identity_full_products": 60,
+      "baseline_scalar_ands": 810000,
+      "specialized_scalar_ands": 294904,
+      "and_savings": 601676,
+      "table_savings_bytes_16": 9626816,
+      "details": [
+        {
+          "stratum_depth": 5,
+          "low_bits": 5,
+          "k": 0,
+          "kind": "prefix",
+          "calls": 32,
+          "ands_per_base_product": 352,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 5,
+          "low_bits": 5,
+          "k": 1,
+          "kind": "prefix",
+          "calls": 32,
+          "ands_per_base_product": 416,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 5,
+          "low_bits": 5,
+          "k": 2,
+          "kind": "prefix",
+          "calls": 32,
+          "ands_per_base_product": 384,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 5,
+          "low_bits": 5,
+          "k": 3,
+          "kind": "suffix",
+          "calls": 32,
+          "ands_per_base_product": 256,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 5,
+          "low_bits": 5,
+          "k": 4,
+          "kind": "suffix",
+          "calls": 64,
+          "ands_per_base_product": 128,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 5,
+          "low_bits": 5,
+          "k": 5,
+          "kind": "suffix",
+          "calls": 128,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 4,
+          "low_bits": 6,
+          "k": 0,
+          "kind": "prefix",
+          "calls": 16,
+          "ands_per_base_product": 384,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 4,
+          "low_bits": 6,
+          "k": 1,
+          "kind": "prefix",
+          "calls": 16,
+          "ands_per_base_product": 472,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 4,
+          "low_bits": 6,
+          "k": 2,
+          "kind": "prefix",
+          "calls": 16,
+          "ands_per_base_product": 512,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 4,
+          "low_bits": 6,
+          "k": 3,
+          "kind": "suffix",
+          "calls": 16,
+          "ands_per_base_product": 384,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 4,
+          "low_bits": 6,
+          "k": 4,
+          "kind": "suffix",
+          "calls": 32,
+          "ands_per_base_product": 256,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 4,
+          "low_bits": 6,
+          "k": 5,
+          "kind": "suffix",
+          "calls": 64,
+          "ands_per_base_product": 128,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 3,
+          "low_bits": 7,
+          "k": 0,
+          "kind": "prefix",
+          "calls": 8,
+          "ands_per_base_product": 416,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 3,
+          "low_bits": 7,
+          "k": 1,
+          "kind": "prefix",
+          "calls": 8,
+          "ands_per_base_product": 520,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 3,
+          "low_bits": 7,
+          "k": 2,
+          "kind": "prefix",
+          "calls": 8,
+          "ands_per_base_product": 608,
+          "strategy": "restricted-crt675"
+        },
+        {
+          "stratum_depth": 3,
+          "low_bits": 7,
+          "k": 3,
+          "kind": "suffix",
+          "calls": 8,
+          "ands_per_base_product": 512,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 3,
+          "low_bits": 7,
+          "k": 4,
+          "kind": "suffix",
+          "calls": 16,
+          "ands_per_base_product": 384,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 3,
+          "low_bits": 7,
+          "k": 5,
+          "kind": "suffix",
+          "calls": 32,
+          "ands_per_base_product": 256,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 2,
+          "low_bits": 8,
+          "k": 0,
+          "kind": "prefix",
+          "calls": 4,
+          "ands_per_base_product": 432,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 2,
+          "low_bits": 8,
+          "k": 1,
+          "kind": "prefix",
+          "calls": 4,
+          "ands_per_base_product": 552,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 2,
+          "low_bits": 8,
+          "k": 2,
+          "kind": "prefix",
+          "calls": 4,
+          "ands_per_base_product": 623,
+          "strategy": "restricted-crt675"
+        },
+        {
+          "stratum_depth": 2,
+          "low_bits": 8,
+          "k": 3,
+          "kind": "suffix",
+          "calls": 4,
+          "ands_per_base_product": 584,
+          "strategy": "restricted-crt675"
+        },
+        {
+          "stratum_depth": 2,
+          "low_bits": 8,
+          "k": 4,
+          "kind": "suffix",
+          "calls": 8,
+          "ands_per_base_product": 512,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 2,
+          "low_bits": 8,
+          "k": 5,
+          "kind": "suffix",
+          "calls": 16,
+          "ands_per_base_product": 384,
+          "strategy": "bit-select"
+        }
+      ]
+    },
+    {
+      "profile": "slim",
+      "level": 2,
+      "d": 9,
+      "q": 41,
+      "log_cols": 3,
+      "fixed": 0,
+      "residual_log": 3,
+      "restricted_scalar_calls": 287,
+      "constant_scalar_calls": 0,
+      "identity_full_products": 0,
+      "baseline_scalar_ands": 387450,
+      "specialized_scalar_ands": 189464,
+      "and_savings": 197986,
+      "table_savings_bytes_16": 3167776,
+      "details": [
+        {
+          "stratum_depth": 5,
+          "low_bits": 4,
+          "k": 0,
+          "kind": "suffix",
+          "calls": 32,
+          "ands_per_base_product": 288,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 5,
+          "low_bits": 4,
+          "k": 1,
+          "kind": "suffix",
+          "calls": 64,
+          "ands_per_base_product": 336,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 5,
+          "low_bits": 4,
+          "k": 2,
+          "kind": "suffix",
+          "calls": 128,
+          "ands_per_base_product": 256,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 3,
+          "low_bits": 6,
+          "k": 0,
+          "kind": "suffix",
+          "calls": 8,
+          "ands_per_base_product": 384,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 3,
+          "low_bits": 6,
+          "k": 1,
+          "kind": "suffix",
+          "calls": 16,
+          "ands_per_base_product": 472,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 3,
+          "low_bits": 6,
+          "k": 2,
+          "kind": "suffix",
+          "calls": 32,
+          "ands_per_base_product": 512,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 0,
+          "low_bits": 9,
+          "k": 0,
+          "kind": "suffix",
+          "calls": 1,
+          "ands_per_base_product": 496,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 0,
+          "low_bits": 9,
+          "k": 1,
+          "kind": "suffix",
+          "calls": 2,
+          "ands_per_base_product": 624,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 0,
+          "low_bits": 9,
+          "k": 2,
+          "kind": "suffix",
+          "calls": 4,
+          "ands_per_base_product": 623,
+          "strategy": "restricted-crt675"
+        }
+      ]
+    },
+    {
+      "profile": "fast",
+      "level": 0,
+      "d": 10,
+      "q": 244,
+      "log_cols": 9,
+      "fixed": 6,
+      "residual_log": 3,
+      "restricted_scalar_calls": 3172,
+      "constant_scalar_calls": 2240,
+      "identity_full_products": 244,
+      "baseline_scalar_ands": 4282200,
+      "specialized_scalar_ands": 488312,
+      "and_savings": 4145980,
+      "table_savings_bytes_16": 66335680,
+      "details": [
+        {
+          "stratum_depth": 7,
+          "low_bits": 3,
+          "k": 0,
+          "kind": "prefix",
+          "calls": 128,
+          "ands_per_base_product": 256,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 7,
+          "low_bits": 3,
+          "k": 1,
+          "kind": "prefix",
+          "calls": 128,
+          "ands_per_base_product": 256,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 7,
+          "low_bits": 3,
+          "k": 2,
+          "kind": "prefix",
+          "calls": 128,
+          "ands_per_base_product": 128,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 7,
+          "low_bits": 3,
+          "k": 3,
+          "kind": "prefix",
+          "calls": 128,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 7,
+          "low_bits": 3,
+          "k": 4,
+          "kind": "prefix",
+          "calls": 128,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 7,
+          "low_bits": 3,
+          "k": 5,
+          "kind": "prefix",
+          "calls": 128,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 7,
+          "low_bits": 3,
+          "k": 6,
+          "kind": "suffix",
+          "calls": 128,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 7,
+          "low_bits": 3,
+          "k": 7,
+          "kind": "suffix",
+          "calls": 256,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 7,
+          "low_bits": 3,
+          "k": 8,
+          "kind": "suffix",
+          "calls": 512,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 6,
+          "low_bits": 4,
+          "k": 0,
+          "kind": "prefix",
+          "calls": 64,
+          "ands_per_base_product": 288,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 6,
+          "low_bits": 4,
+          "k": 1,
+          "kind": "prefix",
+          "calls": 64,
+          "ands_per_base_product": 336,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 6,
+          "low_bits": 4,
+          "k": 2,
+          "kind": "prefix",
+          "calls": 64,
+          "ands_per_base_product": 256,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 6,
+          "low_bits": 4,
+          "k": 3,
+          "kind": "prefix",
+          "calls": 64,
+          "ands_per_base_product": 128,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 6,
+          "low_bits": 4,
+          "k": 4,
+          "kind": "prefix",
+          "calls": 64,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 6,
+          "low_bits": 4,
+          "k": 5,
+          "kind": "prefix",
+          "calls": 64,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 6,
+          "low_bits": 4,
+          "k": 6,
+          "kind": "suffix",
+          "calls": 64,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 6,
+          "low_bits": 4,
+          "k": 7,
+          "kind": "suffix",
+          "calls": 128,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 6,
+          "low_bits": 4,
+          "k": 8,
+          "kind": "suffix",
+          "calls": 256,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 5,
+          "low_bits": 5,
+          "k": 0,
+          "kind": "prefix",
+          "calls": 32,
+          "ands_per_base_product": 352,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 5,
+          "low_bits": 5,
+          "k": 1,
+          "kind": "prefix",
+          "calls": 32,
+          "ands_per_base_product": 416,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 5,
+          "low_bits": 5,
+          "k": 2,
+          "kind": "prefix",
+          "calls": 32,
+          "ands_per_base_product": 384,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 5,
+          "low_bits": 5,
+          "k": 3,
+          "kind": "prefix",
+          "calls": 32,
+          "ands_per_base_product": 256,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 5,
+          "low_bits": 5,
+          "k": 4,
+          "kind": "prefix",
+          "calls": 32,
+          "ands_per_base_product": 128,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 5,
+          "low_bits": 5,
+          "k": 5,
+          "kind": "prefix",
+          "calls": 32,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 5,
+          "low_bits": 5,
+          "k": 6,
+          "kind": "suffix",
+          "calls": 32,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 5,
+          "low_bits": 5,
+          "k": 7,
+          "kind": "suffix",
+          "calls": 64,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 5,
+          "low_bits": 5,
+          "k": 8,
+          "kind": "suffix",
+          "calls": 128,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 4,
+          "low_bits": 6,
+          "k": 0,
+          "kind": "prefix",
+          "calls": 16,
+          "ands_per_base_product": 384,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 4,
+          "low_bits": 6,
+          "k": 1,
+          "kind": "prefix",
+          "calls": 16,
+          "ands_per_base_product": 472,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 4,
+          "low_bits": 6,
+          "k": 2,
+          "kind": "prefix",
+          "calls": 16,
+          "ands_per_base_product": 512,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 4,
+          "low_bits": 6,
+          "k": 3,
+          "kind": "prefix",
+          "calls": 16,
+          "ands_per_base_product": 384,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 4,
+          "low_bits": 6,
+          "k": 4,
+          "kind": "prefix",
+          "calls": 16,
+          "ands_per_base_product": 256,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 4,
+          "low_bits": 6,
+          "k": 5,
+          "kind": "prefix",
+          "calls": 16,
+          "ands_per_base_product": 128,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 4,
+          "low_bits": 6,
+          "k": 6,
+          "kind": "suffix",
+          "calls": 16,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 4,
+          "low_bits": 6,
+          "k": 7,
+          "kind": "suffix",
+          "calls": 32,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 4,
+          "low_bits": 6,
+          "k": 8,
+          "kind": "suffix",
+          "calls": 64,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 2,
+          "low_bits": 8,
+          "k": 0,
+          "kind": "prefix",
+          "calls": 4,
+          "ands_per_base_product": 432,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 2,
+          "low_bits": 8,
+          "k": 1,
+          "kind": "prefix",
+          "calls": 4,
+          "ands_per_base_product": 552,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 2,
+          "low_bits": 8,
+          "k": 2,
+          "kind": "prefix",
+          "calls": 4,
+          "ands_per_base_product": 623,
+          "strategy": "restricted-crt675"
+        },
+        {
+          "stratum_depth": 2,
+          "low_bits": 8,
+          "k": 3,
+          "kind": "prefix",
+          "calls": 4,
+          "ands_per_base_product": 584,
+          "strategy": "restricted-crt675"
+        },
+        {
+          "stratum_depth": 2,
+          "low_bits": 8,
+          "k": 4,
+          "kind": "prefix",
+          "calls": 4,
+          "ands_per_base_product": 512,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 2,
+          "low_bits": 8,
+          "k": 5,
+          "kind": "prefix",
+          "calls": 4,
+          "ands_per_base_product": 384,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 2,
+          "low_bits": 8,
+          "k": 6,
+          "kind": "suffix",
+          "calls": 4,
+          "ands_per_base_product": 256,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 2,
+          "low_bits": 8,
+          "k": 7,
+          "kind": "suffix",
+          "calls": 8,
+          "ands_per_base_product": 128,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 2,
+          "low_bits": 8,
+          "k": 8,
+          "kind": "suffix",
+          "calls": 16,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        }
+      ]
+    },
+    {
+      "profile": "fast",
+      "level": 1,
+      "d": 8,
+      "q": 119,
+      "log_cols": 6,
+      "fixed": 3,
+      "residual_log": 3,
+      "restricted_scalar_calls": 1190,
+      "constant_scalar_calls": 832,
+      "identity_full_products": 119,
+      "baseline_scalar_ands": 1606500,
+      "specialized_scalar_ands": 161278,
+      "and_savings": 1616939,
+      "table_savings_bytes_16": 25871024,
+      "details": [
+        {
+          "stratum_depth": 6,
+          "low_bits": 2,
+          "k": 0,
+          "kind": "prefix",
+          "calls": 64,
+          "ands_per_base_product": 192,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 6,
+          "low_bits": 2,
+          "k": 1,
+          "kind": "prefix",
+          "calls": 64,
+          "ands_per_base_product": 128,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 6,
+          "low_bits": 2,
+          "k": 2,
+          "kind": "prefix",
+          "calls": 64,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 6,
+          "low_bits": 2,
+          "k": 3,
+          "kind": "suffix",
+          "calls": 64,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 6,
+          "low_bits": 2,
+          "k": 4,
+          "kind": "suffix",
+          "calls": 128,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 6,
+          "low_bits": 2,
+          "k": 5,
+          "kind": "suffix",
+          "calls": 256,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 5,
+          "low_bits": 3,
+          "k": 0,
+          "kind": "prefix",
+          "calls": 32,
+          "ands_per_base_product": 256,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 5,
+          "low_bits": 3,
+          "k": 1,
+          "kind": "prefix",
+          "calls": 32,
+          "ands_per_base_product": 256,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 5,
+          "low_bits": 3,
+          "k": 2,
+          "kind": "prefix",
+          "calls": 32,
+          "ands_per_base_product": 128,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 5,
+          "low_bits": 3,
+          "k": 3,
+          "kind": "suffix",
+          "calls": 32,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 5,
+          "low_bits": 3,
+          "k": 4,
+          "kind": "suffix",
+          "calls": 64,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 5,
+          "low_bits": 3,
+          "k": 5,
+          "kind": "suffix",
+          "calls": 128,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 4,
+          "low_bits": 4,
+          "k": 0,
+          "kind": "prefix",
+          "calls": 16,
+          "ands_per_base_product": 288,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 4,
+          "low_bits": 4,
+          "k": 1,
+          "kind": "prefix",
+          "calls": 16,
+          "ands_per_base_product": 336,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 4,
+          "low_bits": 4,
+          "k": 2,
+          "kind": "prefix",
+          "calls": 16,
+          "ands_per_base_product": 256,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 4,
+          "low_bits": 4,
+          "k": 3,
+          "kind": "suffix",
+          "calls": 16,
+          "ands_per_base_product": 128,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 4,
+          "low_bits": 4,
+          "k": 4,
+          "kind": "suffix",
+          "calls": 32,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 4,
+          "low_bits": 4,
+          "k": 5,
+          "kind": "suffix",
+          "calls": 64,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 2,
+          "low_bits": 6,
+          "k": 0,
+          "kind": "prefix",
+          "calls": 4,
+          "ands_per_base_product": 384,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 2,
+          "low_bits": 6,
+          "k": 1,
+          "kind": "prefix",
+          "calls": 4,
+          "ands_per_base_product": 472,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 2,
+          "low_bits": 6,
+          "k": 2,
+          "kind": "prefix",
+          "calls": 4,
+          "ands_per_base_product": 512,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 2,
+          "low_bits": 6,
+          "k": 3,
+          "kind": "suffix",
+          "calls": 4,
+          "ands_per_base_product": 384,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 2,
+          "low_bits": 6,
+          "k": 4,
+          "kind": "suffix",
+          "calls": 8,
+          "ands_per_base_product": 256,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 2,
+          "low_bits": 6,
+          "k": 5,
+          "kind": "suffix",
+          "calls": 16,
+          "ands_per_base_product": 128,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 1,
+          "low_bits": 7,
+          "k": 0,
+          "kind": "prefix",
+          "calls": 2,
+          "ands_per_base_product": 416,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 1,
+          "low_bits": 7,
+          "k": 1,
+          "kind": "prefix",
+          "calls": 2,
+          "ands_per_base_product": 520,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 1,
+          "low_bits": 7,
+          "k": 2,
+          "kind": "prefix",
+          "calls": 2,
+          "ands_per_base_product": 608,
+          "strategy": "restricted-crt675"
+        },
+        {
+          "stratum_depth": 1,
+          "low_bits": 7,
+          "k": 3,
+          "kind": "suffix",
+          "calls": 2,
+          "ands_per_base_product": 512,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 1,
+          "low_bits": 7,
+          "k": 4,
+          "kind": "suffix",
+          "calls": 4,
+          "ands_per_base_product": 384,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 1,
+          "low_bits": 7,
+          "k": 5,
+          "kind": "suffix",
+          "calls": 8,
+          "ands_per_base_product": 256,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 0,
+          "low_bits": 8,
+          "k": 0,
+          "kind": "prefix",
+          "calls": 1,
+          "ands_per_base_product": 432,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 0,
+          "low_bits": 8,
+          "k": 1,
+          "kind": "prefix",
+          "calls": 1,
+          "ands_per_base_product": 552,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 0,
+          "low_bits": 8,
+          "k": 2,
+          "kind": "prefix",
+          "calls": 1,
+          "ands_per_base_product": 623,
+          "strategy": "restricted-crt675"
+        },
+        {
+          "stratum_depth": 0,
+          "low_bits": 8,
+          "k": 3,
+          "kind": "suffix",
+          "calls": 1,
+          "ands_per_base_product": 584,
+          "strategy": "restricted-crt675"
+        },
+        {
+          "stratum_depth": 0,
+          "low_bits": 8,
+          "k": 4,
+          "kind": "suffix",
+          "calls": 2,
+          "ands_per_base_product": 512,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 0,
+          "low_bits": 8,
+          "k": 5,
+          "kind": "suffix",
+          "calls": 4,
+          "ands_per_base_product": 384,
+          "strategy": "bit-select"
+        }
+      ]
+    },
+    {
+      "profile": "fast",
+      "level": 2,
+      "d": 7,
+      "q": 60,
+      "log_cols": 3,
+      "fixed": 0,
+      "residual_log": 3,
+      "restricted_scalar_calls": 420,
+      "constant_scalar_calls": 128,
+      "identity_full_products": 0,
+      "baseline_scalar_ands": 567000,
+      "specialized_scalar_ands": 123136,
+      "and_savings": 443864,
+      "table_savings_bytes_16": 7101824,
+      "details": [
+        {
+          "stratum_depth": 5,
+          "low_bits": 2,
+          "k": 0,
+          "kind": "suffix",
+          "calls": 32,
+          "ands_per_base_product": 192,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 5,
+          "low_bits": 2,
+          "k": 1,
+          "kind": "suffix",
+          "calls": 64,
+          "ands_per_base_product": 128,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 5,
+          "low_bits": 2,
+          "k": 2,
+          "kind": "suffix",
+          "calls": 128,
+          "ands_per_base_product": 0,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 4,
+          "low_bits": 3,
+          "k": 0,
+          "kind": "suffix",
+          "calls": 16,
+          "ands_per_base_product": 256,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 4,
+          "low_bits": 3,
+          "k": 1,
+          "kind": "suffix",
+          "calls": 32,
+          "ands_per_base_product": 256,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 4,
+          "low_bits": 3,
+          "k": 2,
+          "kind": "suffix",
+          "calls": 64,
+          "ands_per_base_product": 128,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 3,
+          "low_bits": 4,
+          "k": 0,
+          "kind": "suffix",
+          "calls": 8,
+          "ands_per_base_product": 288,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 3,
+          "low_bits": 4,
+          "k": 1,
+          "kind": "suffix",
+          "calls": 16,
+          "ands_per_base_product": 336,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 3,
+          "low_bits": 4,
+          "k": 2,
+          "kind": "suffix",
+          "calls": 32,
+          "ands_per_base_product": 256,
+          "strategy": "bit-select"
+        },
+        {
+          "stratum_depth": 2,
+          "low_bits": 5,
+          "k": 0,
+          "kind": "suffix",
+          "calls": 4,
+          "ands_per_base_product": 352,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 2,
+          "low_bits": 5,
+          "k": 1,
+          "kind": "suffix",
+          "calls": 8,
+          "ands_per_base_product": 416,
+          "strategy": "restricted-karatsuba"
+        },
+        {
+          "stratum_depth": 2,
+          "low_bits": 5,
+          "k": 2,
+          "kind": "suffix",
+          "calls": 16,
+          "ands_per_base_product": 384,
+          "strategy": "bit-select"
+        }
+      ]
+    }
+  ],
+  "shapes": [
+    {
+      "lo": 2,
+      "k": 0,
+      "variable_dimension": 2,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 256,
+          "parity_groups": 2
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 358,
+          "parity_groups": 3
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 192,
+          "parity_groups": 3
+        }
+      ],
+      "selected": "restricted-karatsuba",
+      "ands": 192
+    },
+    {
+      "lo": 2,
+      "k": 1,
+      "variable_dimension": 1,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 128,
+          "parity_groups": 1
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 128,
+          "parity_groups": 1
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 128,
+          "parity_groups": 1
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 128
+    },
+    {
+      "lo": 2,
+      "k": 2,
+      "variable_dimension": 0,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 0,
+          "parity_groups": 0
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 0
+    },
+    {
+      "lo": 2,
+      "k": 3,
+      "variable_dimension": 0,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 0,
+          "parity_groups": 0
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 0
+    },
+    {
+      "lo": 2,
+      "k": 4,
+      "variable_dimension": 0,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 0,
+          "parity_groups": 0
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 0
+    },
+    {
+      "lo": 2,
+      "k": 5,
+      "variable_dimension": 0,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 0,
+          "parity_groups": 0
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 0
+    },
+    {
+      "lo": 3,
+      "k": 0,
+      "variable_dimension": 3,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 384,
+          "parity_groups": 3
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 522,
+          "parity_groups": 7
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 256,
+          "parity_groups": 6
+        }
+      ],
+      "selected": "restricted-karatsuba",
+      "ands": 256
+    },
+    {
+      "lo": 3,
+      "k": 1,
+      "variable_dimension": 2,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 256,
+          "parity_groups": 2
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 335,
+          "parity_groups": 3
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 288,
+          "parity_groups": 3
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 256
+    },
+    {
+      "lo": 3,
+      "k": 2,
+      "variable_dimension": 1,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 128,
+          "parity_groups": 1
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 128,
+          "parity_groups": 1
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 128,
+          "parity_groups": 1
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 128
+    },
+    {
+      "lo": 3,
+      "k": 3,
+      "variable_dimension": 0,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 0,
+          "parity_groups": 0
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 0
+    },
+    {
+      "lo": 3,
+      "k": 4,
+      "variable_dimension": 0,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 0,
+          "parity_groups": 0
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 0
+    },
+    {
+      "lo": 3,
+      "k": 5,
+      "variable_dimension": 0,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 0,
+          "parity_groups": 0
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 0
+    },
+    {
+      "lo": 3,
+      "k": 6,
+      "variable_dimension": 0,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 0,
+          "parity_groups": 0
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 0
+    },
+    {
+      "lo": 3,
+      "k": 7,
+      "variable_dimension": 0,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 0,
+          "parity_groups": 0
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 0
+    },
+    {
+      "lo": 3,
+      "k": 8,
+      "variable_dimension": 0,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 0,
+          "parity_groups": 0
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 0
+    },
+    {
+      "lo": 4,
+      "k": 0,
+      "variable_dimension": 4,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 512,
+          "parity_groups": 4
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 609,
+          "parity_groups": 15
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 288,
+          "parity_groups": 9
+        }
+      ],
+      "selected": "restricted-karatsuba",
+      "ands": 288
+    },
+    {
+      "lo": 4,
+      "k": 1,
+      "variable_dimension": 3,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 384,
+          "parity_groups": 3
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 541,
+          "parity_groups": 7
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 336,
+          "parity_groups": 7
+        }
+      ],
+      "selected": "restricted-karatsuba",
+      "ands": 336
+    },
+    {
+      "lo": 4,
+      "k": 2,
+      "variable_dimension": 2,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 256,
+          "parity_groups": 2
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 381,
+          "parity_groups": 3
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 296,
+          "parity_groups": 3
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 256
+    },
+    {
+      "lo": 4,
+      "k": 3,
+      "variable_dimension": 1,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 128,
+          "parity_groups": 1
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 128,
+          "parity_groups": 1
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 128,
+          "parity_groups": 1
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 128
+    },
+    {
+      "lo": 4,
+      "k": 4,
+      "variable_dimension": 0,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 0,
+          "parity_groups": 0
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 0
+    },
+    {
+      "lo": 4,
+      "k": 5,
+      "variable_dimension": 0,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 0,
+          "parity_groups": 0
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 0
+    },
+    {
+      "lo": 4,
+      "k": 6,
+      "variable_dimension": 0,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 0,
+          "parity_groups": 0
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 0
+    },
+    {
+      "lo": 4,
+      "k": 7,
+      "variable_dimension": 0,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 0,
+          "parity_groups": 0
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 0
+    },
+    {
+      "lo": 4,
+      "k": 8,
+      "variable_dimension": 0,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 0,
+          "parity_groups": 0
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 0
+    },
+    {
+      "lo": 5,
+      "k": 0,
+      "variable_dimension": 5,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 640,
+          "parity_groups": 5
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 635,
+          "parity_groups": 29
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 352,
+          "parity_groups": 14
+        }
+      ],
+      "selected": "restricted-karatsuba",
+      "ands": 352
+    },
+    {
+      "lo": 5,
+      "k": 1,
+      "variable_dimension": 4,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 512,
+          "parity_groups": 4
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 608,
+          "parity_groups": 15
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 416,
+          "parity_groups": 13
+        }
+      ],
+      "selected": "restricted-karatsuba",
+      "ands": 416
+    },
+    {
+      "lo": 5,
+      "k": 2,
+      "variable_dimension": 3,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 384,
+          "parity_groups": 3
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 547,
+          "parity_groups": 7
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 480,
+          "parity_groups": 7
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 384
+    },
+    {
+      "lo": 5,
+      "k": 3,
+      "variable_dimension": 2,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 256,
+          "parity_groups": 2
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 377,
+          "parity_groups": 3
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 256
+    },
+    {
+      "lo": 5,
+      "k": 4,
+      "variable_dimension": 1,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 128,
+          "parity_groups": 1
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 128,
+          "parity_groups": 1
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 128
+    },
+    {
+      "lo": 5,
+      "k": 5,
+      "variable_dimension": 0,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 0,
+          "parity_groups": 0
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 0
+    },
+    {
+      "lo": 5,
+      "k": 6,
+      "variable_dimension": 0,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 0,
+          "parity_groups": 0
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 0
+    },
+    {
+      "lo": 5,
+      "k": 7,
+      "variable_dimension": 0,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 0,
+          "parity_groups": 0
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 0
+    },
+    {
+      "lo": 5,
+      "k": 8,
+      "variable_dimension": 0,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 0,
+          "parity_groups": 0
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 0
+    },
+    {
+      "lo": 6,
+      "k": 0,
+      "variable_dimension": 6,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 768,
+          "parity_groups": 6
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 651,
+          "parity_groups": 57
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 384,
+          "parity_groups": 18
+        }
+      ],
+      "selected": "restricted-karatsuba",
+      "ands": 384
+    },
+    {
+      "lo": 6,
+      "k": 1,
+      "variable_dimension": 5,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 640,
+          "parity_groups": 5
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 629,
+          "parity_groups": 31
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 472,
+          "parity_groups": 21
+        }
+      ],
+      "selected": "restricted-karatsuba",
+      "ands": 472
+    },
+    {
+      "lo": 6,
+      "k": 2,
+      "variable_dimension": 4,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 512,
+          "parity_groups": 4
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 593,
+          "parity_groups": 15
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 596,
+          "parity_groups": 15
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 512
+    },
+    {
+      "lo": 6,
+      "k": 3,
+      "variable_dimension": 3,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 384,
+          "parity_groups": 3
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 559,
+          "parity_groups": 7
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 384
+    },
+    {
+      "lo": 6,
+      "k": 4,
+      "variable_dimension": 2,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 256,
+          "parity_groups": 2
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 381,
+          "parity_groups": 3
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 256
+    },
+    {
+      "lo": 6,
+      "k": 5,
+      "variable_dimension": 1,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 128,
+          "parity_groups": 1
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 128,
+          "parity_groups": 1
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 128
+    },
+    {
+      "lo": 6,
+      "k": 6,
+      "variable_dimension": 0,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 0,
+          "parity_groups": 0
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 0
+    },
+    {
+      "lo": 6,
+      "k": 7,
+      "variable_dimension": 0,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 0,
+          "parity_groups": 0
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 0
+    },
+    {
+      "lo": 6,
+      "k": 8,
+      "variable_dimension": 0,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 0,
+          "parity_groups": 0
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 0
+    },
+    {
+      "lo": 7,
+      "k": 0,
+      "variable_dimension": 7,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 896,
+          "parity_groups": 7
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 659,
+          "parity_groups": 112
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 416,
+          "parity_groups": 23
+        }
+      ],
+      "selected": "restricted-karatsuba",
+      "ands": 416
+    },
+    {
+      "lo": 7,
+      "k": 1,
+      "variable_dimension": 6,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 768,
+          "parity_groups": 6
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 638,
+          "parity_groups": 63
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 520,
+          "parity_groups": 33
+        }
+      ],
+      "selected": "restricted-karatsuba",
+      "ands": 520
+    },
+    {
+      "lo": 7,
+      "k": 2,
+      "variable_dimension": 5,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 640,
+          "parity_groups": 5
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 608,
+          "parity_groups": 31
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 672,
+          "parity_groups": 28
+        }
+      ],
+      "selected": "restricted-crt675",
+      "ands": 608
+    },
+    {
+      "lo": 7,
+      "k": 3,
+      "variable_dimension": 4,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 512,
+          "parity_groups": 4
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 573,
+          "parity_groups": 15
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 512
+    },
+    {
+      "lo": 7,
+      "k": 4,
+      "variable_dimension": 3,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 384,
+          "parity_groups": 3
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 543,
+          "parity_groups": 7
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 384
+    },
+    {
+      "lo": 7,
+      "k": 5,
+      "variable_dimension": 2,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 256,
+          "parity_groups": 2
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 331,
+          "parity_groups": 3
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 256
+    },
+    {
+      "lo": 7,
+      "k": 6,
+      "variable_dimension": 1,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 128,
+          "parity_groups": 1
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 128,
+          "parity_groups": 1
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 128
+    },
+    {
+      "lo": 7,
+      "k": 7,
+      "variable_dimension": 0,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 0,
+          "parity_groups": 0
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 0
+    },
+    {
+      "lo": 7,
+      "k": 8,
+      "variable_dimension": 0,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 0,
+          "parity_groups": 0
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 0
+    },
+    {
+      "lo": 8,
+      "k": 0,
+      "variable_dimension": 8,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 1024,
+          "parity_groups": 8
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 664,
+          "parity_groups": 190
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 432,
+          "parity_groups": 27
+        }
+      ],
+      "selected": "restricted-karatsuba",
+      "ands": 432
+    },
+    {
+      "lo": 8,
+      "k": 1,
+      "variable_dimension": 7,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 896,
+          "parity_groups": 7
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 643,
+          "parity_groups": 116
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 552,
+          "parity_groups": 38
+        }
+      ],
+      "selected": "restricted-karatsuba",
+      "ands": 552
+    },
+    {
+      "lo": 8,
+      "k": 2,
+      "variable_dimension": 6,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 768,
+          "parity_groups": 6
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 623,
+          "parity_groups": 63
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 716,
+          "parity_groups": 48
+        }
+      ],
+      "selected": "restricted-crt675",
+      "ands": 623
+    },
+    {
+      "lo": 8,
+      "k": 3,
+      "variable_dimension": 5,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 640,
+          "parity_groups": 5
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 584,
+          "parity_groups": 31
+        }
+      ],
+      "selected": "restricted-crt675",
+      "ands": 584
+    },
+    {
+      "lo": 8,
+      "k": 4,
+      "variable_dimension": 4,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 512,
+          "parity_groups": 4
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 577,
+          "parity_groups": 15
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 512
+    },
+    {
+      "lo": 8,
+      "k": 5,
+      "variable_dimension": 3,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 384,
+          "parity_groups": 3
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 526,
+          "parity_groups": 7
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 384
+    },
+    {
+      "lo": 8,
+      "k": 6,
+      "variable_dimension": 2,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 256,
+          "parity_groups": 2
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 379,
+          "parity_groups": 3
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 256
+    },
+    {
+      "lo": 8,
+      "k": 7,
+      "variable_dimension": 1,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 128,
+          "parity_groups": 1
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 128,
+          "parity_groups": 1
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 128
+    },
+    {
+      "lo": 8,
+      "k": 8,
+      "variable_dimension": 0,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 0,
+          "parity_groups": 0
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 0,
+          "parity_groups": 0
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 0
+    },
+    {
+      "lo": 9,
+      "k": 0,
+      "variable_dimension": 9,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 1152,
+          "parity_groups": 9
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 664,
+          "parity_groups": 264
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 496,
+          "parity_groups": 36
+        }
+      ],
+      "selected": "restricted-karatsuba",
+      "ands": 496
+    },
+    {
+      "lo": 9,
+      "k": 1,
+      "variable_dimension": 8,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 1024,
+          "parity_groups": 8
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 643,
+          "parity_groups": 189
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 624,
+          "parity_groups": 52
+        }
+      ],
+      "selected": "restricted-karatsuba",
+      "ands": 624
+    },
+    {
+      "lo": 9,
+      "k": 2,
+      "variable_dimension": 7,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 896,
+          "parity_groups": 7
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 623,
+          "parity_groups": 116
+        }
+      ],
+      "selected": "restricted-crt675",
+      "ands": 623
+    },
+    {
+      "lo": 9,
+      "k": 3,
+      "variable_dimension": 6,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 768,
+          "parity_groups": 6
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 584,
+          "parity_groups": 61
+        }
+      ],
+      "selected": "restricted-crt675",
+      "ands": 584
+    },
+    {
+      "lo": 9,
+      "k": 4,
+      "variable_dimension": 5,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 640,
+          "parity_groups": 5
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 634,
+          "parity_groups": 31
+        }
+      ],
+      "selected": "restricted-crt675",
+      "ands": 634
+    },
+    {
+      "lo": 9,
+      "k": 5,
+      "variable_dimension": 4,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 512,
+          "parity_groups": 4
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 595,
+          "parity_groups": 15
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 512
+    },
+    {
+      "lo": 9,
+      "k": 6,
+      "variable_dimension": 3,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 384,
+          "parity_groups": 3
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 575,
+          "parity_groups": 7
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 384
+    },
+    {
+      "lo": 9,
+      "k": 7,
+      "variable_dimension": 2,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 256,
+          "parity_groups": 2
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 379,
+          "parity_groups": 3
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 256
+    },
+    {
+      "lo": 9,
+      "k": 8,
+      "variable_dimension": 1,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 128,
+          "parity_groups": 1
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 128,
+          "parity_groups": 1
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 128
+    },
+    {
+      "lo": 10,
+      "k": 0,
+      "variable_dimension": 10,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 1280,
+          "parity_groups": 10
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 664,
+          "parity_groups": 316
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 528,
+          "parity_groups": 42
+        }
+      ],
+      "selected": "restricted-karatsuba",
+      "ands": 528
+    },
+    {
+      "lo": 10,
+      "k": 1,
+      "variable_dimension": 9,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 1152,
+          "parity_groups": 9
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 643,
+          "parity_groups": 260
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 680,
+          "parity_groups": 71
+        }
+      ],
+      "selected": "restricted-crt675",
+      "ands": 643
+    },
+    {
+      "lo": 10,
+      "k": 2,
+      "variable_dimension": 8,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 1024,
+          "parity_groups": 8
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 623,
+          "parity_groups": 183
+        }
+      ],
+      "selected": "restricted-crt675",
+      "ands": 623
+    },
+    {
+      "lo": 10,
+      "k": 3,
+      "variable_dimension": 7,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 896,
+          "parity_groups": 7
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 584,
+          "parity_groups": 112
+        }
+      ],
+      "selected": "restricted-crt675",
+      "ands": 584
+    },
+    {
+      "lo": 10,
+      "k": 4,
+      "variable_dimension": 6,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 768,
+          "parity_groups": 6
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 650,
+          "parity_groups": 63
+        }
+      ],
+      "selected": "restricted-crt675",
+      "ands": 650
+    },
+    {
+      "lo": 10,
+      "k": 5,
+      "variable_dimension": 5,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 640,
+          "parity_groups": 5
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 642,
+          "parity_groups": 31
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 640
+    },
+    {
+      "lo": 10,
+      "k": 6,
+      "variable_dimension": 4,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 512,
+          "parity_groups": 4
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 618,
+          "parity_groups": 15
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 512
+    },
+    {
+      "lo": 10,
+      "k": 7,
+      "variable_dimension": 3,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 384,
+          "parity_groups": 3
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 585,
+          "parity_groups": 7
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 384
+    },
+    {
+      "lo": 10,
+      "k": 8,
+      "variable_dimension": 2,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 256,
+          "parity_groups": 2
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 380,
+          "parity_groups": 3
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 256
+    },
+    {
+      "lo": 11,
+      "k": 0,
+      "variable_dimension": 11,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 1408,
+          "parity_groups": 11
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 664,
+          "parity_groups": 342
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 560,
+          "parity_groups": 49
+        }
+      ],
+      "selected": "restricted-karatsuba",
+      "ands": 560
+    },
+    {
+      "lo": 11,
+      "k": 1,
+      "variable_dimension": 10,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 1280,
+          "parity_groups": 10
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 643,
+          "parity_groups": 294
+        },
+        {
+          "name": "restricted-karatsuba",
+          "ands": 712,
+          "parity_groups": 84
+        }
+      ],
+      "selected": "restricted-crt675",
+      "ands": 643
+    },
+    {
+      "lo": 11,
+      "k": 2,
+      "variable_dimension": 9,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 1152,
+          "parity_groups": 9
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 623,
+          "parity_groups": 233
+        }
+      ],
+      "selected": "restricted-crt675",
+      "ands": 623
+    },
+    {
+      "lo": 11,
+      "k": 3,
+      "variable_dimension": 8,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 1024,
+          "parity_groups": 8
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 584,
+          "parity_groups": 162
+        }
+      ],
+      "selected": "restricted-crt675",
+      "ands": 584
+    },
+    {
+      "lo": 11,
+      "k": 4,
+      "variable_dimension": 7,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 896,
+          "parity_groups": 7
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 663,
+          "parity_groups": 127
+        }
+      ],
+      "selected": "restricted-crt675",
+      "ands": 663
+    },
+    {
+      "lo": 11,
+      "k": 5,
+      "variable_dimension": 6,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 768,
+          "parity_groups": 6
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 658,
+          "parity_groups": 63
+        }
+      ],
+      "selected": "restricted-crt675",
+      "ands": 658
+    },
+    {
+      "lo": 11,
+      "k": 6,
+      "variable_dimension": 5,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 640,
+          "parity_groups": 5
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 648,
+          "parity_groups": 31
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 640
+    },
+    {
+      "lo": 11,
+      "k": 7,
+      "variable_dimension": 4,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 512,
+          "parity_groups": 4
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 626,
+          "parity_groups": 15
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 512
+    },
+    {
+      "lo": 11,
+      "k": 8,
+      "variable_dimension": 3,
+      "costs": [
+        {
+          "name": "bit-select",
+          "ands": 384,
+          "parity_groups": 3
+        },
+        {
+          "name": "restricted-crt675",
+          "ands": 581,
+          "parity_groups": 7
+        }
+      ],
+      "selected": "bit-select",
+      "ands": 384
+    }
+  ],
+  "assertions": 296022,
+  "scope": "Static query-stratum affine scalar specialization. Full per-query affine constant term is linear; costs exclude XOR-only fixed maps. Native source-site coverage and full composition pending."
+}

@@ -1,0 +1,401 @@
+{
+  "schema": "pqgc01b-bound-opening/v24",
+  "arms": [
+    {
+      "leaf_bytes": 256,
+      "path_depth": 4,
+      "pending_bytes": 48,
+      "pow_bits": 2,
+      "query_words": 4,
+      "query_word_index": 3,
+      "stratum_bits": 1,
+      "stratum": 1,
+      "input_bits": 3648,
+      "output_bits": 641,
+      "gates": 669301,
+      "and_gates": 99876,
+      "xor_gates": 569425,
+      "logic_depth": 16142,
+      "hash_compressions": 10,
+      "hash_ands": 98595,
+      "index_mux_ands": 1024,
+      "root_eq_ands": 255,
+      "pow_and_accept_ands": 2,
+      "ciphertext_bytes_16": 1598016,
+      "parsed_cases": 24,
+      "output_bit_assertions": 15384,
+      "accepted": 4,
+      "rejected": 20,
+      "initial_cv_hex": "f7f0f948175caeeff541525d71d39e3bde50b98e148c0e781fbe0fb5f96cabf7",
+      "domain_hex": "135ca5ee3780c9125ba4ed367fc8115aa3ec357ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317a",
+      "templates": [
+        {
+          "shape": {
+            "iv": false,
+            "live": 56,
+            "len": 64,
+            "flags": 128,
+            "counter": "f10c504000000002",
+            "out": "full"
+          },
+          "ands": 9878,
+          "xors": 56965
+        },
+        {
+          "shape": {
+            "iv": false,
+            "live": 0,
+            "len": 0,
+            "flags": 128,
+            "counter": "0000000000000000",
+            "out": "full"
+          },
+          "ands": 6938,
+          "xors": 42057
+        },
+        {
+          "shape": {
+            "iv": true,
+            "live": 64,
+            "len": 64,
+            "flags": 1,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 10177,
+          "xors": 58017
+        },
+        {
+          "shape": {
+            "iv": false,
+            "live": 64,
+            "len": 64,
+            "flags": 0,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 10298,
+          "xors": 58825
+        },
+        {
+          "shape": {
+            "iv": false,
+            "live": 64,
+            "len": 64,
+            "flags": 0,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 10298,
+          "xors": 58825
+        },
+        {
+          "shape": {
+            "iv": false,
+            "live": 64,
+            "len": 64,
+            "flags": 2,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 10298,
+          "xors": 58826
+        },
+        {
+          "shape": {
+            "iv": true,
+            "live": 64,
+            "len": 64,
+            "flags": 4,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 10177,
+          "xors": 58017
+        },
+        {
+          "shape": {
+            "iv": true,
+            "live": 64,
+            "len": 64,
+            "flags": 4,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 10177,
+          "xors": 58017
+        },
+        {
+          "shape": {
+            "iv": true,
+            "live": 64,
+            "len": 64,
+            "flags": 4,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 10177,
+          "xors": 58017
+        },
+        {
+          "shape": {
+            "iv": true,
+            "live": 64,
+            "len": 64,
+            "flags": 4,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 10177,
+          "xors": 58017
+        }
+      ]
+    },
+    {
+      "leaf_bytes": 736,
+      "path_depth": 4,
+      "pending_bytes": 48,
+      "pow_bits": 2,
+      "query_words": 4,
+      "query_word_index": 3,
+      "stratum_bits": 1,
+      "stratum": 1,
+      "input_bits": 7488,
+      "output_bits": 641,
+      "gates": 1212093,
+      "and_gates": 180580,
+      "xor_gates": 1031513,
+      "logic_depth": 32186,
+      "hash_compressions": 18,
+      "hash_ands": 179299,
+      "index_mux_ands": 1024,
+      "root_eq_ands": 255,
+      "pow_and_accept_ands": 2,
+      "ciphertext_bytes_16": 2889280,
+      "parsed_cases": 24,
+      "output_bit_assertions": 15384,
+      "accepted": 4,
+      "rejected": 20,
+      "initial_cv_hex": "f7f0f948175caeeff541525d71d39e3bde50b98e148c0e781fbe0fb5f96cabf7",
+      "domain_hex": "135ca5ee3780c9125ba4ed367fc8115aa3ec357ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317a",
+      "templates": [
+        {
+          "shape": {
+            "iv": false,
+            "live": 56,
+            "len": 64,
+            "flags": 128,
+            "counter": "f10c504000000002",
+            "out": "full"
+          },
+          "ands": 9878,
+          "xors": 56965
+        },
+        {
+          "shape": {
+            "iv": false,
+            "live": 0,
+            "len": 0,
+            "flags": 128,
+            "counter": "0000000000000000",
+            "out": "full"
+          },
+          "ands": 6938,
+          "xors": 42057
+        },
+        {
+          "shape": {
+            "iv": true,
+            "live": 64,
+            "len": 64,
+            "flags": 1,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 10177,
+          "xors": 58017
+        },
+        {
+          "shape": {
+            "iv": false,
+            "live": 64,
+            "len": 64,
+            "flags": 0,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 10298,
+          "xors": 58825
+        },
+        {
+          "shape": {
+            "iv": false,
+            "live": 64,
+            "len": 64,
+            "flags": 0,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 10298,
+          "xors": 58825
+        },
+        {
+          "shape": {
+            "iv": false,
+            "live": 64,
+            "len": 64,
+            "flags": 0,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 10298,
+          "xors": 58825
+        },
+        {
+          "shape": {
+            "iv": false,
+            "live": 64,
+            "len": 64,
+            "flags": 0,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 10298,
+          "xors": 58825
+        },
+        {
+          "shape": {
+            "iv": false,
+            "live": 64,
+            "len": 64,
+            "flags": 0,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 10298,
+          "xors": 58825
+        },
+        {
+          "shape": {
+            "iv": false,
+            "live": 64,
+            "len": 64,
+            "flags": 0,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 10298,
+          "xors": 58825
+        },
+        {
+          "shape": {
+            "iv": false,
+            "live": 64,
+            "len": 64,
+            "flags": 0,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 10298,
+          "xors": 58825
+        },
+        {
+          "shape": {
+            "iv": false,
+            "live": 64,
+            "len": 64,
+            "flags": 0,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 10298,
+          "xors": 58825
+        },
+        {
+          "shape": {
+            "iv": false,
+            "live": 64,
+            "len": 64,
+            "flags": 0,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 10298,
+          "xors": 58825
+        },
+        {
+          "shape": {
+            "iv": false,
+            "live": 64,
+            "len": 64,
+            "flags": 0,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 10298,
+          "xors": 58825
+        },
+        {
+          "shape": {
+            "iv": false,
+            "live": 32,
+            "len": 32,
+            "flags": 2,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 8618,
+          "xors": 50314
+        },
+        {
+          "shape": {
+            "iv": true,
+            "live": 64,
+            "len": 64,
+            "flags": 4,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 10177,
+          "xors": 58017
+        },
+        {
+          "shape": {
+            "iv": true,
+            "live": 64,
+            "len": 64,
+            "flags": 4,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 10177,
+          "xors": 58017
+        },
+        {
+          "shape": {
+            "iv": true,
+            "live": 64,
+            "len": 64,
+            "flags": 4,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 10177,
+          "xors": 58017
+        },
+        {
+          "shape": {
+            "iv": true,
+            "live": 64,
+            "len": 64,
+            "flags": 4,
+            "counter": "0000000000000000",
+            "out": "low"
+          },
+          "ands": 10177,
+          "xors": 58017
+        }
+      ]
+    }
+  ]
+}

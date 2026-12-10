@@ -1,0 +1,374 @@
+{
+  "schema": "pqgc01b-connected-controls/v42",
+  "scope": "Physical fixed-profile transcript plus zerocheck control. One final-A bit changes; every later proof-of-work nonce is reground before final-product rejection is checked.",
+  "netlistSha256": "64e4122e30f522e56015afb471c1b86bf63564f51e8152bb9fae8732e02a999a",
+  "inputs": 165952,
+  "outputs": 45129,
+  "physicalCases": 2,
+  "physicalGateChecks": 38871941,
+  "physicalAndChecks": 5098946,
+  "physicalOutputBitChecks": 90258,
+  "sourceSha256": "021322ab2a727de8c962641dcac15d157d755cb1b38a3af5a85eac6e2767a2e2",
+  "honest": {
+    "inputSha256": "12e6b7e4be2c55eba6ea88cda7a8c1e8dfb47b72d8300f2f6a0ebd2bb9799af1",
+    "outputSha256": "ab1cdee15aa7dea4c6c4054f17797ad74cd837f254c79d8b562cffb7cc853e2d",
+    "flags": {
+      "accept": 1,
+      "pow": 1,
+      "arithmetic": 1,
+      "cEqual": 1,
+      "abEqual": 1
+    }
+  },
+  "repairedFinalA": {
+    "inputSha256": "ca8d01f79760dad33b7bb066ed0ab14da356ec58cc1666f9b8f158d1138f0c2c",
+    "outputSha256": "063047bf7168d616111f8d6e54aa471b4b22d70bb14db22774df796dc0135864",
+    "flags": {
+      "accept": 0,
+      "pow": 1,
+      "arithmetic": 0,
+      "cEqual": 1,
+      "abEqual": 0
+    },
+    "powPassed": 109,
+    "powChecks": 109,
+    "mutatedSource": "zc_final_a",
+    "mutatedByteOffset": 2704,
+    "mutatedBitWithinByte": 0,
+    "changedNonceSources": 79,
+    "changedNonceBits": 201,
+    "unchangedZerocheckSampleCalls": 19,
+    "changedSources": [
+      {
+        "name": "zc_final_a",
+        "bits": 1
+      },
+      {
+        "name": "nonce_lc_alpha",
+        "bits": 2
+      },
+      {
+        "name": "nonce_lc_r_0",
+        "bits": 3
+      },
+      {
+        "name": "nonce_lc_r_1",
+        "bits": 1
+      },
+      {
+        "name": "nonce_lc_r_2",
+        "bits": 4
+      },
+      {
+        "name": "nonce_lc_r_4",
+        "bits": 1
+      },
+      {
+        "name": "nonce_lc_r_5",
+        "bits": 3
+      },
+      {
+        "name": "nonce_lc_r_6",
+        "bits": 3
+      },
+      {
+        "name": "nonce_lc_r_7",
+        "bits": 1
+      },
+      {
+        "name": "nonce_lc_skip",
+        "bits": 3
+      },
+      {
+        "name": "nonce_ring_r_0",
+        "bits": 2
+      },
+      {
+        "name": "nonce_ring_r_1",
+        "bits": 2
+      },
+      {
+        "name": "nonce_merged_gamma",
+        "bits": 2
+      },
+      {
+        "name": "nonce_merged_r_0",
+        "bits": 2
+      },
+      {
+        "name": "nonce_merged_r_1",
+        "bits": 2
+      },
+      {
+        "name": "nonce_merged_r_2",
+        "bits": 1
+      },
+      {
+        "name": "nonce_merged_r_3",
+        "bits": 3
+      },
+      {
+        "name": "nonce_merged_r_4",
+        "bits": 3
+      },
+      {
+        "name": "nonce_merged_r_5",
+        "bits": 1
+      },
+      {
+        "name": "nonce_merged_r_6",
+        "bits": 1
+      },
+      {
+        "name": "nonce_merged_r_7",
+        "bits": 1
+      },
+      {
+        "name": "nonce_merged_r_8",
+        "bits": 2
+      },
+      {
+        "name": "nonce_merged_r_9",
+        "bits": 2
+      },
+      {
+        "name": "nonce_merged_r_10",
+        "bits": 2
+      },
+      {
+        "name": "nonce_merged_r_11",
+        "bits": 2
+      },
+      {
+        "name": "nonce_merged_r_14",
+        "bits": 2
+      },
+      {
+        "name": "nonce_assist_gamma",
+        "bits": 4
+      },
+      {
+        "name": "nonce_assist_r_0",
+        "bits": 3
+      },
+      {
+        "name": "nonce_assist_r_1",
+        "bits": 2
+      },
+      {
+        "name": "nonce_assist_r_2",
+        "bits": 1
+      },
+      {
+        "name": "nonce_assist_r_3",
+        "bits": 1
+      },
+      {
+        "name": "nonce_assist_r_4",
+        "bits": 2
+      },
+      {
+        "name": "nonce_assist_r_5",
+        "bits": 1
+      },
+      {
+        "name": "nonce_assist_r_6",
+        "bits": 1
+      },
+      {
+        "name": "nonce_assist_r_7",
+        "bits": 1
+      },
+      {
+        "name": "nonce_assist_r_8",
+        "bits": 2
+      },
+      {
+        "name": "nonce_assist_r_9",
+        "bits": 1
+      },
+      {
+        "name": "nonce_assist_r_11",
+        "bits": 1
+      },
+      {
+        "name": "nonce_assist_r_12",
+        "bits": 1
+      },
+      {
+        "name": "nonce_assist_r_13",
+        "bits": 1
+      },
+      {
+        "name": "nonce_assist_r_14",
+        "bits": 2
+      },
+      {
+        "name": "nonce_anchor_r_0",
+        "bits": 2
+      },
+      {
+        "name": "nonce_anchor_r_1",
+        "bits": 2
+      },
+      {
+        "name": "nonce_anchor_r_2",
+        "bits": 2
+      },
+      {
+        "name": "nonce_anchor_r_3",
+        "bits": 3
+      },
+      {
+        "name": "nonce_anchor_r_4",
+        "bits": 1
+      },
+      {
+        "name": "nonce_anchor_r_6",
+        "bits": 3
+      },
+      {
+        "name": "nonce_anchor_r_7",
+        "bits": 2
+      },
+      {
+        "name": "nonce_anchor_r_8",
+        "bits": 2
+      },
+      {
+        "name": "nonce_anchor_r_10",
+        "bits": 1
+      },
+      {
+        "name": "nonce_anchor_r_11",
+        "bits": 4
+      },
+      {
+        "name": "nonce_anchor_r_12",
+        "bits": 3
+      },
+      {
+        "name": "nonce_anchor_r_13",
+        "bits": 2
+      },
+      {
+        "name": "nonce_anchor_r_14",
+        "bits": 3
+      },
+      {
+        "name": "nonce_anchor_r_15",
+        "bits": 1
+      },
+      {
+        "name": "nonce_anchor_r_16",
+        "bits": 1
+      },
+      {
+        "name": "nonce_anchor_r_17",
+        "bits": 2
+      },
+      {
+        "name": "nonce_anchor_r_18",
+        "bits": 2
+      },
+      {
+        "name": "nonce_anchor_r_19",
+        "bits": 2
+      },
+      {
+        "name": "nonce_anchor_r_21",
+        "bits": 2
+      },
+      {
+        "name": "nonce_anchor_r_23",
+        "bits": 2
+      },
+      {
+        "name": "nonce_anchor_r_24",
+        "bits": 1
+      },
+      {
+        "name": "nonce_anchor_r_25",
+        "bits": 2
+      },
+      {
+        "name": "nonce_anchor_r_27",
+        "bits": 2
+      },
+      {
+        "name": "nonce_anchor_r_29",
+        "bits": 3
+      },
+      {
+        "name": "nonce_anchor_r_30",
+        "bits": 2
+      },
+      {
+        "name": "nonce_beta0",
+        "bits": 2
+      },
+      {
+        "name": "nonce_beta1",
+        "bits": 3
+      },
+      {
+        "name": "nonce_beta2",
+        "bits": 5
+      },
+      {
+        "name": "nonce_query0",
+        "bits": 9
+      },
+      {
+        "name": "nonce_alpha0",
+        "bits": 5
+      },
+      {
+        "name": "nonce_consistency_beta0",
+        "bits": 4
+      },
+      {
+        "name": "nonce_beta3",
+        "bits": 4
+      },
+      {
+        "name": "nonce_beta4",
+        "bits": 4
+      },
+      {
+        "name": "nonce_query1",
+        "bits": 11
+      },
+      {
+        "name": "nonce_alpha1",
+        "bits": 4
+      },
+      {
+        "name": "nonce_consistency_beta1",
+        "bits": 5
+      },
+      {
+        "name": "nonce_query2",
+        "bits": 8
+      },
+      {
+        "name": "nonce_alpha2",
+        "bits": 6
+      },
+      {
+        "name": "nonce_consistency_beta2",
+        "bits": 4
+      }
+    ]
+  },
+  "assertions": {
+    "allPowPredicatesAccepted": true,
+    "finalCEqualityAccepted": true,
+    "finalABEqualityRejected": true,
+    "allZerocheckChallengesPreserved": true,
+    "allRunningClaimsPreserved": true,
+    "changesConfinedToFinalAAndLaterNonces": true,
+    "physicalConnectedCircuitRejected": true,
+    "allPhysicalOutputBitsMatched": true
+  }
+}

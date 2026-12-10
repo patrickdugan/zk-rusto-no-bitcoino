@@ -1,0 +1,83 @@
+{
+  "schema": "pqgc01b-connected-lincheck-controls/v43",
+  "scope": "Exact shared-wire lincheck derivation. Connected bit zero remains V42 acceptance; changed lincheck messages can preserve it while changing the exported matrix obligation.",
+  "netlistSha256": "16f92736cc2e24b38e5f8eb77d1fe90f0d1821dc08d27b4c88bd03355efa0fcc",
+  "inputs": 165952,
+  "outputs": 65993,
+  "gates": 40837988,
+  "ands": 5152946,
+  "newAcceptanceGates": 0,
+  "sourceSha256": {
+    "connect_lincheck_v43.mjs": "037d1c4f370c76cf78a2ad477c31600f87431b0788d4dd9ed96e90d7fa409b08"
+  },
+  "physicalCases": 4,
+  "physicalGateChecks": 40837988,
+  "physicalAndChecks": 5152946,
+  "physicalOutputBitChecks": 263972,
+  "controls": [
+    {
+      "name": "lincheck_round_repaired",
+      "proofSource": "lc_one_0",
+      "proofBitsChanged": 1,
+      "nonceBitsChanged": 209,
+      "nonceSourcesChanged": 86,
+      "all109PowPredicatesPass": true,
+      "allZerocheckOutputsUnchanged": true,
+      "upstreamAcceptance": 1,
+      "pendingTargetChanged": true,
+      "pendingMatrixDischarge": true
+    },
+    {
+      "name": "lincheck_partial_repaired",
+      "proofSource": "lc_z_partial",
+      "proofBitsChanged": 1,
+      "nonceBitsChanged": 162,
+      "nonceSourcesChanged": 68,
+      "all109PowPredicatesPass": true,
+      "allZerocheckOutputsUnchanged": true,
+      "upstreamAcceptance": 1,
+      "pendingTargetChanged": false,
+      "pendingMatrixDischarge": true
+    }
+  ],
+  "cases": [
+    {
+      "name": "honest_upstream",
+      "upstreamAcceptance": 1,
+      "inputSha256": "12e6b7e4be2c55eba6ea88cda7a8c1e8dfb47b72d8300f2f6a0ebd2bb9799af1",
+      "outputSha256": "1a2103d2cf25efe9bfda570c06bc32a920a0319f1caf70236bb22f8a458aeb13"
+    },
+    {
+      "name": "lincheck_round_repaired",
+      "upstreamAcceptance": 1,
+      "inputSha256": "d8aeae66628bcc4984bb80c96df9593ee0711306c6c61ae667174f3d7a4c68de",
+      "outputSha256": "7ced6d60b8e1f24ba1854d982a57b70b301bb5435ae84503dc131aab0ff9084c"
+    },
+    {
+      "name": "lincheck_partial_repaired",
+      "upstreamAcceptance": 1,
+      "inputSha256": "b0eee06435a2fff9fcd89d52f7b00965f9fa7cc9d1d35c1b57b9b7656d693be4",
+      "outputSha256": "37e09e512ce6d9076c05ef128089cc12798b646bcdd6f50ecacf94a98cae8511"
+    },
+    {
+      "name": "final_c_existing_rejection",
+      "upstreamAcceptance": 0,
+      "inputSha256": "bdea0eb041cdb5cb2d682d6d0c55551cb0f27317d7d07f5f6cc57421674a7a92",
+      "outputSha256": "bae7ccd5909d9790c2b47f225ba23db0d2ae1975c8cbe26aef77fa39cbfb60b1"
+    }
+  ],
+  "assertions": {
+    "repairedRoundKeepsUpstreamAcceptance": true,
+    "repairedRoundChangesPendingMatrixTarget": true,
+    "repairedPartialKeepsTargetAndChangesWitnessValue": true,
+    "all109PowPredicatesPassedAfterRepair": true,
+    "allZerocheckOutputWordsPreservedAfterRepair": true,
+    "finalCExistingRejectionPropagates": true,
+    "original45129OutputBitsPassThrough": true,
+    "appendedLincheckWordsMatchIndependentOracle": true,
+    "fixedSourceAliasesVerified": true,
+    "lincheckInputReconstructedFromPhysicalPriorOutputs": true,
+    "allPhysicalOutputsMatch": true,
+    "matrixDischargePending": true
+  }
+}

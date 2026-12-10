@@ -1,0 +1,113 @@
+{
+  "schema": "pqgc01b-ledger-replacement/v44",
+  "upstream": "d5050a6baaccec3270c0609dd74c9f8d75dd5f24",
+  "unitCiphertextBytesPerAnd": 16,
+  "priorConditionalBytes": 1074099120,
+  "removedMatrixProducts": 31575,
+  "removedMatrixProductAnds": 21313125,
+  "addedExactMatrixProducts": 31575,
+  "addedExactMatrixAnds": 21313252,
+  "priorMatrixEqualityAnds": 0,
+  "addedEqualityAnds": 127,
+  "addedConnectorAnds": 1,
+  "netAdditionalAnds": 128,
+  "netAdditionalBytes": 2048,
+  "conditionalFullLedgerBytes": 1074101168,
+  "replacement": [
+    {
+      "component": "Matrix field products",
+      "oldAnds": 21313125,
+      "newAnds": 21313125
+    },
+    {
+      "component": "Matrix RHS equals target",
+      "oldAnds": 0,
+      "newAnds": 127
+    },
+    {
+      "component": "Prior acceptance and matrix equality",
+      "oldAnds": 0,
+      "newAnds": 1
+    }
+  ],
+  "matrixProductCount": {
+    "phi8Weights": 62,
+    "rowTensor": 11801,
+    "rankBasis": 19156,
+    "alphaSeed": 64,
+    "innerTensor": 384,
+    "outerEquality": 62,
+    "activeSlices": 45,
+    "pin": 1,
+    "rankBody": 19712,
+    "total": 31575
+  },
+  "programExpansion": {
+    "programSha256": "0f2206c6b6a86360848d158052c1ff1d53a9cd3d8d9bfa9c5599b972bc51ea01",
+    "programBytes": 3477253,
+    "operations": 198839,
+    "opcodeCounts": {
+      "xor": 167204,
+      "multiply": 31575,
+      "linear": 6,
+      "constant": 54
+    },
+    "linearGates": 18461,
+    "equalityGates": 383,
+    "standaloneGates": 779978756,
+    "standaloneAnds": 21313252,
+    "standaloneCiphertextBytes": 341012032,
+    "connectedGates": 820816745,
+    "connectedAnds": 26466199,
+    "connectedCiphertextBytes": 423459184,
+    "scope": "Exact expansion of the registered word program using the 24,024-gate, 675-AND multiplier. Actual garbling and bounded-memory execution have a separate receipt."
+  },
+  "acceptance": {
+    "newArithmeticPredicates": 1,
+    "predicate": "ordinary matrix RHS equals packet word 92",
+    "connectedBitZero": "Preserved V43 acceptance",
+    "matrixEqualityBit": 65993,
+    "combinedAcceptanceBit": 65994,
+    "combinedAcceptance": "V43 acceptance AND matrix equality",
+    "connectedOutputBits": 66123,
+    "packetWords": 93,
+    "nativeReadWords": 84,
+    "ignoredPacketWords": [
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91
+    ],
+    "newExternalInputBits": 0
+  },
+  "priorLedgerReceiptSha256": "7ef9180b05caaa17420f0fb769b5a40d2c4702550e9f737fd947e8e70e304234",
+  "controlsReceiptSha256": "f3251da1edf547b54a692e7bfa4f8bc7afcdf2fa76934c6f40141068a95ade18",
+  "nativeSourceSha256": {
+    "crates/flock-core/src/lincheck/union.rs": "3577ca4d441313423e6c8f4319243cbd7a91d3ddbe5840450dc8164b1f71f5f2",
+    "crates/flock-core/src/lincheck.rs": "d65d022407f08e538eb64e1b6325147ad8031f43aad3396178c82acdee873957",
+    "crates/flock-field/src/gf2_128.rs": "78f6b98e447969f2c1f80bb9aac7b49dd382595202fca477d80f68545b231246"
+  },
+  "localSourceSha256": {
+    "ledger_v43.py": "81a6bd175c8a81949a1a9e07495dd09e460e0c075dc28c3128be7b499f18f89c",
+    "native_profile_v20.rs": "413e209f07fbd4115df3878610996acd735149670f0437d8b93aa2d952dc68f0",
+    "matrix_program_v44.mjs": "94f7cc22e74bde52944e9785f88a7817cbf906796ebc7e96be60d80b3ebc480d",
+    "matrix_controls_v44.mjs": "df643b8147909f39f60b93e083f2759d96ecec040ec012b11ef125a8d65979ae",
+    "rank_contract.rs": "a1b6ec45e21e5d42983c234ec134f80e98cf32336f7cabf74011ca4a0ef38cf0",
+    "tensor_contract.rs": "34c81eb7a180cdfff599b1f78f5169254886e567c1395fd83876e9aebe9aa8bb"
+  },
+  "assertions": {
+    "v20ThroughV43LineageVerified": true,
+    "matrixProductChargeReplacedOnce": true,
+    "priorLedgerContainsNoMatrixEqualityCharge": true,
+    "equalityAndConnectorAddedOnce": true,
+    "programCountsIndependentlyVerified": true,
+    "allNativeMatrixCasesMatched": true,
+    "ignoredPacketWordInvariancePreserved": true
+  },
+  "scope": "Conditional full component ledger for fixed Slim/chain rank256. V44 retains the matrix product charge and adds its equality plus acceptance conjunction. Ring-switch, merged and assist endpoint obligations remain separately scoped."
+}

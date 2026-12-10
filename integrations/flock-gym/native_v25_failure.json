@@ -1,0 +1,14 @@
+{
+  "schema": "pqgc01b-v25-native-failure/v1",
+  "head": "a9d493e6de167fbf156dda072dc3a681cdc11cc6",
+  "run": 48219379575,
+  "job": 148015339378,
+  "conclusion": "failure",
+  "step": "Verify pins and regenerate exact DAG programs",
+  "exit": 1,
+  "error": "instrument_v25.py line 24: SyntaxError: '(' was never closed",
+  "artifact": 16245176567,
+  "github_reported_zip_digest": "sha256:37da88237221b53ae277fb5b2fe53bf9824752820305c71539a55825782701e6",
+  "independent_zip_rehash": false,
+  "geometry_captured": false
+}

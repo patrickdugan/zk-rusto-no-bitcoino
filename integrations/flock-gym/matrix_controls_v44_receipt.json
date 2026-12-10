@@ -1,0 +1,688 @@
+{
+  "schema": "pqgc01b-matrix-controls/v44",
+  "scope": "Ordinary fixed MatrixAssertion::check evaluated through an independent dense tensor and literal adjoint of the native-certified forward graph. Physical gate execution is recorded separately.",
+  "sourceSha256": {
+    "matrix_controls_v44.mjs": "df643b8147909f39f60b93e083f2759d96ecec040ec012b11ef125a8d65979ae",
+    "matrix_program_v44.mjs": "94f7cc22e74bde52944e9785f88a7817cbf906796ebc7e96be60d80b3ebc480d",
+    "zerocheck_controls_v42.mjs": "177d8b45f60a2a7eec16ce66e352da6bf2a656369eda36ebec5ae958f02c087b",
+    "dag_contract.rs": "b996f8145b4977469d63b6618d88df99326aabb807af176f683dd545b3758f2d",
+    "rank_contract.rs": "a1b6ec45e21e5d42983c234ec134f80e98cf32336f7cabf74011ca4a0ef38cf0",
+    "tensor_contract.rs": "34c81eb7a180cdfff599b1f78f5169254886e567c1395fd83876e9aebe9aa8bb",
+    "matrix_dag_probe.mjs": "9865598e16158af359a8f439a3ebbe918f0dce0936b7ae20820cb168760e25c9",
+    "matrix_balanced_probe.mjs": "75cd23006aacb1e2912bb6726cc8c1132061858bb820cce21887a76b2439fa0f",
+    "matrix_rank_probe.mjs": "adcce687fdade9d5dac5ec6275b280e26221613328724a44b8c8a12d5b606aae",
+    "matrix_capture_v44.rs": "45058d914b72ef2e2e2d494385d858f03b0d3b563fb45c89e97e2d1a0bceeaec",
+    "native_matrix_v44.rs": "9f29aa619f773c2491d17499bdf054bb8588b186824ba643d8d2636e78f65f90",
+    "capture_native_v44_receipt.py": "7aabad9b391b6bc81235a1db6ea402658cf020cc7ac0f1f556a9f17a687a94b5"
+  },
+  "packet": {
+    "words": 93,
+    "bytes": 1488,
+    "nativeReadWords": 84,
+    "ignoredWords": [
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91
+    ],
+    "connectedBitStart": 54089,
+    "connectedBitEnd": 65993,
+    "mapping": [
+      {
+        "name": "alpha",
+        "first": 0,
+        "count": 1
+      },
+      {
+        "name": "beta",
+        "first": 1,
+        "count": 1
+      },
+      {
+        "name": "Phi8 skip point",
+        "first": 2,
+        "count": 1
+      },
+      {
+        "name": "row coordinates",
+        "first": 3,
+        "count": 8
+      },
+      {
+        "name": "reversed lincheck column coordinates",
+        "first": 11,
+        "count": 8
+      },
+      {
+        "name": "partial witness",
+        "first": 19,
+        "count": 64
+      },
+      {
+        "name": "unused pin point",
+        "first": 83,
+        "count": 8
+      },
+      {
+        "name": "unused pin evaluation",
+        "first": 91,
+        "count": 1
+      },
+      {
+        "name": "target",
+        "first": 92,
+        "count": 1
+      }
+    ]
+  },
+  "plans": {
+    "schema": "pqgc01b-matrix-plan-audit/v44",
+    "plans": {
+      "forward": {
+        "bytes": 601592,
+        "sha256": "637fad2439ed52ce9309361d2de1d42be211829642fad8bb5dcb0a65b65314f6"
+      },
+      "balanced": {
+        "bytes": 835872,
+        "sha256": "1b741f942170b0470dd9e0f5fad73d99f7ced0a946b130253b85b48a961830d8"
+      },
+      "rank": {
+        "bytes": 437312,
+        "sha256": "0b8ab4a7108e19b66013d204c1050de28f8ec42c797152e92e47c28aa8b73609"
+      }
+    },
+    "tensor": {
+      "liveRows": 11707,
+      "prefixMask": 248,
+      "prefixBits": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "remainingOrder": [
+        1,
+        2,
+        0
+      ],
+      "sharedEqualityProducts": 30,
+      "seedProducts": 1472,
+      "expansionProducts": [
+        1472,
+        2944,
+        5883
+      ],
+      "totalProducts": 11801,
+      "baselineProducts": 16320,
+      "sharedAllProducts": 11961,
+      "optimalityScope": "Minimum within the shared-prefix and one-coordinate expansion family."
+    },
+    "rank": {
+      "width": 256,
+      "basis": 19156,
+      "refs": 70946,
+      "coefficientWordXors": 51790,
+      "activeSlices": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "alphaBeforeInnerTensor": true,
+      "interleaving": "even: alpha*z; odd: z",
+      "innerCoordinates": [
+        0,
+        1
+      ],
+      "outerCoordinates": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "outerInitialPairUsesNoProduct": true,
+      "pinColumn": 11706,
+      "pinBlock": 45,
+      "pinLocalColumn": 186,
+      "pinCoefficientIndex": 373,
+      "pinCoefficientUsesUnscaledZ": true
+    },
+    "fieldProducts": {
+      "phi8Weights": 62,
+      "rowTensor": 11801,
+      "rankBasis": 19156,
+      "alphaSeed": 64,
+      "innerTensor": 384,
+      "outerEquality": 62,
+      "activeSlices": 45,
+      "pin": 1,
+      "rankBody": 19712,
+      "total": 31575
+    },
+    "balancedWordXors": 88095,
+    "balancedBitXors": 11276160,
+    "coefficientBitXors": 6629120
+  },
+  "native": {
+    "nativeCaptureSha256": "ca3c0f9b5d1d609c8d221ff7f7e54e486d9dd559cd55e25e24551229d6b7f383",
+    "nativeCasesSha256": "56527f2acd63c296d413705129a7517e1b485e13b7e081d235bf0776ebfd28ae",
+    "nativeCertificateSha256": "aaa1368d969adb8590e7cb6e15de11b6bdd68d30cc1e0908c4db4ffd1a835343",
+    "cases": [
+      {
+        "kind": "honest",
+        "inputSha256": "e6db2483787b8ab9f1f59ff07ead62763a00530ba2fff7e0b46cd27c9cfd5d71",
+        "combSha256": "1bc5fdf67fbb03eb8a4349cca47366933c5260f972c0e770abfd203dded56e6e",
+        "rhsSha256": "2621a5e3e29e42ae44d8bb4d819bfd2c1f09d6a625133009308e0a9e19920069",
+        "targetRecomputed": false,
+        "accepted": true
+      },
+      {
+        "kind": "target_low_bit",
+        "inputSha256": "d33bac757fe44b4b2c4ac043a2db70be5824a370a22b7101dacdc7c09c0a459e",
+        "combSha256": "1bc5fdf67fbb03eb8a4349cca47366933c5260f972c0e770abfd203dded56e6e",
+        "rhsSha256": "2621a5e3e29e42ae44d8bb4d819bfd2c1f09d6a625133009308e0a9e19920069",
+        "targetRecomputed": false,
+        "accepted": false
+      },
+      {
+        "kind": "partial_0_low_bit",
+        "inputSha256": "21d81d61919d020621436c48a4ea7fc55468a96910651fdca59b86a37a883dda",
+        "combSha256": "1bc5fdf67fbb03eb8a4349cca47366933c5260f972c0e770abfd203dded56e6e",
+        "rhsSha256": "33b9b272f2a44c67e7b3d69528cca83f29481765fe87fd85521c33767997aa30",
+        "targetRecomputed": false,
+        "accepted": false
+      },
+      {
+        "kind": "alpha_low_bit",
+        "inputSha256": "343089a31671d07f1991270dc9c361fae1961558691ef9071a97e3668e8bf42d",
+        "combSha256": "7ffde9ebbcba74ecd122719b9837980772970ae24f4906d6873207be1c5abe40",
+        "rhsSha256": "1bedcd2295a00e05a66bda6e445f8713a0ae69127e8b2532ca613bff4bf44c09",
+        "targetRecomputed": false,
+        "accepted": false
+      },
+      {
+        "kind": "beta_low_bit",
+        "inputSha256": "17b78b1ce1637b95eb9fb96397af8c40922c68ea1413a19bda84e49d08804c2f",
+        "combSha256": "7a600cefb23d2e4d01d379e33e351e98624ae56fb6b016aa493aec3c4f0cd036",
+        "rhsSha256": "b33529ed306e4970e78bd5ea7d8d6b47f2ee127c61c9cb958858735447cd5c94",
+        "targetRecomputed": false,
+        "accepted": false
+      },
+      {
+        "kind": "skip_phi8_first",
+        "inputSha256": "42516b99f5039d79f41fa45c03189fb05b678805d88e5c35a06fdced742cec14",
+        "combSha256": "8b6b77688e56206c3dc398433a8035e7afccd37e153b2689f9a61cc366f1496e",
+        "rhsSha256": "2693d4f2f60e3ccaada11197526a19350334a3ab33e3bbacb95aac221a92f81f",
+        "targetRecomputed": true,
+        "accepted": true
+      },
+      {
+        "kind": "skip_phi8_last",
+        "inputSha256": "ceefc15481e5ca908b8714f211825a7d674522df992fdb86697941bfd59459a4",
+        "combSha256": "28b15e5a1209f3dbb05799dbbc462b42762dd88520a199eaa8fffb454ec75e1b",
+        "rhsSha256": "2bcc3bc43f2e2def04764e14bfbcb3a79439c2070fc5f3979cf4a243c39d06c1",
+        "targetRecomputed": true,
+        "accepted": true
+      },
+      {
+        "kind": "alpha_zero",
+        "inputSha256": "4f38496505f9c633b64fe7e70356bfe924562f55fc5f2705d8a71198cd1aef09",
+        "combSha256": "7d2ac49f9dbb75b406ddca057935783c00c60bc25e34ccb6312500799e2bd7b4",
+        "rhsSha256": "b0235502551ac8e5a577bace33e15d9da106033f255082ce585eb816d4a9caf7",
+        "targetRecomputed": true,
+        "accepted": true
+      },
+      {
+        "kind": "beta_zero",
+        "inputSha256": "e780b0cc82a448c3cb52317fcd6edf16165104291de70e8a1b3b0a2a7760d830",
+        "combSha256": "6b1f7f54181a729cfc9baf734e35b0c45293354a0de13a8eabcc13d9045ca657",
+        "rhsSha256": "1638a0f2eb2dcb1ed6b7bf0d51bd62b0ca960adc4d6e558527ed6178a74523d9",
+        "targetRecomputed": true,
+        "accepted": true
+      },
+      {
+        "kind": "column_coordinates_zero_one",
+        "inputSha256": "2f0eeae34fe93ed99866ab2707baff92a2122d3332cabb1352fee1be419a0768",
+        "combSha256": "885a5f6fc54981a6c08dd7544669999d20afe3ba1bd44f85574731dd4e68b10e",
+        "rhsSha256": "322885f3291e70f3258e0312f97f802eca7f16a9632bf24a539d15dff9d261bd",
+        "targetRecomputed": true,
+        "accepted": true
+      },
+      {
+        "kind": "row_coordinates_zero_one",
+        "inputSha256": "aa9d586f1afbd96dc38641513f250161ebb2e773061855ee330c398729059164",
+        "combSha256": "a69434242efa21092e12d6c4d994a3da60f09616beef393c0d01a839790bb689",
+        "rhsSha256": "764ef3e6d695f22b7d8ec787d060dc6f7788c592e0f32e8feafa5bce48b7f666",
+        "targetRecomputed": true,
+        "accepted": true
+      },
+      {
+        "kind": "zero_partial_zero_target",
+        "inputSha256": "c947de499c8d15e4ec4e5b2b205df7eff7932499f03686431c0ca936414f77dd",
+        "combSha256": "1bc5fdf67fbb03eb8a4349cca47366933c5260f972c0e770abfd203dded56e6e",
+        "rhsSha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+        "targetRecomputed": false,
+        "accepted": true
+      },
+      {
+        "kind": "ignored_packet_word_83",
+        "inputSha256": "64f3f4855916b4596c82d8fe23c19790deabd442dd0d592d9ca02dc204b4bb58",
+        "combSha256": "1bc5fdf67fbb03eb8a4349cca47366933c5260f972c0e770abfd203dded56e6e",
+        "rhsSha256": "2621a5e3e29e42ae44d8bb4d819bfd2c1f09d6a625133009308e0a9e19920069",
+        "targetRecomputed": false,
+        "accepted": true
+      },
+      {
+        "kind": "ignored_packet_word_84",
+        "inputSha256": "b4d595d2557cd2719f7c5aa13c4ad1ec66162d64dfb3d31ce354f77a78a0c95c",
+        "combSha256": "1bc5fdf67fbb03eb8a4349cca47366933c5260f972c0e770abfd203dded56e6e",
+        "rhsSha256": "2621a5e3e29e42ae44d8bb4d819bfd2c1f09d6a625133009308e0a9e19920069",
+        "targetRecomputed": false,
+        "accepted": true
+      },
+      {
+        "kind": "ignored_packet_word_85",
+        "inputSha256": "a57c45228f4b43e3bae0d0daefb30cbe7d6b95b8884658af0231e454897d4d88",
+        "combSha256": "1bc5fdf67fbb03eb8a4349cca47366933c5260f972c0e770abfd203dded56e6e",
+        "rhsSha256": "2621a5e3e29e42ae44d8bb4d819bfd2c1f09d6a625133009308e0a9e19920069",
+        "targetRecomputed": false,
+        "accepted": true
+      },
+      {
+        "kind": "ignored_packet_word_86",
+        "inputSha256": "fc9f75267db7664918d0cb00cf4d6fbc4194524438886e84b97f3a994c014da4",
+        "combSha256": "1bc5fdf67fbb03eb8a4349cca47366933c5260f972c0e770abfd203dded56e6e",
+        "rhsSha256": "2621a5e3e29e42ae44d8bb4d819bfd2c1f09d6a625133009308e0a9e19920069",
+        "targetRecomputed": false,
+        "accepted": true
+      },
+      {
+        "kind": "ignored_packet_word_87",
+        "inputSha256": "cf3ec2bc6f6b85c4de0a0a3d3844afe79f1b5bf62cf5c9d0c6299bf2d1a6c545",
+        "combSha256": "1bc5fdf67fbb03eb8a4349cca47366933c5260f972c0e770abfd203dded56e6e",
+        "rhsSha256": "2621a5e3e29e42ae44d8bb4d819bfd2c1f09d6a625133009308e0a9e19920069",
+        "targetRecomputed": false,
+        "accepted": true
+      },
+      {
+        "kind": "ignored_packet_word_88",
+        "inputSha256": "3c93ca673adb6ee88cd6133fc3c675e72afa640b720d4f34c7dbdb4dcb7b963f",
+        "combSha256": "1bc5fdf67fbb03eb8a4349cca47366933c5260f972c0e770abfd203dded56e6e",
+        "rhsSha256": "2621a5e3e29e42ae44d8bb4d819bfd2c1f09d6a625133009308e0a9e19920069",
+        "targetRecomputed": false,
+        "accepted": true
+      },
+      {
+        "kind": "ignored_packet_word_89",
+        "inputSha256": "19122751ea851013c4397bce598136c124df64a5e65544f947ed9afaa2d2ee50",
+        "combSha256": "1bc5fdf67fbb03eb8a4349cca47366933c5260f972c0e770abfd203dded56e6e",
+        "rhsSha256": "2621a5e3e29e42ae44d8bb4d819bfd2c1f09d6a625133009308e0a9e19920069",
+        "targetRecomputed": false,
+        "accepted": true
+      },
+      {
+        "kind": "ignored_packet_word_90",
+        "inputSha256": "c252fb36ed8ebaac8d005712ae2c06173e266035c9b11cecdbba7690b45bc183",
+        "combSha256": "1bc5fdf67fbb03eb8a4349cca47366933c5260f972c0e770abfd203dded56e6e",
+        "rhsSha256": "2621a5e3e29e42ae44d8bb4d819bfd2c1f09d6a625133009308e0a9e19920069",
+        "targetRecomputed": false,
+        "accepted": true
+      },
+      {
+        "kind": "ignored_packet_word_91",
+        "inputSha256": "d34462e8808a9fcb88b7104f8f4dd28e64930ce89608602eddb418376a753944",
+        "combSha256": "1bc5fdf67fbb03eb8a4349cca47366933c5260f972c0e770abfd203dded56e6e",
+        "rhsSha256": "2621a5e3e29e42ae44d8bb4d819bfd2c1f09d6a625133009308e0a9e19920069",
+        "targetRecomputed": false,
+        "accepted": true
+      }
+    ],
+    "caseCount": 21,
+    "acceptedCases": 17,
+    "rejectedCases": 4,
+    "ignoredWordInvarianceCases": 9,
+    "nativeCalls": 27,
+    "combWordChecks": 1408,
+    "forwardSymbolicRows": 32768,
+    "balancedSymbolicColumns": 32768,
+    "rankSymbolicForms": 32768,
+    "nativeMalformedPlanControls": 9,
+    "allNativeCombWordsMatched": true,
+    "allNativeRhsAndAcceptanceMatched": true,
+    "pinContributionMatched": true,
+    "ordinaryCheckPreserved": true
+  },
+  "program": {
+    "programBytes": 3477253,
+    "programSha256": "0f2206c6b6a86360848d158052c1ff1d53a9cd3d8d9bfa9c5599b972bc51ea01",
+    "operations": 198839,
+    "opcodeCounts": {
+      "xor": 167204,
+      "multiply": 31575,
+      "linear": 6,
+      "constant": 54
+    },
+    "usedInputWords": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      92
+    ],
+    "ignoredInputWords": [
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91
+    ],
+    "noDeadOperations": true,
+    "maxWordFanout": 5883,
+    "linearGates": 18461,
+    "linearBasisChecks": 768,
+    "canonicalRegenerationMatched": true,
+    "nativeCaseParity": [
+      {
+        "kind": "honest",
+        "accepted": true,
+        "rhsSha256": "2621a5e3e29e42ae44d8bb4d819bfd2c1f09d6a625133009308e0a9e19920069"
+      },
+      {
+        "kind": "target_low_bit",
+        "accepted": false,
+        "rhsSha256": "2621a5e3e29e42ae44d8bb4d819bfd2c1f09d6a625133009308e0a9e19920069"
+      },
+      {
+        "kind": "partial_0_low_bit",
+        "accepted": false,
+        "rhsSha256": "33b9b272f2a44c67e7b3d69528cca83f29481765fe87fd85521c33767997aa30"
+      },
+      {
+        "kind": "alpha_low_bit",
+        "accepted": false,
+        "rhsSha256": "1bedcd2295a00e05a66bda6e445f8713a0ae69127e8b2532ca613bff4bf44c09"
+      },
+      {
+        "kind": "beta_low_bit",
+        "accepted": false,
+        "rhsSha256": "b33529ed306e4970e78bd5ea7d8d6b47f2ee127c61c9cb958858735447cd5c94"
+      },
+      {
+        "kind": "skip_phi8_first",
+        "accepted": true,
+        "rhsSha256": "2693d4f2f60e3ccaada11197526a19350334a3ab33e3bbacb95aac221a92f81f"
+      },
+      {
+        "kind": "skip_phi8_last",
+        "accepted": true,
+        "rhsSha256": "2bcc3bc43f2e2def04764e14bfbcb3a79439c2070fc5f3979cf4a243c39d06c1"
+      },
+      {
+        "kind": "alpha_zero",
+        "accepted": true,
+        "rhsSha256": "b0235502551ac8e5a577bace33e15d9da106033f255082ce585eb816d4a9caf7"
+      },
+      {
+        "kind": "beta_zero",
+        "accepted": true,
+        "rhsSha256": "1638a0f2eb2dcb1ed6b7bf0d51bd62b0ca960adc4d6e558527ed6178a74523d9"
+      },
+      {
+        "kind": "column_coordinates_zero_one",
+        "accepted": true,
+        "rhsSha256": "322885f3291e70f3258e0312f97f802eca7f16a9632bf24a539d15dff9d261bd"
+      },
+      {
+        "kind": "row_coordinates_zero_one",
+        "accepted": true,
+        "rhsSha256": "764ef3e6d695f22b7d8ec787d060dc6f7788c592e0f32e8feafa5bce48b7f666"
+      },
+      {
+        "kind": "zero_partial_zero_target",
+        "accepted": true,
+        "rhsSha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+      },
+      {
+        "kind": "ignored_packet_word_83",
+        "accepted": true,
+        "rhsSha256": "2621a5e3e29e42ae44d8bb4d819bfd2c1f09d6a625133009308e0a9e19920069"
+      },
+      {
+        "kind": "ignored_packet_word_84",
+        "accepted": true,
+        "rhsSha256": "2621a5e3e29e42ae44d8bb4d819bfd2c1f09d6a625133009308e0a9e19920069"
+      },
+      {
+        "kind": "ignored_packet_word_85",
+        "accepted": true,
+        "rhsSha256": "2621a5e3e29e42ae44d8bb4d819bfd2c1f09d6a625133009308e0a9e19920069"
+      },
+      {
+        "kind": "ignored_packet_word_86",
+        "accepted": true,
+        "rhsSha256": "2621a5e3e29e42ae44d8bb4d819bfd2c1f09d6a625133009308e0a9e19920069"
+      },
+      {
+        "kind": "ignored_packet_word_87",
+        "accepted": true,
+        "rhsSha256": "2621a5e3e29e42ae44d8bb4d819bfd2c1f09d6a625133009308e0a9e19920069"
+      },
+      {
+        "kind": "ignored_packet_word_88",
+        "accepted": true,
+        "rhsSha256": "2621a5e3e29e42ae44d8bb4d819bfd2c1f09d6a625133009308e0a9e19920069"
+      },
+      {
+        "kind": "ignored_packet_word_89",
+        "accepted": true,
+        "rhsSha256": "2621a5e3e29e42ae44d8bb4d819bfd2c1f09d6a625133009308e0a9e19920069"
+      },
+      {
+        "kind": "ignored_packet_word_90",
+        "accepted": true,
+        "rhsSha256": "2621a5e3e29e42ae44d8bb4d819bfd2c1f09d6a625133009308e0a9e19920069"
+      },
+      {
+        "kind": "ignored_packet_word_91",
+        "accepted": true,
+        "rhsSha256": "2621a5e3e29e42ae44d8bb4d819bfd2c1f09d6a625133009308e0a9e19920069"
+      }
+    ],
+    "hostileProgramControls": [
+      "program_invalid_json",
+      "program_word_count",
+      "program_target_mapping",
+      "program_noncanonical_constant",
+      "program_unknown_opcode",
+      "program_forward_word_reference",
+      "program_linear_map_range",
+      "program_linear_map_forward_reference",
+      "program_output_range",
+      "program_wellformed_source_substitution"
+    ],
+    "standaloneGates": 779978756,
+    "standaloneAnds": 21313252,
+    "standaloneCiphertextBytes": 341012032,
+    "connectedGates": 820816745,
+    "connectedAnds": 26466199,
+    "connectedCiphertextBytes": 423459184
+  },
+  "hostileParserControls": [
+    "short_packet",
+    "long_packet",
+    "forward_short_header",
+    "forward_magic",
+    "forward_gate_cap",
+    "forward_forward_reference",
+    "forward_duplicate_operands",
+    "forward_trailing_bytes",
+    "forward_wellformed_source_substitution",
+    "balanced_short_header",
+    "balanced_magic",
+    "balanced_gate_cap",
+    "balanced_forward_reference",
+    "balanced_duplicate_operands",
+    "balanced_trailing_bytes",
+    "balanced_wellformed_source_substitution",
+    "rank_magic",
+    "rank_width",
+    "rank_basis_bound",
+    "rank_wrong_block_basis",
+    "rank_empty_coefficient",
+    "rank_reference_range",
+    "rank_truncation",
+    "rank_trailing_bytes",
+    "rank_wellformed_source_substitution"
+  ],
+  "phi8NodeIndicators": 64,
+  "assertions": {
+    "exactOrdinaryCheckEquality": true,
+    "forwardOracleIndependentOfBalancedAndRank": true,
+    "allPublicPlansPinned": true,
+    "nativeAllFormsCertified": true,
+    "allNativeComb64AndRhsMatched": true,
+    "allNineUnusedPacketWordsInvariant": true,
+    "constantPinLocalizedAndMatched": true,
+    "sourceSubstitutionRejected": true,
+    "phi8SNodeDomainVerified": true,
+    "reportedMatrixEvaluationsUnusedByOrdinaryCheck": true
+  },
+  "limits": [
+    "The matrix packet is a verifier intermediate. Standalone equality accepts a recomputed target for changed inputs; the connected V43 derivation binds those inputs.",
+    "Nine packet words describe pin bookkeeping used by other verifier routes. Ordinary MatrixAssertion::check leaves them unused.",
+    "The public plans belong to this fixed matrix geometry and require the pinned sources plus owning-CSC certificates.",
+    "These controls and native receipts are diagnostics. Physical execution and proof obligations outside the matrix check have separate records."
+  ]
+}

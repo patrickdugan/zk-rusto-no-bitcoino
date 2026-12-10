@@ -1,0 +1,934 @@
+{
+  "schema": "pqgc01b-v43-native-linked-audit/v1",
+  "actual_connected_garblings": 4,
+  "native_replay": {
+    "schema": "pqgc01b-native-connected-replay/v43",
+    "nativeTraceRows": 666,
+    "nativeOps": 657,
+    "nativePowChecks": 109,
+    "nativeStateSnapshots": 7,
+    "prefixTraceRows": 92,
+    "prefixOps": 90,
+    "prefixPowChecks": 29,
+    "prefixHashRows": 117,
+    "suffixHashRows": 401,
+    "fullHashRows": 518,
+    "prefixSampledWords": 43,
+    "independentPrefixHistogramParity": true,
+    "archivedHashHistogramParity": true,
+    "archivedNativeProfilesChecked": 3,
+    "nativeTraceByteChecks": 30448,
+    "actualSourceSites": 3,
+    "actualQueryChecks": 220,
+    "actualCapBitChecks": 32768,
+    "statementCapAliasByteChecks": 2048,
+    "nativeSourceCount": 613,
+    "sharedNativeInputBits": 1241540,
+    "compactExternalBits": 1344576,
+    "externalIncomingCvBits": 0,
+    "connectedInputBits": 165952,
+    "connectedOutputBits": 65993,
+    "newFinalCProofBits": 128,
+    "newLincheckExternalInputBits": 0,
+    "derivedBits": 16580,
+    "derivedPrefixCvBits": 256,
+    "derivedPrefixChallengeBits": 5504,
+    "derivedRhoBits": 1920,
+    "derivedHandoffBits": 256,
+    "pendingJoinBits": 256,
+    "connectedGateChecks": 40837988,
+    "connectedAndChecks": 5152946,
+    "priorV42GateChecks": 38871941,
+    "transcriptGateChecks": 33653671,
+    "zerocheckGateChecks": 5218269,
+    "lincheckGateChecks": 1966047,
+    "lincheckAndChecks": 54000,
+    "arithmeticGateChecks": 144752989,
+    "merkleGateChecks": 193069463,
+    "connectedNetlistSha256": "16f92736cc2e24b38e5f8eb77d1fe90f0d1821dc08d27b4c88bd03355efa0fcc",
+    "lincheckNetlistSha256": "e419a9baa3e303bf0349de3c6aad6b400effdfb97c6a9c30c653eb082796c24a",
+    "zerocheckNetlistSha256": "4c31cecb3ce90c34d0613a14d816203310c454e9429e25240da748a642457d79",
+    "arithmeticNetlistSha256": "61bf81c9135f67cbafc7b317b571a88672c24df217a559810866ba597a4b0328",
+    "actualClaimBitChecks": 256,
+    "nativePhysicalOutputBitChecks": 263972,
+    "savedFixtureOutputBitChecks": 263972,
+    "physicalPriorOutputBitChecks": 180516,
+    "nativeStandaloneLincheckOutputBitChecks": 83456,
+    "savedFixtureKinds": [
+      "honest",
+      "final_c",
+      "lincheck_round_regrind",
+      "lincheck_partial_regrind"
+    ],
+    "savedUpstreamAccepted": [
+      1,
+      0,
+      1,
+      1
+    ],
+    "nativeUpstreamAccepted": [
+      1,
+      0,
+      1,
+      1
+    ],
+    "nativeRetainedAccepted": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "nativeZerocheckProofAliasBytes": 2736,
+    "nativeZerocheckChallengeAliasBytes": 512,
+    "nativeZerocheckDiagnosticWords": 52,
+    "nativeZerocheckClaimWords": 36,
+    "nativeZerocheckBitChecks": 11267,
+    "nativeInterpolationValueChecks": 268,
+    "nativeZeroDenominatorMask": 0,
+    "nativePublicConstantsParity": true,
+    "nativeLincheckProofAliasBytes": 1368,
+    "nativeLincheckChallengeAliasBytes": 176,
+    "nativeLincheckZerocheckClaimAliasBytes": 576,
+    "nativeLincheckInputWords": 127,
+    "nativeLincheckOutputWords": 163,
+    "nativeLincheckDiagnosticWords": 34,
+    "nativeLincheckClaimWords": 36,
+    "nativeLincheckMatrixWords": 93,
+    "nativeLincheckRingAliasWords": 36,
+    "nativeLincheckNamedWordChecks": 352,
+    "nativeLincheckInputBitChecks": 16256,
+    "nativeLincheckOutputBitChecks": 20864,
+    "nativeLincheckInterpolationValueChecks": 70,
+    "nativeLincheckNodeIndex": -1,
+    "nativeMatrixCombWords": 64,
+    "nativeCapturedMatrixRhsParity": true,
+    "nativeMatrixNnz": [
+      27251212,
+      17191286,
+      16384
+    ],
+    "reportedPairMutationAccepted": true,
+    "reportedPairMutationPreservesOutgoing": true,
+    "reportedPairLengthRejected": true,
+    "arithmeticAcceptanceBitsAdded": 0,
+    "matrixDischargePending": true,
+    "ringSwitchArithmeticPending": true,
+    "mergedAssistArithmeticPending": true,
+    "finalCTranscriptIsolation": true,
+    "finalCLincheckIsolation": true,
+    "finalCConnectedV38Isolation": true,
+    "cases": [
+      {
+        "kind": "honest",
+        "pow": 1,
+        "zerocheck": 1,
+        "cEqual": 1,
+        "abEqual": 1,
+        "arith": 1,
+        "merkle": 1,
+        "upstreamAccepted": 1,
+        "retainedAccepted": 1,
+        "matrixDischargePending": true,
+        "mutation": null,
+        "input_sha256": "7a5dc59c5a77df895b07809d9a631021c28c60f3a05c9d45e8d88450273ded29",
+        "connected_input_sha256": "d822b8b010d1193c977a92fbfef432cc541a9f6236bd4a8534e97b0370a8b984",
+        "connected_output_sha256": "f2a60843f701e7e61f5988278703415ae170baecd57f2c9708b5a409f17dba79",
+        "lincheck_output_sha256": "a9006d876a54e215487cbb4380e279cdb230f087ca190304ae8365147c6beba8",
+        "zerocheck_output_sha256": "3ffc9519990eb4cdee178eeecd032e28990362c93a5a5da207e0b15ec22b62f6",
+        "arithmetic_output_sha256": "e341b9c902defba0ba7bb7c9e8aa2fca60d5825d8b26d5d94cedc76d63674e56"
+      },
+      {
+        "kind": "final_c",
+        "pow": 1,
+        "zerocheck": 0,
+        "cEqual": 0,
+        "abEqual": 1,
+        "arith": 1,
+        "merkle": 1,
+        "upstreamAccepted": 0,
+        "retainedAccepted": 0,
+        "matrixDischargePending": true,
+        "mutation": {
+          "source": "final_c",
+          "proofBits": 1,
+          "regrind": false,
+          "nonceSources": 0,
+          "nonceBits": 0,
+          "changedSources": [
+            {
+              "name": "final_c",
+              "bits": 1
+            }
+          ]
+        },
+        "input_sha256": "a001b42aa519ffe6abdd8479ed652c4e879826b02349c636c1b8a0e210f7f222",
+        "connected_input_sha256": "fa596979ffa60e33fb936fabc200c4c3490d7d8a506cb4d77f1a1410aa80c7d4",
+        "connected_output_sha256": "7cd89dc0ff89c0ecf98e78aaeb32c4c735d0b6150f0ef71872732a12152451b1",
+        "lincheck_output_sha256": "a9006d876a54e215487cbb4380e279cdb230f087ca190304ae8365147c6beba8",
+        "zerocheck_output_sha256": "7144ceb8e8610ea5ed47522a1917e08b960fa698a6a1e90d482a409e6630608f",
+        "arithmetic_output_sha256": "e341b9c902defba0ba7bb7c9e8aa2fca60d5825d8b26d5d94cedc76d63674e56"
+      },
+      {
+        "kind": "lincheck_round_regrind",
+        "pow": 1,
+        "zerocheck": 1,
+        "cEqual": 1,
+        "abEqual": 1,
+        "arith": 0,
+        "merkle": 0,
+        "upstreamAccepted": 1,
+        "retainedAccepted": 0,
+        "matrixDischargePending": true,
+        "mutation": {
+          "source": "lc_one_0",
+          "proofBits": 1,
+          "regrind": true,
+          "nonceSources": 80,
+          "nonceBits": 196,
+          "changedSources": [
+            {
+              "name": "lc_one_0",
+              "bits": 1
+            },
+            {
+              "name": "nonce_lc_r_1",
+              "bits": 2
+            },
+            {
+              "name": "nonce_lc_r_2",
+              "bits": 1
+            },
+            {
+              "name": "nonce_lc_r_5",
+              "bits": 2
+            },
+            {
+              "name": "nonce_lc_r_6",
+              "bits": 2
+            },
+            {
+              "name": "nonce_lc_r_7",
+              "bits": 2
+            },
+            {
+              "name": "nonce_lc_skip",
+              "bits": 4
+            },
+            {
+              "name": "nonce_ring_r_0",
+              "bits": 1
+            },
+            {
+              "name": "nonce_ring_r_1",
+              "bits": 1
+            },
+            {
+              "name": "nonce_merged_gamma",
+              "bits": 3
+            },
+            {
+              "name": "nonce_merged_r_0",
+              "bits": 2
+            },
+            {
+              "name": "nonce_merged_r_1",
+              "bits": 1
+            },
+            {
+              "name": "nonce_merged_r_2",
+              "bits": 2
+            },
+            {
+              "name": "nonce_merged_r_3",
+              "bits": 2
+            },
+            {
+              "name": "nonce_merged_r_5",
+              "bits": 1
+            },
+            {
+              "name": "nonce_merged_r_6",
+              "bits": 2
+            },
+            {
+              "name": "nonce_merged_r_8",
+              "bits": 1
+            },
+            {
+              "name": "nonce_merged_r_9",
+              "bits": 1
+            },
+            {
+              "name": "nonce_merged_r_10",
+              "bits": 2
+            },
+            {
+              "name": "nonce_merged_r_11",
+              "bits": 2
+            },
+            {
+              "name": "nonce_merged_r_12",
+              "bits": 1
+            },
+            {
+              "name": "nonce_merged_r_13",
+              "bits": 2
+            },
+            {
+              "name": "nonce_merged_r_14",
+              "bits": 2
+            },
+            {
+              "name": "nonce_assist_gamma",
+              "bits": 4
+            },
+            {
+              "name": "nonce_assist_r_0",
+              "bits": 1
+            },
+            {
+              "name": "nonce_assist_r_1",
+              "bits": 3
+            },
+            {
+              "name": "nonce_assist_r_2",
+              "bits": 3
+            },
+            {
+              "name": "nonce_assist_r_3",
+              "bits": 2
+            },
+            {
+              "name": "nonce_assist_r_4",
+              "bits": 1
+            },
+            {
+              "name": "nonce_assist_r_6",
+              "bits": 3
+            },
+            {
+              "name": "nonce_assist_r_7",
+              "bits": 1
+            },
+            {
+              "name": "nonce_assist_r_8",
+              "bits": 1
+            },
+            {
+              "name": "nonce_assist_r_9",
+              "bits": 1
+            },
+            {
+              "name": "nonce_assist_r_10",
+              "bits": 1
+            },
+            {
+              "name": "nonce_assist_r_11",
+              "bits": 3
+            },
+            {
+              "name": "nonce_assist_r_12",
+              "bits": 2
+            },
+            {
+              "name": "nonce_assist_r_13",
+              "bits": 2
+            },
+            {
+              "name": "nonce_assist_r_14",
+              "bits": 2
+            },
+            {
+              "name": "nonce_anchor_r_0",
+              "bits": 1
+            },
+            {
+              "name": "nonce_anchor_r_1",
+              "bits": 1
+            },
+            {
+              "name": "nonce_anchor_r_2",
+              "bits": 3
+            },
+            {
+              "name": "nonce_anchor_r_4",
+              "bits": 1
+            },
+            {
+              "name": "nonce_anchor_r_6",
+              "bits": 2
+            },
+            {
+              "name": "nonce_anchor_r_7",
+              "bits": 2
+            },
+            {
+              "name": "nonce_anchor_r_9",
+              "bits": 1
+            },
+            {
+              "name": "nonce_anchor_r_10",
+              "bits": 1
+            },
+            {
+              "name": "nonce_anchor_r_11",
+              "bits": 3
+            },
+            {
+              "name": "nonce_anchor_r_12",
+              "bits": 1
+            },
+            {
+              "name": "nonce_anchor_r_13",
+              "bits": 1
+            },
+            {
+              "name": "nonce_anchor_r_14",
+              "bits": 1
+            },
+            {
+              "name": "nonce_anchor_r_15",
+              "bits": 2
+            },
+            {
+              "name": "nonce_anchor_r_16",
+              "bits": 2
+            },
+            {
+              "name": "nonce_anchor_r_17",
+              "bits": 1
+            },
+            {
+              "name": "nonce_anchor_r_18",
+              "bits": 4
+            },
+            {
+              "name": "nonce_anchor_r_19",
+              "bits": 1
+            },
+            {
+              "name": "nonce_anchor_r_20",
+              "bits": 1
+            },
+            {
+              "name": "nonce_anchor_r_21",
+              "bits": 2
+            },
+            {
+              "name": "nonce_anchor_r_22",
+              "bits": 2
+            },
+            {
+              "name": "nonce_anchor_r_23",
+              "bits": 1
+            },
+            {
+              "name": "nonce_anchor_r_24",
+              "bits": 1
+            },
+            {
+              "name": "nonce_anchor_r_25",
+              "bits": 1
+            },
+            {
+              "name": "nonce_anchor_r_26",
+              "bits": 1
+            },
+            {
+              "name": "nonce_anchor_r_27",
+              "bits": 3
+            },
+            {
+              "name": "nonce_anchor_r_28",
+              "bits": 3
+            },
+            {
+              "name": "nonce_anchor_r_29",
+              "bits": 2
+            },
+            {
+              "name": "nonce_anchor_r_30",
+              "bits": 2
+            },
+            {
+              "name": "nonce_anchor_r_31",
+              "bits": 1
+            },
+            {
+              "name": "nonce_beta0",
+              "bits": 5
+            },
+            {
+              "name": "nonce_beta1",
+              "bits": 4
+            },
+            {
+              "name": "nonce_beta2",
+              "bits": 6
+            },
+            {
+              "name": "nonce_query0",
+              "bits": 8
+            },
+            {
+              "name": "nonce_alpha0",
+              "bits": 5
+            },
+            {
+              "name": "nonce_consistency_beta0",
+              "bits": 3
+            },
+            {
+              "name": "nonce_beta3",
+              "bits": 5
+            },
+            {
+              "name": "nonce_beta4",
+              "bits": 2
+            },
+            {
+              "name": "nonce_query1",
+              "bits": 7
+            },
+            {
+              "name": "nonce_alpha1",
+              "bits": 6
+            },
+            {
+              "name": "nonce_consistency_beta1",
+              "bits": 3
+            },
+            {
+              "name": "nonce_query2",
+              "bits": 11
+            },
+            {
+              "name": "nonce_alpha2",
+              "bits": 9
+            },
+            {
+              "name": "nonce_consistency_beta2",
+              "bits": 5
+            }
+          ]
+        },
+        "input_sha256": "71556724f735dbc7af8db6b07658a6587df0f000b106e25f7c9db86568eff644",
+        "connected_input_sha256": "a0f2e7316d3563b1ef5710356ad6e9a1543fe140d6ba0de364d7eb47e7e98193",
+        "connected_output_sha256": "e41a0c86db995fe23fca1493b786be30c4346d6685bddc93b88425371101bd0e",
+        "lincheck_output_sha256": "267ec80fd91c2d0613e5de49b9567cb890b2babf2deeb878a4f6fba745beb51d",
+        "zerocheck_output_sha256": "3ffc9519990eb4cdee178eeecd032e28990362c93a5a5da207e0b15ec22b62f6",
+        "arithmetic_output_sha256": "d7935783330e12323472b820054de6f6744e2ff4755c73401ccac3ad0b89bf2d"
+      },
+      {
+        "kind": "lincheck_partial_regrind",
+        "pow": 1,
+        "zerocheck": 1,
+        "cEqual": 1,
+        "abEqual": 1,
+        "arith": 0,
+        "merkle": 0,
+        "upstreamAccepted": 1,
+        "retainedAccepted": 0,
+        "matrixDischargePending": true,
+        "mutation": {
+          "source": "lc_z_partial",
+          "proofBits": 1,
+          "regrind": true,
+          "nonceSources": 72,
+          "nonceBits": 181,
+          "changedSources": [
+            {
+              "name": "lc_z_partial",
+              "bits": 1
+            },
+            {
+              "name": "nonce_lc_skip",
+              "bits": 2
+            },
+            {
+              "name": "nonce_ring_r_0",
+              "bits": 1
+            },
+            {
+              "name": "nonce_ring_r_1",
+              "bits": 2
+            },
+            {
+              "name": "nonce_merged_gamma",
+              "bits": 4
+            },
+            {
+              "name": "nonce_merged_r_0",
+              "bits": 2
+            },
+            {
+              "name": "nonce_merged_r_1",
+              "bits": 2
+            },
+            {
+              "name": "nonce_merged_r_2",
+              "bits": 1
+            },
+            {
+              "name": "nonce_merged_r_3",
+              "bits": 3
+            },
+            {
+              "name": "nonce_merged_r_4",
+              "bits": 1
+            },
+            {
+              "name": "nonce_merged_r_7",
+              "bits": 1
+            },
+            {
+              "name": "nonce_merged_r_8",
+              "bits": 1
+            },
+            {
+              "name": "nonce_merged_r_9",
+              "bits": 2
+            },
+            {
+              "name": "nonce_merged_r_10",
+              "bits": 2
+            },
+            {
+              "name": "nonce_merged_r_11",
+              "bits": 3
+            },
+            {
+              "name": "nonce_merged_r_12",
+              "bits": 1
+            },
+            {
+              "name": "nonce_merged_r_13",
+              "bits": 1
+            },
+            {
+              "name": "nonce_merged_r_14",
+              "bits": 2
+            },
+            {
+              "name": "nonce_assist_gamma",
+              "bits": 4
+            },
+            {
+              "name": "nonce_assist_r_0",
+              "bits": 3
+            },
+            {
+              "name": "nonce_assist_r_1",
+              "bits": 2
+            },
+            {
+              "name": "nonce_assist_r_3",
+              "bits": 3
+            },
+            {
+              "name": "nonce_assist_r_4",
+              "bits": 1
+            },
+            {
+              "name": "nonce_assist_r_5",
+              "bits": 2
+            },
+            {
+              "name": "nonce_assist_r_6",
+              "bits": 2
+            },
+            {
+              "name": "nonce_assist_r_7",
+              "bits": 2
+            },
+            {
+              "name": "nonce_assist_r_8",
+              "bits": 3
+            },
+            {
+              "name": "nonce_assist_r_9",
+              "bits": 2
+            },
+            {
+              "name": "nonce_assist_r_10",
+              "bits": 1
+            },
+            {
+              "name": "nonce_assist_r_11",
+              "bits": 1
+            },
+            {
+              "name": "nonce_assist_r_13",
+              "bits": 2
+            },
+            {
+              "name": "nonce_assist_r_14",
+              "bits": 2
+            },
+            {
+              "name": "nonce_anchor_r_0",
+              "bits": 2
+            },
+            {
+              "name": "nonce_anchor_r_1",
+              "bits": 2
+            },
+            {
+              "name": "nonce_anchor_r_3",
+              "bits": 2
+            },
+            {
+              "name": "nonce_anchor_r_5",
+              "bits": 1
+            },
+            {
+              "name": "nonce_anchor_r_6",
+              "bits": 1
+            },
+            {
+              "name": "nonce_anchor_r_7",
+              "bits": 4
+            },
+            {
+              "name": "nonce_anchor_r_8",
+              "bits": 1
+            },
+            {
+              "name": "nonce_anchor_r_9",
+              "bits": 1
+            },
+            {
+              "name": "nonce_anchor_r_10",
+              "bits": 1
+            },
+            {
+              "name": "nonce_anchor_r_11",
+              "bits": 2
+            },
+            {
+              "name": "nonce_anchor_r_12",
+              "bits": 3
+            },
+            {
+              "name": "nonce_anchor_r_13",
+              "bits": 2
+            },
+            {
+              "name": "nonce_anchor_r_14",
+              "bits": 2
+            },
+            {
+              "name": "nonce_anchor_r_15",
+              "bits": 1
+            },
+            {
+              "name": "nonce_anchor_r_16",
+              "bits": 4
+            },
+            {
+              "name": "nonce_anchor_r_18",
+              "bits": 2
+            },
+            {
+              "name": "nonce_anchor_r_19",
+              "bits": 2
+            },
+            {
+              "name": "nonce_anchor_r_20",
+              "bits": 2
+            },
+            {
+              "name": "nonce_anchor_r_21",
+              "bits": 2
+            },
+            {
+              "name": "nonce_anchor_r_22",
+              "bits": 1
+            },
+            {
+              "name": "nonce_anchor_r_23",
+              "bits": 1
+            },
+            {
+              "name": "nonce_anchor_r_25",
+              "bits": 3
+            },
+            {
+              "name": "nonce_anchor_r_26",
+              "bits": 2
+            },
+            {
+              "name": "nonce_anchor_r_28",
+              "bits": 2
+            },
+            {
+              "name": "nonce_anchor_r_29",
+              "bits": 2
+            },
+            {
+              "name": "nonce_anchor_r_30",
+              "bits": 1
+            },
+            {
+              "name": "nonce_anchor_r_31",
+              "bits": 1
+            },
+            {
+              "name": "nonce_beta0",
+              "bits": 2
+            },
+            {
+              "name": "nonce_beta1",
+              "bits": 4
+            },
+            {
+              "name": "nonce_beta2",
+              "bits": 3
+            },
+            {
+              "name": "nonce_query0",
+              "bits": 9
+            },
+            {
+              "name": "nonce_alpha0",
+              "bits": 5
+            },
+            {
+              "name": "nonce_consistency_beta0",
+              "bits": 5
+            },
+            {
+              "name": "nonce_beta3",
+              "bits": 3
+            },
+            {
+              "name": "nonce_beta4",
+              "bits": 4
+            },
+            {
+              "name": "nonce_query1",
+              "bits": 10
+            },
+            {
+              "name": "nonce_alpha1",
+              "bits": 5
+            },
+            {
+              "name": "nonce_consistency_beta1",
+              "bits": 2
+            },
+            {
+              "name": "nonce_query2",
+              "bits": 8
+            },
+            {
+              "name": "nonce_alpha2",
+              "bits": 6
+            },
+            {
+              "name": "nonce_consistency_beta2",
+              "bits": 4
+            }
+          ]
+        },
+        "input_sha256": "62779e2d4b888827ed2874f1efc4c5933abed6f4f77434ef370ad61e403e591d",
+        "connected_input_sha256": "5c7bd03bc2f71adee29ffd585630d44e33aea33fbcfabe763129afc48ff29376",
+        "connected_output_sha256": "55fdf84d976d075bf553cb76baf4c3498948884e9816ee4589557d6e4f1e0303",
+        "lincheck_output_sha256": "7f7dcb2201a5c3348cd395510d0eceeca9d58c814e999656591fc1788a83cca2",
+        "zerocheck_output_sha256": "3ffc9519990eb4cdee178eeecd032e28990362c93a5a5da207e0b15ec22b62f6",
+        "arithmetic_output_sha256": "bb262de4740f0b6049252fd0dfad9a71ad6f8c2ad9d0d8f7b7d9c207be3f8179"
+      }
+    ],
+    "native_lincheck_sha256": "ca3c0f9b5d1d609c8d221ff7f7e54e486d9dd559cd55e25e24551229d6b7f383",
+    "native_lincheck_controls_sha256": "47a2eb111cbc8a034f01e9d1a713c9f6ff0fcefda61aee695ade61cc0a68857e",
+    "native_zerocheck_sha256": "ea1d58509278cbe12336752e29e3102365902a583465fc2143d9a4b22eaa1f4e",
+    "native_public_constants_sha256": "f4b4c46616a47aa91ba0190f5b0d0473fffbc5a6e1b3006bae44f7b2b87b7845",
+    "prefix_trace_sha256": "81fc579ae35c0e3f40b2942dfe6d0bf91a24ab757a56d21e2fd5539b78942e4c",
+    "merged_trace_sha256": "d64512ce7cddb248b20f8b431744bfeaeca8412ef618a96a656763219a7f7146",
+    "native_trace_sha256": "51b0fcda5d083f8357ae3105c4aa9c73fe446f1c43c42de16b6f132d0d0bb3f8",
+    "scope": "V43 derives fixed Phi8 union lincheck values, AB/C claims and all 93 scalar inputs needed by the ordinary native matrix check from V42 shared sources and outputs. The physical replay retains V42, V38 and V37 checks. The captured native matrix contraction is diagnostic evidence; matrix, ring-switch and merged/assist arithmetic acceptance remain pending."
+  },
+  "native_parser_controls": {
+    "schema": "pqgc01b-native-replay-parser-negatives/v43",
+    "cases": [
+      {
+        "kind": "round_pairs_encoding",
+        "rejected": true,
+        "exit": 1,
+        "error": "native lincheck encoding round_pairs",
+        "seconds": 0.734,
+        "stderr_sha256": "7753b2db6d22575b3b986109b5e71a19dc486669ea49e34d12ba4c3964921c08"
+      },
+      {
+        "kind": "proof_source_alias",
+        "rejected": true,
+        "exit": 1,
+        "error": "lincheck proof alias lc_one_0",
+        "seconds": 0.447,
+        "stderr_sha256": "502709adaaac39cd0b2162a7014a0b027df0f11d396ef83df023bf66072a2109"
+      },
+      {
+        "kind": "derived_rho",
+        "rejected": true,
+        "exit": 1,
+        "error": "lincheck challenge alias lc_r_0",
+        "seconds": 1.731,
+        "stderr_sha256": "0d64236ee2148ecadcb1b96309919f03d414f188a40799065df6f74209618c43"
+      },
+      {
+        "kind": "zerocheck_claim_alias",
+        "rejected": true,
+        "exit": 1,
+        "error": "native lincheck zerocheck claim alias",
+        "seconds": 1.527,
+        "stderr_sha256": "267cf2c3c86d88eafafa85853952471476ce87924364a16bd67b9119078699a8"
+      },
+      {
+        "kind": "matrix_output_alias",
+        "rejected": true,
+        "exit": 1,
+        "error": "native lincheck matrix output alias",
+        "seconds": 1.808,
+        "stderr_sha256": "a0e84bb65615262399ae8ed0a70cc9e0b6eafb915483efab6b942bdeec508a8d"
+      },
+      {
+        "kind": "ring_claim_alias",
+        "rejected": true,
+        "exit": 1,
+        "error": "native lincheck ring aliases",
+        "seconds": 1.672,
+        "stderr_sha256": "4a9c381d4133434354649945501c390d173b2d1c9c75a23c2665cebba823f23d"
+      },
+      {
+        "kind": "matrix_rhs",
+        "rejected": true,
+        "exit": 1,
+        "error": "native captured real matrix endpoint",
+        "seconds": 1.658,
+        "stderr_sha256": "c30b79bd3fcdae9a9b9a60e7872a9149faff303b70928e38123703ee91b3dc5f"
+      },
+      {
+        "kind": "geometry",
+        "rejected": true,
+        "exit": 1,
+        "error": "registered native lincheck geometry",
+        "seconds": 0.485,
+        "stderr_sha256": "ed1da0ee7c8b4661ce176552715ba1bdc4d339c9aa0480c1e860d07d7e3369f3"
+      }
+    ],
+    "rejected": 8,
+    "source_script_sha256": "b1d6c4e82f4cbcbb5280dd63a21df411fbb8a42b1b487f8cb33c83b08c9a9aad",
+    "negative_script_sha256": "fd389def2ef73e74389262c2721d938cddbaf231df10c548e00aaf746ee9d4dd",
+    "original_native_trace_unchanged": true,
+    "original_native_files_unchanged": true
+  },
+  "prior_parser_control_count": 10,
+  "prior_parser_control_counts": {
+    "v41": 4,
+    "v42": 6
+  },
+  "new_parser_control_count": 8,
+  "matrix_discharge_pending": true,
+  "acceptance_semantics": "Output bit 0 is V42 transcript and zerocheck acceptance; V43 exports derived claims and MatrixAssertion fields for a separate matrix discharge.",
+  "scope": "Fixed Phi8 lincheck claim derivation and all 93 scalar inputs needed by the ordinary native MatrixAssertion check, composed with V42 and modular V38/V37 replay. Matrix, ring-switch and merged/assist arithmetic discharge remain pending. Output bit 0 retains upstream V42 transcript and zerocheck acceptance."
+}

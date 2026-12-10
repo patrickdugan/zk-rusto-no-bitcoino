@@ -1,0 +1,93 @@
+{
+  "schema": "pqgc01b-connected-zerocheck-registration/v42",
+  "base_commit": "16663b6fda0189005eb9e15a5466bc8218328bf2",
+  "upstream": "d5050a6baaccec3270c0609dd74c9f8d75dd5f24",
+  "circuit": {
+    "schema": "pqgc01b-zerocheck-transcript-circuit/v42",
+    "inputs": 165952,
+    "outputs": 45129,
+    "gates": 38871941,
+    "ands": 5098946,
+    "xors": 33772995,
+    "serialized_bytes": 466643832,
+    "conditional_ciphertext_bytes": 81583136,
+    "transcriptGates": 33653671,
+    "transcriptAnds": 4954447,
+    "zerocheckGates": 5218269,
+    "zerocheckAnds": 144498,
+    "conjunctionAnds": 1,
+    "transcriptNetlistSha256": "3e5827bdeb45043bccd6f7e9fb9bddaa53d8848097e87383faa707822d519a7a",
+    "zerocheckNetlistSha256": "4c31cecb3ce90c34d0613a14d816203310c454e9429e25240da748a642457d79",
+    "sharedProofBits": 20736,
+    "derivedChallengeBits": 3328,
+    "newFinalCProofBits": 128,
+    "auxiliaryWitnessBits": 0,
+    "gateChecks": 38871941,
+    "transcriptOutputBitChecks": 135444,
+    "arithmeticOutputBitChecks": 45068,
+    "outputBitChecks": 180516,
+    "fixtures": 4,
+    "accepted": 1
+  },
+  "netlist_sha256": "64e4122e30f522e56015afb471c1b86bf63564f51e8152bb9fae8732e02a999a",
+  "fixtures": [
+    {
+      "trial": 0,
+      "kind": "honest",
+      "accept": 1,
+      "pow": 1,
+      "c_equal": 1,
+      "ab_equal": 1,
+      "input_sha256": "12e6b7e4be2c55eba6ea88cda7a8c1e8dfb47b72d8300f2f6a0ebd2bb9799af1",
+      "expected_output_sha256": "ab1cdee15aa7dea4c6c4054f17797ad74cd837f254c79d8b562cffb7cc853e2d"
+    },
+    {
+      "trial": 1,
+      "kind": "final_c",
+      "accept": 0,
+      "pow": 1,
+      "c_equal": 0,
+      "ab_equal": 1,
+      "input_sha256": "bdea0eb041cdb5cb2d682d6d0c55551cb0f27317d7d07f5f6cc57421674a7a92",
+      "expected_output_sha256": "66ffb1a88cfdf3d0dbe56c086aa21f34a5cb28d7e06acd4c4c3ff46e5b8d0d9a"
+    },
+    {
+      "trial": 2,
+      "kind": "zerocheck_final_a",
+      "accept": 0,
+      "pow": 0,
+      "c_equal": 1,
+      "ab_equal": 0,
+      "input_sha256": "e3d74084cfd64e158d71541138b98a399732070e9f02d780db7c9e24a1f0c313",
+      "expected_output_sha256": "6a25b3f4a1f07e681b3015a8ad88f285b72a2cdcd85d925966ad0175b88630f9"
+    },
+    {
+      "trial": 3,
+      "kind": "prefix_nonce",
+      "accept": 0,
+      "pow": 0,
+      "c_equal": 0,
+      "ab_equal": 0,
+      "input_sha256": "e5dd8e65689cde68c8da1d45e97da581c5bdbfdecf3c9931a9686c733f1a558a",
+      "expected_output_sha256": "876fa7ad0b5e8b37f7f8aa869899b5583d3093324c8b87c68fb10d51707a31fd"
+    }
+  ],
+  "input_layout": {
+    "v41_bytes": 20728,
+    "new_final_c_bytes": 16,
+    "total_bytes": 20744,
+    "shared_proof_field_words": 162,
+    "derived_field_words": 26,
+    "auxiliary_witness_bits": 0
+  },
+  "output_layout": {
+    "combined_accept_bit": 0,
+    "v41_accept_bit": 33861,
+    "zerocheck_accept_bit": 33862,
+    "c_equal_bit": 33863,
+    "ab_equal_bit": 33864,
+    "diagnostic_words_start_bit": 33865,
+    "diagnostic_words": 52,
+    "semantic_claim_words": 36
+  }
+}

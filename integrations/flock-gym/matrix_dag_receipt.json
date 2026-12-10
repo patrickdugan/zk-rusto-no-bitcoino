@@ -1,0 +1,33 @@
+{
+  "schema": "pqgc01b-expression-transpose/v1",
+  "matrix_width": 16384,
+  "pin": 11706,
+  "assertions": 27481,
+  "microcases": 36,
+  "complete_small_basis_pairs": 15360,
+  "full_dot_cases": 24,
+  "forward": {
+    "word_xors": 58810,
+    "bit_xors": 7527680,
+    "depth": 261,
+    "nonfree_gates": 0,
+    "serialized_bytes": 601592
+  },
+  "separate": {
+    "word_xors": 97679,
+    "bit_xors": 12502912,
+    "depth": 1481,
+    "nonfree_gates": 0,
+    "serialized_bytes": 912544
+  },
+  "shared": {
+    "word_xors": 97679,
+    "bit_xors": 12502912,
+    "depth": 1481,
+    "nonfree_gates": 0,
+    "serialized_bytes": 912544
+  },
+  "selected": "shared",
+  "v10_word_xors": 10471560,
+  "scope": "Source-derived Option-F expression DAG, auxiliary slots independent. Local transpose identity and parity checks; native exact all-row/all-column checks against upstream matrices required."
+}

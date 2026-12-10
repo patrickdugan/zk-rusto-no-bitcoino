@@ -1,0 +1,26 @@
+{
+  "schema": "pqgc01b-v22-failure/v23",
+  "head": "c35c8123f096ebb8a7a38abb4301f5f146c58f5a",
+  "run": 48212238976,
+  "conclusion": "failure",
+  "jobs": [
+    {
+      "job": 147991121140,
+      "step": "Compile and independently evaluate registered static hash shapes",
+      "exit": 1,
+      "error": "TypeError [ERR_INVALID_ARG_TYPE]: The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received undefined",
+      "artifact": 16242236837,
+      "digest": "sha256:b75514bc3595165a3ab0ecae1c509301e801457a63323fe7f1768e2670bef169"
+    },
+    {
+      "job": 147991121524,
+      "step": "Certify installed plans and verify identical full native proofs",
+      "exit": 101,
+      "error": "blake3-1.8.5/src/hazmat.rs:244:9: assertion `left != right` failed: empty subtrees are never valid",
+      "artifact": 16242645870,
+      "digest": "sha256:e4f8c4e5d7da6526315e5a3aeab5c4de1b27548c2ccdac608f60baa75ad1dda1"
+    }
+  ],
+  "native_frequency_audit_completed": false,
+  "independent_zip_rehash": false
+}

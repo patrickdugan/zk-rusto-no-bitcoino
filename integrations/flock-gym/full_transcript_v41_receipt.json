@@ -1,0 +1,341 @@
+{
+  "schema": "pqgc01b-full-transcript-receipt/v41",
+  "upstream": "d5050a6baaccec3270c0609dd74c9f8d75dd5f24",
+  "publicConfigSha256": "9018bad035969d07b326af35d433f41e77cc0f37c8075ce871fe17c4325719cb",
+  "circuit": {
+    "schema": "pqgc01b-full-transcript-circuit/v41",
+    "inputs": 165824,
+    "outputs": 33861,
+    "gates": 33653671,
+    "ands": 4954447,
+    "xors": 28699224,
+    "serialized_bytes": 403979520,
+    "conditional_ciphertext_bytes": 79271152,
+    "compressions": 518,
+    "newCompressions": 117,
+    "newHashGates": 7921586,
+    "newHashAnds": 1172526,
+    "newPredicateGates": 136,
+    "newPredicateAnds": 68,
+    "suffixGates": 25731949,
+    "suffixAnds": 3781853,
+    "suffixNetlistSha256": "2e4fbd353e04cc83e2462cf572b4b9d0a3880a7ef281e4653018e6bae338edf7",
+    "gateChecks": 33653671,
+    "hashBitChecks": 239616,
+    "suffixOutputBitChecks": 112404,
+    "outputBitChecks": 135444,
+    "fixtures": 4,
+    "accepted": 1,
+    "newShapeHistogram": [
+      {
+        "shape": {
+          "iv": false,
+          "live": 64,
+          "len": 64,
+          "flags": 64,
+          "counter": "0000000000000000",
+          "out": "full"
+        },
+        "rows": 84,
+        "gates_each": 69380,
+        "ands_each": 10298
+      },
+      {
+        "shape": {
+          "iv": false,
+          "live": 40,
+          "len": 64,
+          "flags": 128,
+          "counter": "f10c503000000005",
+          "out": "full"
+        },
+        "rows": 1,
+        "gates_each": 61749,
+        "ands_each": 9038
+      },
+      {
+        "shape": {
+          "iv": false,
+          "live": 0,
+          "len": 0,
+          "flags": 128,
+          "counter": "0000000000000000",
+          "out": "full"
+        },
+        "rows": 4,
+        "gates_each": 48995,
+        "ands_each": 6938
+      },
+      {
+        "shape": {
+          "iv": false,
+          "live": 40,
+          "len": 64,
+          "flags": 128,
+          "counter": "f10c503000000007",
+          "out": "full"
+        },
+        "rows": 1,
+        "gates_each": 61750,
+        "ands_each": 9038
+      },
+      {
+        "shape": {
+          "iv": false,
+          "live": 56,
+          "len": 64,
+          "flags": 128,
+          "counter": "f10c504000000002",
+          "out": "full"
+        },
+        "rows": 24,
+        "gates_each": 66843,
+        "ands_each": 9878
+      },
+      {
+        "shape": {
+          "iv": false,
+          "live": 40,
+          "len": 64,
+          "flags": 128,
+          "counter": "f10c503000000001",
+          "out": "full"
+        },
+        "rows": 1,
+        "gates_each": 61748,
+        "ands_each": 9038
+      },
+      {
+        "shape": {
+          "iv": false,
+          "live": 8,
+          "len": 64,
+          "flags": 128,
+          "counter": "f10c501000000001",
+          "out": "full"
+        },
+        "rows": 1,
+        "gates_each": 51555,
+        "ands_each": 7358
+      },
+      {
+        "shape": {
+          "iv": false,
+          "live": 24,
+          "len": 64,
+          "flags": 128,
+          "counter": "f10c502000000006",
+          "out": "full"
+        },
+        "rows": 1,
+        "gates_each": 56652,
+        "ands_each": 8198
+      }
+    ]
+  },
+  "netlist_sha256": "3e5827bdeb45043bccd6f7e9fb9bddaa53d8848097e87383faa707822d519a7a",
+  "fixtures": [
+    {
+      "kind": "honest",
+      "powPassed": 109,
+      "powChecks": 109,
+      "input_sha256": "d6045001bb3892f78462c4d3c2f5549e32dd73bdab1180e39075a06679a8f4d7",
+      "expected_output_sha256": "5f33be6014dee02fb0a846df163af8733ccba504a3e0b9bcd89265c28b13174f"
+    },
+    {
+      "kind": "prefix_nonce",
+      "powPassed": 26,
+      "powChecks": 109,
+      "input_sha256": "06cd30def6957242ade209fe922751481340e170d0ddf6854703f2beaf22fc07",
+      "expected_output_sha256": "10690fbb378a011005e9b71e828d2d8cbe873f74e9939a4d903d5cd4fffcc423"
+    },
+    {
+      "kind": "statement_cap",
+      "powPassed": 22,
+      "powChecks": 109,
+      "input_sha256": "34dfd50a57dfe13b0ff5561b6190146a351c916cc4236c3f2b88bd83fd9420a7",
+      "expected_output_sha256": "bd4833ef0d753cc3b5bc19a7b15328854282e5e17890c9aa51605e1d6af29734"
+    },
+    {
+      "kind": "zerocheck_final_a",
+      "powPassed": 34,
+      "powChecks": 109,
+      "input_sha256": "cd227362b128b78e5ab5b6925c1abcb2f1e2c1c3a6b30681a6d9347f3da3bcee",
+      "expected_output_sha256": "e0cb51962337e9834623549d8c69c6a9139fb3073171e463cd538cd10495cd66"
+    }
+  ],
+  "syntheticGrindAttempts": 273114,
+  "nativeSchedule": {
+    "prefixEvents": 90,
+    "prefixTraceRows": 92,
+    "prefixPowChecks": 29,
+    "prefixStateSnapshots": 2,
+    "prefixSampledF128Words": 43,
+    "events": 657,
+    "traceRows": 666,
+    "stateSnapshots": 7,
+    "powChecks": 109,
+    "initialCvIsConstant": true,
+    "derivedPrefixHandoffBits": 256,
+    "sharedInitialCapBits": 16384,
+    "derivedRhoBits": 1920,
+    "derivedHandoffBits": 256,
+    "pendingJoinBits": 256,
+    "oldInputs": 1241540,
+    "derivedOldBits": 16580,
+    "compactExternalBits": 1344448
+  },
+  "archivedHashCoverage": {
+    "full": 518,
+    "covered": 518,
+    "remaining": 0,
+    "shapeCountsEqualArchive": true,
+    "matchingArchivedArithmeticRows": [
+      "factored-boundary",
+      "rank64",
+      "rank256"
+    ],
+    "shapeHistogram": [
+      {
+        "counter": "0000000000000000",
+        "len": 0,
+        "flags": 128,
+        "count": 81
+      },
+      {
+        "counter": "0000000000000000",
+        "len": 32,
+        "flags": 128,
+        "count": 12
+      },
+      {
+        "counter": "0000000000000000",
+        "len": 48,
+        "flags": 128,
+        "count": 3
+      },
+      {
+        "counter": "0000000000000000",
+        "len": 64,
+        "flags": 64,
+        "count": 313
+      },
+      {
+        "counter": "f10c501000000001",
+        "len": 64,
+        "flags": 128,
+        "count": 1
+      },
+      {
+        "counter": "f10c501000000003",
+        "len": 64,
+        "flags": 128,
+        "count": 1
+      },
+      {
+        "counter": "f10c501000000006",
+        "len": 64,
+        "flags": 128,
+        "count": 1
+      },
+      {
+        "counter": "f10c501000000007",
+        "len": 64,
+        "flags": 128,
+        "count": 2
+      },
+      {
+        "counter": "f10c501000000008",
+        "len": 64,
+        "flags": 128,
+        "count": 3
+      },
+      {
+        "counter": "f10c501000000009",
+        "len": 64,
+        "flags": 128,
+        "count": 1
+      },
+      {
+        "counter": "f10c50100000000a",
+        "len": 64,
+        "flags": 128,
+        "count": 1
+      },
+      {
+        "counter": "f10c50100000000b",
+        "len": 64,
+        "flags": 128,
+        "count": 1
+      },
+      {
+        "counter": "f10c501000000010",
+        "len": 64,
+        "flags": 128,
+        "count": 2
+      },
+      {
+        "counter": "f10c502000000006",
+        "len": 64,
+        "flags": 128,
+        "count": 1
+      },
+      {
+        "counter": "f10c503000000001",
+        "len": 64,
+        "flags": 128,
+        "count": 1
+      },
+      {
+        "counter": "f10c503000000005",
+        "len": 64,
+        "flags": 128,
+        "count": 1
+      },
+      {
+        "counter": "f10c503000000006",
+        "len": 64,
+        "flags": 128,
+        "count": 1
+      },
+      {
+        "counter": "f10c503000000007",
+        "len": 64,
+        "flags": 128,
+        "count": 2
+      },
+      {
+        "counter": "f10c503000000008",
+        "len": 64,
+        "flags": 128,
+        "count": 2
+      },
+      {
+        "counter": "f10c504000000002",
+        "len": 64,
+        "flags": 128,
+        "count": 86
+      },
+      {
+        "counter": "f10c504000000003",
+        "len": 64,
+        "flags": 128,
+        "count": 1
+      },
+      {
+        "counter": "f10c504000000010",
+        "len": 64,
+        "flags": 128,
+        "count": 1
+      }
+    ]
+  },
+  "ledger": {
+    "prior": 1077186048,
+    "alreadyChargedNewHashAnds": 1172526,
+    "newPredicateAnds": 68,
+    "extraBytes": 1088,
+    "prospective": 1077187136
+  },
+  "scope": "Fixed 256-block Slim/chain Mixed registry, constant-IV/domain through complete captured transcript with all nonce predicates. Earlier, ring-switch, merged and assist arithmetic acceptance remains external to existing modular V38 components; whole-verifier garbling remains open."
+}

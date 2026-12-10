@@ -1,0 +1,19 @@
+{
+  "schema": "pqgc01b-additive-interpolation/v1",
+  "assertions": 2008,
+  "weightCases": 96,
+  "evalCases": 96,
+  "nodeCases": 510,
+  "linearCases": 128,
+  "combinedCases": 42,
+  "k6": {
+    "weights_variable_muls": 62,
+    "lambda_evaluation_variable_muls": 63,
+    "combined_evaluation_variable_muls": 64,
+    "runtime_inversions": 0,
+    "weights_ands": 135594,
+    "lambda_evaluation_ands": 137781,
+    "combined_evaluation_ands": 139968
+  },
+  "scope": "GHASH F128 and pinned phi8 basis; linear maps compiled from fixed columns; counted field products use Karatsuba primitive cost; not synthesized netlist or full verifier."
+}

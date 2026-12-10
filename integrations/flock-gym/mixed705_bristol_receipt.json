@@ -1,0 +1,52 @@
+{
+  "schema": "pqgc01b-gf128-crt705-bristol/v1",
+  "inputs": 256,
+  "outputs": 128,
+  "bit_order": "least significant bit first, a then b",
+  "gates": 24080,
+  "wires": 24336,
+  "and_gates": 705,
+  "xor_gates": 23375,
+  "logic_depth": 31,
+  "input_map": {
+    "width": 6,
+    "xors": 6249,
+    "depth": 10
+  },
+  "output_map": {
+    "width": 6,
+    "xors": 7356,
+    "depth": 11
+  },
+  "local_maps": [
+    {
+      "bits": 4,
+      "input": {
+        "width": 2,
+        "xors": 5,
+        "depth": 2
+      },
+      "output": {
+        "width": 2,
+        "xors": 15,
+        "depth": 4
+      }
+    },
+    {
+      "bits": 8,
+      "input": {
+        "width": 4,
+        "xors": 36,
+        "depth": 4
+      },
+      "output": {
+        "width": 3,
+        "xors": 57,
+        "depth": 5
+      }
+    }
+  ],
+  "composed_bilinear_terms_verified": 705,
+  "parsed_evaluation_cases": 400,
+  "scope": "Concrete fixed mixed-degree CRT netlist with exact staged composition and independent parsed evaluation; no actual garbling yet."
+}

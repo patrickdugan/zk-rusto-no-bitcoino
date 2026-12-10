@@ -1,0 +1,156 @@
+{
+  "schema": "pqgc01b-subfield-linear-cse/v1",
+  "nonfree_ands": 837,
+  "input_sweep": [
+    {
+      "width": 2,
+      "xor_gates": 39006,
+      "depth": 7,
+      "symbolic_outputs": 837
+    },
+    {
+      "width": 3,
+      "xor_gates": 30471,
+      "depth": 8,
+      "symbolic_outputs": 837
+    },
+    {
+      "width": 4,
+      "xor_gates": 24466,
+      "depth": 8,
+      "symbolic_outputs": 837
+    },
+    {
+      "width": 5,
+      "xor_gates": 20733,
+      "depth": 9,
+      "symbolic_outputs": 837
+    },
+    {
+      "width": 6,
+      "xor_gates": 18211,
+      "depth": 10,
+      "symbolic_outputs": 837
+    },
+    {
+      "width": 7,
+      "xor_gates": 16811,
+      "depth": 11,
+      "symbolic_outputs": 837
+    },
+    {
+      "width": 8,
+      "xor_gates": 16299,
+      "depth": 11,
+      "symbolic_outputs": 837
+    },
+    {
+      "width": 9,
+      "xor_gates": 17666,
+      "depth": 12,
+      "symbolic_outputs": 837
+    },
+    {
+      "width": 10,
+      "xor_gates": 18888,
+      "depth": 13,
+      "symbolic_outputs": 837
+    },
+    {
+      "width": 11,
+      "xor_gates": 21011,
+      "depth": 14,
+      "symbolic_outputs": 837
+    },
+    {
+      "width": 12,
+      "xor_gates": 22874,
+      "depth": 15,
+      "symbolic_outputs": 837
+    }
+  ],
+  "output_sweep": [
+    {
+      "width": 2,
+      "xor_gates": 40581,
+      "depth": 10,
+      "symbolic_outputs": 128
+    },
+    {
+      "width": 3,
+      "xor_gates": 32309,
+      "depth": 11,
+      "symbolic_outputs": 128
+    },
+    {
+      "width": 4,
+      "xor_gates": 27368,
+      "depth": 11,
+      "symbolic_outputs": 128
+    },
+    {
+      "width": 5,
+      "xor_gates": 24601,
+      "depth": 12,
+      "symbolic_outputs": 128
+    },
+    {
+      "width": 6,
+      "xor_gates": 23228,
+      "depth": 13,
+      "symbolic_outputs": 128
+    },
+    {
+      "width": 7,
+      "xor_gates": 24275,
+      "depth": 13,
+      "symbolic_outputs": 128
+    },
+    {
+      "width": 8,
+      "xor_gates": 25420,
+      "depth": 14,
+      "symbolic_outputs": 128
+    },
+    {
+      "width": 9,
+      "xor_gates": 24456,
+      "depth": 15,
+      "symbolic_outputs": 128
+    },
+    {
+      "width": 10,
+      "xor_gates": 28663,
+      "depth": 16,
+      "symbolic_outputs": 128
+    },
+    {
+      "width": 11,
+      "xor_gates": 30207,
+      "depth": 17,
+      "symbolic_outputs": 128
+    },
+    {
+      "width": 12,
+      "xor_gates": 30799,
+      "depth": 18,
+      "symbolic_outputs": 128
+    }
+  ],
+  "chosen_input": {
+    "width": 8,
+    "xor_gates": 16299,
+    "depth": 11,
+    "symbolic_outputs": 837
+  },
+  "chosen_output": {
+    "width": 6,
+    "xor_gates": 23228,
+    "depth": 13,
+    "symbolic_outputs": 128
+  },
+  "total_xors": 55826,
+  "logic_depth_upper": 25,
+  "verified_linear_outputs": 10615,
+  "scope": "Deterministic block-subset XOR synthesis with symbolic checks on every output of every width; exact gate count for this construction; no global minimum claim."
+}

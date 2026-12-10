@@ -1,0 +1,9 @@
+{
+  "schema": "pqgc01b-gf128-karatsuba-bristol/v1",
+  "gates": 14924,
+  "wires": 15180,
+  "and_gates": 2187,
+  "xor_gates": 12737,
+  "parsed_evaluation_cases": 400,
+  "scope": "Unoptimized recursive carryless Karatsuba reference circuit; same GHASH field and input/output order as staged subfield circuit."
+}

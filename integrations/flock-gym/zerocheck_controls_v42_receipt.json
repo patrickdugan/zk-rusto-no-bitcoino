@@ -1,0 +1,275 @@
+{
+  "schema": "pqgc01b-zerocheck-controls/v42",
+  "scope": "Fixed Phi8 zerocheck arithmetic. Independent product-weight interpolation, literal native round formulas, Fermat totalized inverse, exact public constants, and physical standalone edge replay.",
+  "inputs": 24192,
+  "outputs": 11267,
+  "gates": 5218269,
+  "ands": 144498,
+  "netlistSha256": "4c31cecb3ce90c34d0613a14d816203310c454e9429e25240da748a642457d79",
+  "sourceSha256": {
+    "zerocheck_v42.mjs": "535f3897b4676bc527730308040114af54e26e9107221fea1203c44f6d1bd0e4",
+    "batch_inverse_v42.mjs": "9673134042c435535e13da7e5a7ef099b04ee6734e139c2748368760e3cc2f9d"
+  },
+  "publicConstants": {
+    "upstream": "d5050a6baaccec3270c0609dd74c9f8d75dd5f24",
+    "phi8Basis": [
+      "00000000000000000000000000000001",
+      "0dcb364640a222fe6b8330483c2e9849",
+      "3d5bd35c94646a247573da4a5f7710ed",
+      "6d58c4e181f9199f41a12db1f974f3ac",
+      "a72ec17764d7ced55e2f716f4ede412f",
+      "4d52354a3a3d8c865cb10fbabcf00118",
+      "553e92e8bc0ae9a795ed1f57f3632d4d",
+      "93252331bf042b11512625b1f09fa87e"
+    ],
+    "friendly": [
+      "1cf7a0fe8922c83fd8a5ae31928b4da1",
+      "ffdb65d9987f058ca0415e708193f42a",
+      "44020450758a036626cb812e5dc6f8a5",
+      "ffffffffffffffffffffffffffffff83",
+      "5555555555555555555555555555557f",
+      "eeeeeeeeeeeeeeeeeeeeeeeeeeeeee9a",
+      "d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3b9"
+    ],
+    "denominatorPairs": [
+      "e7b7c27b1e4860ad691d4e9dce00d87f",
+      "486fb01f93aa169afd8ee716e990cf14",
+      "1cf7a0fe8922c83fd8a5ae31928b4da0",
+      "0dcb364640a222fe6b8330483c2e9848"
+    ],
+    "nativePublicSha256": "f4b4c46616a47aa91ba0190f5b0d0473fffbc5a6e1b3006bae44f7b2b87b7845",
+    "nativePublicConstantsMatched": true
+  },
+  "native": {
+    "nativeCaptureSha256": "ea1d58509278cbe12336752e29e3102365902a583465fc2143d9a4b22eaa1f4e",
+    "nativeArithmeticAccepted": true,
+    "nativeScalarDiagnostics": 52,
+    "nativeClaimWords": 36,
+    "nodePoints": 128,
+    "genericPoints": 6,
+    "interpolationValueChecks": 268,
+    "zeroDenominatorMask": 0,
+    "nativeZeroInverseMatched": true,
+    "claimWordSha256": "18a85b7ea6e1cc19580297d5ae6fbaf5dcf0da9b266b27b8e40546546961ac09"
+  },
+  "referencePointCases": 134,
+  "referencePointOutputBitChecks": 1509778,
+  "savedFixtureCases": 16,
+  "physicalCases": 36,
+  "physicalGateChecks": 15654807,
+  "physicalAndChecks": 433494,
+  "physicalOutputBitChecks": 405612,
+  "physicalAccepted": 29,
+  "edges": [
+    {
+      "name": "native_honest",
+      "accepted": true,
+      "cEqual": true,
+      "abEqual": true,
+      "zeroDenominatorMask": 0,
+      "inputSha256": "a4c084c00051ef89bb7242b3c817ab94907eacd2af9a7e2b12fc0a40ce01260b",
+      "outputSha256": "3ffc9519990eb4cdee178eeecd032e28990362c93a5a5da207e0b15ec22b62f6"
+    },
+    {
+      "name": "final_c_one_bit",
+      "accepted": false,
+      "cEqual": false,
+      "abEqual": true,
+      "zeroDenominatorMask": 0,
+      "inputSha256": "e80f45dca59a1d0b6900d0e47bb5fb58bf7ea153411f5adad686a1742cb7f66e",
+      "outputSha256": "7144ceb8e8610ea5ed47522a1917e08b960fa698a6a1e90d482a409e6630608f"
+    },
+    {
+      "name": "final_a_one_bit",
+      "accepted": false,
+      "cEqual": true,
+      "abEqual": false,
+      "zeroDenominatorMask": 0,
+      "inputSha256": "7cbc2209b12b8155f53ad4b3e30611d90d83788740f046eac3ea6d0c7e153605",
+      "outputSha256": "db631b18f73563cc6a69fb95f073505c138c04ee6e25915d800706f44a2db8f2"
+    },
+    {
+      "name": "round1_ab_one_bit",
+      "accepted": false,
+      "cEqual": true,
+      "abEqual": false,
+      "zeroDenominatorMask": 0,
+      "inputSha256": "02020cd354984de2e39b15a2f0bea8f73eda88dac516f33972f3b33af2054951",
+      "outputSha256": "0fa8fded741cc2bcd6487e6c21a5c3f66fb3abbac2c70c3203edff0f94502814"
+    },
+    {
+      "name": "last_infinity_message_one_bit",
+      "accepted": false,
+      "cEqual": true,
+      "abEqual": false,
+      "zeroDenominatorMask": 0,
+      "inputSha256": "f32853e9fb02b9b30e7f6a993bf22702ca96113e64dd86c821a6c08d1cbec60c",
+      "outputSha256": "4107e1f3af4fa32aea93d396872bd7b653f556b0fb7edaf6078ec3ef96443190"
+    },
+    {
+      "name": "s_first_node",
+      "accepted": true,
+      "cEqual": true,
+      "abEqual": true,
+      "zeroDenominatorMask": 0,
+      "inputSha256": "91c78fe977fc5c018ef5ca69267a323ba92e5f30996a9315484e37c76c08527d",
+      "outputSha256": "3572076534ca9eecabfa5df1882aca1f430a14657761b5ffde1d8a453b1fa091"
+    },
+    {
+      "name": "s_last_node",
+      "accepted": true,
+      "cEqual": true,
+      "abEqual": true,
+      "zeroDenominatorMask": 0,
+      "inputSha256": "a296a3d367766b78d5dd8d7aee6bf04a874ba2a6c52f64b6d83540483807d7e4",
+      "outputSha256": "a8ca9915957874028e3447cb67a3351b00a9c1253ced9e5a3af838306edcec7c"
+    },
+    {
+      "name": "lambda_first_node",
+      "accepted": true,
+      "cEqual": true,
+      "abEqual": true,
+      "zeroDenominatorMask": 0,
+      "inputSha256": "a6ecf6ae4959991a7eff7a18d9c48ea53320ad7af86420fa8f62999599c9588c",
+      "outputSha256": "e2b2f1f45bfcad274cd3d679517788bca897c18d8c7482c93d17e2ece7716b7a"
+    },
+    {
+      "name": "lambda_last_node",
+      "accepted": true,
+      "cEqual": true,
+      "abEqual": true,
+      "zeroDenominatorMask": 0,
+      "inputSha256": "7e87d3189c917fd56c4f3d9aa7f8dfb7be92d08eaf1be298c8b00194e6e7b8f4",
+      "outputSha256": "327f8c11834c2a637223c4523547b56ebe019768d41e164d51f028fff28863fe"
+    },
+    {
+      "name": "outside_phi8_node",
+      "accepted": true,
+      "cEqual": true,
+      "abEqual": true,
+      "zeroDenominatorMask": 0,
+      "inputSha256": "27bc10716b2270b975d7fde2389a2d9b1e05b939fd930ac5a1eb6754e551cf4d",
+      "outputSha256": "49df161fe8971786d6675378c749d94c063b2fd7f057eb9b460b56f15b1d10b7"
+    },
+    {
+      "name": "outer_denominator_zero_0",
+      "accepted": true,
+      "cEqual": true,
+      "abEqual": true,
+      "zeroDenominatorMask": 128,
+      "inputSha256": "3f2b3fd5bbb69e995742c536a4ddff4610f48d5c4abb2bc150d1683d02bed6fb",
+      "outputSha256": "893145fc71776df2b2eab57ad5355a457223371127a3e2949cb19e1c6235b752"
+    },
+    {
+      "name": "outer_denominator_zero_1",
+      "accepted": true,
+      "cEqual": true,
+      "abEqual": true,
+      "zeroDenominatorMask": 256,
+      "inputSha256": "957df9ee07378a0c97da61a853874ef68239507efe8dbb67f881e2141eabb6cd",
+      "outputSha256": "5c1d36ed2994585ad8b9bf82b5a2654865e9a2650c36c4ccd68bb0cd5c52c764"
+    },
+    {
+      "name": "outer_denominator_zero_2",
+      "accepted": true,
+      "cEqual": true,
+      "abEqual": true,
+      "zeroDenominatorMask": 512,
+      "inputSha256": "e9c77f3bb307382896318c06360bc3f643c2635743464931038b6b913c3fc8e5",
+      "outputSha256": "1b6adfa68fa9feea762e388e53131cab36d870d050a9c0147bdcf83b2ee3ea72"
+    },
+    {
+      "name": "outer_denominator_zero_3",
+      "accepted": true,
+      "cEqual": true,
+      "abEqual": true,
+      "zeroDenominatorMask": 1024,
+      "inputSha256": "8ea771b8adb0853b7bf56ee75c40318295d81abb065efa0890f3a55d62399d60",
+      "outputSha256": "f1f57b9746232965c259ab63eb272ac6b11321302e7e2eef7f917ec63120eb55"
+    },
+    {
+      "name": "outer_denominator_zero_4",
+      "accepted": true,
+      "cEqual": true,
+      "abEqual": true,
+      "zeroDenominatorMask": 2048,
+      "inputSha256": "584849f7ff1c929797cd57b5302cbd9163c7cc732d7b33af676694b06c8475c1",
+      "outputSha256": "b0a9382f3b6539101ec605fc0b6217d59c5d3af53a5d8229a2572d8912128f40"
+    },
+    {
+      "name": "outer_denominator_zero_5",
+      "accepted": true,
+      "cEqual": true,
+      "abEqual": true,
+      "zeroDenominatorMask": 4096,
+      "inputSha256": "403791fad1fb42dd07567d6bb0dad797d14d858e182a751f834ad3ab95b8dae8",
+      "outputSha256": "fdc6cc7559315f7c27dc8798be8b21efe338d6c4201982f4d7721484d3a72ace"
+    },
+    {
+      "name": "outer_denominator_zero_6",
+      "accepted": true,
+      "cEqual": true,
+      "abEqual": true,
+      "zeroDenominatorMask": 8192,
+      "inputSha256": "991676a334bf1eb3801f3697543772d3170c9e6ee2c641406f30b1030a78288b",
+      "outputSha256": "1baf01714fba7268a09752c6fe564fab81035612e5049c4a79499b15b0de10c9"
+    },
+    {
+      "name": "outer_denominator_zero_7",
+      "accepted": true,
+      "cEqual": true,
+      "abEqual": true,
+      "zeroDenominatorMask": 16384,
+      "inputSha256": "469fb78c5802705c15aca6e8e70e66ee9e742f6151954cc9852b12ff9bc0f7de",
+      "outputSha256": "859edc3c686fe722270040aab70891195a7a9d5715f267da54e0076608652530"
+    },
+    {
+      "name": "outer_denominator_zero_8",
+      "accepted": true,
+      "cEqual": true,
+      "abEqual": true,
+      "zeroDenominatorMask": 32768,
+      "inputSha256": "8ce8c7952d45d2448703b24b0a2476af118b2a9f46410fcfedb922dbcd74485a",
+      "outputSha256": "1e02702381c6e67d08a5aa59a5bbcdb7fdfdfecfc36c22725a85d65cea85324f"
+    },
+    {
+      "name": "all_outer_denominators_zero",
+      "accepted": true,
+      "cEqual": true,
+      "abEqual": true,
+      "zeroDenominatorMask": 65408,
+      "inputSha256": "be112db442b4a7e03c54b08d2981f82e3d38623a79073bc355e42d13ff3332a1",
+      "outputSha256": "9fcb8dec5c1f2c6fd491d299843dfb8b43b0cdeed748e15a59e13cd4094e9aa2"
+    }
+  ],
+  "savedFixtureKinds": [
+    "honest",
+    "final_c",
+    "final_a",
+    "all_outer_denominators_zero",
+    "one_outer_denominator_zero",
+    "node_s_first",
+    "node_s_last",
+    "node_lambda_first",
+    "node_lambda_last",
+    "outside_phi128",
+    "zero_c_vector",
+    "mixed_zero_denominators",
+    "zero_denominator_nonzero_numerator",
+    "random_second",
+    "random_third",
+    "last_round_one"
+  ],
+  "assertions": {
+    "nativePublicConstantsMatched": true,
+    "nativeAllIntermediateValuesMatched": true,
+    "all128NodesAndSixGenericPointsMatched": true,
+    "allSavedFixturesMatchedIndependentOracle": true,
+    "allPhysicalEdgeOutputsMatched": true,
+    "allNineZeroDivisorPositionsChecked": true,
+    "allZeroDivisorsTogetherChecked": true,
+    "nonzeroNumeratorWithZeroDivisorMatchesNative": true,
+    "finalCMutationChangesOnlyTwoArithmeticFlags": true,
+    "allFourArithmeticMutationsRejected": true
+  }
+}
