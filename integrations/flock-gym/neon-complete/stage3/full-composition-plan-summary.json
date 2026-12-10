@@ -1,0 +1,86 @@
+{
+  "schema": "pqgc01b-full-composition-plan-summary/v47",
+  "total_input_bits": 1361728,
+  "total_input_bytes": 170216,
+  "v38_namespace_bits": 1241540,
+  "v38_span_count": 97,
+  "row_ext_layout": [
+    {
+      "level": 0,
+      "ext_bit_start": 165952,
+      "ext_byte_start": 20744,
+      "v38_bit_start": 30148,
+      "bits": 700672,
+      "q": 119,
+      "L": 46
+    },
+    {
+      "level": 1,
+      "ext_bit_start": 866624,
+      "ext_byte_start": 108328,
+      "v38_bit_start": 730820,
+      "bits": 122880,
+      "q": 60,
+      "L": 16
+    },
+    {
+      "level": 2,
+      "ext_bit_start": 989504,
+      "ext_byte_start": 123688,
+      "v38_bit_start": 853700,
+      "bits": 83968,
+      "q": 41,
+      "L": 16
+    }
+  ],
+  "path_ext_layout": [
+    {
+      "level": 0,
+      "ext_bit_start": 1073472,
+      "ext_byte_start": 134184,
+      "v38_bit_start": 954052,
+      "bits": 152320,
+      "q": 119,
+      "p": 5
+    },
+    {
+      "level": 1,
+      "ext_bit_start": 1225792,
+      "ext_byte_start": 153224,
+      "v38_bit_start": 1114564,
+      "bits": 76800,
+      "q": 60,
+      "p": 5
+    },
+    {
+      "level": 2,
+      "ext_bit_start": 1302592,
+      "ext_byte_start": 162824,
+      "v38_bit_start": 1199556,
+      "bits": 41984,
+      "q": 41,
+      "p": 4
+    }
+  ],
+  "policy_header_byte": 168072,
+  "proof_initial_cap_byte": 168136,
+  "cap0_ext_byte": 14840,
+  "shape_header_byte": 170184,
+  "v37_inner_gates": 144752989,
+  "v37_inner_ands": 7264311,
+  "v38_merkle_gates": 193069463,
+  "v38_merkle_ands": 29030184,
+  "shared_input_ownership": {
+    "v44_base_external_bits": 165952,
+    "opened_rows_bits": 907520,
+    "merkle_siblings_bits": 271104,
+    "policy_header_bits": 512,
+    "proof_initial_cap_bits": 16384,
+    "shape_header_bits": 256,
+    "duplicated_free_challenges": 0,
+    "duplicated_free_claims": 0,
+    "new_external_advice_bits": 0
+  },
+  "plan_bytes": 6748458,
+  "plan_sha256": "0bb8f568455373137d959a5a10fd041212b7fc76467e38e2904d07238be4cd11"
+}
