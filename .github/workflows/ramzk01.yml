@@ -1,0 +1,33 @@
+name: RAMZK-01 CPU
+
+on:
+  push:
+    paths:
+      - 'research/ramzk01/**'
+      - '.github/workflows/ramzk01.yml'
+  pull_request:
+    paths:
+      - 'research/ramzk01/**'
+      - '.github/workflows/ramzk01.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Adversarial and algebraic tests
+        run: PYTHONPATH=research/ramzk01 python -m unittest discover -s research/ramzk01/tests -v
+      - name: Reproduce exact receipts and source hashes
+        run: python research/ramzk01/run.py --check research/ramzk01/results
+      - name: Verify reproducibility bundle
+        run: python research/ramzk01/bundle.py --check

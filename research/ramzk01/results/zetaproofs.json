@@ -1,0 +1,676 @@
+{
+  "all_checks_passed": true,
+  "attack_cases": [
+    {
+      "accepted": true,
+      "case": "honest_signed_matrices",
+      "expectation_met": true,
+      "expected": true,
+      "kind": "honest"
+    },
+    {
+      "case": "wrong_integer_product",
+      "expectation_met": true,
+      "expected": true,
+      "kind": "guarded_attack",
+      "rejected": true
+    },
+    {
+      "case": "understated_public_range",
+      "expectation_met": true,
+      "expected": true,
+      "kind": "guarded_attack",
+      "rejected": true
+    },
+    {
+      "case": "duplicate_primes",
+      "expectation_met": true,
+      "expected": true,
+      "kind": "guarded_attack",
+      "rejected": true
+    },
+    {
+      "case": "composite_modulus",
+      "expectation_met": true,
+      "expected": true,
+      "kind": "guarded_attack",
+      "rejected": true
+    },
+    {
+      "case": "missing_residue_shard",
+      "expectation_met": true,
+      "expected": true,
+      "kind": "guarded_attack",
+      "rejected": true
+    },
+    {
+      "case": "unlinked_residue_matrix",
+      "expectation_met": true,
+      "expected": true,
+      "kind": "guarded_attack",
+      "rejected": true
+    },
+    {
+      "case": "reordered_prime_shards",
+      "expectation_met": true,
+      "expected": true,
+      "kind": "guarded_attack",
+      "rejected": true
+    },
+    {
+      "case": "missing_challenge_shard",
+      "expectation_met": true,
+      "expected": true,
+      "kind": "guarded_attack",
+      "rejected": true
+    },
+    {
+      "case": "ragged_matrix",
+      "expectation_met": true,
+      "expected": true,
+      "kind": "guarded_attack",
+      "rejected": true
+    },
+    {
+      "case": "boolean_matrix_entry",
+      "expectation_met": true,
+      "expected": true,
+      "kind": "guarded_attack",
+      "rejected": true
+    },
+    {
+      "accepted": true,
+      "case": "fixed_challenge_kernel_forgery",
+      "expectation_met": true,
+      "expected": true,
+      "kind": "violated_challenge_timing"
+    },
+    {
+      "accepted": true,
+      "case": "chosen_all_zero_challenge",
+      "expectation_met": true,
+      "expected": true,
+      "kind": "violated_challenge_ownership"
+    },
+    {
+      "case": "strict_product_boundary_-1",
+      "expectation_met": true,
+      "expected": true,
+      "kind": "guarded_attack",
+      "naive_residue_only_accepts": true,
+      "rejected": true
+    },
+    {
+      "case": "strict_product_boundary_+1",
+      "expectation_met": true,
+      "expected": true,
+      "kind": "guarded_attack",
+      "naive_residue_only_accepts": true,
+      "rejected": true
+    },
+    {
+      "case": "crt_alias_plus_full_modulus",
+      "expectation_met": true,
+      "expected": true,
+      "kind": "guarded_attack",
+      "naive_residue_only_accepts": true,
+      "rejected": true
+    },
+    {
+      "case": "selective_shard_failure",
+      "expectation_met": true,
+      "expected": true,
+      "kind": "guarded_attack",
+      "per_prime_acceptance": {
+        "3": true,
+        "5": true,
+        "7": false
+      },
+      "rejected": true
+    }
+  ],
+  "benchmarks": [
+    {
+      "algebraic_target_bits": 128,
+      "challenge_mode": "public seeded fixture; theorem assumes fresh private verifier coins",
+      "dimension": 4,
+      "exact_crt_agrees": true,
+      "honest_accepted": true,
+      "input_signed_magnitude_bits": 15,
+      "largest_inactive_prime_product": 4292870399,
+      "multiplication_count_ratio_reference_over_freivalds": {
+        "denominator": "81",
+        "numerator": "4"
+      },
+      "one_cell_corruption_rejected": true,
+      "operation_counts": {
+        "bitvm_and_gates_measured": false,
+        "challenge_field_elements": 108,
+        "count_model": "algebraic data-flow counts, excluding zero accumulator initialization; not traced Python operations",
+        "exact_crt_multiplications": 192,
+        "freivalds_field_multiplications": 1296,
+        "freivalds_integer_accumulator_additions": 972,
+        "freivalds_row_reductions": 324,
+        "includes_commitment_hashes": false,
+        "includes_zero_knowledge_overhead": false,
+        "input_residue_reductions": 144,
+        "integer_reference_additions": 48,
+        "integer_reference_multiplications": 64,
+        "public_matrix_entries": 48
+      },
+      "oracle_bound_bits_approx": 143.992271,
+      "oracle_error_bound": {
+        "denominator": "22181590002722572884638727424663658404689817",
+        "numerator": "1"
+      },
+      "prime_product": 281170132523303,
+      "primes": [
+        65521,
+        65519,
+        65497
+      ],
+      "public_bound": 5668694504,
+      "repetitions_per_prime": 9
+    },
+    {
+      "algebraic_target_bits": 128,
+      "challenge_mode": "public seeded fixture; theorem assumes fresh private verifier coins",
+      "dimension": 8,
+      "exact_crt_agrees": true,
+      "honest_accepted": true,
+      "input_signed_magnitude_bits": 15,
+      "largest_inactive_prime_product": 4292870399,
+      "multiplication_count_ratio_reference_over_freivalds": {
+        "denominator": "81",
+        "numerator": "8"
+      },
+      "one_cell_corruption_rejected": true,
+      "operation_counts": {
+        "bitvm_and_gates_measured": false,
+        "challenge_field_elements": 216,
+        "count_model": "algebraic data-flow counts, excluding zero accumulator initialization; not traced Python operations",
+        "exact_crt_multiplications": 1536,
+        "freivalds_field_multiplications": 5184,
+        "freivalds_integer_accumulator_additions": 4536,
+        "freivalds_row_reductions": 648,
+        "includes_commitment_hashes": false,
+        "includes_zero_knowledge_overhead": false,
+        "input_residue_reductions": 576,
+        "integer_reference_additions": 448,
+        "integer_reference_multiplications": 512,
+        "public_matrix_entries": 192
+      },
+      "oracle_bound_bits_approx": 143.992271,
+      "oracle_error_bound": {
+        "denominator": "22181590002722572884638727424663658404689817",
+        "numerator": "1"
+      },
+      "prime_product": 281170132523303,
+      "primes": [
+        65521,
+        65519,
+        65497
+      ],
+      "public_bound": 11194698779,
+      "repetitions_per_prime": 9
+    },
+    {
+      "algebraic_target_bits": 128,
+      "challenge_mode": "public seeded fixture; theorem assumes fresh private verifier coins",
+      "dimension": 16,
+      "exact_crt_agrees": true,
+      "honest_accepted": true,
+      "input_signed_magnitude_bits": 15,
+      "largest_inactive_prime_product": 4292870399,
+      "multiplication_count_ratio_reference_over_freivalds": {
+        "denominator": "81",
+        "numerator": "16"
+      },
+      "one_cell_corruption_rejected": true,
+      "operation_counts": {
+        "bitvm_and_gates_measured": false,
+        "challenge_field_elements": 432,
+        "count_model": "algebraic data-flow counts, excluding zero accumulator initialization; not traced Python operations",
+        "exact_crt_multiplications": 12288,
+        "freivalds_field_multiplications": 20736,
+        "freivalds_integer_accumulator_additions": 19440,
+        "freivalds_row_reductions": 1296,
+        "includes_commitment_hashes": false,
+        "includes_zero_knowledge_overhead": false,
+        "input_residue_reductions": 2304,
+        "integer_reference_additions": 3840,
+        "integer_reference_multiplications": 4096,
+        "public_matrix_entries": 768
+      },
+      "oracle_bound_bits_approx": 143.992271,
+      "oracle_error_bound": {
+        "denominator": "22181590002722572884638727424663658404689817",
+        "numerator": "1"
+      },
+      "prime_product": 281170132523303,
+      "primes": [
+        65521,
+        65519,
+        65497
+      ],
+      "public_bound": 22139334986,
+      "repetitions_per_prime": 9
+    },
+    {
+      "algebraic_target_bits": 128,
+      "challenge_mode": "public seeded fixture; theorem assumes fresh private verifier coins",
+      "dimension": 32,
+      "exact_crt_agrees": true,
+      "honest_accepted": true,
+      "input_signed_magnitude_bits": 15,
+      "largest_inactive_prime_product": 4292870399,
+      "multiplication_count_ratio_reference_over_freivalds": {
+        "denominator": "81",
+        "numerator": "32"
+      },
+      "one_cell_corruption_rejected": true,
+      "operation_counts": {
+        "bitvm_and_gates_measured": false,
+        "challenge_field_elements": 864,
+        "count_model": "algebraic data-flow counts, excluding zero accumulator initialization; not traced Python operations",
+        "exact_crt_multiplications": 98304,
+        "freivalds_field_multiplications": 82944,
+        "freivalds_integer_accumulator_additions": 80352,
+        "freivalds_row_reductions": 2592,
+        "includes_commitment_hashes": false,
+        "includes_zero_knowledge_overhead": false,
+        "input_residue_reductions": 9216,
+        "integer_reference_additions": 31744,
+        "integer_reference_multiplications": 32768,
+        "public_matrix_entries": 3072
+      },
+      "oracle_bound_bits_approx": 143.992271,
+      "oracle_error_bound": {
+        "denominator": "22181590002722572884638727424663658404689817",
+        "numerator": "1"
+      },
+      "prime_product": 281170132523303,
+      "primes": [
+        65521,
+        65519,
+        65497
+      ],
+      "public_bound": 41696121903,
+      "repetitions_per_prime": 9
+    },
+    {
+      "algebraic_target_bits": 128,
+      "challenge_mode": "public seeded fixture; theorem assumes fresh private verifier coins",
+      "dimension": 64,
+      "exact_crt_agrees": true,
+      "honest_accepted": true,
+      "input_signed_magnitude_bits": 15,
+      "largest_inactive_prime_product": 4292870399,
+      "multiplication_count_ratio_reference_over_freivalds": {
+        "denominator": "81",
+        "numerator": "64"
+      },
+      "one_cell_corruption_rejected": true,
+      "operation_counts": {
+        "bitvm_and_gates_measured": false,
+        "challenge_field_elements": 1728,
+        "count_model": "algebraic data-flow counts, excluding zero accumulator initialization; not traced Python operations",
+        "exact_crt_multiplications": 786432,
+        "freivalds_field_multiplications": 331776,
+        "freivalds_integer_accumulator_additions": 326592,
+        "freivalds_row_reductions": 5184,
+        "includes_commitment_hashes": false,
+        "includes_zero_knowledge_overhead": false,
+        "input_residue_reductions": 36864,
+        "integer_reference_additions": 258048,
+        "integer_reference_multiplications": 262144,
+        "public_matrix_entries": 12288
+      },
+      "oracle_bound_bits_approx": 143.992271,
+      "oracle_error_bound": {
+        "denominator": "22181590002722572884638727424663658404689817",
+        "numerator": "1"
+      },
+      "prime_product": 281170132523303,
+      "primes": [
+        65521,
+        65519,
+        65497
+      ],
+      "public_bound": 80445039724,
+      "repetitions_per_prime": 9
+    },
+    {
+      "algebraic_target_bits": 128,
+      "challenge_mode": "public seeded fixture; theorem assumes fresh private verifier coins",
+      "dimension": 128,
+      "exact_crt_agrees": true,
+      "honest_accepted": true,
+      "input_signed_magnitude_bits": 15,
+      "largest_inactive_prime_product": 4292870399,
+      "multiplication_count_ratio_reference_over_freivalds": {
+        "denominator": "81",
+        "numerator": "128"
+      },
+      "one_cell_corruption_rejected": true,
+      "operation_counts": {
+        "bitvm_and_gates_measured": false,
+        "challenge_field_elements": 3456,
+        "count_model": "algebraic data-flow counts, excluding zero accumulator initialization; not traced Python operations",
+        "exact_crt_multiplications": 6291456,
+        "freivalds_field_multiplications": 1327104,
+        "freivalds_integer_accumulator_additions": 1316736,
+        "freivalds_row_reductions": 10368,
+        "includes_commitment_hashes": false,
+        "includes_zero_knowledge_overhead": false,
+        "input_residue_reductions": 147456,
+        "integer_reference_additions": 2080768,
+        "integer_reference_multiplications": 2097152,
+        "public_matrix_entries": 49152
+      },
+      "oracle_bound_bits_approx": 143.992271,
+      "oracle_error_bound": {
+        "denominator": "22181590002722572884638727424663658404689817",
+        "numerator": "1"
+      },
+      "prime_product": 281170132523303,
+      "primes": [
+        65521,
+        65519,
+        65497
+      ],
+      "public_bound": 154383868008,
+      "repetitions_per_prime": 9
+    }
+  ],
+  "execution_layer": "native_public_input_reference_oracle",
+  "exhaustive_checks": {
+    "cross_shard_counterexample": {
+      "accepted": 15,
+      "bound": 15,
+      "correct_bound": {
+        "denominator": "7",
+        "numerator": "1"
+      },
+      "correct_bound_is_tight": true,
+      "exact_probability": {
+        "denominator": "7",
+        "numerator": "1"
+      },
+      "invalid_product_bound": {
+        "denominator": "105",
+        "numerator": "1"
+      },
+      "primes": [
+        3,
+        5,
+        7
+      ],
+      "residual": 15,
+      "total_challenges": 105
+    },
+    "rank_checks": [
+      {
+        "accepted": 3,
+        "observed_exact_probability": {
+          "denominator": "3",
+          "numerator": "1"
+        },
+        "passed": true,
+        "prime": 3,
+        "residual_rank": 1,
+        "theorem_probability": {
+          "denominator": "3",
+          "numerator": "1"
+        },
+        "total_challenges": 9
+      },
+      {
+        "accepted": 1,
+        "observed_exact_probability": {
+          "denominator": "9",
+          "numerator": "1"
+        },
+        "passed": true,
+        "prime": 3,
+        "residual_rank": 2,
+        "theorem_probability": {
+          "denominator": "9",
+          "numerator": "1"
+        },
+        "total_challenges": 9
+      },
+      {
+        "accepted": 5,
+        "observed_exact_probability": {
+          "denominator": "5",
+          "numerator": "1"
+        },
+        "passed": true,
+        "prime": 5,
+        "residual_rank": 1,
+        "theorem_probability": {
+          "denominator": "5",
+          "numerator": "1"
+        },
+        "total_challenges": 25
+      },
+      {
+        "accepted": 1,
+        "observed_exact_probability": {
+          "denominator": "25",
+          "numerator": "1"
+        },
+        "passed": true,
+        "prime": 5,
+        "residual_rank": 2,
+        "theorem_probability": {
+          "denominator": "25",
+          "numerator": "1"
+        },
+        "total_challenges": 25
+      },
+      {
+        "accepted": 7,
+        "observed_exact_probability": {
+          "denominator": "7",
+          "numerator": "1"
+        },
+        "passed": true,
+        "prime": 7,
+        "residual_rank": 1,
+        "theorem_probability": {
+          "denominator": "7",
+          "numerator": "1"
+        },
+        "total_challenges": 49
+      },
+      {
+        "accepted": 1,
+        "observed_exact_probability": {
+          "denominator": "49",
+          "numerator": "1"
+        },
+        "passed": true,
+        "prime": 7,
+        "residual_rank": 2,
+        "theorem_probability": {
+          "denominator": "49",
+          "numerator": "1"
+        },
+        "total_challenges": 49
+      },
+      {
+        "accepted": 11,
+        "observed_exact_probability": {
+          "denominator": "11",
+          "numerator": "1"
+        },
+        "passed": true,
+        "prime": 11,
+        "residual_rank": 1,
+        "theorem_probability": {
+          "denominator": "11",
+          "numerator": "1"
+        },
+        "total_challenges": 121
+      },
+      {
+        "accepted": 1,
+        "observed_exact_probability": {
+          "denominator": "121",
+          "numerator": "1"
+        },
+        "passed": true,
+        "prime": 11,
+        "residual_rank": 2,
+        "theorem_probability": {
+          "denominator": "121",
+          "numerator": "1"
+        },
+        "total_challenges": 121
+      }
+    ]
+  },
+  "experiment": "RAMZK-01/ZetaProofs",
+  "mathematical_dependency": "Elementary CRT divisibility and finite-field linear algebra; RH is unused",
+  "portfolio_benchmarks": [
+    {
+      "algebraic_target_bits": 128,
+      "challenge_mode": "public seeded fixture; theorem assumes fresh private verifier coins",
+      "dimension": 64,
+      "exact_crt_agrees": true,
+      "honest_accepted": true,
+      "largest_inactive_prime_product": 4292870399,
+      "multiplication_count_ratio_baseline_over_portfolio": {
+        "denominator": "11",
+        "numerator": "27"
+      },
+      "multiplication_count_ratio_reference_over_freivalds": {
+        "denominator": "33",
+        "numerator": "64"
+      },
+      "one_cell_corruption_rejected": true,
+      "operation_counts": {
+        "bitvm_and_gates_measured": false,
+        "challenge_field_elements": 704,
+        "count_model": "algebraic data-flow counts, excluding zero accumulator initialization; not traced Python operations",
+        "exact_crt_multiplications": 2883584,
+        "freivalds_field_multiplications": 135168,
+        "freivalds_integer_accumulator_additions": 133056,
+        "freivalds_row_reductions": 2112,
+        "includes_commitment_hashes": false,
+        "includes_zero_knowledge_overhead": false,
+        "input_residue_reductions": 135168,
+        "integer_reference_additions": 258048,
+        "integer_reference_multiplications": 262144,
+        "public_matrix_entries": 12288
+      },
+      "oracle_bound_bits_approx": 143.981207,
+      "oracle_error_bound": {
+        "denominator": "22012138654083682327558338780571706240627131",
+        "numerator": "1"
+      },
+      "oracle_target_met": true,
+      "prime_product": 94495258446799540332894614496730034017311781866195269,
+      "prime_selection": "eleven largest primes <=65521, certified by exhaustive trial division",
+      "primes": [
+        65521,
+        65519,
+        65497,
+        65479,
+        65449,
+        65447,
+        65437,
+        65423,
+        65419,
+        65413,
+        65407
+      ],
+      "public_bound": 80445039724,
+      "repetitions_per_prime": 1,
+      "schedule": "eleven_prime_one_round",
+      "uses_same_matrices_as_baseline": true
+    },
+    {
+      "algebraic_target_bits": 128,
+      "challenge_mode": "public seeded fixture; theorem assumes fresh private verifier coins",
+      "dimension": 128,
+      "exact_crt_agrees": true,
+      "honest_accepted": true,
+      "largest_inactive_prime_product": 4292870399,
+      "multiplication_count_ratio_baseline_over_portfolio": {
+        "denominator": "11",
+        "numerator": "27"
+      },
+      "multiplication_count_ratio_reference_over_freivalds": {
+        "denominator": "33",
+        "numerator": "128"
+      },
+      "one_cell_corruption_rejected": true,
+      "operation_counts": {
+        "bitvm_and_gates_measured": false,
+        "challenge_field_elements": 1408,
+        "count_model": "algebraic data-flow counts, excluding zero accumulator initialization; not traced Python operations",
+        "exact_crt_multiplications": 23068672,
+        "freivalds_field_multiplications": 540672,
+        "freivalds_integer_accumulator_additions": 536448,
+        "freivalds_row_reductions": 4224,
+        "includes_commitment_hashes": false,
+        "includes_zero_knowledge_overhead": false,
+        "input_residue_reductions": 540672,
+        "integer_reference_additions": 2080768,
+        "integer_reference_multiplications": 2097152,
+        "public_matrix_entries": 49152
+      },
+      "oracle_bound_bits_approx": 143.981207,
+      "oracle_error_bound": {
+        "denominator": "22012138654083682327558338780571706240627131",
+        "numerator": "1"
+      },
+      "oracle_target_met": true,
+      "prime_product": 94495258446799540332894614496730034017311781866195269,
+      "prime_selection": "eleven largest primes <=65521, certified by exhaustive trial division",
+      "primes": [
+        65521,
+        65519,
+        65497,
+        65479,
+        65449,
+        65447,
+        65437,
+        65423,
+        65419,
+        65413,
+        65407
+      ],
+      "public_bound": 154383868008,
+      "repetitions_per_prime": 1,
+      "schedule": "eleven_prime_one_round",
+      "uses_same_matrices_as_baseline": true
+    }
+  ],
+  "remaining_gates": [
+    "Bind public ranges and every residue shard to one committed integer witness",
+    "Add a zero-knowledge proof backend and quantify its overhead",
+    "Prove challenge compilation and commitment security in the desired adversary model",
+    "Compile and measure full authenticated verifier before any WHIR/BitVM advantage claim"
+  ],
+  "security_status": {
+    "commitment_security_included": false,
+    "fiat_shamir_used": false,
+    "formal_lean_proof_compiled": false,
+    "information_theoretic_oracle_bound": true,
+    "post_quantum_protocol_proven": false,
+    "succinct_argument": false,
+    "zero_knowledge": false
+  },
+  "statement": "Exact signed integer matrix identity AB=C with dimensions and public residual range checked",
+  "theorem": {
+    "bound": "Pr[false acceptance] <= (Rmax/P)^t; Rmax=max{d | d divides P and d<=H}",
+    "challenge_timing": "Matrices fixed before independent uniform challenge vectors",
+    "range": "Every residual entry has absolute value <=H; distinct prime product P>H",
+    "zero_bound": "H=0 implies the residual is zero before probabilistic testing"
+  },
+  "verdict": "PROCEED_AS_BOUNDED_INTEGER_VERIFIER_KERNEL"
+}

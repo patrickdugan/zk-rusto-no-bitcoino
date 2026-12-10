@@ -1,0 +1,450 @@
+{
+  "cases": [
+    {
+      "cost_excludes": [
+        "input reduction",
+        "authentication",
+        "range proof",
+        "zero knowledge"
+      ],
+      "cost_unit": "abstract weighted rounds",
+      "max_repetitions": 10,
+      "mixed": {
+        "checked_allocations_after_cost_pruning": 805,
+        "enumerated_allocations": 1331,
+        "exact_worst_case_error": {
+          "denominator": "1953125",
+          "numerator": "1"
+        },
+        "rank_one_residual_attaining_error": 7,
+        "repetitions": [
+          0,
+          9,
+          8
+        ],
+        "weighted_cost": 17
+      },
+      "name": "equal_round_cost",
+      "operation_weights_per_round": [
+        1,
+        1,
+        1
+      ],
+      "primes": [
+        3,
+        5,
+        7
+      ],
+      "residual_bound": 15,
+      "saved_weighted_operations": 7,
+      "target_error": {
+        "denominator": "1000000",
+        "numerator": "1"
+      },
+      "uniform": {
+        "checked_allocations_after_cost_pruning": 9,
+        "enumerated_allocations": 9,
+        "exact_worst_case_error": {
+          "denominator": "5764801",
+          "numerator": "1"
+        },
+        "rank_one_residual_attaining_error": 15,
+        "repetitions": [
+          8,
+          8,
+          8
+        ],
+        "weighted_cost": 24
+      }
+    },
+    {
+      "cost_excludes": [
+        "input reduction",
+        "authentication",
+        "range proof",
+        "zero knowledge"
+      ],
+      "cost_unit": "abstract weighted rounds",
+      "max_repetitions": 10,
+      "mixed": {
+        "checked_allocations_after_cost_pruning": 1047,
+        "enumerated_allocations": 1331,
+        "exact_worst_case_error": {
+          "denominator": "1476225",
+          "numerator": "1"
+        },
+        "rank_one_residual_attaining_error": 7,
+        "repetitions": [
+          10,
+          2,
+          8
+        ],
+        "weighted_cost": 46
+      },
+      "name": "weighted_round_cost",
+      "operation_weights_per_round": [
+        1,
+        2,
+        4
+      ],
+      "primes": [
+        3,
+        5,
+        7
+      ],
+      "residual_bound": 15,
+      "saved_weighted_operations": 10,
+      "target_error": {
+        "denominator": "1000000",
+        "numerator": "1"
+      },
+      "uniform": {
+        "checked_allocations_after_cost_pruning": 9,
+        "enumerated_allocations": 9,
+        "exact_worst_case_error": {
+          "denominator": "5764801",
+          "numerator": "1"
+        },
+        "rank_one_residual_attaining_error": 15,
+        "repetitions": [
+          8,
+          8,
+          8
+        ],
+        "weighted_cost": 56
+      }
+    },
+    {
+      "cost_excludes": [
+        "input reduction",
+        "authentication",
+        "range proof",
+        "zero knowledge"
+      ],
+      "cost_unit": "abstract weighted rounds",
+      "max_repetitions": 10,
+      "mixed": {
+        "checked_allocations_after_cost_pruning": 8233,
+        "enumerated_allocations": 14641,
+        "exact_worst_case_error": {
+          "denominator": "1265625",
+          "numerator": "1"
+        },
+        "rank_one_residual_attaining_error": 77,
+        "repetitions": [
+          4,
+          6,
+          5,
+          6
+        ],
+        "weighted_cost": 21
+      },
+      "name": "four_prime_shards",
+      "operation_weights_per_round": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "primes": [
+        3,
+        5,
+        7,
+        11
+      ],
+      "residual_bound": 105,
+      "saved_weighted_operations": 3,
+      "target_error": {
+        "denominator": "1000000",
+        "numerator": "1"
+      },
+      "uniform": {
+        "checked_allocations_after_cost_pruning": 7,
+        "enumerated_allocations": 7,
+        "exact_worst_case_error": {
+          "denominator": "1771561",
+          "numerator": "1"
+        },
+        "rank_one_residual_attaining_error": 105,
+        "repetitions": [
+          6,
+          6,
+          6,
+          6
+        ],
+        "weighted_cost": 24
+      }
+    },
+    {
+      "cost_excludes": [
+        "input reduction",
+        "authentication",
+        "range proof",
+        "zero knowledge"
+      ],
+      "cost_unit": "field multiplications for square dimension128",
+      "max_repetitions": 10,
+      "mixed": {
+        "checked_allocations_after_cost_pruning": 1317,
+        "enumerated_allocations": 1331,
+        "exact_worst_case_error": {
+          "denominator": "22181590002722572884638727424663658404689817",
+          "numerator": "1"
+        },
+        "rank_one_residual_attaining_error": 4292870399,
+        "repetitions": [
+          9,
+          9,
+          9
+        ],
+        "weighted_cost": 1327104
+      },
+      "name": "128bit_target_3_shards",
+      "operation_weights_per_round": [
+        49152,
+        49152,
+        49152
+      ],
+      "primes": [
+        65521,
+        65519,
+        65497
+      ],
+      "residual_bound": 274861129984,
+      "saved_weighted_operations": 0,
+      "target_error": {
+        "denominator": "340282366920938463463374607431768211456",
+        "numerator": "1"
+      },
+      "uniform": {
+        "checked_allocations_after_cost_pruning": 10,
+        "enumerated_allocations": 10,
+        "exact_worst_case_error": {
+          "denominator": "22181590002722572884638727424663658404689817",
+          "numerator": "1"
+        },
+        "rank_one_residual_attaining_error": 4292870399,
+        "repetitions": [
+          9,
+          9,
+          9
+        ],
+        "weighted_cost": 1327104
+      }
+    },
+    {
+      "cost_excludes": [
+        "input reduction",
+        "authentication",
+        "range proof",
+        "zero knowledge"
+      ],
+      "cost_unit": "field multiplications for square dimension128",
+      "max_repetitions": 10,
+      "mixed": {
+        "checked_allocations_after_cost_pruning": 7403,
+        "enumerated_allocations": 14641,
+        "exact_worst_case_error": {
+          "denominator": "22183611945075618163614517029649174609098919",
+          "numerator": "1"
+        },
+        "rank_one_residual_attaining_error": 4291297943,
+        "repetitions": [
+          4,
+          5,
+          5,
+          5
+        ],
+        "weighted_cost": 933888
+      },
+      "name": "128bit_target_4_shards",
+      "operation_weights_per_round": [
+        49152,
+        49152,
+        49152,
+        49152
+      ],
+      "primes": [
+        65521,
+        65519,
+        65497,
+        65479
+      ],
+      "residual_bound": 274861129984,
+      "saved_weighted_operations": 49152,
+      "target_error": {
+        "denominator": "340282366920938463463374607431768211456",
+        "numerator": "1"
+      },
+      "uniform": {
+        "checked_allocations_after_cost_pruning": 6,
+        "enumerated_allocations": 6,
+        "exact_worst_case_error": {
+          "denominator": "1450832354283560258154784022858237507978850226543",
+          "numerator": "1"
+        },
+        "rank_one_residual_attaining_error": 4292870399,
+        "repetitions": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "weighted_cost": 983040
+      }
+    },
+    {
+      "cost_excludes": [
+        "input reduction",
+        "authentication",
+        "range proof",
+        "zero knowledge"
+      ],
+      "cost_unit": "field multiplications for square dimension128",
+      "max_repetitions": 10,
+      "mixed": {
+        "checked_allocations_after_cost_pruning": 19561,
+        "enumerated_allocations": 161051,
+        "exact_worst_case_error": {
+          "denominator": "22114615109679243386276429948539825051954903",
+          "numerator": "1"
+        },
+        "rank_one_residual_attaining_error": 4292870399,
+        "repetitions": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "weighted_cost": 737280
+      },
+      "name": "128bit_target_5_shards",
+      "operation_weights_per_round": [
+        49152,
+        49152,
+        49152,
+        49152,
+        49152
+      ],
+      "primes": [
+        65521,
+        65519,
+        65497,
+        65479,
+        65449
+      ],
+      "residual_bound": 274861129984,
+      "saved_weighted_operations": 0,
+      "target_error": {
+        "denominator": "340282366920938463463374607431768211456",
+        "numerator": "1"
+      },
+      "uniform": {
+        "checked_allocations_after_cost_pruning": 4,
+        "enumerated_allocations": 4,
+        "exact_worst_case_error": {
+          "denominator": "22114615109679243386276429948539825051954903",
+          "numerator": "1"
+        },
+        "rank_one_residual_attaining_error": 4292870399,
+        "repetitions": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "weighted_cost": 737280
+      }
+    }
+  ],
+  "novelty": "Unassessed; elementary composition and bounded optimization",
+  "round_count_lower_bound": {
+    "cost_scope": "field-round count only; input reduction and proof-backend costs excluded",
+    "hypotheses_checked": true,
+    "minimum_total_field_rounds": 11,
+    "proof": "A bounded rank-one residual can hide the two most-repeated active primes. With at most 10 total rounds, at most 8 visible rounds remain. Every prime is less than 2^16, so their denominator is less than 2^128. One active prime is hidden entirely. The 11-prime candidate meets the target."
+  },
+  "schema": "ramzk01.parameter_search.v1",
+  "scope": "Exact finite allocation search; mixed-count verifier integration is pending",
+  "security_scope": "Fixed residuals and fresh independent uniform field vectors",
+  "validated_portfolios": [
+    {
+      "exact_worst_case_error": {
+        "denominator": "336541022430071434671492940825472904133",
+        "numerator": "1"
+      },
+      "field_multiplications_at_dimension128": 491520,
+      "meets_128bit_algebraic_target": false,
+      "name": "single_round_10_shards",
+      "primes": [
+        65521,
+        65519,
+        65497,
+        65479,
+        65449,
+        65447,
+        65437,
+        65423,
+        65419,
+        65413
+      ],
+      "rank_one_residual_attaining_error": 4292870399,
+      "repetitions": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "residual_bound": 274861129984,
+      "search_scope": "fixed candidate validated by exhaustive feasible-prime subsets",
+      "total_field_rounds": 10
+    },
+    {
+      "exact_worst_case_error": {
+        "denominator": "22012138654083682327558338780571706240627131",
+        "numerator": "1"
+      },
+      "field_multiplications_at_dimension128": 540672,
+      "meets_128bit_algebraic_target": true,
+      "name": "single_round_11_shards",
+      "primes": [
+        65521,
+        65519,
+        65497,
+        65479,
+        65449,
+        65447,
+        65437,
+        65423,
+        65419,
+        65413,
+        65407
+      ],
+      "rank_one_residual_attaining_error": 4292870399,
+      "repetitions": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "residual_bound": 274861129984,
+      "search_scope": "fixed candidate validated by exhaustive feasible-prime subsets",
+      "total_field_rounds": 11
+    }
+  ]
+}
