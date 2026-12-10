@@ -1,7 +1,1206 @@
 {
   "schema": "pqgc01b-matrix-hosted-verification/v44",
-  "status": "HOSTED_PENDING",
-  "local_comparison": "matrix_v44_local_receipt.json",
+  "status": "HOSTED_PASS",
+  "tested_code_commit": "a45e1a3a53c62438d121b313f01e2c07474dd26a",
+  "tested_code_tree": "cfb437337a213eb5c04c7dfdc65f3925a31400a2",
   "local_passed": true,
-  "hosted_passed": false
+  "hosted_passed": true,
+  "runs": [
+    {
+      "id": 48486001473,
+      "head_sha": "a45e1a3a53c62438d121b313f01e2c07474dd26a",
+      "html_url": "https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48486001473",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-10T06:16:17Z",
+      "updated_at": "2026-12-10T06:31:50Z",
+      "run_attempt": 1
+    },
+    {
+      "id": 48486001510,
+      "head_sha": "a45e1a3a53c62438d121b313f01e2c07474dd26a",
+      "html_url": "https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48486001510",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-10T06:16:17Z",
+      "updated_at": "2026-12-10T06:16:37Z",
+      "run_attempt": 1
+    }
+  ],
+  "jobs": {
+    "matrix": [
+      {
+        "id": 148944905634,
+        "name": "matrix-connected",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-node@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run dtolnay/rust-toolchain@stable",
+            "conclusion": "success"
+          },
+          {
+            "name": "Verify source bundle and dependency pins",
+            "conclusion": "success"
+          },
+          {
+            "name": "Reproduce public matrix plans and exact V43 prefix",
+            "conclusion": "success"
+          },
+          {
+            "name": "Capture native proof and certify all matrix plans against owning CSC",
+            "conclusion": "success"
+          },
+          {
+            "name": "Reproduce independent matrix oracle and connected acceptance fixtures",
+            "conclusion": "success"
+          },
+          {
+            "name": "Build locked hierarchical streaming runner",
+            "conclusion": "success"
+          },
+          {
+            "name": "Physically audit every native case and garble both registered arms",
+            "conclusion": "success"
+          },
+          {
+            "name": "Hash aggregate receipts",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-node@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "rust": [
+      {
+        "id": 148944906769,
+        "name": "test",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run dtolnay/rust-toolchain@stable",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run cargo fmt --all -- --check",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run cargo test --all-targets",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run cargo clippy --all-targets -- -D warnings",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run cargo run --quiet --bin inspect_tx -- fixtures/mainnet/2033435de7ce307341231e818ed937cd3a5e8597381fd83a7e5b0234f61b38d3.hex",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ]
+  },
+  "artifact": {
+    "id": 16373114968,
+    "name": "matrix-v44-native-garbled",
+    "size_in_bytes": 69156,
+    "github_reported_zip_digest": "sha256:029cfe80db49b735906c85cb6e324e635e88726d67c9abd1506e8ef324d7c6ca",
+    "independent_zip_rehash": true,
+    "independent_zip_sha256": "029cfe80db49b735906c85cb6e324e635e88726d67c9abd1506e8ef324d7c6ca",
+    "inner_sha256sums": {
+      "verified": true,
+      "entries": 50,
+      "all_artifact_files_covered": true
+    },
+    "ciphertext_and_raw_capture_absent": true
+  },
+  "artifact_head_sha": "a45e1a3a53c62438d121b313f01e2c07474dd26a",
+  "tested_source_bundle": {
+    "bytes": 123255,
+    "sha256": "68b109ec1814203e25e92e1df17cf0ef31c4ba94e523ffc79bb37ead83ec3105",
+    "remote_all_bytes_verified": true
+  },
+  "executable_source_sha256": {
+    ".github/workflows/pqgc01b-flock.yml": "b8b1de43ffeb473dd9cd05b9d9bf04f1845db531e8cef65ef88e1985fa13718d",
+    "integrations/flock-gym/capture_native_v44_receipt.py": "7aabad9b391b6bc81235a1db6ea402658cf020cc7ac0f1f556a9f17a687a94b5",
+    "integrations/flock-gym/compare_matrix_v44.py": "01c42b3c599a2de421f2f35a1ea2e1894e7224f1fe7d3adb63a8b3ac8b491cd3",
+    "integrations/flock-gym/connected_matrix_controls_v44.mjs": "786a7cf5a3b2aa8cf8a1825ee2cb13d97925a145e5b01b2064659bd8163327c4",
+    "integrations/flock-gym/instrument_v44_reference.py": "ae6cd55c0b2433b0ceaab040bf332a25e2676d2a3eb81bf8cafb829b8e087bb8",
+    "integrations/flock-gym/ledger_v44.py": "3f3fba5b4add1840d5c66781b4d2ced1c5fb46cb619a0139e78d0cf8ae3c118b",
+    "integrations/flock-gym/make_bundle_v44.py": "7a157a9ed2548bffdfdde9fb5b21f791495238bf48599aae3ea8dee319677efd",
+    "integrations/flock-gym/matrix_capture_v44.rs": "45058d914b72ef2e2e2d494385d858f03b0d3b563fb45c89e97e2d1a0bceeaec",
+    "integrations/flock-gym/matrix_controls_v44.mjs": "df643b8147909f39f60b93e083f2759d96ecec040ec012b11ef125a8d65979ae",
+    "integrations/flock-gym/matrix_hostile_v44.py": "a6bfd0310982bf65271607574eff02a9704609e27765f80e0a4e41215d751fc4",
+    "integrations/flock-gym/matrix_program_v44.mjs": "94f7cc22e74bde52944e9785f88a7817cbf906796ebc7e96be60d80b3ebc480d",
+    "integrations/flock-gym/native_matrix_v44.rs": "9f29aa619f773c2491d17499bdf054bb8588b186824ba643d8d2636e78f65f90",
+    "integrations/flock-gym/pqgc01b_matrix_v44_garble.rs": "02ad819e7cdae79bcfe782cfda481a232e5153236dab796c3eedb319ce96cea3",
+    "integrations/flock-gym/replay_native_v44.mjs": "cebff19fb0adf1f88652591a6b02f40ec379ae2b90b717470b69a39122844a6c",
+    "integrations/flock-gym/source_audit_v44.py": "bf7570baf74f04f40c48f707e7f565a9cc261d09c54aa7699c012b06faa8155e",
+    "integrations/flock-gym/time_command_v44.py": "fa21f094af8635486fc9ffcc6b2cc2c6c152c952280773aaf46cbe3a1fa390ca",
+    "integrations/flock-gym/verify_artifact_v44.py": "8abb296f1cbfc8651065ea0148d77f5c0bdbe77d223ef17b0bf5ad16720c1594",
+    "integrations/flock-gym/workflow_v43.yml": "3536ae2dd339f5a060c385b68fe80b84b3f4a3ebe06a998ded8f533811dd7a1d"
+  },
+  "verification": {
+    "all_internal_files_rehashed": true,
+    "independent_comparison_matches_uploaded_report": true,
+    "job_log_comparison_parity": true,
+    "job_log_native_resource_parity": true,
+    "source_head_matches_tested_commit": true,
+    "all_native_semantics_match_local": true,
+    "all_fixture_hashes_match_local": true,
+    "canonical_expanded_circuit_hashes_match_local": true,
+    "ciphertext_and_raw_capture_absent": true
+  },
+  "job_log_sha256": {
+    "matrix": "56110596130665cd9e74fc4bb5c7732323c5793a22258cb0d12b96068db3aec8",
+    "rust": "fb11c4a6c5f1e5554bfec662e537c62438121e96b6a51d6ab03b86443aea16af"
+  },
+  "rust_ci": {
+    "passed": true,
+    "tests_passed": 21,
+    "formatting": true,
+    "clippy_warnings_denied": true,
+    "inspect_tx_fixture": true
+  },
+  "comparison": {
+    "schema": "pqgc01b-matrix-comparison/v44",
+    "passed": true,
+    "native_and_oracle_parity": true,
+    "native_cases": 21,
+    "all_case_physical_output_bits": 2709,
+    "all_case_expanded_gate_checks": 779978756,
+    "arms": [
+      {
+        "mode": "matrix",
+        "passed": true,
+        "gates": 779978756,
+        "ands": 21313252,
+        "ciphertext_bytes": 341012032,
+        "expanded_pqgcpb_sha256": "9ab1bf545eb8a34f8a77c4ad99f60768c75be081ca939c51fed914c1ff7b40c4",
+        "trials": 4,
+        "median_garble_ns": 34699056180,
+        "median_evaluate_ns": 29035502645,
+        "peak_process_rss_bytes": 532959232,
+        "matrix_equal": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "combined_accept": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "mode": "matrix-connected",
+        "passed": true,
+        "gates": 820816745,
+        "ands": 26466199,
+        "ciphertext_bytes": 423459184,
+        "expanded_pqgcpb_sha256": "ff14b66736a474dd32c893af95383d798930bc375ceb0214d4b56fa100041007",
+        "trials": 4,
+        "median_garble_ns": 38110135711,
+        "median_evaluate_ns": 31906362758,
+        "peak_process_rss_bytes": 1224183808,
+        "matrix_equal": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "combined_accept": [
+          true,
+          false,
+          false,
+          false
+        ]
+      }
+    ],
+    "conditional_full_ledger_bytes": 1074101168,
+    "complete_verifier_garbled": false
+  },
+  "hosted_native": {
+    "receipt_sha256": "eae91ad0ef3757d480a720dc080974faf2ca92c880ac1f13091277f87a3c7f9e",
+    "v43_captures_byte_identical": true,
+    "certificate": {
+      "schema": "pqgc01b-native-matrix-certification/v44",
+      "width": 16384,
+      "forward_word_xors": 58810,
+      "forward_symbolic_rows": 32768,
+      "balanced_word_xors": 88095,
+      "balanced_symbolic_columns": 32768,
+      "rank_width": 256,
+      "rank_basis": 19156,
+      "rank_refs": 70946,
+      "rank_symbolic_forms": 32768,
+      "malformed_plan_controls": 9,
+      "matrix_cases": 21,
+      "native_calls": 27,
+      "accepted_cases": 17,
+      "rejected_cases": 4,
+      "ignored_word_invariance_cases": 9,
+      "forward_certificate_us": 335384,
+      "dag_certificate_us": 196218,
+      "rank_certificate_us": 142173,
+      "ordinary_matrix_check_preserved": true
+    },
+    "matrix_cases_sha256": "56527f2acd63c296d413705129a7517e1b485e13b7e081d235bf0776ebfd28ae",
+    "timing_including_compilation": {
+      "wall_seconds": 164.83872607300003,
+      "user_seconds": 449.09426,
+      "system_seconds": 35.318815,
+      "maxrss_kib": 1329788,
+      "exit": 0,
+      "lock_sha256": "c438341a0440e784945b6af486569641dd5113fb280eabb87d25af51d7ccddda",
+      "lock_unchanged": true
+    }
+  },
+  "physical_audits": {
+    "matrix-all": {
+      "ands": 21313252,
+      "constant_words": 54,
+      "elapsed_ns": 10538881755,
+      "expanded_netlist_materialized": false,
+      "expanded_pqgcpb_bytes": 9359745612,
+      "expanded_pqgcpb_sha256": "9ab1bf545eb8a34f8a77c4ad99f60768c75be081ca939c51fed914c1ff7b40c4",
+      "f128_bristol_sha256": "50d3d96ac630ad9b3aaf227c871db3ee83ae017de43232a2e0df79c0788868b0",
+      "fixture_sha256": "4ab0b47abd62ce8b684fc2fff48541ab9d556b6e1ef7d3d0d4d44ed324278a7e",
+      "gates": 779978756,
+      "inputs": 11904,
+      "linear_calls": 6,
+      "mode": "matrix",
+      "mul_calls": 31575,
+      "outputs": 129,
+      "parser_negative_cases": 12,
+      "peak_process_rss_bytes": 251830272,
+      "physical_cases": 21,
+      "physical_gate_checks": 779978756,
+      "physical_output_bit_checks": 2709,
+      "prefix_pqgcpb_sha256": null,
+      "program_sha256": "0f2206c6b6a86360848d158052c1ff1d53a9cd3d8d9bfa9c5599b972bc51ea01",
+      "rows": [
+        {
+          "combined_accept": null,
+          "expected_output_sha256": "408999001e3e80a0a59cf78ff88b224fe8d05b7c9dcda02639d40119c3bc8c80",
+          "input_sha256": "e6db2483787b8ab9f1f59ff07ead62763a00530ba2fff7e0b46cd27c9cfd5d71",
+          "kind": "honest",
+          "matrix_equal": true,
+          "trial": 0
+        },
+        {
+          "combined_accept": null,
+          "expected_output_sha256": "c9076947d214b3a76119df5fba27b48909467cada1d449eb5f1ea0cdaf96ed75",
+          "input_sha256": "d33bac757fe44b4b2c4ac043a2db70be5824a370a22b7101dacdc7c09c0a459e",
+          "kind": "target_low_bit",
+          "matrix_equal": false,
+          "trial": 1
+        },
+        {
+          "combined_accept": null,
+          "expected_output_sha256": "b6001428ae1815ff8f30896d4e93cc203ba92345aadffbf7c1193a4d6a6c27cf",
+          "input_sha256": "21d81d61919d020621436c48a4ea7fc55468a96910651fdca59b86a37a883dda",
+          "kind": "partial_0_low_bit",
+          "matrix_equal": false,
+          "trial": 2
+        },
+        {
+          "combined_accept": null,
+          "expected_output_sha256": "873872323f88339b0bdac7ffa468071d923fee0361d05edc3d46888f729a9da5",
+          "input_sha256": "343089a31671d07f1991270dc9c361fae1961558691ef9071a97e3668e8bf42d",
+          "kind": "alpha_low_bit",
+          "matrix_equal": false,
+          "trial": 3
+        },
+        {
+          "combined_accept": null,
+          "expected_output_sha256": "7d795d3e7697c630d3b63b3331e3fc1450100dbb88c225ede8d735e9c14faed6",
+          "input_sha256": "17b78b1ce1637b95eb9fb96397af8c40922c68ea1413a19bda84e49d08804c2f",
+          "kind": "beta_low_bit",
+          "matrix_equal": false,
+          "trial": 4
+        },
+        {
+          "combined_accept": null,
+          "expected_output_sha256": "f79586e6b56524c82048a69949dec77e7f2a06b362802c02109de46447eaa9ab",
+          "input_sha256": "42516b99f5039d79f41fa45c03189fb05b678805d88e5c35a06fdced742cec14",
+          "kind": "skip_phi8_first",
+          "matrix_equal": true,
+          "trial": 5
+        },
+        {
+          "combined_accept": null,
+          "expected_output_sha256": "b9a6907e5f88f0e43f926b37cca6df7ebae36e6694f84bfae139806e3f7822c2",
+          "input_sha256": "ceefc15481e5ca908b8714f211825a7d674522df992fdb86697941bfd59459a4",
+          "kind": "skip_phi8_last",
+          "matrix_equal": true,
+          "trial": 6
+        },
+        {
+          "combined_accept": null,
+          "expected_output_sha256": "d9374bd98ebb806ae87aeb8a5ffaf19efb65d4d328ca4981a7e7599b2a249f0d",
+          "input_sha256": "4f38496505f9c633b64fe7e70356bfe924562f55fc5f2705d8a71198cd1aef09",
+          "kind": "alpha_zero",
+          "matrix_equal": true,
+          "trial": 7
+        },
+        {
+          "combined_accept": null,
+          "expected_output_sha256": "633f66e0b5204cec2e724976c50f7d8d78239bd5a397a522feabed20bdf8416a",
+          "input_sha256": "e780b0cc82a448c3cb52317fcd6edf16165104291de70e8a1b3b0a2a7760d830",
+          "kind": "beta_zero",
+          "matrix_equal": true,
+          "trial": 8
+        },
+        {
+          "combined_accept": null,
+          "expected_output_sha256": "e37702a66252d7b226c199aa7c82593310759ef077beba3b890ea6ad7081d181",
+          "input_sha256": "2f0eeae34fe93ed99866ab2707baff92a2122d3332cabb1352fee1be419a0768",
+          "kind": "column_coordinates_zero_one",
+          "matrix_equal": true,
+          "trial": 9
+        },
+        {
+          "combined_accept": null,
+          "expected_output_sha256": "87a13ed966c6f97ac8db38e7c505b3ad23189340a3fcabd54e99166a3c07d9ce",
+          "input_sha256": "aa9d586f1afbd96dc38641513f250161ebb2e773061855ee330c398729059164",
+          "kind": "row_coordinates_zero_one",
+          "matrix_equal": true,
+          "trial": 10
+        },
+        {
+          "combined_accept": null,
+          "expected_output_sha256": "f0d278eacbee4eeac1f3cc75d5efda8dc5dff129bed3da9ad3b0e11fc64ae910",
+          "input_sha256": "c947de499c8d15e4ec4e5b2b205df7eff7932499f03686431c0ca936414f77dd",
+          "kind": "zero_partial_zero_target",
+          "matrix_equal": true,
+          "trial": 11
+        },
+        {
+          "combined_accept": null,
+          "expected_output_sha256": "408999001e3e80a0a59cf78ff88b224fe8d05b7c9dcda02639d40119c3bc8c80",
+          "input_sha256": "64f3f4855916b4596c82d8fe23c19790deabd442dd0d592d9ca02dc204b4bb58",
+          "kind": "ignored_packet_word_83",
+          "matrix_equal": true,
+          "trial": 12
+        },
+        {
+          "combined_accept": null,
+          "expected_output_sha256": "408999001e3e80a0a59cf78ff88b224fe8d05b7c9dcda02639d40119c3bc8c80",
+          "input_sha256": "b4d595d2557cd2719f7c5aa13c4ad1ec66162d64dfb3d31ce354f77a78a0c95c",
+          "kind": "ignored_packet_word_84",
+          "matrix_equal": true,
+          "trial": 13
+        },
+        {
+          "combined_accept": null,
+          "expected_output_sha256": "408999001e3e80a0a59cf78ff88b224fe8d05b7c9dcda02639d40119c3bc8c80",
+          "input_sha256": "a57c45228f4b43e3bae0d0daefb30cbe7d6b95b8884658af0231e454897d4d88",
+          "kind": "ignored_packet_word_85",
+          "matrix_equal": true,
+          "trial": 14
+        },
+        {
+          "combined_accept": null,
+          "expected_output_sha256": "408999001e3e80a0a59cf78ff88b224fe8d05b7c9dcda02639d40119c3bc8c80",
+          "input_sha256": "fc9f75267db7664918d0cb00cf4d6fbc4194524438886e84b97f3a994c014da4",
+          "kind": "ignored_packet_word_86",
+          "matrix_equal": true,
+          "trial": 15
+        },
+        {
+          "combined_accept": null,
+          "expected_output_sha256": "408999001e3e80a0a59cf78ff88b224fe8d05b7c9dcda02639d40119c3bc8c80",
+          "input_sha256": "cf3ec2bc6f6b85c4de0a0a3d3844afe79f1b5bf62cf5c9d0c6299bf2d1a6c545",
+          "kind": "ignored_packet_word_87",
+          "matrix_equal": true,
+          "trial": 16
+        },
+        {
+          "combined_accept": null,
+          "expected_output_sha256": "408999001e3e80a0a59cf78ff88b224fe8d05b7c9dcda02639d40119c3bc8c80",
+          "input_sha256": "3c93ca673adb6ee88cd6133fc3c675e72afa640b720d4f34c7dbdb4dcb7b963f",
+          "kind": "ignored_packet_word_88",
+          "matrix_equal": true,
+          "trial": 17
+        },
+        {
+          "combined_accept": null,
+          "expected_output_sha256": "408999001e3e80a0a59cf78ff88b224fe8d05b7c9dcda02639d40119c3bc8c80",
+          "input_sha256": "19122751ea851013c4397bce598136c124df64a5e65544f947ed9afaa2d2ee50",
+          "kind": "ignored_packet_word_89",
+          "matrix_equal": true,
+          "trial": 18
+        },
+        {
+          "combined_accept": null,
+          "expected_output_sha256": "408999001e3e80a0a59cf78ff88b224fe8d05b7c9dcda02639d40119c3bc8c80",
+          "input_sha256": "c252fb36ed8ebaac8d005712ae2c06173e266035c9b11cecdbba7690b45bc183",
+          "kind": "ignored_packet_word_90",
+          "matrix_equal": true,
+          "trial": 19
+        },
+        {
+          "combined_accept": null,
+          "expected_output_sha256": "408999001e3e80a0a59cf78ff88b224fe8d05b7c9dcda02639d40119c3bc8c80",
+          "input_sha256": "d34462e8808a9fcb88b7104f8f4dd28e64930ce89608602eddb418376a753944",
+          "kind": "ignored_packet_word_91",
+          "matrix_equal": true,
+          "trial": 20
+        }
+      ],
+      "schema": "pqgc01b-matrix-physical-audit/v44",
+      "word_ops": 198839,
+      "xor_words": 167204,
+      "xors": 758665504
+    },
+    "matrix-connected": {
+      "ands": 26466199,
+      "constant_words": 54,
+      "elapsed_ns": 11276383768,
+      "expanded_netlist_materialized": false,
+      "expanded_pqgcpb_bytes": 9850065456,
+      "expanded_pqgcpb_sha256": "ff14b66736a474dd32c893af95383d798930bc375ceb0214d4b56fa100041007",
+      "f128_bristol_sha256": "50d3d96ac630ad9b3aaf227c871db3ee83ae017de43232a2e0df79c0788868b0",
+      "fixture_sha256": "be2b715d6593d2c316e4fc0a7a01d5ed71a9d44540433c89a8fbd1c65885af37",
+      "gates": 820816745,
+      "inputs": 165952,
+      "linear_calls": 6,
+      "mode": "matrix-connected",
+      "mul_calls": 31575,
+      "outputs": 66123,
+      "parser_negative_cases": 12,
+      "peak_process_rss_bytes": 993509376,
+      "physical_cases": 4,
+      "physical_gate_checks": 820816745,
+      "physical_output_bit_checks": 264492,
+      "prefix_pqgcpb_sha256": "16f92736cc2e24b38e5f8eb77d1fe90f0d1821dc08d27b4c88bd03355efa0fcc",
+      "program_sha256": "0f2206c6b6a86360848d158052c1ff1d53a9cd3d8d9bfa9c5599b972bc51ea01",
+      "rows": [
+        {
+          "combined_accept": true,
+          "expected_output_sha256": "9a3178ec99c1d84e16636a53049ab4e051831855a393c8eb005a01d7a5a858d3",
+          "input_sha256": "d822b8b010d1193c977a92fbfef432cc541a9f6236bd4a8534e97b0370a8b984",
+          "kind": "honest",
+          "matrix_equal": true,
+          "trial": 0
+        },
+        {
+          "combined_accept": false,
+          "expected_output_sha256": "f6e285d1340cbaf8599ab24752c75f8db8e9257608c9ffcc2ea36abfab3865b1",
+          "input_sha256": "fa596979ffa60e33fb936fabc200c4c3490d7d8a506cb4d77f1a1410aa80c7d4",
+          "kind": "final_c",
+          "matrix_equal": true,
+          "trial": 1
+        },
+        {
+          "combined_accept": false,
+          "expected_output_sha256": "4f837e4e0315904bb768c14c856935c39a47175b4bcea2ddcc27fbf8637ced11",
+          "input_sha256": "a0f2e7316d3563b1ef5710356ad6e9a1543fe140d6ba0de364d7eb47e7e98193",
+          "kind": "lincheck_round_regrind",
+          "matrix_equal": false,
+          "trial": 2
+        },
+        {
+          "combined_accept": false,
+          "expected_output_sha256": "dfb6fecaeeb3db40ec481bdd712257a5499b6225ce864a548bb7d9696f09b049",
+          "input_sha256": "5c7bd03bc2f71adee29ffd585630d44e33aea33fbcfabe763129afc48ff29376",
+          "kind": "lincheck_partial_regrind",
+          "matrix_equal": false,
+          "trial": 3
+        }
+      ],
+      "schema": "pqgc01b-matrix-physical-audit/v44",
+      "word_ops": 198839,
+      "xor_words": 167204,
+      "xors": 794350546
+    }
+  },
+  "garbling_reports": {
+    "matrix": {
+      "acceptance_semantics": "Bit0 is ordinary public MatrixAssertion equality; bits1..128 are the computed RHS.",
+      "all_declared_ands_emitted": true,
+      "all_label_slots_released": true,
+      "ciphertext_bytes": 341012032,
+      "combined_accept_bit": null,
+      "complete_verifier_garbled": false,
+      "constant_words": 54,
+      "expanded_netlist_materialized": false,
+      "expanded_pqgcpb_bytes": 9359745612,
+      "expanded_pqgcpb_sha256": "9ab1bf545eb8a34f8a77c4ad99f60768c75be081ca939c51fed914c1ff7b40c4",
+      "external_input_bits_added": 11904,
+      "f128_bristol_sha256": "50d3d96ac630ad9b3aaf227c871db3ee83ae017de43232a2e0df79c0788868b0",
+      "fixture_sha256": "1a6d8abedb1b6f8bbea0db6b4a5a38e7b6181f325ad3303638c2070738ae4d76",
+      "gate_hasher": "AES-CCR",
+      "gates": 779978756,
+      "gsv_rev": "af374b4a5bb5a805ecaea749c61ff446986e8f10",
+      "input_bits": 11904,
+      "label_acquisition_qualified": false,
+      "label_bytes": 16,
+      "linear_calls": 6,
+      "malicious_garbling_qualified": false,
+      "matrix_equality_bit": 0,
+      "median_cached_path_auth_ns": 28694402,
+      "median_evaluate_ns": 29035502645,
+      "median_garble_ns": 34699056180,
+      "median_trace_evaluate_ns": 30336097411,
+      "merged_verifier_pending": true,
+      "mode": "matrix",
+      "mul_calls": 31575,
+      "nonfree_gates": 21313252,
+      "output_bits": 129,
+      "parser_negative_cases": 12,
+      "peak_process_rss_bytes": 532959232,
+      "pq_security_qualified": false,
+      "prefix_pqgcpb_sha256": null,
+      "production_ready": false,
+      "program_sha256": "0f2206c6b6a86360848d158052c1ff1d53a9cd3d8d9bfa9c5599b972bc51ea01",
+      "public_matrix_plan_fixed": true,
+      "real_matrix_discharge_pending": false,
+      "ring_assertion_discharge_pending": true,
+      "rows": [
+        {
+          "authenticated_input_wires": 11904,
+          "authenticated_output_wires": 129,
+          "cached_path_auth_ns": 28715966,
+          "ciphertext_blake3": "21b9aa892bad14557773675c7b1f42ced40793bba102e8e536014b4b77334e1a",
+          "ciphertext_bytes": 341012032,
+          "ciphertext_merkle_root": "8f9cfc357fec71b5940ce704a2c29cd8042e4608d22785988b4ddad551946b94",
+          "ciphertext_records": 21313252,
+          "ciphertext_sha256": "1f47911cac3c79fd15b029b8f608e8f8b724bb0a98940d6d194d22583229a1c1",
+          "combined_accept": null,
+          "cross_session_input_rejected": false,
+          "evaluate_liveness": {
+            "allocations": 779990660,
+            "live": 0,
+            "max_credit": 5954,
+            "max_slot": 3450370,
+            "peak_live": 3450369,
+            "reads": 1568037513,
+            "scheduled_ands": 21313252,
+            "scheduled_gates": 779978756,
+            "skipped_ands": 0
+          },
+          "evaluate_ns": 29125903484,
+          "expected_output_sha256": "408999001e3e80a0a59cf78ff88b224fe8d05b7c9dcda02639d40119c3bc8c80",
+          "garble_liveness": {
+            "allocations": 779990660,
+            "live": 0,
+            "max_credit": 5954,
+            "max_slot": 3450370,
+            "peak_live": 3450369,
+            "reads": 1568037513,
+            "scheduled_ands": 21313252,
+            "scheduled_gates": 779978756,
+            "skipped_ands": 0
+          },
+          "garble_ns": 34761309242,
+          "input_sha256": "e6db2483787b8ab9f1f59ff07ead62763a00530ba2fff7e0b46cd27c9cfd5d71",
+          "kind": "honest",
+          "matrix_equal": true,
+          "original_path_parity_checks": 4,
+          "peak_process_rss_bytes": 532959232,
+          "seed_replay_and_three_ct_mutations_checked": true,
+          "trace_checkpoint_count": 11902,
+          "trace_checkpoints_root": "8cf843458d20b4fd982d83fd532333367034f25e138ff6b0ab61e06c02a96d32",
+          "trace_evaluate_ns": 30337852989,
+          "trace_liveness": {
+            "allocations": 779990660,
+            "live": 0,
+            "max_credit": 5954,
+            "max_slot": 3450370,
+            "peak_live": 3450369,
+            "reads": 1568037513,
+            "scheduled_ands": 21313252,
+            "scheduled_gates": 779978756,
+            "skipped_ands": 0
+          },
+          "trial": 0,
+          "upstream_accept": null,
+          "wrong_bit_rejected": true,
+          "wrong_index_rejected": true,
+          "wrong_label_rejected": true,
+          "wrong_output_commitment_rejected": true
+        },
+        {
+          "authenticated_input_wires": 11904,
+          "authenticated_output_wires": 129,
+          "cached_path_auth_ns": 28666964,
+          "ciphertext_blake3": "58d34caa3eb9a14d56a45521448d1214d9cdf490cab4e29792c15eec11248f6c",
+          "ciphertext_bytes": 341012032,
+          "ciphertext_merkle_root": "976c48af45e8282f7881e10788993e819d2e40d90121a5afe736b6d4e2ee3512",
+          "ciphertext_records": 21313252,
+          "ciphertext_sha256": "a956f65b7852f53618e398d7bacf8c3bc25337beb91351359db20542698de152",
+          "combined_accept": null,
+          "cross_session_input_rejected": true,
+          "evaluate_liveness": {
+            "allocations": 779990660,
+            "live": 0,
+            "max_credit": 5954,
+            "max_slot": 3450370,
+            "peak_live": 3450369,
+            "reads": 1568037513,
+            "scheduled_ands": 21313252,
+            "scheduled_gates": 779978756,
+            "skipped_ands": 0
+          },
+          "evaluate_ns": 29025696903,
+          "expected_output_sha256": "c9076947d214b3a76119df5fba27b48909467cada1d449eb5f1ea0cdaf96ed75",
+          "garble_liveness": {
+            "allocations": 779990660,
+            "live": 0,
+            "max_credit": 5954,
+            "max_slot": 3450370,
+            "peak_live": 3450369,
+            "reads": 1568037513,
+            "scheduled_ands": 21313252,
+            "scheduled_gates": 779978756,
+            "skipped_ands": 0
+          },
+          "garble_ns": 34697874161,
+          "input_sha256": "d33bac757fe44b4b2c4ac043a2db70be5824a370a22b7101dacdc7c09c0a459e",
+          "kind": "target_low_bit",
+          "matrix_equal": false,
+          "original_path_parity_checks": 4,
+          "peak_process_rss_bytes": 532959232,
+          "seed_replay_and_three_ct_mutations_checked": false,
+          "trace_checkpoint_count": 11902,
+          "trace_checkpoints_root": "db8b3c4475a50f08687d865cb5e6f843ca7647b489315eefb5c0221e74949203",
+          "trace_evaluate_ns": 30334341833,
+          "trace_liveness": {
+            "allocations": 779990660,
+            "live": 0,
+            "max_credit": 5954,
+            "max_slot": 3450370,
+            "peak_live": 3450369,
+            "reads": 1568037513,
+            "scheduled_ands": 21313252,
+            "scheduled_gates": 779978756,
+            "skipped_ands": 0
+          },
+          "trial": 1,
+          "upstream_accept": null,
+          "wrong_bit_rejected": true,
+          "wrong_index_rejected": true,
+          "wrong_label_rejected": true,
+          "wrong_output_commitment_rejected": true
+        },
+        {
+          "authenticated_input_wires": 11904,
+          "authenticated_output_wires": 129,
+          "cached_path_auth_ns": 28681312,
+          "ciphertext_blake3": "141b5c5257d0721509621cfbd0399ef8a459395248ff2aaad22220799a4d79e1",
+          "ciphertext_bytes": 341012032,
+          "ciphertext_merkle_root": "033dd64cb991a5a022424fa4c2acb81b5d28012de942a7b993e8bd5c66bf2263",
+          "ciphertext_records": 21313252,
+          "ciphertext_sha256": "48a448768c9146b60293fb2b5cdd04639fe18e9945baac204197b9691bcdd23c",
+          "combined_accept": null,
+          "cross_session_input_rejected": true,
+          "evaluate_liveness": {
+            "allocations": 779990660,
+            "live": 0,
+            "max_credit": 5954,
+            "max_slot": 3450370,
+            "peak_live": 3450369,
+            "reads": 1568037513,
+            "scheduled_ands": 21313252,
+            "scheduled_gates": 779978756,
+            "skipped_ands": 0
+          },
+          "evaluate_ns": 29045308388,
+          "expected_output_sha256": "b6001428ae1815ff8f30896d4e93cc203ba92345aadffbf7c1193a4d6a6c27cf",
+          "garble_liveness": {
+            "allocations": 779990660,
+            "live": 0,
+            "max_credit": 5954,
+            "max_slot": 3450370,
+            "peak_live": 3450369,
+            "reads": 1568037513,
+            "scheduled_ands": 21313252,
+            "scheduled_gates": 779978756,
+            "skipped_ands": 0
+          },
+          "garble_ns": 34700238200,
+          "input_sha256": "21d81d61919d020621436c48a4ea7fc55468a96910651fdca59b86a37a883dda",
+          "kind": "partial_0_low_bit",
+          "matrix_equal": false,
+          "original_path_parity_checks": 4,
+          "peak_process_rss_bytes": 532959232,
+          "seed_replay_and_three_ct_mutations_checked": false,
+          "trace_checkpoint_count": 11902,
+          "trace_checkpoints_root": "f213043eefd9fb8036cae61f0c3bf55d57b7381737cc94ebf51b44f2545edf84",
+          "trace_evaluate_ns": 30231775111,
+          "trace_liveness": {
+            "allocations": 779990660,
+            "live": 0,
+            "max_credit": 5954,
+            "max_slot": 3450370,
+            "peak_live": 3450369,
+            "reads": 1568037513,
+            "scheduled_ands": 21313252,
+            "scheduled_gates": 779978756,
+            "skipped_ands": 0
+          },
+          "trial": 2,
+          "upstream_accept": null,
+          "wrong_bit_rejected": true,
+          "wrong_index_rejected": true,
+          "wrong_label_rejected": true,
+          "wrong_output_commitment_rejected": true
+        },
+        {
+          "authenticated_input_wires": 11904,
+          "authenticated_output_wires": 129,
+          "cached_path_auth_ns": 28707492,
+          "ciphertext_blake3": "1a0745ca41f6a703375dd5837283f2556564e5152ffc33d43327130f1bfc8c38",
+          "ciphertext_bytes": 341012032,
+          "ciphertext_merkle_root": "75d8d9b6806064f5d8bf82878545887e304ae623b40c3c38e2019e1e9756a52e",
+          "ciphertext_records": 21313252,
+          "ciphertext_sha256": "cafa650bcb302714705e98b516bc9e79c6562e8d42109c796fd2435270014559",
+          "combined_accept": null,
+          "cross_session_input_rejected": true,
+          "evaluate_liveness": {
+            "allocations": 779990660,
+            "live": 0,
+            "max_credit": 5954,
+            "max_slot": 3450370,
+            "peak_live": 3450369,
+            "reads": 1568037513,
+            "scheduled_ands": 21313252,
+            "scheduled_gates": 779978756,
+            "skipped_ands": 0
+          },
+          "evaluate_ns": 28994563321,
+          "expected_output_sha256": "f79586e6b56524c82048a69949dec77e7f2a06b362802c02109de46447eaa9ab",
+          "garble_liveness": {
+            "allocations": 779990660,
+            "live": 0,
+            "max_credit": 5954,
+            "max_slot": 3450370,
+            "peak_live": 3450369,
+            "reads": 1568037513,
+            "scheduled_ands": 21313252,
+            "scheduled_gates": 779978756,
+            "skipped_ands": 0
+          },
+          "garble_ns": 34694188357,
+          "input_sha256": "42516b99f5039d79f41fa45c03189fb05b678805d88e5c35a06fdced742cec14",
+          "kind": "skip_phi8_first",
+          "matrix_equal": true,
+          "original_path_parity_checks": 4,
+          "peak_process_rss_bytes": 532959232,
+          "seed_replay_and_three_ct_mutations_checked": false,
+          "trace_checkpoint_count": 11902,
+          "trace_checkpoints_root": "86a2aff9e34c569bc6bc73f34d6663091e0cb711671851289e1dff8107175afa",
+          "trace_evaluate_ns": 30443575028,
+          "trace_liveness": {
+            "allocations": 779990660,
+            "live": 0,
+            "max_credit": 5954,
+            "max_slot": 3450370,
+            "peak_live": 3450369,
+            "reads": 1568037513,
+            "scheduled_ands": 21313252,
+            "scheduled_gates": 779978756,
+            "skipped_ands": 0
+          },
+          "trial": 3,
+          "upstream_accept": null,
+          "wrong_bit_rejected": true,
+          "wrong_index_rejected": true,
+          "wrong_label_rejected": true,
+          "wrong_output_commitment_rejected": true
+        }
+      ],
+      "schema": "pqgc01b-matrix-garbling/v44",
+      "shared_global_gate_index_across_children": true,
+      "single_gsv_session_per_trial": true,
+      "trace05b_rev": "795666a6ab0912b876aad3ef35b7f9dc187574dc",
+      "trials": 4,
+      "word_ops": 198839,
+      "xor_words": 167204
+    },
+    "matrix-connected": {
+      "acceptance_semantics": "Original V43 outputs are preserved; bit65993 is ordinary public MatrixAssertion equality and bit65994 combines V43 acceptance with matrix equality.",
+      "all_declared_ands_emitted": true,
+      "all_label_slots_released": true,
+      "ciphertext_bytes": 423459184,
+      "combined_accept_bit": 65994,
+      "complete_verifier_garbled": false,
+      "constant_words": 54,
+      "expanded_netlist_materialized": false,
+      "expanded_pqgcpb_bytes": 9850065456,
+      "expanded_pqgcpb_sha256": "ff14b66736a474dd32c893af95383d798930bc375ceb0214d4b56fa100041007",
+      "external_input_bits_added": 0,
+      "f128_bristol_sha256": "50d3d96ac630ad9b3aaf227c871db3ee83ae017de43232a2e0df79c0788868b0",
+      "fixture_sha256": "be2b715d6593d2c316e4fc0a7a01d5ed71a9d44540433c89a8fbd1c65885af37",
+      "gate_hasher": "AES-CCR",
+      "gates": 820816745,
+      "gsv_rev": "af374b4a5bb5a805ecaea749c61ff446986e8f10",
+      "input_bits": 165952,
+      "label_acquisition_qualified": false,
+      "label_bytes": 16,
+      "linear_calls": 6,
+      "malicious_garbling_qualified": false,
+      "matrix_equality_bit": 65993,
+      "median_cached_path_auth_ns": 477223692,
+      "median_evaluate_ns": 31906362758,
+      "median_garble_ns": 38110135711,
+      "median_trace_evaluate_ns": 33344450118,
+      "merged_verifier_pending": true,
+      "mode": "matrix-connected",
+      "mul_calls": 31575,
+      "nonfree_gates": 26466199,
+      "output_bits": 66123,
+      "parser_negative_cases": 12,
+      "peak_process_rss_bytes": 1224183808,
+      "pq_security_qualified": false,
+      "prefix_pqgcpb_sha256": "16f92736cc2e24b38e5f8eb77d1fe90f0d1821dc08d27b4c88bd03355efa0fcc",
+      "production_ready": false,
+      "program_sha256": "0f2206c6b6a86360848d158052c1ff1d53a9cd3d8d9bfa9c5599b972bc51ea01",
+      "public_matrix_plan_fixed": true,
+      "real_matrix_discharge_pending": false,
+      "ring_assertion_discharge_pending": true,
+      "rows": [
+        {
+          "authenticated_input_wires": 165952,
+          "authenticated_output_wires": 66123,
+          "cached_path_auth_ns": 477905933,
+          "ciphertext_blake3": "c6ef2f6775738cf653b341eb87c4e2377bb8b99b9a64f6a4a2be36e23c71e720",
+          "ciphertext_bytes": 423459184,
+          "ciphertext_merkle_root": "c3cd1d78a57d24c17f02fce893175b2c87f15a0c464f75a0e3896b3ba438e549",
+          "ciphertext_records": 26466199,
+          "ciphertext_sha256": "573155d5758fd365904ab48e88cacaeb226f930346e26c03ed2623803b49983a",
+          "combined_accept": true,
+          "cross_session_input_rejected": false,
+          "evaluate_liveness": {
+            "allocations": 820868827,
+            "live": 0,
+            "max_credit": 5984,
+            "max_slot": 3487819,
+            "peak_live": 3487818,
+            "reads": 1649266308,
+            "scheduled_ands": 26466199,
+            "scheduled_gates": 820816745,
+            "skipped_ands": 0
+          },
+          "evaluate_ns": 32267082207,
+          "expected_output_sha256": "9a3178ec99c1d84e16636a53049ab4e051831855a393c8eb005a01d7a5a858d3",
+          "garble_liveness": {
+            "allocations": 820868827,
+            "live": 0,
+            "max_credit": 5984,
+            "max_slot": 3487819,
+            "peak_live": 3487818,
+            "reads": 1649266308,
+            "scheduled_ands": 26466199,
+            "scheduled_gates": 820816745,
+            "skipped_ands": 0
+          },
+          "garble_ns": 37814443315,
+          "input_sha256": "d822b8b010d1193c977a92fbfef432cc541a9f6236bd4a8534e97b0370a8b984",
+          "kind": "honest",
+          "matrix_equal": true,
+          "original_path_parity_checks": 4,
+          "peak_process_rss_bytes": 1224183808,
+          "seed_replay_and_three_ct_mutations_checked": true,
+          "trace_checkpoint_count": 12524,
+          "trace_checkpoints_root": "a299a0e271158c6cde355e6945d5d0d8062e90f218b8ce3b8bc7b6e8a26c4c00",
+          "trace_evaluate_ns": 33037111946,
+          "trace_liveness": {
+            "allocations": 820868827,
+            "live": 0,
+            "max_credit": 5984,
+            "max_slot": 3487819,
+            "peak_live": 3487818,
+            "reads": 1649266308,
+            "scheduled_ands": 26466199,
+            "scheduled_gates": 820816745,
+            "skipped_ands": 0
+          },
+          "trial": 0,
+          "upstream_accept": true,
+          "wrong_bit_rejected": true,
+          "wrong_index_rejected": true,
+          "wrong_label_rejected": true,
+          "wrong_output_commitment_rejected": true
+        },
+        {
+          "authenticated_input_wires": 165952,
+          "authenticated_output_wires": 66123,
+          "cached_path_auth_ns": 476245425,
+          "ciphertext_blake3": "a780385ad9d7054498bfe014e00e0e7ad5eacb35dc1f8c1847d60dd87a7b91d2",
+          "ciphertext_bytes": 423459184,
+          "ciphertext_merkle_root": "e781dea78a071a3486c05fb3c91cfe125ef69c904814c0a8974cfd67c500d580",
+          "ciphertext_records": 26466199,
+          "ciphertext_sha256": "89430c7b34b0222a8251c06035deb3474ed62950ec4a7cb26aa14648eb3b25df",
+          "combined_accept": false,
+          "cross_session_input_rejected": true,
+          "evaluate_liveness": {
+            "allocations": 820868827,
+            "live": 0,
+            "max_credit": 5984,
+            "max_slot": 3487819,
+            "peak_live": 3487818,
+            "reads": 1649266308,
+            "scheduled_ands": 26466199,
+            "scheduled_gates": 820816745,
+            "skipped_ands": 0
+          },
+          "evaluate_ns": 31565564806,
+          "expected_output_sha256": "f6e285d1340cbaf8599ab24752c75f8db8e9257608c9ffcc2ea36abfab3865b1",
+          "garble_liveness": {
+            "allocations": 820868827,
+            "live": 0,
+            "max_credit": 5984,
+            "max_slot": 3487819,
+            "peak_live": 3487818,
+            "reads": 1649266308,
+            "scheduled_ands": 26466199,
+            "scheduled_gates": 820816745,
+            "skipped_ands": 0
+          },
+          "garble_ns": 38456669516,
+          "input_sha256": "fa596979ffa60e33fb936fabc200c4c3490d7d8a506cb4d77f1a1410aa80c7d4",
+          "kind": "final_c",
+          "matrix_equal": true,
+          "original_path_parity_checks": 4,
+          "peak_process_rss_bytes": 1224183808,
+          "seed_replay_and_three_ct_mutations_checked": false,
+          "trace_checkpoint_count": 12524,
+          "trace_checkpoints_root": "ba2ff6e818cd48b37a761cd3aa9949747cd44585f3b706a97a0601468653576b",
+          "trace_evaluate_ns": 33651788291,
+          "trace_liveness": {
+            "allocations": 820868827,
+            "live": 0,
+            "max_credit": 5984,
+            "max_slot": 3487819,
+            "peak_live": 3487818,
+            "reads": 1649266308,
+            "scheduled_ands": 26466199,
+            "scheduled_gates": 820816745,
+            "skipped_ands": 0
+          },
+          "trial": 1,
+          "upstream_accept": false,
+          "wrong_bit_rejected": true,
+          "wrong_index_rejected": true,
+          "wrong_label_rejected": true,
+          "wrong_output_commitment_rejected": true
+        },
+        {
+          "authenticated_input_wires": 165952,
+          "authenticated_output_wires": 66123,
+          "cached_path_auth_ns": 478023455,
+          "ciphertext_blake3": "ad1f729796a5f66872d696b26930caeaf08669f259c801dfcb68c2efed2237c1",
+          "ciphertext_bytes": 423459184,
+          "ciphertext_merkle_root": "08622cd5a9ff65cb625fd80dae8dd72e41006d2da5d3e9d315925aa91167883c",
+          "ciphertext_records": 26466199,
+          "ciphertext_sha256": "0863b8b0a7c103768e92bb69529edf98ff1e8e4d1268ea34594c74bab1d6f9c7",
+          "combined_accept": false,
+          "cross_session_input_rejected": true,
+          "evaluate_liveness": {
+            "allocations": 820868827,
+            "live": 0,
+            "max_credit": 5984,
+            "max_slot": 3487819,
+            "peak_live": 3487818,
+            "reads": 1649266308,
+            "scheduled_ands": 26466199,
+            "scheduled_gates": 820816745,
+            "skipped_ands": 0
+          },
+          "evaluate_ns": 31668715510,
+          "expected_output_sha256": "4f837e4e0315904bb768c14c856935c39a47175b4bcea2ddcc27fbf8637ced11",
+          "garble_liveness": {
+            "allocations": 820868827,
+            "live": 0,
+            "max_credit": 5984,
+            "max_slot": 3487819,
+            "peak_live": 3487818,
+            "reads": 1649266308,
+            "scheduled_ands": 26466199,
+            "scheduled_gates": 820816745,
+            "skipped_ands": 0
+          },
+          "garble_ns": 38298089550,
+          "input_sha256": "a0f2e7316d3563b1ef5710356ad6e9a1543fe140d6ba0de364d7eb47e7e98193",
+          "kind": "lincheck_round_regrind",
+          "matrix_equal": false,
+          "original_path_parity_checks": 4,
+          "peak_process_rss_bytes": 1224183808,
+          "seed_replay_and_three_ct_mutations_checked": false,
+          "trace_checkpoint_count": 12524,
+          "trace_checkpoints_root": "6d9a2cf2dc598a86a2bff78890422e9f42185724a3c5b30f5eb572f0f2e4f9bc",
+          "trace_evaluate_ns": 33799990391,
+          "trace_liveness": {
+            "allocations": 820868827,
+            "live": 0,
+            "max_credit": 5984,
+            "max_slot": 3487819,
+            "peak_live": 3487818,
+            "reads": 1649266308,
+            "scheduled_ands": 26466199,
+            "scheduled_gates": 820816745,
+            "skipped_ands": 0
+          },
+          "trial": 2,
+          "upstream_accept": true,
+          "wrong_bit_rejected": true,
+          "wrong_index_rejected": true,
+          "wrong_label_rejected": true,
+          "wrong_output_commitment_rejected": true
+        },
+        {
+          "authenticated_input_wires": 165952,
+          "authenticated_output_wires": 66123,
+          "cached_path_auth_ns": 476541452,
+          "ciphertext_blake3": "d4d0161f0447fafd4c613de25b60976f738d465b1c5ce946a839c283e6c40bab",
+          "ciphertext_bytes": 423459184,
+          "ciphertext_merkle_root": "a51d1aeb410d9af789693a1cfa21bbeae99a789a14d2d7e318a8fcd3420c66ac",
+          "ciphertext_records": 26466199,
+          "ciphertext_sha256": "e07d6d32152790422394e09f916355d237211f67facea6ab6be82fa4aa103336",
+          "combined_accept": false,
+          "cross_session_input_rejected": true,
+          "evaluate_liveness": {
+            "allocations": 820868827,
+            "live": 0,
+            "max_credit": 5984,
+            "max_slot": 3487819,
+            "peak_live": 3487818,
+            "reads": 1649266308,
+            "scheduled_ands": 26466199,
+            "scheduled_gates": 820816745,
+            "skipped_ands": 0
+          },
+          "evaluate_ns": 32144010007,
+          "expected_output_sha256": "dfb6fecaeeb3db40ec481bdd712257a5499b6225ce864a548bb7d9696f09b049",
+          "garble_liveness": {
+            "allocations": 820868827,
+            "live": 0,
+            "max_credit": 5984,
+            "max_slot": 3487819,
+            "peak_live": 3487818,
+            "reads": 1649266308,
+            "scheduled_ands": 26466199,
+            "scheduled_gates": 820816745,
+            "skipped_ands": 0
+          },
+          "garble_ns": 37922181872,
+          "input_sha256": "5c7bd03bc2f71adee29ffd585630d44e33aea33fbcfabe763129afc48ff29376",
+          "kind": "lincheck_partial_regrind",
+          "matrix_equal": false,
+          "original_path_parity_checks": 4,
+          "peak_process_rss_bytes": 1224183808,
+          "seed_replay_and_three_ct_mutations_checked": false,
+          "trace_checkpoint_count": 12524,
+          "trace_checkpoints_root": "f2aa081911279bb3466f8379740c09171d5a6ca059faa71837083cd9cc8bfc56",
+          "trace_evaluate_ns": 32865102692,
+          "trace_liveness": {
+            "allocations": 820868827,
+            "live": 0,
+            "max_credit": 5984,
+            "max_slot": 3487819,
+            "peak_live": 3487818,
+            "reads": 1649266308,
+            "scheduled_ands": 26466199,
+            "scheduled_gates": 820816745,
+            "skipped_ands": 0
+          },
+          "trial": 3,
+          "upstream_accept": true,
+          "wrong_bit_rejected": true,
+          "wrong_index_rejected": true,
+          "wrong_label_rejected": true,
+          "wrong_output_commitment_rejected": true
+        }
+      ],
+      "schema": "pqgc01b-matrix-garbling/v44",
+      "shared_global_gate_index_across_children": true,
+      "single_gsv_session_per_trial": true,
+      "trace05b_rev": "795666a6ab0912b876aad3ef35b7f9dc187574dc",
+      "trials": 4,
+      "word_ops": 198839,
+      "xor_words": 167204
+    }
+  },
+  "environment": {
+    "cpu": [
+      "CPU(s):                                  4",
+      "Model name:                              AMD EPYC 7763 64-Core Processor",
+      "Thread(s) per core:                      2"
+    ],
+    "toolchain": [
+      "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "binary: rustc",
+      "commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+      "commit-date: 2026-11-25",
+      "host: x86_64-unknown-linux-gnu",
+      "release: 1.100.1",
+      "LLVM version: 23.1.5"
+    ],
+    "arms_ran_concurrently": true
+  },
+  "scope": "Hosted reproduction of the fixed ordinary matrix check composed with V43. Ring-switch and merged/assist endpoints remain separate obligations; complete-verifier garbling remains unmeasured."
 }

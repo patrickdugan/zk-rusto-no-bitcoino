@@ -122,6 +122,23 @@ Both arms ran concurrently on the local CPU host in separate processes. These ti
 
 `matrix_v44_local_receipt.json` records the joined comparison. It checks the native and independent semantics, every fixture hash, expanded circuit digests, emitted ciphertext counts, rejection outcomes and wire-lifetime assertions.
 
+## Hosted reproduction
+
+[Run 48486001473](https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48486001473) passed at code commit `a45e1a3a53c62438d121b313f01e2c07474dd26a`. The worker reported four logical CPUs on an AMD EPYC 7763. Both garbling arms ran concurrently.
+
+| Hosted measurement | Standalone matrix | Connected component |
+|---|---:|---:|
+| Median garbling | 34.699 s | 38.110 s |
+| Median ordinary evaluation | 29.036 s | 31.906 s |
+| Median trace evaluation | 30.336 s | 33.344 s |
+| Peak process RSS | 532,959,232 B | 1,224,183,808 B |
+| Maximum live label slots | 3,450,369 | 3,487,818 |
+| Final live label slots | 0 | 0 |
+
+Every native semantic result, fixture hash and canonical expanded-circuit digest matched the local registration. Independent verification rehashed the 69,156-byte Actions archive and all 50 files listed in its checksum manifest. Archive SHA-256 is `029cfe80db49b735906c85cb6e324e635e88726d67c9abd1506e8ef324d7c6ca`. The downloaded comparison agrees with the independently rerun comparison and the completed job log.
+
+[Rust CI 48486001510](https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48486001510) passed all 21 tests, formatting, Clippy with warnings denied and the transaction fixture at the same code commit. `native_v44_receipt.json` archives job results, complete garbling reports, native certification, physical audits, artifact verification and hashes of the tested execution sources. The final archive commit changes documentation and receipts while retaining those execution sources byte for byte.
+
 ## Reproduction and receipts
 
 The workflow `.github/workflows/pqgc01b-flock.yml` captures the full reproduction order with Rust 1.100.1, locked dependencies and Node 22. `workflow_v43.yml` preserves the previous stage. V43's modular V37/V38 replay remains archived at its tested commit; V44 reruns the prefix, native matrix certification, connected references, every registered physical matrix case and both garbling arms.

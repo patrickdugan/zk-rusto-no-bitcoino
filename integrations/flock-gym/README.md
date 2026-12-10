@@ -1,6 +1,6 @@
 # PQGC-01B — Flock/Ligerito verifier-cost feasibility
 
-Status: MATRIX_V44_LOCAL_PASS; HOSTED_V44_PENDING; COMPLETE_VERIFIER_UNMEASURED.
+Status: MATRIX_V44_LOCAL_PASS; HOSTED_V44_PASS; COMPLETE_VERIFIER_UNMEASURED.
 Research only. No change to root crate, bridge acceptance, custody, or Bitcoin settlement.
 Base: b1eeb8ccb397d8f50518ea4acbd85ce1badbce56 (main).
 WHIR reference: 795666a6ab0912b876aad3ef35b7f9dc187574dc, integrations/bitvm3-nova/whir-bitvm/TRACE05B.md.
@@ -16,6 +16,8 @@ The connected expansion contains 820,816,745 gates and 26,466,199 ANDs, correspo
 The 21 native matrix packets pass the independent oracle and physical gate audit. Fresh certificates match all forward rows, balanced columns and rank forms to the owning matrices. The four connected physical fixtures produce combined flags `[1,0,0,0]`; both regrinded lincheck mutations fail the matrix equality.
 
 All eight actual local sessions passed. Connected median garbling took 49.292 seconds and ordinary evaluation took 38.517 seconds, with peak RSS of 1,214,889,984 bytes. The standalone and connected arms ran concurrently. Each session authenticated its outputs and passed the recorded lifetime and ciphertext controls.
+
+[Hosted V44 run 48486001473](https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48486001473) passed at `a45e1a3a53c62438d121b313f01e2c07474dd26a`. Connected median garbling and evaluation took 38.110 and 31.906 seconds, with peak RSS of 1,224,183,808 bytes. Rust CI passed all 21 tests, formatting, Clippy and the transaction fixture. [native_v44_receipt.json](native_v44_receipt.json) records independently verified archive bytes, all 50 internal file hashes and exact semantic parity.
 
 The full conditional component ledger becomes 1,074,101,168 bytes after adding the equality and acceptance conjunction. Ring-switch and merged/assist endpoint checks remain open; complete-verifier garbling remains unmeasured.
 
