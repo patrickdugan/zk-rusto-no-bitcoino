@@ -1,13 +1,25 @@
 # PQGC-01B — Flock/Ligerito verifier-cost feasibility
 
-Status: LINCHECK_V43_LOCAL_PASS; HOSTED_V43_PASS; MATRIX_DISCHARGE_PENDING; COMPLETE_VERIFIER_UNMEASURED.
+Status: MATRIX_V44_LOCAL_PASS; HOSTED_V44_PENDING; COMPLETE_VERIFIER_UNMEASURED.
 Research only. No change to root crate, bridge acceptance, custody, or Bitcoin settlement.
 Base: b1eeb8ccb397d8f50518ea4acbd85ce1badbce56 (main).
 WHIR reference: 795666a6ab0912b876aad3ef35b7f9dc187574dc, integrations/bitvm3-nova/whir-bitvm/TRACE05B.md.
 Flock source: https://github.com/succinctlabs/flock/tree/d5050a6baaccec3270c0609dd74c9f8d75dd5f24
 Separate branch from main because TRACE-05B is closed and diverged from main. No application-specific statement implementation in the sidecar.
 
-## Current result: V43
+## Current result: V44
+
+[MATRIX_V44.md](MATRIX_V44.md) registers the ordinary native matrix equality and connects it to the V43 transcript and zerocheck outputs. The compact program reproduces 31,575 field multiplications. It adds zero external input bits and appends combined acceptance at bit 65,994 while preserving every V43 output.
+
+The connected expansion contains 820,816,745 gates and 26,466,199 ANDs, corresponding to 423,459,184 ciphertext bytes. A native child-circuit schedule reclaims temporary wire labels within one continuous session. The canonical 9,850,065,456-byte expanded netlist is hashed as a stream.
+
+The 21 native matrix packets pass the independent oracle and physical gate audit. Fresh certificates match all forward rows, balanced columns and rank forms to the owning matrices. The four connected physical fixtures produce combined flags `[1,0,0,0]`; both regrinded lincheck mutations fail the matrix equality.
+
+All eight actual local sessions passed. Connected median garbling took 49.292 seconds and ordinary evaluation took 38.517 seconds, with peak RSS of 1,214,889,984 bytes. The standalone and connected arms ran concurrently. Each session authenticated its outputs and passed the recorded lifetime and ciphertext controls.
+
+The full conditional component ledger becomes 1,074,101,168 bytes after adding the equality and acceptance conjunction. Ring-switch and merged/assist endpoint checks remain open; complete-verifier garbling remains unmeasured.
+
+## Prior result: V43
 
 [LINCHECK_V43.md](LINCHECK_V43.md) records the fixed Phi8 lincheck computation connected to V42's proof, transcript and computed zerocheck wires. It derives the AB/C ring claims and exports all 93 scalar inputs needed by the ordinary native matrix check. The new module uses 80 field multiplications, adds 54,000 AND gates and takes zero new external input bits.
 

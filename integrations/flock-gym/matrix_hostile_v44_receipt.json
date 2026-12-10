@@ -1,0 +1,182 @@
+{
+  "schema": "pqgc01b-matrix-production-parser-controls/v44",
+  "passed": true,
+  "positiveBoundaryControls": 1,
+  "hostileCases": 27,
+  "programSha256": "0f2206c6b6a86360848d158052c1ff1d53a9cd3d8d9bfa9c5599b972bc51ea01",
+  "multiplierSha256": "50d3d96ac630ad9b3aaf227c871db3ee83ae017de43232a2e0df79c0788868b0",
+  "runnerSourceSha256": "02ad819e7cdae79bcfe782cfda481a232e5153236dab796c3eedb319ce96cea3",
+  "harnessSourceSha256": "a6bfd0310982bf65271607574eff02a9704609e27765f80e0a4e41215d751fc4",
+  "binarySha256": "c518101865d7fd7fdc6b54a4c0820c2ce373c9a0bda99cb44a3e53cfc9b0b16c",
+  "rows": [
+    {
+      "name": "registered_program_reaches_fixture_boundary",
+      "exit": 101,
+      "expectedFailureMarker": "fixture-boundary-sentinel",
+      "rejectedBeforePhysicalExecution": true
+    },
+    {
+      "name": "truncated_json",
+      "exit": 101,
+      "expectedFailureMarker": "program encoding",
+      "rejectedBeforePhysicalExecution": true
+    },
+    {
+      "name": "empty_program",
+      "exit": 101,
+      "expectedFailureMarker": "program encoding",
+      "rejectedBeforePhysicalExecution": true
+    },
+    {
+      "name": "program_file_byte_cap",
+      "exit": 101,
+      "expectedFailureMarker": "MAX_PROGRAM_BYTES",
+      "rejectedBeforePhysicalExecution": true
+    },
+    {
+      "name": "wrong_schema",
+      "exit": 101,
+      "expectedFailureMarker": "program schema/geometry",
+      "rejectedBeforePhysicalExecution": true
+    },
+    {
+      "name": "wrong_input_width",
+      "exit": 101,
+      "expectedFailureMarker": "program schema/geometry",
+      "rejectedBeforePhysicalExecution": true
+    },
+    {
+      "name": "wrong_target_mapping",
+      "exit": 101,
+      "expectedFailureMarker": "program schema/geometry",
+      "rejectedBeforePhysicalExecution": true
+    },
+    {
+      "name": "extra_diagnostic",
+      "exit": 101,
+      "expectedFailureMarker": "program schema/geometry",
+      "rejectedBeforePhysicalExecution": true
+    },
+    {
+      "name": "unknown_field",
+      "exit": 101,
+      "expectedFailureMarker": "program encoding",
+      "rejectedBeforePhysicalExecution": true
+    },
+    {
+      "name": "rhs_out_of_range",
+      "exit": 101,
+      "expectedFailureMarker": "program bounds",
+      "rejectedBeforePhysicalExecution": true
+    },
+    {
+      "name": "operation_cap",
+      "exit": 101,
+      "expectedFailureMarker": "program bounds",
+      "rejectedBeforePhysicalExecution": true
+    },
+    {
+      "name": "constant_pool_cap",
+      "exit": 101,
+      "expectedFailureMarker": "program bounds",
+      "rejectedBeforePhysicalExecution": true
+    },
+    {
+      "name": "linear_map_cap",
+      "exit": 101,
+      "expectedFailureMarker": "program bounds",
+      "rejectedBeforePhysicalExecution": true
+    },
+    {
+      "name": "constant_encoding",
+      "exit": 101,
+      "expectedFailureMarker": "program constant encoding",
+      "rejectedBeforePhysicalExecution": true
+    },
+    {
+      "name": "linear_name_duplicate",
+      "exit": 101,
+      "expectedFailureMarker": "linear map bounds",
+      "rejectedBeforePhysicalExecution": true
+    },
+    {
+      "name": "linear_row_cap",
+      "exit": 101,
+      "expectedFailureMarker": "linear map bounds",
+      "rejectedBeforePhysicalExecution": true
+    },
+    {
+      "name": "linear_output_width",
+      "exit": 101,
+      "expectedFailureMarker": "linear map bounds",
+      "rejectedBeforePhysicalExecution": true
+    },
+    {
+      "name": "linear_future_reference",
+      "exit": 101,
+      "expectedFailureMarker": "linear map topology",
+      "rejectedBeforePhysicalExecution": true
+    },
+    {
+      "name": "linear_output_range",
+      "exit": 101,
+      "expectedFailureMarker": "linear map output",
+      "rejectedBeforePhysicalExecution": true
+    },
+    {
+      "name": "unknown_opcode",
+      "exit": 101,
+      "expectedFailureMarker": "program opcode/topology",
+      "rejectedBeforePhysicalExecution": true
+    },
+    {
+      "name": "future_word_reference",
+      "exit": 101,
+      "expectedFailureMarker": "program opcode/topology",
+      "rejectedBeforePhysicalExecution": true
+    },
+    {
+      "name": "missing_linear_map",
+      "exit": 101,
+      "expectedFailureMarker": "program opcode/topology",
+      "rejectedBeforePhysicalExecution": true
+    },
+    {
+      "name": "missing_constant",
+      "exit": 101,
+      "expectedFailureMarker": "program opcode/topology",
+      "rejectedBeforePhysicalExecution": true
+    },
+    {
+      "name": "dead_operation",
+      "exit": 101,
+      "expectedFailureMarker": "program dead word",
+      "rejectedBeforePhysicalExecution": true
+    },
+    {
+      "name": "word_fanout_cap",
+      "exit": 101,
+      "expectedFailureMarker": "program fanout bound",
+      "rejectedBeforePhysicalExecution": true
+    },
+    {
+      "name": "expanded_gate_cap",
+      "exit": 101,
+      "expectedFailureMarker": "expanded gate bound",
+      "rejectedBeforePhysicalExecution": true
+    },
+    {
+      "name": "wellformed_program_substitution",
+      "exit": 101,
+      "expectedFailureMarker": "registered matrix program digest",
+      "rejectedBeforePhysicalExecution": true
+    },
+    {
+      "name": "multiplier_source_substitution",
+      "exit": 101,
+      "expectedFailureMarker": "assertion `left == right` failed",
+      "rejectedBeforePhysicalExecution": true
+    }
+  ],
+  "scope": "Production CLI parser and source-binding rejection. Every case stops before physical gate evaluation. Registered program arithmetic and physical execution have separate receipts."
+}

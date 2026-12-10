@@ -1,0 +1,60 @@
+{
+  "schema": "pqgc01b-matrix-comparison/v44",
+  "passed": true,
+  "native_and_oracle_parity": true,
+  "native_cases": 21,
+  "all_case_physical_output_bits": 2709,
+  "all_case_expanded_gate_checks": 779978756,
+  "arms": [
+    {
+      "mode": "matrix",
+      "passed": true,
+      "gates": 779978756,
+      "ands": 21313252,
+      "ciphertext_bytes": 341012032,
+      "expanded_pqgcpb_sha256": "9ab1bf545eb8a34f8a77c4ad99f60768c75be081ca939c51fed914c1ff7b40c4",
+      "trials": 4,
+      "median_garble_ns": 45161463009,
+      "median_evaluate_ns": 33395168476,
+      "peak_process_rss_bytes": 531517440,
+      "matrix_equal": [
+        true,
+        false,
+        false,
+        true
+      ],
+      "combined_accept": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "mode": "matrix-connected",
+      "passed": true,
+      "gates": 820816745,
+      "ands": 26466199,
+      "ciphertext_bytes": 423459184,
+      "expanded_pqgcpb_sha256": "ff14b66736a474dd32c893af95383d798930bc375ceb0214d4b56fa100041007",
+      "trials": 4,
+      "median_garble_ns": 49291869320,
+      "median_evaluate_ns": 38517310720,
+      "peak_process_rss_bytes": 1214889984,
+      "matrix_equal": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "combined_accept": [
+        true,
+        false,
+        false,
+        false
+      ]
+    }
+  ],
+  "conditional_full_ledger_bytes": 1074101168,
+  "complete_verifier_garbled": false
+}

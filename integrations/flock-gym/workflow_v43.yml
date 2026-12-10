@@ -1,0 +1,278 @@
+name: PQGC-01B Flock connected lincheck V43
+on:
+  push:
+    branches: [research/pqgc01b-flock]
+    paths:
+      - 'integrations/flock-gym/**'
+      - '.github/workflows/pqgc01b-flock.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lincheck-transcript:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      RAYON_NUM_THREADS: '4'
+      CARGO_BUILD_JOBS: '4'
+      CUDA_VISIBLE_DEVICES: ''
+      CARGO_TERM_COLOR: never
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: sidecar
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 795666a6ab0912b876aad3ef35b7f9dc187574dc
+          path: trace05b
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.100.1
+      - name: Reproduce transcript, zerocheck and lincheck claims
+        run: |
+          mkdir -p receipts netlists
+          d=sidecar/integrations/flock-gym
+          node --max-old-space-size=4096 "$d/mixed675_bristol.mjs" netlists/f128.bristol > receipts/f128-construction.json
+          diff -u "$d/mixed675_bristol_receipt.json" receipts/f128-construction.json
+          node --max-old-space-size=4096 "$d/inner_transcript_v39.mjs" netlists netlists/f128.bristol > receipts/v39-construction.json
+          node --max-old-space-size=4096 "$d/merged_transcript_v40.mjs" netlists netlists/inner-transcript.pqgcpb > receipts/v40-construction.json
+          node --max-old-space-size=4096 "$d/full_transcript_v41.mjs" netlists netlists/merged-transcript.pqgcpb > receipts/v41-construction.json
+          node "$d/extension_fragments_v21.mjs" netlists/f128.bristol netlists > receipts/inverse-construction.json
+          diff -u "$d/extension_fragments_v21_receipt.json" receipts/inverse-construction.json
+          node "$d/batch_inverse_v42.mjs" > receipts/batch-inverse.json
+          diff -u "$d/batch_inverse_v42_receipt.json" receipts/batch-inverse.json
+          python3 "$d/ledger_v43.py" > receipts/ledger.json
+          diff -u "$d/ledger_v43_receipt.json" receipts/ledger.json
+          node --max-old-space-size=4096 "$d/zerocheck_v42.mjs" netlists netlists/f128.bristol netlists/inverse6750.bristol > receipts/zerocheck-construction.json
+          node --max-old-space-size=4096 "$d/connect_zerocheck_v42.mjs" netlists netlists/full-transcript.pqgcpb netlists/zerocheck.pqgcpb > receipts/zerocheck-transcript-construction.json
+          node "$d/lincheck_v43.mjs" netlists netlists/f128.bristol > receipts/lincheck-construction.json
+          node --max-old-space-size=4096 "$d/connect_lincheck_v43.mjs" netlists netlists/zerocheck-transcript.pqgcpb netlists/lincheck.pqgcpb > receipts/construction.json
+          cp netlists/zerocheck-fixtures.json netlists/zerocheck-transcript-fixtures.json netlists/lincheck-fixtures.json netlists/lincheck-transcript-fixtures.json receipts/
+          node "$d/connected_controls_v42.mjs" netlists 64e4122e30f522e56015afb471c1b86bf63564f51e8152bb9fae8732e02a999a > receipts/connected-v42-controls.json
+          diff -u "$d/connected_controls_v42_receipt.json" receipts/connected-v42-controls.json
+          node "$d/connected_controls_v43.mjs" netlists 16f92736cc2e24b38e5f8eb77d1fe90f0d1821dc08d27b4c88bd03355efa0fcc > receipts/connected-controls.json
+          diff -u "$d/connected_controls_v43_receipt.json" receipts/connected-controls.json
+          node "$d/dependency_v41.mjs" netlists/full-transcript-fixtures.json > receipts/dependency.json
+          diff -u "$d/dependency_v41_receipt.json" receipts/dependency.json
+          python3 "$d/make_bundle_v43.py" --check > receipts/sources-bundle.json
+          python3 - "$d" <<'PY'
+          import json,sys
+          from pathlib import Path
+          for generated, registered in (("v41-construction.json", "full_transcript_v41_receipt.json"), ("zerocheck-construction.json", "zerocheck_v42_receipt.json"), ("zerocheck-transcript-construction.json", "connected_zerocheck_v42_receipt.json"), ("lincheck-construction.json", "lincheck_v43_receipt.json"), ("construction.json", "connected_lincheck_v43_receipt.json")):
+              assert json.loads((Path("receipts")/generated).read_text())==json.loads((Path(sys.argv[1])/registered).read_text())["circuit"]
+          PY
+          sha256sum netlists/*.pqgcpb > receipts/netlist-sha256.txt
+      - name: Verify pins and build locked streaming garbler
+        shell: bash
+        run: |
+          git -C sidecar rev-parse HEAD > receipts/sidecar-head.txt
+          test "$(git -C trace05b rev-parse HEAD)" = 795666a6ab0912b876aad3ef35b7f9dc187574dc
+          pkg=trace05b/integrations/bitvm3-nova/whir-bitvm
+          grep -F 'af374b4a5bb5a805ecaea749c61ff446986e8f10' "$pkg/Cargo.toml" "$pkg/Cargo.lock" > receipts/garbler-pin.txt
+          sha256sum "$pkg/Cargo.lock" > receipts/lock.sha256
+          rustc -Vv > receipts/toolchain.txt
+          lscpu > receipts/cpu.txt
+          cp sidecar/integrations/flock-gym/pqgc01b_lincheck_v43_garble.rs "$pkg/src/bin/pqgc01b_lincheck_v43_garble.rs"
+          export CARGO_TARGET_DIR="$PWD/target-garbler"
+          set +e
+          /usr/bin/time -v cargo build --release --locked --manifest-path "$pkg/Cargo.toml" --bin pqgc01b_lincheck_v43_garble 2>&1 | tee receipts/build.log
+          rc=${PIPESTATUS[0]}
+          echo "$rc" > receipts/build.exit
+          sha256sum -c receipts/lock.sha256 || exit 1
+          exit "$rc"
+      - name: Measure actual connected garbling on four fixtures
+        shell: bash
+        run: |
+          arm="lincheck-transcript"
+          sha256sum -c receipts/netlist-sha256.txt
+          set +e
+          /usr/bin/time -v target-garbler/release/pqgc01b_lincheck_v43_garble "$arm" "netlists/$arm.pqgcpb" "receipts/$arm-fixtures.json" receipts 2>&1 | tee receipts/run.log
+          rc=${PIPESTATUS[0]}
+          echo "$rc" > receipts/run.exit
+          rm -f receipts/temporary*.ct
+          exit "$rc"
+      - name: Audit component receipts
+        run: |
+          python3 sidecar/integrations/flock-gym/compare_lincheck_v43.py garble receipts netlists > receipts/comparison.json
+          cat receipts/comparison.json
+      - name: Hash receipts
+        if: always()
+        run: |
+          mkdir -p receipts
+          (cd receipts && find . -type f ! -name SHA256SUMS ! -name '*.ct' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lincheck-v43-garbled
+          path: |
+            receipts/
+            !receipts/**/*.ct
+  native-connected:
+    needs: lincheck-transcript
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: sidecar
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: succinctlabs/flock
+          ref: d5050a6baaccec3270c0609dd74c9f8d75dd5f24
+          path: flock
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: lincheck-v43-garbled
+          path: garbled-receipts
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.100.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce exact primitive netlists
+        run: |
+          mkdir -p receipts netlists
+          d=sidecar/integrations/flock-gym
+          node --max-old-space-size=4096 "$d/mixed675_bristol.mjs" netlists/f128.bristol > receipts/f128-construction.json
+          diff -u "$d/mixed675_bristol_receipt.json" receipts/f128-construction.json
+          node --max-old-space-size=4096 "$d/mixed1443_bristol.mjs" netlists/f256.bristol > receipts/f256-construction.json
+          diff -u "$d/mixed1443_bristol_receipt.json" receipts/f256-construction.json
+      - name: Expand exact final arithmetic and linked contexts
+        run: |
+          d=sidecar/integrations/flock-gym
+          node "$d/bind_residual_v33.mjs" > receipts/binding.json
+          diff -u "$d/bind_residual_v33_receipt.json" receipts/binding.json
+          node "$d/connected_fixtures_v35.mjs" > receipts/fixture-certificate.json
+          diff -u "$d/connected_fixtures_v35_receipt.json" receipts/fixture-certificate.json
+          for l in 0 1 2; do
+            node --max-old-space-size=4096 "$d/complete_residual_v32.mjs" "$l" netlists netlists/f128.bristol netlists/f256.bristol > "receipts/context-$l.json"
+            diff -u "$d/complete_residual_v32_l${l}_receipt.json" "receipts/context-$l.json"
+            python3 - "$d" "$l" <<'PY'
+          import json,sys,hashlib
+          from pathlib import Path
+          d,l=sys.argv[1:]
+          old=json.loads((Path(d)/f"native_v32_l{l}_receipt.json").read_text())
+          with open(f"netlists/slim-residual-l{l}.pqgcpb","rb") as f:
+              actual=hashlib.file_digest(f,"sha256").hexdigest()
+          assert actual==old["comparison"]["netlist_sha256"]
+          PY
+          done
+          node --max-old-space-size=4096 "$d/final_residual_v33.mjs" direct netlists netlists/f128.bristol netlists/f256.bristol > receipts/direct-construction.json
+          diff -u "$d/final_residual_v33_direct_receipt.json" receipts/direct-construction.json
+          for mode in dense lane; do
+            node "$d/original_basis_v34.mjs" "$mode" netlists netlists/f128.bristol netlists/f256.bristol > "receipts/$mode-basis.json"
+            cp "netlists/$mode-fixtures.json" receipts/
+          done
+          python3 - "$d" <<'PY'
+          import json,sys
+          from pathlib import Path
+          original=json.loads((Path(sys.argv[1])/"original_basis_v34_receipt.json").read_text())
+          for mode,arm in zip(("dense","lane"),original["arms"],strict=True):
+              assert json.loads(Path(f"receipts/{mode}-basis.json").read_text())==arm
+          PY
+          node --max-old-space-size=4096 "$d/connect_residual_v35.mjs" netlists > receipts/v35-construction.json
+          mv netlists/connected.pqgcpb netlists/v35-connected.pqgcpb
+          sha256sum netlists/v35-connected.pqgcpb > receipts/v35-netlist-sha256.txt
+          grep -Fx '5b97a7ed2124968e442df8eaeeb2f1c76b4ff3e1396eb355a79fb44148cbb7cc  netlists/v35-connected.pqgcpb' receipts/v35-netlist-sha256.txt
+          node --max-old-space-size=4096 "$d/running_claim_v36.mjs" netlists netlists/f128.bristol netlists/f256.bristol > receipts/running-construction.json
+          cp netlists/isolated-claim-fixtures.json netlists/bound-claim-fixtures.json receipts/
+          node --max-old-space-size=4096 "$d/connect_claim_v36.mjs" netlists > receipts/construction.json
+          rm netlists/slim-residual-l*.pqgcpb netlists/direct.pqgcpb netlists/dense.pqgcpb netlists/lane.pqgcpb netlists/v35-connected.pqgcpb netlists/running.pqgcpb
+          cp netlists/connected-fixtures.json receipts/v36-connected-fixtures.json
+          mv netlists/connected.pqgcpb netlists/v36-connected.pqgcpb
+          sha256sum netlists/v36-connected.pqgcpb > receipts/v36-netlist-sha256.txt
+          grep -Fx 'd57b8b887b7df831b0ddde751647f9dda3b2132eaed53259d11dda14f662497e  netlists/v36-connected.pqgcpb' receipts/v36-netlist-sha256.txt
+          python3 -m py_compile "$d/compare_enforced_v37.py" "$d/instrument_v37_reference.py"
+      - name: Link three enforced sums into verified V36 physical circuit
+        run: |
+          d=sidecar/integrations/flock-gym
+          node --max-old-space-size=4096 "$d/enforced_sum_v37.mjs" all netlists netlists/f256.bristol > receipts/enforced-construction.json
+          python3 - "$d" <<'PY'
+          import json,sys
+          from pathlib import Path
+          assert json.loads(Path("receipts/enforced-construction.json").read_text())==json.loads((Path(sys.argv[1])/"enforced_sum_v37_receipt.json").read_text())["arms"]
+          PY
+          node --max-old-space-size=4096 "$d/connect_enforced_v37.mjs" netlists > receipts/construction.json
+          cp netlists/enforced-l*-fixtures.json netlists/v37-connected-fixtures.json receipts/
+          sha256sum netlists/enforced-l*.pqgcpb netlists/v36-connected.pqgcpb netlists/v37-connected.pqgcpb > receipts/linked-netlist-sha256.txt
+          cat receipts/construction.json
+      - name: Regenerate transcript and verify pinned physical netlists
+        run: |
+          d=sidecar/integrations/flock-gym
+          (cd garbled-receipts && sha256sum -c SHA256SUMS)
+          grep -Fx '61bf81c9135f67cbafc7b317b571a88672c24df217a559810866ba597a4b0328  netlists/v37-connected.pqgcpb' receipts/linked-netlist-sha256.txt
+          node --max-old-space-size=4096 "$d/inner_transcript_v39.mjs" netlists netlists/f128.bristol > receipts/inner-transcript-construction.json
+          diff -u garbled-receipts/v39-construction.json receipts/inner-transcript-construction.json
+          node --max-old-space-size=4096 "$d/merged_transcript_v40.mjs" netlists netlists/inner-transcript.pqgcpb > receipts/merged-transcript-construction.json
+          diff -u garbled-receipts/v40-construction.json receipts/merged-transcript-construction.json
+          node --max-old-space-size=4096 "$d/full_transcript_v41.mjs" netlists netlists/merged-transcript.pqgcpb > receipts/full-transcript-construction.json
+          diff -u garbled-receipts/v41-construction.json receipts/full-transcript-construction.json
+          node "$d/extension_fragments_v21.mjs" netlists/f128.bristol netlists > receipts/inverse-construction.json
+          diff -u garbled-receipts/inverse-construction.json receipts/inverse-construction.json
+          node --max-old-space-size=4096 "$d/zerocheck_v42.mjs" netlists netlists/f128.bristol netlists/inverse6750.bristol > receipts/zerocheck-construction.json
+          diff -u garbled-receipts/zerocheck-construction.json receipts/zerocheck-construction.json
+          node --max-old-space-size=4096 "$d/connect_zerocheck_v42.mjs" netlists netlists/full-transcript.pqgcpb netlists/zerocheck.pqgcpb > receipts/zerocheck-transcript-construction.json
+          diff -u garbled-receipts/zerocheck-transcript-construction.json receipts/zerocheck-transcript-construction.json
+          node "$d/lincheck_v43.mjs" netlists netlists/f128.bristol > receipts/lincheck-construction.json
+          diff -u garbled-receipts/lincheck-construction.json receipts/lincheck-construction.json
+          node --max-old-space-size=4096 "$d/connect_lincheck_v43.mjs" netlists netlists/zerocheck-transcript.pqgcpb netlists/lincheck.pqgcpb > receipts/lincheck-transcript-construction.json
+          diff -u garbled-receipts/construction.json receipts/lincheck-transcript-construction.json
+          sha256sum -c garbled-receipts/netlist-sha256.txt
+      - name: Capture one deterministic actual native proof
+        shell: bash
+        env:
+          CARGO_BUILD_JOBS: '4'
+          RAYON_NUM_THREADS: '4'
+          CUDA_VISIBLE_DEVICES: ''
+          CARGO_TERM_COLOR: never
+        run: |
+          mkdir -p native-synthetic
+          git -C flock rev-parse HEAD > receipts/upstream-head.txt
+          sha256sum flock/Cargo.lock > receipts/lock.sha256
+          d=sidecar/integrations/flock-gym
+          python3 -m py_compile "$d/instrument_v43_reference.py" "$d/compare_lincheck_v43.py"
+          python3 "$d/ledger_v43.py" flock > receipts/ledger.json
+          diff -u garbled-receipts/ledger.json receipts/ledger.json
+          python3 "$d/instrument_v43_reference.py" flock
+          git -C flock diff --check
+          export PQGC_V39_DIR="$PWD/native-synthetic"
+          set +e
+          /usr/bin/time -v cargo bench --locked --manifest-path flock/Cargo.toml -p flock-prover --bench verifier_hash_count --features hash-count,mul-count 2>&1 | tee receipts/native.log
+          rc=${PIPESTATUS[0]}
+          echo "$rc" > receipts/native.exit
+          sha256sum -c receipts/lock.sha256 || exit 1
+          exit "$rc"
+      - name: Replay native lincheck claims and prior arithmetic through V38
+        run: |
+          d=sidecar/integrations/flock-gym
+          hash="$(awk '$2 == "netlists/lincheck-transcript.pqgcpb" {print $1}' garbled-receipts/netlist-sha256.txt)"
+          zc_hash="$(awk '$2 == "netlists/zerocheck-transcript.pqgcpb" {print $1}' garbled-receipts/netlist-sha256.txt)"
+          old_hash="$(awk '$2 == "netlists/full-transcript.pqgcpb" {print $1}' garbled-receipts/netlist-sha256.txt)"
+          node --max-old-space-size=4096 "$d/replay_native_v43.mjs" native-synthetic netlists netlists/v37-connected.pqgcpb "$hash" > receipts/v43-replay.json
+          node "$d/zerocheck_controls_v42.mjs" native-synthetic netlists 4c31cecb3ce90c34d0613a14d816203310c454e9429e25240da748a642457d79 > receipts/zerocheck-controls.json
+          diff -u "$d/zerocheck_controls_v42_receipt.json" receipts/zerocheck-controls.json
+          python3 "$d/negative_native_v41.py" native-synthetic netlists netlists/v37-connected.pqgcpb "$old_hash" > receipts/v41-parser-negatives.json
+          python3 "$d/negative_native_v42.py" native-synthetic netlists netlists/v37-connected.pqgcpb "$zc_hash" > receipts/v42-parser-negatives.json
+          node "$d/lincheck_controls_v43.mjs" native-synthetic netlists e419a9baa3e303bf0349de3c6aad6b400effdfb97c6a9c30c653eb082796c24a > receipts/lincheck-controls.json
+          diff -u "$d/lincheck_controls_v43_receipt.json" receipts/lincheck-controls.json
+          python3 "$d/negative_native_v43.py" native-synthetic netlists netlists/v37-connected.pqgcpb "$hash" > receipts/v43-parser-negatives.json
+          python3 "$d/compare_lincheck_v43.py" native receipts garbled-receipts > receipts/v43-comparison.json
+          cat receipts/v43-comparison.json
+      - name: Hash aggregate receipts
+        if: always()
+        run: |
+          mkdir -p receipts
+          (cd receipts && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lincheck-v43-native
+          path: receipts/

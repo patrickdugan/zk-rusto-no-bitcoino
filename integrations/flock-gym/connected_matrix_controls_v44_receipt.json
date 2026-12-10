@@ -1,0 +1,75 @@
+{
+  "schema": "pqgc01b-connected-matrix-oracle/v44",
+  "passed": true,
+  "fixtureSha256": "be2b715d6593d2c316e4fc0a7a01d5ed71a9d44540433c89a8fbd1c65885af37",
+  "sourceSha256": {
+    "connected_matrix_controls_v44.mjs": "786a7cf5a3b2aa8cf8a1825ee2cb13d97925a145e5b01b2064659bd8163327c4",
+    "matrix_controls_v44.mjs": "df643b8147909f39f60b93e083f2759d96ecec040ec012b11ef125a8d65979ae",
+    "zerocheck_controls_v42.mjs": "177d8b45f60a2a7eec16ce66e352da6bf2a656369eda36ebec5ae958f02c087b"
+  },
+  "forwardPlanSha256": "637fad2439ed52ce9309361d2de1d42be211829642fad8bb5dcb0a65b65314f6",
+  "packetBits": 11904,
+  "packetStartBit": 54089,
+  "packetEndBitExclusive": 65993,
+  "preservedPriorAcceptanceBit": 0,
+  "matrixEqualityBit": 65993,
+  "combinedAcceptanceBit": 65994,
+  "rhsStartBit": 65995,
+  "outputBits": 66123,
+  "independentRhsWords": 4,
+  "independentCombWordsComputed": 256,
+  "rows": [
+    {
+      "kind": "honest",
+      "inputSha256": "d822b8b010d1193c977a92fbfef432cc541a9f6236bd4a8534e97b0370a8b984",
+      "expectedOutputSha256": "9a3178ec99c1d84e16636a53049ab4e051831855a393c8eb005a01d7a5a858d3",
+      "packetSha256": "e6db2483787b8ab9f1f59ff07ead62763a00530ba2fff7e0b46cd27c9cfd5d71",
+      "combSha256": "1bc5fdf67fbb03eb8a4349cca47366933c5260f972c0e770abfd203dded56e6e",
+      "rhsSha256": "2621a5e3e29e42ae44d8bb4d819bfd2c1f09d6a625133009308e0a9e19920069",
+      "priorAcceptance": true,
+      "matrixEquality": true,
+      "combinedAcceptance": true
+    },
+    {
+      "kind": "final_c",
+      "inputSha256": "fa596979ffa60e33fb936fabc200c4c3490d7d8a506cb4d77f1a1410aa80c7d4",
+      "expectedOutputSha256": "f6e285d1340cbaf8599ab24752c75f8db8e9257608c9ffcc2ea36abfab3865b1",
+      "packetSha256": "e6db2483787b8ab9f1f59ff07ead62763a00530ba2fff7e0b46cd27c9cfd5d71",
+      "combSha256": "1bc5fdf67fbb03eb8a4349cca47366933c5260f972c0e770abfd203dded56e6e",
+      "rhsSha256": "2621a5e3e29e42ae44d8bb4d819bfd2c1f09d6a625133009308e0a9e19920069",
+      "priorAcceptance": false,
+      "matrixEquality": true,
+      "combinedAcceptance": false
+    },
+    {
+      "kind": "lincheck_round_regrind",
+      "inputSha256": "a0f2e7316d3563b1ef5710356ad6e9a1543fe140d6ba0de364d7eb47e7e98193",
+      "expectedOutputSha256": "4f837e4e0315904bb768c14c856935c39a47175b4bcea2ddcc27fbf8637ced11",
+      "packetSha256": "d14ecf3e1452e3a19ab318b80c5c1ceb7e52537b0f7bb3dcfc24290247a31f5c",
+      "combSha256": "2d3879945be03f540b7ef25e1732b749d41215916d3c64c2a7c6c431d83a0b95",
+      "rhsSha256": "a72c6a88cb80a7d257b3a59834ecfd031f5acbc538cbe08a93ea1495b28918fc",
+      "priorAcceptance": true,
+      "matrixEquality": false,
+      "combinedAcceptance": false
+    },
+    {
+      "kind": "lincheck_partial_regrind",
+      "inputSha256": "5c7bd03bc2f71adee29ffd585630d44e33aea33fbcfabe763129afc48ff29376",
+      "expectedOutputSha256": "dfb6fecaeeb3db40ec481bdd712257a5499b6225ce864a548bb7d9696f09b049",
+      "packetSha256": "21d81d61919d020621436c48a4ea7fc55468a96910651fdca59b86a37a883dda",
+      "combSha256": "1bc5fdf67fbb03eb8a4349cca47366933c5260f972c0e770abfd203dded56e6e",
+      "rhsSha256": "33b9b272f2a44c67e7b3d69528cca83f29481765fe87fd85521c33767997aa30",
+      "priorAcceptance": true,
+      "matrixEquality": false,
+      "combinedAcceptance": false
+    }
+  ],
+  "assertions": {
+    "allPacketsUseTheExpectedV43OutputAlias": true,
+    "allAppendedRhsWordsMatchIndependentOracle": true,
+    "allMatrixFlagsMatchIndependentOracle": true,
+    "allConjunctionFlagsMatch": true,
+    "finalCMutationLeavesMatrixPacketInvariant": true
+  },
+  "scope": "Independent ordinary matrix evaluation on all four connected fixture packets. Physical V43 output binding and matrix gate evaluation are checked by the production runner."
+}

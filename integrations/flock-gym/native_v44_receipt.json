@@ -1,0 +1,7 @@
+{
+  "schema": "pqgc01b-matrix-hosted-verification/v44",
+  "status": "HOSTED_PENDING",
+  "local_comparison": "matrix_v44_local_receipt.json",
+  "local_passed": true,
+  "hosted_passed": false
+}
