@@ -1,0 +1,45 @@
+{
+  "schema": "pqgc01b-neon-evidence/v1",
+  "baseline_archive_commit": "97bab2b49563a3455ca7ad919513113b9af82653",
+  "code_commit": null,
+  "baseline": null,
+  "files": {},
+  "stages": [
+    {
+      "id": "ring_switch",
+      "status": "pending",
+      "code_commit": null,
+      "parent_commit": null,
+      "reports": {},
+      "ci": null,
+      "reason": ""
+    },
+    {
+      "id": "merged_assist",
+      "status": "pending",
+      "code_commit": null,
+      "parent_commit": null,
+      "reports": {},
+      "ci": null,
+      "reason": ""
+    },
+    {
+      "id": "full_composition",
+      "status": "pending",
+      "code_commit": null,
+      "parent_commit": null,
+      "reports": {},
+      "ci": null,
+      "reason": ""
+    },
+    {
+      "id": "measurement",
+      "status": "pending",
+      "code_commit": null,
+      "parent_commit": null,
+      "reports": {},
+      "ci": null,
+      "reason": ""
+    }
+  ]
+}

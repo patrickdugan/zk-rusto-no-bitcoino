@@ -1,0 +1,83 @@
+{
+  "schema": "pqgc-neon-handoff-validation/v1",
+  "date": "2026-12-10",
+  "status": "LOCAL_PASS_HOSTED_PENDING",
+  "baseline_archive_commit": "97bab2b49563a3455ca7ad919513113b9af82653",
+  "historical_v44_hosted_run": 48486001473,
+  "historical_v44_rust_ci_run": 48486001510,
+  "local": {
+    "unit_test_methods": 23,
+    "unit_tests_passed": true,
+    "command": "python3 -m unittest discover -s integrations/flock-gym/neon -p 'test_*.py' -v",
+    "baseline_integrity": {
+      "archive_commit": "97bab2b49563a3455ca7ad919513113b9af82653",
+      "tested_commit": "a45e1a3a53c62438d121b313f01e2c07474dd26a",
+      "bundle_sha256": "3f8845d2158ddc8334afaa68b8dea12412ba5446d38cd083efaec7938a4b22da",
+      "bundle_bytes": 133315,
+      "bundle_members": 35,
+      "all_members_match_git": true,
+      "historical_v44_hosted_pass": true,
+      "full_verifier_complete": false
+    },
+    "runtime": {
+      "python": "3.12.16",
+      "platform": "Linux",
+      "versions": {
+        "git": {
+          "available": true,
+          "version": "git version 2.56.1"
+        },
+        "node": {
+          "available": true,
+          "version": "v24.22.3"
+        },
+        "rustc": {
+          "available": false,
+          "version": "[Errno 2] No such file or directory: 'rustc'"
+        },
+        "cargo": {
+          "available": false,
+          "version": "[Errno 2] No such file or directory: 'cargo'"
+        }
+      },
+      "missing": [
+        "Node 22",
+        "Rust 1.100.1",
+        "Cargo for Rust 1.100.1"
+      ],
+      "replay_ready": false
+    },
+    "plan_phases": [
+      "plans",
+      "native",
+      "oracle",
+      "build",
+      "physical",
+      "garble",
+      "compare"
+    ],
+    "plan_steps": 31,
+    "pending_assessment": {
+      "schema": "pqgc01b-neon-assessment/v1",
+      "status": "PARTIAL",
+      "completed_stages": [],
+      "missing": [
+        "fresh V44 baseline comparison",
+        "ring_switch",
+        "merged_assist",
+        "full_composition",
+        "measurement"
+      ],
+      "manifest_files_checked": 0,
+      "execution_authenticated": false,
+      "security_qualified": false,
+      "scope": "Offline consistency audit. Reexecute the pinned harnesses and obtain commit/CI metadata through the official service before asserting verified completion."
+    }
+  },
+  "hosted_gym_validation": {
+    "status": "PENDING"
+  },
+  "fresh_full_v44_replayed_in_this_handoff": false,
+  "complete_verifier_implemented": false,
+  "scope": "This handoff packages the Neon completion gym. Full V44 replay is historical; future verifier stages remain pending."
+}
