@@ -2,6 +2,8 @@
 
 This isolated CPU binary opens two linear forms against one WHIR commitment to a recurrence trace. It pins `worldfnd/whir` at `6f8c499e64d004a9cff98f25e904939f96842780` and uses that revision's standard-mode API. Rust 1.88 or newer is required.
 
+The manifest fixes BLAKE3 at `1.8.3`, matching the upstream lockfile. Its later `traits-preview` release uses `digest 0.11`, while this WHIR revision requires `digest 0.10`.
+
 The public statement fixes the ordered operator schedule, recurrence scalars, initial states, and terminal state. It is serialized in a fixed struct field order and absorbed into the transcript domain before commitment. After commitment the transcript supplies a temporal challenge, an independent vector projection, and independent boundary coefficients. The first dense covector checks the projected recurrence residual; the second binds the public boundaries. Both claimed values are authenticated by upstream WHIR, including its deferred final linear-form check and end-of-proof check.
 
 ## Input
