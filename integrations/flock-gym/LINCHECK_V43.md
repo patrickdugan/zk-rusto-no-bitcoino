@@ -152,6 +152,11 @@ native physical replay covers 40,837,988 connected gates, the 1,966,047-gate
 lincheck module, 5,218,269 zerocheck gates, 144,752,989 retained arithmetic
 gates and 193,069,463 Merkle gates across the registered cases.
 
+On the captured native proof, the retained V38/V37 path rejects both repaired
+lincheck mutations while their V42 acceptance bit stays one. Those cases
+establish the upstream flag's scope. The real matrix equality remains a
+separate obligation in the physical composition.
+
 ## Full component ledger and matrix work ahead
 
 [ledger_v43.py](ledger_v43.py) reproduces the prior ledger, conserves the original
@@ -191,8 +196,31 @@ Actions artifact against its GitHub metadata digest and every internal
 `SHA256SUMS` entry before extracting it. It also checks path safety and excludes
 ciphertext, generated netlists and the raw native capture filenames.
 
-Local construction and garbling passed. Hosted results are recorded after the
-published workflow completes. The root crate and its application acceptance
-rules retain their existing implementation. PQ security qualification,
-malicious-garbling qualification and label acquisition remain separate research
-requirements.
+## Hosted verification
+
+[V43 run 48464660854](https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48464660854)
+passed both the garbling and native-connected jobs at code commit
+[`dafc47bacc87c24aacf3ee95b87cf8eb2e603341`](https://github.com/patrickdugan/zk-rusto-no-bitcoino/tree/dafc47bacc87c24aacf3ee95b87cf8eb2e603341).
+[Rust CI run 48464660907](https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48464660907)
+passed 21 tests, formatting, Clippy and the transaction fixture at the same code
+commit. The hosted native replay exactly matches the local receipt.
+
+| Hosted measurement | Median or peak |
+| --- | ---: |
+| Garbling | 2.072511190 seconds |
+| Ordinary evaluation | 1.637666331 seconds |
+| GateTrace evaluation | 1.724272974 seconds |
+| Cached input authentication | 0.365813630 seconds |
+| Process RSS | 1,077,506,048 bytes |
+
+The garbling artifact contains 31 internal checksum entries; the native
+artifact contains 46. Both ZIP digests and all 77 entries were independently
+rehashed. The aggregate reports match the completed job logs, and both
+comparator modes passed again on the downloaded artifacts.
+[native_v43_receipt.json](native_v43_receipt.json) preserves the provenance and
+measured results. The subsequent archive updates reports and packaging while
+preserving every measured source file and the tested workflow.
+
+The root crate and its application acceptance rules retain their existing
+implementation. PQ security qualification, malicious-garbling qualification and
+label acquisition remain separate research requirements.

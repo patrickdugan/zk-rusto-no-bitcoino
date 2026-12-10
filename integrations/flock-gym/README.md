@@ -1,6 +1,6 @@
 # PQGC-01B — Flock/Ligerito verifier-cost feasibility
 
-Status: LINCHECK_V43_LOCAL_PASS; HOSTED_V43_PENDING; MATRIX_DISCHARGE_PENDING; COMPLETE_VERIFIER_UNMEASURED.
+Status: LINCHECK_V43_LOCAL_PASS; HOSTED_V43_PASS; MATRIX_DISCHARGE_PENDING; COMPLETE_VERIFIER_UNMEASURED.
 Research only. No change to root crate, bridge acceptance, custody, or Bitcoin settlement.
 Base: b1eeb8ccb397d8f50518ea4acbd85ce1badbce56 (main).
 WHIR reference: 795666a6ab0912b876aad3ef35b7f9dc187574dc, integrations/bitvm3-nova/whir-bitvm/TRACE05B.md.
@@ -12,6 +12,8 @@ Separate branch from main because TRACE-05B is closed and diverged from main. No
 [LINCHECK_V43.md](LINCHECK_V43.md) records the fixed Phi8 lincheck computation connected to V42's proof, transcript and computed zerocheck wires. It derives the AB/C ring claims and exports all 93 scalar inputs needed by the ordinary native matrix check. The new module uses 80 field multiplications, adds 54,000 AND gates and takes zero new external input bits.
 
 The connected circuit has 40,837,988 gates and 5,152,946 AND gates, with 82,447,136 ciphertext bytes per garbling session. Four local sessions passed; median garbling took 3.038 seconds and evaluation 2.455 seconds. Independent physical controls cover 137 standalone cases and four connected cases. Native capture checks the real matrix endpoint and all 36 outgoing ring-intake words.
+
+[Hosted V43 run 48464660854](https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48464660854) passed both jobs at `dafc47bacc87c24aacf3ee95b87cf8eb2e603341`. Its median garbling and evaluation times were 2.073 and 1.638 seconds. Rust CI passed 21 tests, formatting, Clippy and the transaction fixture. [native_v43_receipt.json](native_v43_receipt.json) records both independently rehashed artifact ZIPs, all 77 internal checksums and exact hosted/local native parity.
 
 **Output bit zero retains V42's transcript and zerocheck acceptance.** Lincheck emits the pending matrix assertion for a later stage. Repaired round and partial-value mutations can preserve that acceptance bit while changing the outstanding claim, which the controls record explicitly. Ordinary native verification reconstructs the matrix contribution from the actual matrices.
 
