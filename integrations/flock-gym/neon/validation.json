@@ -1,0 +1,152 @@
+{
+  "schema": "pqgc-neon-handoff-validation/v1",
+  "date": "2026-12-10",
+  "status": "GYM_VALIDATED_FULL_VERIFIER_PENDING",
+  "baseline_archive_commit": "97bab2b49563a3455ca7ad919513113b9af82653",
+  "historical_v44_hosted_run": 48486001473,
+  "historical_v44_rust_ci_run": 48486001510,
+  "local": {
+    "unit_test_methods": 23,
+    "unit_tests_passed": true,
+    "command": "python3 -m unittest discover -s integrations/flock-gym/neon -p 'test_*.py' -v",
+    "baseline_integrity": {
+      "archive_commit": "97bab2b49563a3455ca7ad919513113b9af82653",
+      "tested_commit": "a45e1a3a53c62438d121b313f01e2c07474dd26a",
+      "bundle_sha256": "3f8845d2158ddc8334afaa68b8dea12412ba5446d38cd083efaec7938a4b22da",
+      "bundle_bytes": 133315,
+      "bundle_members": 35,
+      "all_members_match_git": true,
+      "historical_v44_hosted_pass": true,
+      "full_verifier_complete": false
+    },
+    "runtime": {
+      "python": "3.12.16",
+      "platform": "Linux",
+      "versions": {
+        "git": {
+          "available": true,
+          "version": "git version 2.56.1"
+        },
+        "node": {
+          "available": true,
+          "version": "v24.22.3"
+        },
+        "rustc": {
+          "available": false,
+          "version": "[Errno 2] No such file or directory: 'rustc'"
+        },
+        "cargo": {
+          "available": false,
+          "version": "[Errno 2] No such file or directory: 'cargo'"
+        }
+      },
+      "missing": [
+        "Node 22",
+        "Rust 1.100.1",
+        "Cargo for Rust 1.100.1"
+      ],
+      "replay_ready": false
+    },
+    "plan_phases": [
+      "plans",
+      "native",
+      "oracle",
+      "build",
+      "physical",
+      "garble",
+      "compare"
+    ],
+    "plan_steps": 31,
+    "pending_assessment": {
+      "schema": "pqgc01b-neon-assessment/v1",
+      "status": "PARTIAL",
+      "completed_stages": [],
+      "missing": [
+        "fresh V44 baseline comparison",
+        "ring_switch",
+        "merged_assist",
+        "full_composition",
+        "measurement"
+      ],
+      "manifest_files_checked": 0,
+      "execution_authenticated": false,
+      "security_qualified": false,
+      "scope": "Offline consistency audit. Reexecute the pinned harnesses and obtain commit/CI metadata through the official service before asserting verified completion."
+    }
+  },
+  "hosted_gym_validation": {
+    "status": "PASS",
+    "run_id": 48499720540,
+    "job_id": 148990725484,
+    "url": "https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48499720540",
+    "head_sha": "7074c0e5b73a094d860f5fbc2ecd86a8cfd4c075",
+    "comparison": {
+      "schema": "pqgc-neon-gym-ci/v1",
+      "passed": true,
+      "tested_commit": "7074c0e5b73a094d860f5fbc2ecd86a8cfd4c075",
+      "unit_test_methods": 23,
+      "frozen_v44_archive_verified": true,
+      "plans_reproduced": true,
+      "resume_hash_checks_passed": true,
+      "completed_baseline_phases": [
+        "plans"
+      ],
+      "fresh_full_baseline_replayed": false,
+      "complete_verifier_implemented": false,
+      "pending_assessment": "PARTIAL"
+    },
+    "plans_steps": 17,
+    "resume_state_identical": true,
+    "job_log_matches_artifact": true,
+    "job_log_sha256": "c62c0038ef43352009fccbd2c5872799cb4e64cff0c5d6747b684bc8edb35559",
+    "artifact": {
+      "id": 16380581452,
+      "name": "pqgc-neon-gym-validation",
+      "size_in_bytes": 11168,
+      "github_reported_zip_digest": "sha256:dd3f86492129dea5fd4e1cbc2048b2cc09a2d58c3c0cc7b8ef140986201b86cb",
+      "independent_zip_rehash": true,
+      "independent_zip_sha256": "dd3f86492129dea5fd4e1cbc2048b2cc09a2d58c3c0cc7b8ef140986201b86cb",
+      "inner_sha256sums": {
+        "verified": true,
+        "entries": 13,
+        "all_artifact_files_covered": true
+      },
+      "ciphertext_and_raw_capture_absent": true,
+      "archived_path": "integrations/flock-gym/neon/hosted-validation.zip"
+    },
+    "artifact_file_sha256": {
+      "SHA256SUMS": "4bdc5efcc89280e021d7e3087997b554bfac4aa16549d6d3e54d379f88c454f7",
+      "bootstrap.json": "04fab115ce02ae517123d500eca00770dd7450eb1c0d54c8abebc6eff81eb59f",
+      "bundle.json": "1f834b811583139379333d72093f657eea1dcae9ab32026e99c8c151e1d07be4",
+      "comparison.json": "7cac71543a87f331adb233a3fd082ec6609b3ee0199349a5bce658ee4a271e15",
+      "head.txt": "04e850524e887ad2681f71c81204fe5049cdad74bf24b81ca47b5c36911bd3ce",
+      "pending-assessment.json": "1656347cc53719947df494e697dcbc40653a416bb36abb47b9d22c155f2b441c",
+      "plan-gate.json": "3bf2cc09ffaecfbbcdadcf129aaef6885cdb6163d663c161a89a8ea8a7ecba67",
+      "plan.json": "918313a1113c9983cfdeeb23763a3b31b1d0b93d13adc72b1ab9befe6b152af5",
+      "preflight.json": "f8f84ce87f85e740e774862b6fa0962e3322c10225b752efde307803d9ae6f35",
+      "resume.log": "bad6eea63756a9ca600ec0666ce0cb261776ef63258d68379e51cb836d1095fe",
+      "run.log": "442a72fce5fc23afb20ce9e058625dceb10fcc5d0d7aeb3c58ea1b60c0d0330a",
+      "state-after-resume.json": "71bef82f299c2b6065190513c0978af89c13a00b7370e31beda7480a9ec30710",
+      "state-before-resume.json": "71bef82f299c2b6065190513c0978af89c13a00b7370e31beda7480a9ec30710",
+      "tests.log": "4510496064b80144d146b446934a28e7b545360774c63735dc8e76dd4186bc74"
+    }
+  },
+  "fresh_full_v44_replayed_in_this_handoff": false,
+  "complete_verifier_implemented": false,
+  "scope": "This handoff packages the Neon completion gym. Full V44 replay is historical; future verifier stages remain pending.",
+  "tested_code_commit": "7074c0e5b73a094d860f5fbc2ecd86a8cfd4c075",
+  "tested_tree": "ac1f431065f68866d9efa92e9f66e6d198432782",
+  "hosted_rust_ci": {
+    "status": "PASS",
+    "run_id": 48499720542,
+    "job_id": 148990725677,
+    "url": "https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48499720542",
+    "head_sha": "7074c0e5b73a094d860f5fbc2ecd86a8cfd4c075",
+    "passed_tests": 21,
+    "format": true,
+    "clippy_warnings_denied": true,
+    "inspect_tx_fixture": true,
+    "job_log_sha256": "86d9b7bb428dc441fdf7b0fa875b5b5aee91c298da2ced79abd3627f93e74583"
+  },
+  "archive_changes": "The final archive adds hosted evidence and updates documentation and deterministic bundles. All executable sources, stage contracts, tests and workflow remain byte-identical to the tested code commit."
+}

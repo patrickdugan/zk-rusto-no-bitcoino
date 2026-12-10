@@ -1,0 +1,483 @@
+{
+  "schema": "pqgc01b-neon-stages/v1",
+  "baseline_stage": "v44",
+  "baseline_commit": "97bab2b49563a3455ca7ad919513113b9af82653",
+  "upstream_commit": "d5050a6baaccec3270c0609dd74c9f8d75dd5f24",
+  "source_refs": {
+    "ring_switch": {
+      "path": "crates/flock-core/src/pcs/ring_switch.rs",
+      "sha256": "43a90f9a0eaf99473461d02ff7405e8fc04be85e0d3aa45b1acac1561de08de8",
+      "symbols": [
+        {
+          "name": "build_claim_weights_from_skip",
+          "line": 160,
+          "url": "https://github.com/succinctlabs/flock/blob/d5050a6baaccec3270c0609dd74c9f8d75dd5f24/crates/flock-core/src/pcs/ring_switch.rs#L160"
+        },
+        {
+          "name": "claim_check",
+          "line": 1381,
+          "url": "https://github.com/succinctlabs/flock/blob/d5050a6baaccec3270c0609dd74c9f8d75dd5f24/crates/flock-core/src/pcs/ring_switch.rs#L1381"
+        },
+        {
+          "name": "tensor_algebra_transpose",
+          "line": 1412,
+          "url": "https://github.com/succinctlabs/flock/blob/d5050a6baaccec3270c0609dd74c9f8d75dd5f24/crates/flock-core/src/pcs/ring_switch.rs#L1412"
+        },
+        {
+          "name": "linearized_coefficients",
+          "line": 1746,
+          "url": "https://github.com/succinctlabs/flock/blob/d5050a6baaccec3270c0609dd74c9f8d75dd5f24/crates/flock-core/src/pcs/ring_switch.rs#L1746"
+        },
+        {
+          "name": "verify_succinct_with_grinding",
+          "line": 2799,
+          "url": "https://github.com/succinctlabs/flock/blob/d5050a6baaccec3270c0609dd74c9f8d75dd5f24/crates/flock-core/src/pcs/ring_switch.rs#L2799"
+        }
+      ],
+      "url": "https://github.com/succinctlabs/flock/blob/d5050a6baaccec3270c0609dd74c9f8d75dd5f24/crates/flock-core/src/pcs/ring_switch.rs"
+    },
+    "merged": {
+      "path": "crates/flock-core/src/pcs.rs",
+      "sha256": "6e18dfd27fef0f3954efac6548063dd07faae03fcd2830912653919b1b777b35",
+      "symbols": [
+        {
+          "name": "verify_opening_batch_ligerito_mixed_with_grinding",
+          "line": 1244,
+          "url": "https://github.com/succinctlabs/flock/blob/d5050a6baaccec3270c0609dd74c9f8d75dd5f24/crates/flock-core/src/pcs.rs#L1244"
+        },
+        {
+          "name": "verify_batch_merged_core",
+          "line": 2860,
+          "url": "https://github.com/succinctlabs/flock/blob/d5050a6baaccec3270c0609dd74c9f8d75dd5f24/crates/flock-core/src/pcs.rs#L2860"
+        },
+        {
+          "name": "running == proof.q_eval * v",
+          "line": 3144,
+          "url": "https://github.com/succinctlabs/flock/blob/d5050a6baaccec3270c0609dd74c9f8d75dd5f24/crates/flock-core/src/pcs.rs#L3144"
+        }
+      ],
+      "url": "https://github.com/succinctlabs/flock/blob/d5050a6baaccec3270c0609dd74c9f8d75dd5f24/crates/flock-core/src/pcs.rs"
+    },
+    "jagged": {
+      "path": "crates/flock-core/src/pcs/jagged.rs",
+      "sha256": "2511b8326302433bbf16d0ce42680880305a536ba912e249bfe958aa0c979147",
+      "symbols": [
+        {
+          "name": "JaggedParams::from_heights",
+          "line": 146,
+          "url": "https://github.com/succinctlabs/flock/blob/d5050a6baaccec3270c0609dd74c9f8d75dd5f24/crates/flock-core/src/pcs/jagged.rs#L146"
+        },
+        {
+          "name": "assist_boundaries",
+          "line": 614,
+          "url": "https://github.com/succinctlabs/flock/blob/d5050a6baaccec3270c0609dd74c9f8d75dd5f24/crates/flock-core/src/pcs/jagged.rs#L614"
+        },
+        {
+          "name": "frobenius_statements",
+          "line": 1833,
+          "url": "https://github.com/succinctlabs/flock/blob/d5050a6baaccec3270c0609dd74c9f8d75dd5f24/crates/flock-core/src/pcs/jagged.rs#L1833"
+        },
+        {
+          "name": "verify_frobenius_assist_core",
+          "line": 2191,
+          "url": "https://github.com/succinctlabs/flock/blob/d5050a6baaccec3270c0609dd74c9f8d75dd5f24/crates/flock-core/src/pcs/jagged.rs#L2191"
+        },
+        {
+          "name": "rho_inverse_powers",
+          "line": 2428,
+          "url": "https://github.com/succinctlabs/flock/blob/d5050a6baaccec3270c0609dd74c9f8d75dd5f24/crates/flock-core/src/pcs/jagged.rs#L2428"
+        },
+        {
+          "name": "twisted_eq_at",
+          "line": 2442,
+          "url": "https://github.com/succinctlabs/flock/blob/d5050a6baaccec3270c0609dd74c9f8d75dd5f24/crates/flock-core/src/pcs/jagged.rs#L2442"
+        },
+        {
+          "name": "verify_multipoint_twisted_core",
+          "line": 4628,
+          "url": "https://github.com/succinctlabs/flock/blob/d5050a6baaccec3270c0609dd74c9f8d75dd5f24/crates/flock-core/src/pcs/jagged.rs#L4628"
+        }
+      ],
+      "url": "https://github.com/succinctlabs/flock/blob/d5050a6baaccec3270c0609dd74c9f8d75dd5f24/crates/flock-core/src/pcs/jagged.rs"
+    },
+    "verifier": {
+      "path": "crates/flock-core/src/verifier.rs",
+      "sha256": "e795ef97e73c8b7681d69086edae59fa647cc18abc9aae3e567ed94ecc63dd72",
+      "symbols": [
+        {
+          "name": "commitment_params_match_expected",
+          "line": 133,
+          "url": "https://github.com/succinctlabs/flock/blob/d5050a6baaccec3270c0609dd74c9f8d75dd5f24/crates/flock-core/src/verifier.rs#L133"
+        },
+        {
+          "name": "verify_ligerito_union_mixed_class",
+          "line": 599,
+          "url": "https://github.com/succinctlabs/flock/blob/d5050a6baaccec3270c0609dd74c9f8d75dd5f24/crates/flock-core/src/verifier.rs#L599"
+        },
+        {
+          "name": "verify_union_piops",
+          "line": 809,
+          "url": "https://github.com/succinctlabs/flock/blob/d5050a6baaccec3270c0609dd74c9f8d75dd5f24/crates/flock-core/src/verifier.rs#L809"
+        }
+      ],
+      "url": "https://github.com/succinctlabs/flock/blob/d5050a6baaccec3270c0609dd74c9f8d75dd5f24/crates/flock-core/src/verifier.rs"
+    },
+    "union": {
+      "path": "crates/flock-core/src/union.rs",
+      "sha256": "4c01ffeb3b7ae121db62ad9aa1b1d25bbf7f83a89a39d275de459552f06b1a13",
+      "symbols": [
+        {
+          "name": "jagged_heights",
+          "line": 348,
+          "url": "https://github.com/succinctlabs/flock/blob/d5050a6baaccec3270c0609dd74c9f8d75dd5f24/crates/flock-core/src/union.rs#L348"
+        },
+        {
+          "name": "zeroed_columns",
+          "line": 435,
+          "url": "https://github.com/succinctlabs/flock/blob/d5050a6baaccec3270c0609dd74c9f8d75dd5f24/crates/flock-core/src/union.rs#L435"
+        },
+        {
+          "name": "bind_statement",
+          "line": 768,
+          "url": "https://github.com/succinctlabs/flock/blob/d5050a6baaccec3270c0609dd74c9f8d75dd5f24/crates/flock-core/src/union.rs#L768"
+        }
+      ],
+      "url": "https://github.com/succinctlabs/flock/blob/d5050a6baaccec3270c0609dd74c9f8d75dd5f24/crates/flock-core/src/union.rs"
+    },
+    "ligerito": {
+      "path": "crates/flock-core/src/pcs/ligerito.rs",
+      "sha256": "2980e0d730c7990251cad49dfa02350359ed3aedaca1475d91404ca50f7c3d8e",
+      "symbols": [
+        {
+          "name": "LigeritoProfile::affine_fold",
+          "line": 166,
+          "url": "https://github.com/succinctlabs/flock/blob/d5050a6baaccec3270c0609dd74c9f8d75dd5f24/crates/flock-core/src/pcs/ligerito.rs#L166"
+        },
+        {
+          "name": "induce_sumcheck_enforced_sum",
+          "line": 2548,
+          "url": "https://github.com/succinctlabs/flock/blob/d5050a6baaccec3270c0609dd74c9f8d75dd5f24/crates/flock-core/src/pcs/ligerito.rs#L2548"
+        },
+        {
+          "name": "verify_level_opens",
+          "line": 5197,
+          "url": "https://github.com/succinctlabs/flock/blob/d5050a6baaccec3270c0609dd74c9f8d75dd5f24/crates/flock-core/src/pcs/ligerito.rs#L5197"
+        }
+      ],
+      "url": "https://github.com/succinctlabs/flock/blob/d5050a6baaccec3270c0609dd74c9f8d75dd5f24/crates/flock-core/src/pcs/ligerito.rs"
+    },
+    "extension": {
+      "path": "crates/flock-core/src/pcs/ligerito/extension.rs",
+      "sha256": "c007e95582ac23df54ad828cfe131a3dadc1dc0062573c7b5f369bf9228ff2bc",
+      "symbols": [
+        {
+          "name": "recursive_verifier_with_basis_succinct",
+          "line": 2886,
+          "url": "https://github.com/succinctlabs/flock/blob/d5050a6baaccec3270c0609dd74c9f8d75dd5f24/crates/flock-core/src/pcs/ligerito/extension.rs#L2886"
+        },
+        {
+          "name": "induce_enforced_sum",
+          "line": 3375,
+          "url": "https://github.com/succinctlabs/flock/blob/d5050a6baaccec3270c0609dd74c9f8d75dd5f24/crates/flock-core/src/pcs/ligerito/extension.rs#L3375"
+        }
+      ],
+      "url": "https://github.com/succinctlabs/flock/blob/d5050a6baaccec3270c0609dd74c9f8d75dd5f24/crates/flock-core/src/pcs/ligerito/extension.rs"
+    }
+  },
+  "scope": {
+    "profile": "Slim",
+    "transcript": "chain",
+    "fixture": "mixed-boolean-256",
+    "inner_transport": "Split/F256",
+    "new_stage_implementation_status": "PENDING",
+    "security_qualifications": {
+      "post_quantum": false,
+      "malicious_garbling": false,
+      "evaluator_label_acquisition": false,
+      "production": false
+    }
+  },
+  "stages": [
+    {
+      "id": "ring_switch",
+      "title": "Bind both ring-switch claims",
+      "predecessor": "v44",
+      "implementation_status_at_handoff": "PENDING",
+      "required_predicates": [
+        "ring_switch"
+      ],
+      "required_rejections": [
+        "inherited_reject",
+        "claim_mismatch",
+        "invalid_grinding"
+      ],
+      "obligations": [
+        "rs.claim_weights",
+        "rs.claim_equalities",
+        "rs.transpose",
+        "rs.eq_tensor",
+        "rs.sumcheck_claim",
+        "rs.bindings"
+      ],
+      "source_refs": [
+        "ring_switch",
+        "merged"
+      ],
+      "expected_shape": {
+        "claims": 2,
+        "claim_words": 18,
+        "values_per_claim": 128,
+        "phi8_skip_weights": 64,
+        "ring_challenge_words_per_claim": 7,
+        "ring_grinding_bits": 3,
+        "new_external_input_bits": 0
+      },
+      "obligation_details": {
+        "rs.claim_weights": "Derive the 64 Phi8 skip weights from each retained claim's word 0, then the 128 weights using word 1 as x_outer[0]; retain native field and bit order.",
+        "rs.claim_equalities": "Enforce both weighted inner products against claim word 17. The two predicates consume the AB and C claim outputs from V43.",
+        "rs.transpose": "Transpose each 128 by 128 bit matrix exactly as tensor_algebra_transpose; export and compare the 128 resulting field words.",
+        "rs.eq_tensor": "Build both 128-entry equality tensors from the seven existing ring_r_i transcript challenges.",
+        "rs.sumcheck_claim": "Compute each inner product of the transposed values and its equality tensor; export these two claims for merged batching.",
+        "rs.bindings": "Alias ring_values_0/1 and ring_r_0/1 to V44 source and output wires, consume predecessor acceptance bit 65994, preserve inherited outputs, and publish the binding map with zero extra external bits."
+      },
+      "required_evidence": [
+        "An instrumented pinned native ring-switch capture retaining the original predicate, independent arithmetic oracle, physical gate replay, and actual garbled execution over identical case IDs and raw bytes.",
+        "Honest native proof cases covering AB and C, Phi8 basis-node and generic skip points, zero/one and high-bit field cases, plus bit-transpose basis tests.",
+        "An inherited V44 rejection and a changed ring value with repaired later grinding that retains transcript acceptance and prior acceptance while the claim equality rejects.",
+        "Source hashes, fixture hashes, intermediate values, gate/AND counts, output-bit map, and exact physical alias manifest."
+      ],
+      "done_gates": [
+        "All listed obligations carry reviewed evidence and all four producer channels agree on common semantic output bytes and acceptance.",
+        "Stage acceptance equals prior acceptance AND ring_switch; both ring claim equalities feed ring_switch.",
+        "The transcript-valid repaired endpoint control rejects because of the new arithmetic predicate.",
+        "Native captures and independent formulas agree on both equality tensors, transposes and sumcheck claims.",
+        "Every preserved V44 bit retains its original semantics."
+      ]
+    },
+    {
+      "id": "merged_assist",
+      "title": "Discharge merged and assist endpoints",
+      "predecessor": "ring_switch",
+      "implementation_status_at_handoff": "PENDING",
+      "required_predicates": [
+        "merged",
+        "assist"
+      ],
+      "required_rejections": [
+        "inherited_reject",
+        "merged_endpoint",
+        "multipoint_endpoint",
+        "frobenius_endpoint",
+        "invalid_grinding"
+      ],
+      "obligations": [
+        "merged.target",
+        "merged.rounds",
+        "merged.rho",
+        "assist.coefficients",
+        "assist.multipoint_rounds",
+        "assist.twisted_endpoint",
+        "assist.anchor_rounds",
+        "assist.anchor_endpoint",
+        "assist.recombine",
+        "merged.endpoint",
+        "assist.bindings"
+      ],
+      "source_refs": [
+        "merged",
+        "jagged",
+        "ring_switch",
+        "union"
+      ],
+      "expected_shape": {
+        "ring_claims": 2,
+        "packed_direct_outer_claims": 0,
+        "dense_log": 15,
+        "row_log": 8,
+        "column_log": 7,
+        "merged_rounds": 15,
+        "rho_rotate_left": 6,
+        "merged_gamma_words": 2,
+        "merged_gamma_grinding_bits": 6,
+        "dual_words": 256,
+        "multipoint_rounds": 15,
+        "assist_gamma_grinding_bits": 8,
+        "anchor_rounds": 32,
+        "round_grinding_bits": 2,
+        "new_external_input_bits": 0
+      },
+      "obligation_details": {
+        "merged.target": "Use the two retained sumcheck claims and merged_gamma words to compute the native batched target.",
+        "merged.rounds": "Apply fold_round_claim to the 15 merged (one, infinity) messages with existing merged_r challenges.",
+        "merged.rho": "Use native full-height-column transport and rotate the 15 challenges left by six; match the retained rho output bits 1 through 1920.",
+        "assist.coefficients": "Derive gamma-scaled ring equality tensors, build_fold_byte_table and linearized_coefficients; carry the exact claim row/column split and fixed union height/zeroed-column data.",
+        "assist.multipoint_rounds": "Form the 256-term gamma-power target from dual_0 through dual_255 and apply the 15 native multipoint round updates.",
+        "assist.twisted_endpoint": "Compute rho inverse-Frobenius powers and twisted_eq_at; construct each anchor's coefficient 0 as gamma^(128*i) times g_at, with the other 127 coefficients zero; enforce the multipoint running claim equals the verified anchor value.",
+        "assist.anchor_rounds": "Fold anchor_v through the 32 existing anchor rounds using the retained anchor_r challenges.",
+        "assist.anchor_endpoint": "Reproduce assist_boundaries, frobenius_statements, blocked column equalities and the four-state boundary DP; enforce the native claim == expect relation, including zero coefficients and row-point merging.",
+        "assist.recombine": "Compute v as the sum of coeff[i][j] times dual[i][j]^(2^j), using both 128-word ring batches. This profile has no outer scalar groups.",
+        "merged.endpoint": "Enforce merged running == q_eval * v, using the same q_eval source that V39 observes and that the inner PCS opening consumes.",
+        "assist.bindings": "Use shared V44 messages, challenges, rho and child transcript state; preserve the fork/join order and consume ring_switch-stage acceptance without adding external values."
+      },
+      "required_evidence": [
+        "Native captures at each merged, multipoint and anchor endpoint; independent formulas and physical/garbled replays joined on identical canonical case bytes.",
+        "Separate regrinded controls for a merged endpoint, multipoint endpoint and Frobenius anchor endpoint, with stage-local predicate tracing and an inherited rejection.",
+        "Generic and zero/one field cases, inverse-Frobenius basis checks, column-mask/height boundary cases within the pinned geometry, and zero anchor coefficient handling.",
+        "A dependency map from every endpoint operand to a proof source, verifier constant or derived wire, including q_eval and the two sets of ring coefficients."
+      ],
+      "done_gates": [
+        "Stage acceptance equals predecessor acceptance AND merged AND assist.",
+        "All native predicates and exported intermediate values match the independent and physical implementations.",
+        "The three arithmetic rejection categories remain observable when transcript grinding is repaired.",
+        "No caller-supplied endpoint, challenge, coefficient, equality tensor or expected value can replace its derived wire.",
+        "Fixed profile counts are validated; gate, AND and cost claims come from the emitted implementation."
+      ]
+    },
+    {
+      "id": "full_composition",
+      "title": "Compose the complete fixed-profile relation",
+      "predecessor": "merged_assist",
+      "implementation_status_at_handoff": "PENDING",
+      "required_predicates": [
+        "public_binding",
+        "transcript",
+        "zerocheck",
+        "matrix",
+        "ring_switch",
+        "merged",
+        "assist",
+        "inner_sum",
+        "merkle",
+        "parser"
+      ],
+      "required_rejections": [
+        "inherited_reject",
+        "public_binding",
+        "matrix_endpoint",
+        "zerocheck_endpoint",
+        "lincheck_endpoint",
+        "ring_switch_endpoint",
+        "merged_endpoint",
+        "assist_endpoint",
+        "inner_sum",
+        "merkle_path",
+        "transcript_binding"
+      ],
+      "obligations": [
+        "full.public_policy",
+        "full.v44",
+        "full.v37",
+        "full.v38",
+        "full.aliases",
+        "full.parser",
+        "full.acceptance",
+        "full.native_parity"
+      ],
+      "source_refs": [
+        "verifier",
+        "union",
+        "merged",
+        "ligerito",
+        "extension"
+      ],
+      "expected_shape": {
+        "profile": "Slim",
+        "transcript": "chain",
+        "boolean_types": 1,
+        "element_types": 0,
+        "count": 256,
+        "m": 22,
+        "n_log": 8,
+        "k_skip": 6,
+        "inner_transport": "Split/F256",
+        "merkle_slots_by_level": [
+          119,
+          60,
+          41
+        ],
+        "opened_words_per_slot_by_level": [
+          46,
+          16,
+          16
+        ],
+        "existing_v44_inputs": 165952,
+        "existing_v44_outputs": 66123
+      },
+      "obligation_details": {
+        "full.public_policy": "Bind the fixed registry digest, counts, domain and cap in native order; validate every serialized commitment PCS parameter against verifier policy and the class/inner-proof variant.",
+        "full.v44": "Preserve V44's ordinary matrix equality, V43 lincheck claims, V42 zerocheck and V41 constant-IV full transcript, using V44 bit 65994 as inherited acceptance.",
+        "full.v37": "Physically connect the existing split/F256 residual, running/final claim and enforced-sum relations, including the 119x46, 60x16 and 41x16 opened-row geometry and native sampled order.",
+        "full.v38": "Physically connect every retained Merkle leaf/path/cap check on the same opened-row and query wires; retain the V26 shared-top predicate and its collision qualification.",
+        "full.aliases": "Publish and validate a complete producer-consumer wire map. Share initial commitment cap with cap0, q_eval with the inner target, rho and all derived challenges, rows with arithmetic and leaf hashes, low query bits with path selectors, and caps with transcript observations.",
+        "full.parser": "Bound and validate the external proof/public-input encoding, lengths, tags, caps, sibling arrays, nonces and fixed profile before admission. Record malformed and truncated/extended controls, including wrong PCS parameters and class/inner variants.",
+        "full.acceptance": "Conjoin every named acceptance predicate in the same physical execution; preserve predecessor rejection and expose component flags in the canonical output contract.",
+        "full.native_parity": "Compare the complete admitted fixed-profile relation with the ordinary verify_ligerito_union_mixed_class path on native proof fixtures and causal rejection controls; state the retained stronger shared-top Merkle scope explicitly."
+      },
+      "required_evidence": [
+        "A complete source-to-predicate inventory from the ordinary mixed-class entry through matrix and merged opening to split/F256 arithmetic and Merkle checks.",
+        "Native, independent, physical and garbled reports for identical whole-proof cases, including each listed rejection category and repaired opening-row cases that preserve inner arithmetic while Merkle rejects.",
+        "Exact alias coverage and input ownership, with zero duplicated free challenges, free caps, free claims or free endpoint values. Additional proof rows and siblings are admitted once and linked to both consumers.",
+        "Bounded parser evidence for malformed structures and wrong public policy; native source routines with asserts require safe shape admission before invocation.",
+        "A full physical execution schedule or canonical streamed netlist, its digest and exact counts, plus component and whole-output hashes."
+      ],
+      "done_gates": [
+        "Every ordinary fixed-profile native obligation appears in the source inventory and maps to an enforced predicate or a checked admission rule.",
+        "All prior and newly added predicates feed the declared final acceptance bit; inherited failures remain failures.",
+        "The fixture corpus passes four-channel parity and stage-specific causal rejection checks.",
+        "Proof bytes, public constants, cap, transcript, opening rows and paths share physical wires as declared.",
+        "The result is described as the fixed Slim/chain boolean-256 relation with the retained V26 shared-top Merkle predicate and qualification."
+      ]
+    },
+    {
+      "id": "measurement",
+      "title": "Measure and archive the full physical execution",
+      "predecessor": "full_composition",
+      "implementation_status_at_handoff": "PENDING",
+      "required_predicates": [],
+      "required_rejections": [
+        "ciphertext_flip",
+        "ciphertext_truncate",
+        "ciphertext_extend",
+        "wrong_input_label",
+        "wrong_output_commitment",
+        "cross_session_label"
+      ],
+      "obligations": [
+        "measure.session",
+        "measure.actual_garbling",
+        "measure.counts",
+        "measure.resources",
+        "measure.hosted",
+        "measure.archive"
+      ],
+      "source_refs": [],
+      "expected_shape": {
+        "minimum_full_garbling_trials": 8,
+        "minimum_distinct_seeds": 8,
+        "unit_ciphertext_bytes_per_and": 16,
+        "whole_verifier_cost_at_handoff": null
+      },
+      "obligation_details": {
+        "measure.session": "Run the entire accepted composition within one native garbling session and one global gate-index schedule, authenticating the indexed input labels and final output labels.",
+        "measure.actual_garbling": "Execute at least eight complete actual garblings with distinct seeds and recorded case hashes, covering honest and negative full_composition cases; retain seed-replay and corruption controls.",
+        "measure.counts": "Check actual emitted gates, XORs, ANDs, constants, outputs and ciphertext bytes against independent counts; count every added equality/conjunction once and state the exact 16-byte-per-AND accounting scope.",
+        "measure.resources": "Record each trial's garble/evaluate wall time, peak RSS, ciphertext bytes, live label counts and release counts, runner/CPU/tool versions and exit status.",
+        "measure.hosted": "Run the full reproduction at the measured candidate commit in hosted CI, archive every required log/receipt and register job conclusions and artifact hashes.",
+        "measure.archive": "Publish source and evidence bundles with a member manifest and SHA256s, pin all source commits and dependencies, reproduce the bundle, commit/push the shareable results and verify the remote commit."
+      },
+      "required_evidence": [
+        "A distinct full measurement report joined to accepted full_composition case hashes and its exact composed circuit digest.",
+        "Per-trial seed identity, fixture identity, actual ciphertext count and all measured timing, memory and label-liveness records.",
+        "Passing ciphertext/label corruption controls and deterministic seed replay under the same supported garbling backend.",
+        "Hosted run/job URLs pinned to the candidate commit, artifact metadata, verified bundle member hashes, and a source-pinned continuation receipt."
+      ],
+      "done_gates": [
+        "All measured trials and controls satisfy the evidence contract, with at least eight distinct seeds.",
+        "Actual full composition counts agree with the recorded physical schedule and ciphertext byte accounting.",
+        "The hosted run and downloadable reproducibility bundle verify at the same candidate commit.",
+        "Whole-verifier performance statements use only this report's measurements; the V44 conditional ledger remains a historical baseline.",
+        "Post-quantum security, malicious-garbler security, evaluator label acquisition and production suitability remain separate unfinished claims."
+      ]
+    }
+  ]
+}
