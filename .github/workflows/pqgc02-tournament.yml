@@ -1,0 +1,40 @@
+name: PQGC-02 tournament gym
+on:
+  push:
+    branches: ['research/pqgc02-*']
+    paths: ['integrations/flock-gym/pqgc02/**', '.github/workflows/pqgc02-tournament.yml']
+  pull_request:
+    paths: ['integrations/flock-gym/pqgc02/**', '.github/workflows/pqgc02-tournament.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  registration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Audit baseline and tournament scorer
+        run: |
+          set -euo pipefail
+          mkdir receipts
+          d=integrations/flock-gym/pqgc02
+          node "$d/tournament.mjs" audit > receipts/audit.json
+          node "$d/tournament.mjs" selftest > receipts/selftest.json
+          node "$d/tournament.mjs" frontier > receipts/frontier.json
+          node "$d/tournament.mjs" plan > receipts/plan.json
+          node "$d/tournament.mjs" screen "$d/replacements.example.json" > receipts/screen.json
+          python3 "$d/verify_bundle.py" > receipts/bundle.json
+          cat receipts/audit.json receipts/selftest.json receipts/frontier.json receipts/bundle.json
+          (cd receipts && sha256sum *.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pqgc02-registration
+          path: receipts/
+          if-no-files-found: error

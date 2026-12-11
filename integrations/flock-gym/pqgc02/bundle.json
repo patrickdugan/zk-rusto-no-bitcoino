@@ -1,0 +1,19 @@
+{
+  "schema": "pqgc02-source-bundle/v1",
+  "base": "0af4c49a9205747814c8684912e68bbb2856e9cb",
+  "sha256": "4ad76180024eba12feecc5dd22cb4b7a7b709958df2c1ce46e7fde87660a1555",
+  "bytes": 58701,
+  "members": {
+    "integrations/flock-gym/pqgc02/tournament.json": "641fb5cb6000df25c56dd849a5a8be5f41b7f00daacd792903cc640804097294",
+    "integrations/flock-gym/pqgc02/fixed-development-lock.json": "69e19e98c87c16900ab77d0c0d408434f888e8056baa795b88b856f3c3a9c0ab",
+    "integrations/flock-gym/pqgc02/replacements.example.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "integrations/flock-gym/pqgc02/core.mjs": "2a6e32cd98cdbe60d00b141f2bb9bb2510df109e76157c6cd33ce9c275289cde",
+    "integrations/flock-gym/pqgc02/tournament.mjs": "4af57c49c9b184f16ea8fef24b15823cf542f3b822079016dd1ccedaad6dbb76",
+    "integrations/flock-gym/pqgc02/README.md": "d2567896bf27430d2c36fcce3d438a2ab21bfcb19bb6863ccd3bf4b2aad53e25",
+    "integrations/flock-gym/pqgc02/CONTRACT.md": "7c591fab101110a32fa2b7a5785c0240c517958c5c0d6f347de3f0cdc247d6cd",
+    "integrations/flock-gym/pqgc02/NEON_GOAL.md": "e641830cf8c6e600ccfb420dd0a2b83297ce5cd89b34eb729eaf03eb35ff2f8f",
+    "integrations/flock-gym/pqgc02/verify_bundle.py": "589989ec8b16e3adc38694b0a0eae8b5d58fd44d87e97dab6e1fb45bb9854206",
+    ".github/workflows/pqgc02-tournament.yml": "89fce7498e38a25fec1fb5e9b208ae24b4853964b9b3e485bdef5eec2744a8de",
+    "integrations/flock-gym/pqgc02/registration-local-receipt.json": "f39b192e7a4ce0ae4cb918fc8b043eb88eb56acc7e5d44c8611c6c0432147372"
+  }
+}
