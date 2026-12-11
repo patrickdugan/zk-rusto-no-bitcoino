@@ -1,0 +1,329 @@
+name: PQGC-01B Neon complete verifier (Stages 1-4)
+
+on:
+  push:
+    branches:
+      - research/pqgc01b-neon-complete
+    paths:
+      - 'integrations/flock-gym/**'
+      - '.github/workflows/pqgc01b-neon-complete.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  RAYON_NUM_THREADS: '4'
+  CARGO_BUILD_JOBS: '4'
+  CUDA_VISIBLE_DEVICES: ''
+  CARGO_TERM_COLOR: never
+
+jobs:
+  prepare-native-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: sidecar
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: succinctlabs/flock
+          ref: d5050a6baaccec3270c0609dd74c9f8d75dd5f24
+          path: flock
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 795666a6ab0912b876aad3ef35b7f9dc187574dc
+          path: trace05b
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: '1.100.1'
+
+      - name: Run gym unit tests, root Rust CI tests, and Stage 1/2 algebraic self-tests
+        run: |
+          set -euo pipefail
+          mkdir -p handoff/bin handoff/plans handoff/receipts/stage1 handoff/receipts/stage2 handoff/receipts/stage3
+          python3 -m unittest discover -s sidecar/integrations/flock-gym/neon -p 'test_*.py' -v
+          python3 sidecar/integrations/flock-gym/neon/make_bundle.py --check
+          python3 sidecar/integrations/flock-gym/make_bundle_v44.py --check
+          CARGO_TARGET_DIR="$PWD/target-root" cargo test --manifest-path sidecar/Cargo.toml
+          node sidecar/integrations/flock-gym/selftest_v45_v46.mjs
+          git -C sidecar rev-parse HEAD > handoff/head.txt
+          rustc -Vv > handoff/toolchain.txt
+          node -v >> handoff/toolchain.txt
+          python3 --version >> handoff/toolchain.txt
+
+      - name: Build deterministic plans, V32-V47 subcircuits, and Stage 1/2/3 programs
+        run: |
+          set -euo pipefail
+          d=sidecar/integrations/flock-gym
+          mkdir -p netlists plans
+          node "$d/matrix_balanced_probe.mjs" plans > handoff/receipts/matrix-balanced.json
+          node "$d/matrix_rank_probe.mjs" plans > handoff/receipts/matrix-rank.json
+          node "$d/mixed675_bristol.mjs" netlists/f128.bristol > handoff/receipts/f128-construction.json
+          node "$d/mixed1443_bristol.mjs" netlists/f256.bristol > handoff/receipts/f256-construction.json
+          node --max-old-space-size=4096 "$d/inner_transcript_v39.mjs" netlists netlists/f128.bristol > handoff/receipts/v39.json
+          node --max-old-space-size=4096 "$d/merged_transcript_v40.mjs" netlists netlists/inner-transcript.pqgcpb > handoff/receipts/v40.json
+          node --max-old-space-size=4096 "$d/full_transcript_v41.mjs" netlists netlists/merged-transcript.pqgcpb > handoff/receipts/v41.json
+          node "$d/extension_fragments_v21.mjs" netlists/f128.bristol netlists > handoff/receipts/inverse.json
+          node --max-old-space-size=4096 "$d/zerocheck_v42.mjs" netlists netlists/f128.bristol netlists/inverse6750.bristol > handoff/receipts/v42.json
+          node --max-old-space-size=4096 "$d/connect_zerocheck_v42.mjs" netlists netlists/full-transcript.pqgcpb netlists/zerocheck.pqgcpb > handoff/receipts/v42-conn.json
+          node "$d/lincheck_v43.mjs" netlists netlists/f128.bristol > handoff/receipts/v43-lin.json
+          node --max-old-space-size=4096 "$d/connect_lincheck_v43.mjs" netlists netlists/zerocheck-transcript.pqgcpb netlists/lincheck.pqgcpb > handoff/receipts/v43-conn.json
+          node "$d/matrix_program_v44.mjs" netlists plans/matrix_balanced_dag.bin plans/matrix_rank_256.bin > handoff/receipts/v44-matrix.json
+          node "$d/ring_switch_program_v45.mjs" netlists > handoff/receipts/ring-switch-construction.json
+          node "$d/merged_assist_program_v46.mjs" netlists > handoff/receipts/merged-assist-construction.json
+          node --max-old-space-size=4096 "$d/enforced_sum_v37.mjs" all netlists netlists/f256.bristol > handoff/receipts/v37.json
+          node --max-old-space-size=4096 "$d/running_claim_v36.mjs" netlists netlists/f128.bristol netlists/f256.bristol > handoff/receipts/v36.json
+          node "$d/original_basis_v34.mjs" lane netlists netlists/f128.bristol netlists/f256.bristol > handoff/receipts/v34.json
+          node --max-old-space-size=4096 "$d/complete_residual_v32.mjs" 0 netlists netlists/f128.bristol netlists/f256.bristol > handoff/receipts/v32-l0.json
+          node --max-old-space-size=4096 "$d/complete_residual_v32.mjs" 1 netlists netlists/f128.bristol netlists/f256.bristol > handoff/receipts/v32-l1.json
+          node --max-old-space-size=4096 "$d/complete_residual_v32.mjs" 2 netlists netlists/f128.bristol netlists/f256.bristol > handoff/receipts/v32-l2.json
+          node --max-old-space-size=4096 "$d/final_residual_v33.mjs" direct netlists netlists/f128.bristol netlists/f256.bristol > handoff/receipts/v33-direct.json
+          node --max-old-space-size=4096 "$d/merkle_binding_v38.mjs" netlists all > handoff/receipts/v38.json
+          node "$d/full_composition_plan_v47.mjs" netlists netlists > handoff/receipts/full-composition-plan-summary.json
+          cp plans/*.bin handoff/plans/
+
+      - name: Capture V45/V46/V47 native proofs and controls via pinned Flock
+        run: |
+          set -euo pipefail
+          d=sidecar/integrations/flock-gym
+          python3 "$d/instrument_v47_reference.py" flock
+          export PQGC_V39_DIR="$PWD/native-capture"
+          export PQGC_V44_PLAN_DIR="$PWD/plans"
+          export CARGO_TARGET_DIR="$PWD/target-native"
+          mkdir -p "$PQGC_V39_DIR"
+          cargo bench --locked --manifest-path flock/Cargo.toml -p flock-prover --bench verifier_hash_count --features hash-count,mul-count
+
+      - name: Build locked unified garbler binary and physically audit Stages 1, 2, and 3
+        run: |
+          set -euo pipefail
+          d=sidecar/integrations/flock-gym
+          pkg=trace05b/integrations/bitvm3-nova/whir-bitvm
+          cp "$d/pqgc01b_neon_complete_garble.rs" "$pkg/src/bin/pqgc01b_neon_complete_garble.rs"
+          export CARGO_TARGET_DIR="$PWD/target-garbler"
+          cargo build --release --locked --manifest-path "$pkg/Cargo.toml" --bin pqgc01b_neon_complete_garble
+          cp target-garbler/release/pqgc01b_neon_complete_garble handoff/bin/
+          node "$d/build_neon_stage_artifacts.mjs" make-configs netlists configs
+          HEAD_SHA=$(cat handoff/head.txt)
+          V44_BASE=97bab2b49563a3455ca7ad919513113b9af82653
+          RUNNER="$PWD/handoff/bin/pqgc01b_neon_complete_garble"
+
+          # Stage 1 replay + physical audit
+          node "$d/replay_native_v45.mjs" native-capture netlists/matrix-program-v44.json netlists/ring-switch-program-v45.json handoff/receipts/stage1 "$HEAD_SHA" "$V44_BASE"
+          "$RUNNER" audit configs/ring-switch-config.json handoff/receipts/stage1/ring-switch-fixtures.json handoff/receipts/stage1/audit
+          S1_SHA=$(python3 -c 'import json; print(json.load(open("handoff/receipts/stage1/audit/physical-audit.json"))["expanded_netlist_sha256"])')
+
+          # Stage 2 replay + physical audit
+          node "$d/replay_native_v46.mjs" native-capture netlists/matrix-program-v44.json netlists/ring-switch-program-v45.json netlists/merged-assist-program-v46.json handoff/receipts/stage2 "$S1_SHA" "$HEAD_SHA" "$HEAD_SHA"
+          "$RUNNER" audit configs/merged-assist-config.json handoff/receipts/stage2/merged-assist-fixtures.json handoff/receipts/stage2/audit
+          S2_SHA=$(python3 -c 'import json; print(json.load(open("handoff/receipts/stage2/audit/physical-audit.json"))["expanded_netlist_sha256"])')
+
+          # Stage 3 replay + physical audit (12 cases + 4 parser controls)
+          node "$d/replay_native_v47.mjs" native-capture netlists/matrix-program-v44.json netlists/ring-switch-program-v45.json netlists/merged-assist-program-v46.json netlists/full-composition-plan-v47.json handoff/receipts/stage3 "$S2_SHA" "$HEAD_SHA" "$HEAD_SHA"
+          "$RUNNER" audit configs/full-composition-config.json handoff/receipts/stage3/full-composition-fixtures.json handoff/receipts/stage3/audit
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: neon-internal-handoff
+          path: handoff/
+          retention-days: 1
+
+  garble-stage:
+    needs: [prepare-native-audit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - name: stage1-ring-switch
+            mode: ring-switch
+            config: ring-switch-config.json
+            fixtures: receipt_s1
+            range: ""
+            need_full: "false"
+          - name: stage2-merged-assist
+            mode: merged-assist
+            config: merged-assist-config.json
+            fixtures: receipt_s2
+            range: ""
+            need_full: "false"
+          - name: stage3-shard0
+            mode: full-composition
+            config: full-composition-config.json
+            fixtures: receipt_s3
+            range: "0 2"
+            need_full: "true"
+          - name: stage3-shard1
+            mode: full-composition
+            config: full-composition-config.json
+            fixtures: receipt_s3
+            range: "2 4"
+            need_full: "true"
+          - name: stage3-shard2
+            mode: full-composition
+            config: full-composition-config.json
+            fixtures: receipt_s3
+            range: "4 6"
+            need_full: "true"
+          - name: stage3-shard3
+            mode: full-composition
+            config: full-composition-config.json
+            fixtures: receipt_s3
+            range: "6 8"
+            need_full: "true"
+          - name: stage3-shard4
+            mode: full-composition
+            config: full-composition-config.json
+            fixtures: receipt_s3
+            range: "8 10"
+            need_full: "true"
+          - name: stage3-shard5
+            mode: full-composition
+            config: full-composition-config.json
+            fixtures: receipt_s3
+            range: "10 12"
+            need_full: "true"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: sidecar
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: neon-internal-handoff
+          path: handoff
+      - name: Rebuild deterministic netlists needed by shard and execute actual garbling
+        run: |
+          set -euo pipefail
+          chmod +x handoff/bin/pqgc01b_neon_complete_garble
+          d=sidecar/integrations/flock-gym
+          mkdir -p netlists configs out
+          node "$d/mixed675_bristol.mjs" netlists/f128.bristol > /dev/null
+          node --max-old-space-size=4096 "$d/inner_transcript_v39.mjs" netlists netlists/f128.bristol > /dev/null
+          node --max-old-space-size=4096 "$d/merged_transcript_v40.mjs" netlists netlists/inner-transcript.pqgcpb > /dev/null
+          node --max-old-space-size=4096 "$d/full_transcript_v41.mjs" netlists netlists/merged-transcript.pqgcpb > /dev/null
+          node "$d/extension_fragments_v21.mjs" netlists/f128.bristol netlists > /dev/null
+          node --max-old-space-size=4096 "$d/zerocheck_v42.mjs" netlists netlists/f128.bristol netlists/inverse6750.bristol > /dev/null
+          node --max-old-space-size=4096 "$d/connect_zerocheck_v42.mjs" netlists netlists/full-transcript.pqgcpb netlists/zerocheck.pqgcpb > /dev/null
+          node "$d/lincheck_v43.mjs" netlists netlists/f128.bristol > /dev/null
+          node --max-old-space-size=4096 "$d/connect_lincheck_v43.mjs" netlists netlists/zerocheck-transcript.pqgcpb netlists/lincheck.pqgcpb > /dev/null
+          node "$d/matrix_program_v44.mjs" netlists handoff/plans/matrix_balanced_dag.bin handoff/plans/matrix_rank_256.bin > /dev/null
+          node "$d/ring_switch_program_v45.mjs" netlists > /dev/null
+          node "$d/merged_assist_program_v46.mjs" netlists > /dev/null
+          if [ "${{ matrix.need_full }}" = "true" ]; then
+            node "$d/mixed1443_bristol.mjs" netlists/f256.bristol > /dev/null
+            node --max-old-space-size=4096 "$d/enforced_sum_v37.mjs" all netlists netlists/f256.bristol > /dev/null
+            node --max-old-space-size=4096 "$d/running_claim_v36.mjs" netlists netlists/f128.bristol netlists/f256.bristol > /dev/null
+            node "$d/original_basis_v34.mjs" lane netlists netlists/f128.bristol netlists/f256.bristol > /dev/null
+            node --max-old-space-size=4096 "$d/complete_residual_v32.mjs" 0 netlists netlists/f128.bristol netlists/f256.bristol > /dev/null
+            node --max-old-space-size=4096 "$d/complete_residual_v32.mjs" 1 netlists netlists/f128.bristol netlists/f256.bristol > /dev/null
+            node --max-old-space-size=4096 "$d/complete_residual_v32.mjs" 2 netlists netlists/f128.bristol netlists/f256.bristol > /dev/null
+            node --max-old-space-size=4096 "$d/final_residual_v33.mjs" direct netlists netlists/f128.bristol netlists/f256.bristol > /dev/null
+            node --max-old-space-size=4096 "$d/merkle_binding_v38.mjs" netlists all > /dev/null
+            node "$d/full_composition_plan_v47.mjs" netlists netlists > /dev/null
+          else
+            # Minimal dummy config path only for stage1/2 (make-configs needs full plan only for stage3)
+            echo '{"schema":"unused"}' > netlists/full-composition-plan-v47.json
+          fi
+          node "$d/build_neon_stage_artifacts.mjs" make-configs netlists configs
+          case "${{ matrix.fixtures }}" in
+            receipt_s1) FX="handoff/receipts/stage1/ring-switch-fixtures.json" ;;
+            receipt_s2) FX="handoff/receipts/stage2/merged-assist-fixtures.json" ;;
+            receipt_s3) FX="handoff/receipts/stage3/full-composition-fixtures.json" ;;
+          esac
+          if [ -n "${{ matrix.range }}" ]; then
+            ./handoff/bin/pqgc01b_neon_complete_garble garble "configs/${{ matrix.config }}" "$FX" out ${{ matrix.range }}
+          else
+            ./handoff/bin/pqgc01b_neon_complete_garble garble "configs/${{ matrix.config }}" "$FX" out
+          fi
+          find out -name '*.ct' -delete
+          rm -f out/partial-trials.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: neon-garble-${{ matrix.name }}
+          path: out/
+          retention-days: 7
+
+  assemble-and-verify:
+    needs: [prepare-native-audit, garble-stage]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: sidecar
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: neon-*
+          path: downloaded
+      - name: Assemble sanitized Stage 1-4 channels, measurement report, cost ledger, and bundle check
+        run: |
+          set -euo pipefail
+          d=sidecar/integrations/flock-gym
+          H=downloaded/neon-internal-handoff
+          HEAD_SHA=$(cat "$H/head.txt")
+          mkdir -p published/stage1 published/stage2 published/stage3 published/stage4
+          cp "$H/head.txt" "$H/toolchain.txt" published/
+          cp "$H/receipts/ring-switch-construction.json" "$H/receipts/merged-assist-construction.json" "$H/receipts/full-composition-plan-summary.json" published/
+          cp "$H/receipts/stage1/ring-switch-native-channel.json" "$H/receipts/stage1/ring-switch-independent-channel.json" "$H/receipts/stage1/ring-switch-replay-receipt.json" published/stage1/
+          cp "$H/receipts/stage2/merged-assist-native-channel.json" "$H/receipts/stage2/merged-assist-independent-channel.json" "$H/receipts/stage2/merged-assist-replay-receipt.json" published/stage2/
+          cp "$H/receipts/stage3/full-composition-native-channel.json" "$H/receipts/stage3/full-composition-independent-channel.json" "$H/receipts/stage3/full-composition-replay-receipt.json" published/stage3/
+
+          node "$d/build_neon_stage_artifacts.mjs" assemble-stage ring_switch \
+            published/stage1/ring-switch-native-channel.json \
+            "$H/receipts/stage1/audit/physical-audit.json" \
+            published/stage1 \
+            downloaded/neon-garble-stage1-ring-switch/ring-switch.json
+
+          node "$d/build_neon_stage_artifacts.mjs" assemble-stage merged_assist \
+            published/stage2/merged-assist-native-channel.json \
+            "$H/receipts/stage2/audit/physical-audit.json" \
+            published/stage2 \
+            downloaded/neon-garble-stage2-merged-assist/merged-assist.json
+
+          node "$d/build_neon_stage_artifacts.mjs" assemble-stage full_composition \
+            published/stage3/full-composition-native-channel.json \
+            "$H/receipts/stage3/audit/physical-audit.json" \
+            published/stage3 \
+            downloaded/neon-garble-stage3-shard0/full-composition-0-2.json \
+            downloaded/neon-garble-stage3-shard1/full-composition-2-4.json \
+            downloaded/neon-garble-stage3-shard2/full-composition-4-6.json \
+            downloaded/neon-garble-stage3-shard3/full-composition-6-8.json \
+            downloaded/neon-garble-stage3-shard4/full-composition-8-10.json \
+            downloaded/neon-garble-stage3-shard5/full-composition-10-12.json
+
+          node "$d/build_neon_stage_artifacts.mjs" assemble-measurement \
+            published/stage3/full-composition-garbled-channel.json \
+            published/full-composition-plan-summary.json \
+            published/ring-switch-construction.json \
+            published/merged-assist-construction.json \
+            sidecar/integrations/flock-gym/matrix_v44_local_receipt.json \
+            published/stage4 "$HEAD_SHA" "$HEAD_SHA"
+
+          if [ -f "$d/neon-complete/sources_neon_complete.zip" ]; then
+            python3 "$d/build_neon_bundle.py" --check > published/bundle-check.json
+          fi
+
+          # Verify zero raw fixture hex, zero .ct files, and hash every published receipt
+          ! grep -rnE 'input_hex|output_hex' published/
+          (cd published && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pqgc01b-neon-complete-receipts
+          path: published/

@@ -1,0 +1,62 @@
+{
+  "accounting_scope": "16 bytes per emitted AND gate under Half-Gates AES-CCR garbling; free XORs emit 0 ciphertext bytes; every component charged once with zero double counting.",
+  "v44_historical_conditional_estimate_bytes": 1074101168,
+  "measured_full_verifier_ciphertext_bytes": 1056274240,
+  "delta_vs_v44_estimate_bytes": -17826928,
+  "aspiration_100mb_bytes": 100000000,
+  "meets_100mb_aspiration": false,
+  "components": [
+    {
+      "id": "v43_prefix_transcript_zerocheck_lincheck",
+      "gates": 40837988,
+      "ands": 5152946,
+      "ciphertext_bytes": 82447136,
+      "status": "measured_in_full_session"
+    },
+    {
+      "id": "v44_matrix_discharge_and_conjunction",
+      "gates": 779978757,
+      "ands": 21313253,
+      "ciphertext_bytes": 341012048,
+      "status": "measured_in_full_session"
+    },
+    {
+      "id": "stage1_ring_switch_ab_c_and_conjunction",
+      "gates": 21563690,
+      "ands": 601006,
+      "ciphertext_bytes": 9616096,
+      "status": "measured_in_full_session"
+    },
+    {
+      "id": "stage2_merged_multipoint_anchor_and_conjunction",
+      "gates": 110364474,
+      "ands": 2638284,
+      "ciphertext_bytes": 42212544,
+      "status": "measured_in_full_session"
+    },
+    {
+      "id": "stage3_v37_split_f256_inner_arithmetic",
+      "gates": 144752989,
+      "ands": 7264311,
+      "ciphertext_bytes": 116228976,
+      "status": "measured_in_full_session"
+    },
+    {
+      "id": "stage3_v38_shared_top_blake3_merkle_and_conjunction",
+      "gates": 193069465,
+      "ands": 29030186,
+      "ciphertext_bytes": 464482976,
+      "status": "measured_in_full_session"
+    },
+    {
+      "id": "stage3_public_policy_initcap_shape_and_final_conjunction",
+      "gates": 50515,
+      "ands": 17154,
+      "ciphertext_bytes": 274464,
+      "status": "measured_in_full_session"
+    }
+  ],
+  "total_gates": 1290617878,
+  "total_ands": 66017140,
+  "total_ciphertext_bytes": 1056274240
+}

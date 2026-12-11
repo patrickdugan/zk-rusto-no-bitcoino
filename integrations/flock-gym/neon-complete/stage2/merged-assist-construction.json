@@ -1,0 +1,47 @@
+{
+  "schema": "pqgc01b-merged-assist-program-construction/v46",
+  "inputWords": 735,
+  "exportWords": 9,
+  "programOperations": 111131,
+  "removedDeadWordOperations": 167,
+  "opcodeCounts": {
+    "xor": 39338,
+    "multiply": 3908,
+    "linear": 67884,
+    "constant": 1
+  },
+  "linearMapCount": 5,
+  "stageMuls": {
+    "mergedRounds": 32,
+    "gammaPowers": 127,
+    "multipointRounds": 285,
+    "twistedEq": 1919,
+    "anchorRounds": 64,
+    "anchorELayers": 16,
+    "anchorBlockedEq": 282,
+    "anchorColWeights": 442,
+    "anchorDP": 588,
+    "recombine": 258,
+    "mergedEndpoint": 1
+  },
+  "primitiveProducts": 3908,
+  "linearGates": 11442266,
+  "equalityGates": 1149,
+  "equalityAnds": 381,
+  "assistConjunctionAnds": 1,
+  "connectedConjunctionAnds": 2,
+  "standaloneGates": 110364472,
+  "standaloneAnds": 2638282,
+  "standaloneCiphertextBytes": 42212512,
+  "connectedInputs": 165952,
+  "connectedOutputs": 133332,
+  "newExternalInputBits": 0,
+  "parentAcceptanceBit": 66126,
+  "predicateBits": {
+    "merged": 132178,
+    "assist": 132177
+  },
+  "acceptanceBit": 132179,
+  "programBytes": 1549311,
+  "programSha256": "e421a785a99635dc994b91b6e7764fca23aaa1983df267bea7b64b8e8d558738"
+}

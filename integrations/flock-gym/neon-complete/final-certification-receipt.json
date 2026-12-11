@@ -1,0 +1,231 @@
+{
+  "schema": "pqgc01b-neon-certification/v48",
+  "status": "CERTIFIED_EVIDENCE_COMPLETE",
+  "relation": {
+    "profile": "Slim",
+    "transcript": "chain",
+    "fixture": "mixed-boolean-256",
+    "m": 22,
+    "n_log": 8,
+    "k_skip": 6,
+    "inner_transport": "Split/F256",
+    "merkle_hash": "BLAKE3"
+  },
+  "measured_producer": {
+    "commit": "8cf5c2d17bdf682cdc9b2eed3d5a4bcb3be8f131",
+    "commit_url": "https://github.com/patrickdugan/zk-rusto-no-bitcoino/commit/8cf5c2d17bdf682cdc9b2eed3d5a4bcb3be8f131",
+    "hosted_verifier_ci": {
+      "workflow": "PQGC-01B Neon complete verifier (Stages 1-4)",
+      "run_id": 48593436313,
+      "url": "https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48593436313",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs_passed": 10,
+      "jobs_total": 10
+    },
+    "hosted_rust_ci": {
+      "push_run_id": 48593436031,
+      "push_url": "https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48593436031",
+      "pr_run_id": 48593447971,
+      "pr_url": "https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48593447971",
+      "conclusion": "success"
+    },
+    "hosted_receipts_artifact": {
+      "id": 16430275041,
+      "name": "pqgc01b-neon-complete-receipts",
+      "size_in_bytes": 43669,
+      "zip_sha256": "6fbab12573a8dab3bb0ba35a88b5e7899e5aab14160ad8402c315244be0083de",
+      "sha256sums_entries_verified": 23,
+      "hosted_vs_local_parity": true
+    },
+    "all_verifier_sources_byte_identical_to_measured_commit": true
+  },
+  "assessor_revision": {
+    "tested_commit": "ae0c12dd166ec2b513a53059ff6b19fbd1883206",
+    "tested_tree": "f0de96ca00ddc4a9bef20a4fa359367123919e89",
+    "commit_url": "https://github.com/patrickdugan/zk-rusto-no-bitcoino/commit/ae0c12dd166ec2b513a53059ff6b19fbd1883206",
+    "hosted_gym_ci": {
+      "workflow": "PQGC Neon completion gym",
+      "run_id": 48727556382,
+      "job_id": 149788677868,
+      "url": "https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48727556382",
+      "status": "completed",
+      "conclusion": "success",
+      "unit_test_methods": 26,
+      "truth_table_combinations_verified": 1024,
+      "frozen_v44_archive_verified": true,
+      "plans_reproduced": true,
+      "resume_hash_checks_passed": true,
+      "pending_assessment": "PARTIAL"
+    },
+    "hosted_gym_artifact": {
+      "id": 16493136329,
+      "name": "pqgc-neon-gym-validation",
+      "size_in_bytes": 11296,
+      "zip_sha256": "1da58a99fab56b797611677e29c056a990c072a0458d54ec9a70a10bd35728fc",
+      "github_reported_digest": "sha256:1da58a99fab56b797611677e29c056a990c072a0458d54ec9a70a10bd35728fc",
+      "sha256sums_entries_verified": 13
+    },
+    "hosted_rust_ci": {
+      "push_run_id": 48727556387,
+      "push_url": "https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48727556387",
+      "pr_run_id": 48727562786,
+      "pr_url": "https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48727562786",
+      "conclusion": "success"
+    },
+    "updated_gym_bundle": {
+      "path": "integrations/flock-gym/neon/neon-gym.zip",
+      "bytes": 59706,
+      "members": 15,
+      "sha256": "99f28f517d37fee605521cf25d66c1d360b6d25c1498dcffbc8dbe387ea3a885"
+    },
+    "changed_file_sha256": {
+      "integrations/flock-gym/neon/EVIDENCE.md": "17ff6943381c93edd0253b3fbe6ef7428cdf037d5200946daf7f60d55c2f73af",
+      "integrations/flock-gym/neon/evidence.py": "d1ada8f5e94416bf7932878aca68cbd92dce621853f8917b40cc45898d9f3204",
+      "integrations/flock-gym/neon/stages.json": "f7db30c9fe286b91e710d0541613ab0d9c9f3295eab964b63074e981c4987e89",
+      "integrations/flock-gym/neon/test_evidence.py": "73061f9e0619458f606284a594ab403f02ac8f6a8b28db9fa0944a47fc9a22e1"
+    },
+    "all_assessor_sources_byte_identical_to_tested_commit": true
+  },
+  "historical_archives_preserved": {
+    "v44_archive": {
+      "archive_commit": "97bab2b49563a3455ca7ad919513113b9af82653",
+      "tested_commit": "a45e1a3a53c62438d121b313f01e2c07474dd26a",
+      "bundle_path": "integrations/flock-gym/sources_v44.zip",
+      "bundle_bytes": 133315,
+      "bundle_members": 35,
+      "bundle_sha256": "3f8845d2158ddc8334afaa68b8dea12412ba5446d38cd083efaec7938a4b22da",
+      "git_object_verified": true,
+      "working_tree_untouched": true,
+      "fresh_baseline_comparison_sha256": "9868eb44da68e6b44d3fd7bc3f97407c50abd7392c700899c105604234a94867"
+    },
+    "original_neon_handoff": {
+      "archive_commit": "8d97bcddc7d58dab0cc3c0df845f7ce3d27ad8aa",
+      "tested_commit": "7074c0e5b73a094d860f5fbc2ecd86a8cfd4c075",
+      "hosted_gym_run_id": 48499720540,
+      "hosted_rust_ci_run_id": 48499720542,
+      "bundle_at_pin_bytes": 56670,
+      "bundle_at_pin_members": 15,
+      "bundle_at_pin_sha256": "8ff1f780dff096bccb095337c131dea067861a159763a2e10785b1306989e786",
+      "git_object_verified": true,
+      "validation_json_and_hosted_validation_zip_untouched": true
+    }
+  },
+  "physical_dependency_partition": {
+    "parent_acceptance_bit": 132179,
+    "final_acceptance_bit": 133339,
+    "inherited_predicates": {
+      "transcript": 33861,
+      "zerocheck": 33862,
+      "matrix": 65993,
+      "ring_switch": 66125,
+      "merged": 132178,
+      "assist": 132177
+    },
+    "new_predicates": {
+      "public_binding": 133337,
+      "inner_sum": 133332,
+      "merkle": 133336,
+      "parser": 133338
+    },
+    "verified_circuit_chain": [
+      "connect_zerocheck_v42.mjs:52 (out[0] = transcript[33861] AND zerocheck[33862])",
+      "connect_lincheck_v43.mjs:62 (preserves out[0], bit 33861, bit 33862)",
+      "pqgc01b_neon_complete_garble.rs:878-881 (v44_combined[65994] = out[0] AND matrix[65993])",
+      "pqgc01b_neon_complete_garble.rs:889-894 (s1_combined[66126] = out[65994] AND ring_switch[66125])",
+      "pqgc01b_neon_complete_garble.rs:911-918 (s2_combined[132179] = out[66126] AND assist[132177] AND merged[132178])",
+      "pqgc01b_neon_complete_garble.rs:1038-1041 (final_accept[133339] = out[132179] AND inner_sum[133332] AND merkle[133336] AND public_binding[133337] AND parser[133338])"
+    ]
+  },
+  "final_assessment": {
+    "unaltered_manifest_b_sha256": "bb5833f533af85ba08cb356bdcf6379129fe109e83338caf16e194c8e2cdd788",
+    "assessor_output": {
+      "schema": "pqgc01b-neon-assessment/v1",
+      "status": "EVIDENCE_COMPLETE",
+      "completed_stages": [
+        {
+          "id": "ring_switch",
+          "code_commit": "8cf5c2d17bdf682cdc9b2eed3d5a4bcb3be8f131",
+          "ci_run_id": 48593436313
+        },
+        {
+          "id": "merged_assist",
+          "code_commit": "8cf5c2d17bdf682cdc9b2eed3d5a4bcb3be8f131",
+          "ci_run_id": 48593436313
+        },
+        {
+          "id": "full_composition",
+          "code_commit": "8cf5c2d17bdf682cdc9b2eed3d5a4bcb3be8f131",
+          "ci_run_id": 48593436313
+        },
+        {
+          "id": "measurement",
+          "code_commit": "8cf5c2d17bdf682cdc9b2eed3d5a4bcb3be8f131",
+          "ci_run_id": 48593436313
+        }
+      ],
+      "missing": [],
+      "manifest_files_checked": 28,
+      "execution_authenticated": false,
+      "security_qualified": false,
+      "scope": "Offline consistency audit. Reexecute the pinned harnesses and obtain commit/CI metadata through the official service before asserting verified completion."
+    }
+  },
+  "preserved_measurements": {
+    "gates": 1290617878,
+    "xors": 1224600738,
+    "ands": 66017140,
+    "ciphertext_bytes": 1056274240,
+    "unit_ciphertext_bytes_per_and": 16,
+    "v44_historical_conditional_estimate_bytes": 1074101168,
+    "delta_vs_v44_estimate_bytes": -17826928,
+    "meets_100mb_aspiration": false,
+    "expanded_netlist_sha256": "45904fc73ddd93adb426b6b3da04bdc657478f6d123e281a3c67178fbaa83425",
+    "output_contract_sha256": "04cfb1d6e19e2f640ad01e0b75ea58c46f3f8e11c924985a01e26b6d2b74c2f4",
+    "input_bits": 1361728,
+    "output_bits": 133596,
+    "acceptance_bit": 133339,
+    "trial_count": 12,
+    "distinct_seeds": 12,
+    "honest_trials": 1,
+    "rejecting_trials": 11,
+    "hosted_resource_summary": {
+      "runner": "ubuntu-latest (4 vCPU)",
+      "min_garble_ns": 43288544312,
+      "median_garble_ns": 56522013362,
+      "max_garble_ns": 66134067299,
+      "median_evaluate_ns": 45433712277,
+      "median_trace_evaluate_ns": 47337756235,
+      "peak_rss_bytes": 1790533632,
+      "peak_live_slots": 4811466,
+      "all_live_slots_end_zero": true
+    },
+    "local_resource_summary": {
+      "runner": "WSL2 (3 concurrent shards)",
+      "min_garble_ns": 118249010891,
+      "median_garble_ns": 367810202784,
+      "max_garble_ns": 487296999622,
+      "median_evaluate_ns": 303692279072,
+      "median_trace_evaluate_ns": 395677591271,
+      "peak_rss_bytes": 1829273600,
+      "peak_live_slots": 4811466,
+      "all_live_slots_end_zero": true
+    }
+  },
+  "qualifications": {
+    "merkle_scope_qualification": "Retains the V26/V38 shared-top Merkle cap predicate: acceptance implies all original native cap equalities; converse requires absence of differing colliding BLAKE3 preimages.",
+    "toy_collision_control": {
+      "independent_cap_accept": true,
+      "shared_top_accept": false,
+      "real_proof_shared_equals_independent_cases": 12
+    },
+    "security_qualifications": {
+      "post_quantum": false,
+      "malicious_garbling": false,
+      "evaluator_label_acquisition": false,
+      "production": false
+    },
+    "label_material_published": false,
+    "changed_scope_from_8cf5c2d1": "No verifier circuit, native harness, fixture, or ciphertext measurement changed (1,056,274,240 B and expanded netlist digest 45904fc7... remain intact). Under explicit V48 authorization, only the offline evidence assessor contract (stages.json, evidence.py, EVIDENCE.md, test_evidence.py, neon-gym.zip, bundle.json) was updated to explicitly register full_composition's 6 inherited predicates vs 4 newly introduced predicates and enforce prior_acceptance == AND(inherited), closing neon_gym.py assess on unaltered Manifest B from BLOCKED to EVIDENCE_COMPLETE."
+  }
+}

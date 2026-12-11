@@ -1,0 +1,93 @@
+{
+  "schema": "pqgc01b-neon-channel/v1",
+  "stage": "ring_switch",
+  "channel": "native",
+  "code_commit": "0000000000000000000000000000000000000000",
+  "parent_commit": "97bab2b49563a3455ca7ad919513113b9af82653",
+  "parent_acceptance_bit": 65994,
+  "parent_acceptance_consumed": true,
+  "parent_expanded_netlist_sha256": "ff14b66736a474dd32c893af95383d798930bc375ceb0214d4b56fa100041007",
+  "new_external_advice_bits": 0,
+  "obligations": [
+    "rs.claim_weights",
+    "rs.claim_equalities",
+    "rs.transpose",
+    "rs.eq_tensor",
+    "rs.sumcheck_claim",
+    "rs.bindings"
+  ],
+  "output_bits": 132175,
+  "predicate_bits": {
+    "ring_switch": 66125
+  },
+  "acceptance_bit": 66126,
+  "input_contract_sha256": "7754c4e6759270a7ce3819f65a6140f47a3ca8e8b018146afcddcd9c81600fd4",
+  "output_contract_sha256": "046f709ae4f68bdb0bd745269ee33dcefa283ad81ac60e7da7937a296c647b58",
+  "cases": [
+    {
+      "id": "honest",
+      "category": "honest",
+      "repaired": false,
+      "prior_acceptance": true,
+      "transcript_acceptance": true,
+      "predicate_values": {
+        "ring_switch": true
+      },
+      "acceptance": true,
+      "input_sha256": "d822b8b010d1193c977a92fbfef432cc541a9f6236bd4a8534e97b0370a8b984",
+      "output_sha256": "32659709338411813efb57b3b71196d2e6b250271f17aaad0c5333fb85ca19b7"
+    },
+    {
+      "id": "inherited_reject_final_c",
+      "category": "inherited_reject",
+      "repaired": false,
+      "prior_acceptance": false,
+      "transcript_acceptance": true,
+      "predicate_values": {
+        "ring_switch": true
+      },
+      "acceptance": false,
+      "input_sha256": "fa596979ffa60e33fb936fabc200c4c3490d7d8a506cb4d77f1a1410aa80c7d4",
+      "output_sha256": "5bac4f1c4e30845e6996a8d188df9f21defef9ad1ac0d607cdc9b1921ce074f5"
+    },
+    {
+      "id": "claim_mismatch_ab",
+      "category": "claim_mismatch",
+      "repaired": true,
+      "prior_acceptance": true,
+      "transcript_acceptance": true,
+      "predicate_values": {
+        "ring_switch": false
+      },
+      "acceptance": false,
+      "input_sha256": "be9f58320e4e4f69390742597391019889376755e8ed0f474441c4ca7220558c",
+      "output_sha256": "b42a20f74f775b1a3012a7f61e2e96a7a73823c1af29844ff3f54c6e3f352bb0"
+    },
+    {
+      "id": "claim_mismatch_c",
+      "category": "claim_mismatch",
+      "repaired": true,
+      "prior_acceptance": true,
+      "transcript_acceptance": true,
+      "predicate_values": {
+        "ring_switch": false
+      },
+      "acceptance": false,
+      "input_sha256": "a45f366bf5bd9b3be93b90548020cb87c3e23c54d19f4191ec45dd83396c064c",
+      "output_sha256": "70eaf1feec95df3a794fa64201def2d6e1559fd1d3fd25e95781b5030644f4ba"
+    },
+    {
+      "id": "invalid_grinding_ring0",
+      "category": "invalid_grinding",
+      "repaired": false,
+      "prior_acceptance": false,
+      "transcript_acceptance": false,
+      "predicate_values": {
+        "ring_switch": true
+      },
+      "acceptance": false,
+      "input_sha256": "0c540bb8f3f9ee7d02a336248f25c73e837a9e5ac2051d569f73ef6b07ed1a10",
+      "output_sha256": "dc5cfa7d386ec222a0b4687978569dba1d5fbe66e623ce83bfd1957d0abe3b04"
+    }
+  ]
+}

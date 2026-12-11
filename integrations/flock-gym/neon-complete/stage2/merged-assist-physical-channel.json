@@ -1,0 +1,129 @@
+{
+  "schema": "pqgc01b-neon-channel/v1",
+  "stage": "merged_assist",
+  "code_commit": "0000000000000000000000000000000000000000",
+  "parent_commit": "0000000000000000000000000000000000000000",
+  "parent_acceptance_bit": 66126,
+  "parent_acceptance_consumed": true,
+  "parent_expanded_netlist_sha256": "7bbe697c2b62552dd5f4f7e9c788d21c71723fc4cc06ab3efc6f183eb6ebf344",
+  "new_external_advice_bits": 0,
+  "obligations": [
+    "merged.target",
+    "merged.rounds",
+    "merged.rho",
+    "assist.coefficients",
+    "assist.multipoint_rounds",
+    "assist.twisted_endpoint",
+    "assist.anchor_rounds",
+    "assist.anchor_endpoint",
+    "assist.recombine",
+    "merged.endpoint",
+    "assist.bindings"
+  ],
+  "predicate_bits": {
+    "merged": 132178,
+    "assist": 132177
+  },
+  "output_bits": 133332,
+  "acceptance_bit": 132179,
+  "input_contract_sha256": "046f709ae4f68bdb0bd745269ee33dcefa283ad81ac60e7da7937a296c647b58",
+  "output_contract_sha256": "22ff7ac57dbea210b8ac0687676470f694d276169f3fa0822c5bab89a94aacbf",
+  "cases": [
+    {
+      "id": "honest",
+      "category": "honest",
+      "repaired": false,
+      "prior_acceptance": true,
+      "transcript_acceptance": true,
+      "predicate_values": {
+        "merged": true,
+        "assist": true
+      },
+      "acceptance": true,
+      "input_sha256": "d822b8b010d1193c977a92fbfef432cc541a9f6236bd4a8534e97b0370a8b984",
+      "output_sha256": "b7da0c6d634d14bc61fca68a6aa4b84ce89605d50cbdb999458b55b26548a8a7"
+    },
+    {
+      "id": "inherited_reject_final_c",
+      "category": "inherited_reject",
+      "repaired": false,
+      "prior_acceptance": false,
+      "transcript_acceptance": true,
+      "predicate_values": {
+        "merged": true,
+        "assist": true
+      },
+      "acceptance": false,
+      "input_sha256": "fa596979ffa60e33fb936fabc200c4c3490d7d8a506cb4d77f1a1410aa80c7d4",
+      "output_sha256": "29a77ce0b1f986c2ad3aa7e068d6c81fb3efae3e969fe5183eb76d666b054a82"
+    },
+    {
+      "id": "merged_endpoint_q_eval",
+      "category": "merged_endpoint",
+      "repaired": true,
+      "prior_acceptance": true,
+      "transcript_acceptance": true,
+      "predicate_values": {
+        "merged": false,
+        "assist": true
+      },
+      "acceptance": false,
+      "input_sha256": "ce0e6cad827647bf5fc09a4516a795aba5dc09d61b0d7df96c054e1c4001280c",
+      "output_sha256": "ca25b57c308c5bcb8b2576c6a84b3bf64f4636d3708c5cf9a8374a485089901c"
+    },
+    {
+      "id": "multipoint_endpoint_reproved_anchor",
+      "category": "multipoint_endpoint",
+      "repaired": true,
+      "prior_acceptance": true,
+      "transcript_acceptance": true,
+      "predicate_values": {
+        "merged": true,
+        "assist": false
+      },
+      "acceptance": false,
+      "input_sha256": "9e0f3e82cd498cd4f074a3df6f3444ca211c05c093fb9ec2e869effe913e6c6e",
+      "output_sha256": "34dcba7a735198a474a3fd862e7dd0495ed6b9f1d24e6425b89596e366d3bf19"
+    },
+    {
+      "id": "frobenius_endpoint_anchor_round",
+      "category": "frobenius_endpoint",
+      "repaired": true,
+      "prior_acceptance": true,
+      "transcript_acceptance": true,
+      "predicate_values": {
+        "merged": true,
+        "assist": false
+      },
+      "acceptance": false,
+      "input_sha256": "f23925df81f4d18605eaec09c66ccc1956cbc15b99735321c65a6a602e714480",
+      "output_sha256": "ee50b5e29a92eb4f47d6e1f5ee4a91e21231a51bb80951142befb6d148b3d4e0"
+    },
+    {
+      "id": "invalid_grinding_merged0",
+      "category": "invalid_grinding",
+      "repaired": false,
+      "prior_acceptance": false,
+      "transcript_acceptance": false,
+      "predicate_values": {
+        "merged": false,
+        "assist": false
+      },
+      "acceptance": false,
+      "input_sha256": "5b792470dfdfefaac6b48818d6925329d143426fa1153484c4b51684535de7ee",
+      "output_sha256": "c4182c1ffc12d64663bbe7fa0bc422e030e9d95206fb41c1bff340c1cfbe6c08"
+    }
+  ],
+  "channel": "physical",
+  "gates": 952744909,
+  "ands": 29705489,
+  "xors": 923039420,
+  "expanded_netlist_sha256": "f3db5d18a1be82647cd0ed9aa3b6c335c7711c624702517ab842d2f33e3aa1da",
+  "expanded_pqgcpb_bytes": 11433472260,
+  "expanded_netlist_materialized": false,
+  "physical_cases": 6,
+  "physical_gate_checks": 952744909,
+  "physical_output_bit_checks": 799992,
+  "elapsed_ns": 61454563232,
+  "peak_process_rss_bytes": 347308032
+}

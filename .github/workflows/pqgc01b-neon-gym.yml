@@ -1,0 +1,104 @@
+name: PQGC Neon completion gym
+
+on:
+  push:
+    branches:
+      - research/pqgc01b-neon-finish
+      - research/pqgc01b-neon-complete
+    paths:
+      - integrations/flock-gym/neon/**
+      - .github/workflows/pqgc01b-neon-gym.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gym-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: '1.100.1'
+      - name: Validate runner and evidence contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir validation
+          python3 -m unittest discover -s integrations/flock-gym/neon -p 'test_*.py' -v > validation/tests.log 2>&1
+          cat validation/tests.log
+          python3 integrations/flock-gym/neon/neon_gym.py check --require-tools > validation/preflight.json
+          python3 integrations/flock-gym/neon/neon_gym.py plan --work-dir "$RUNNER_TEMP/pqgc-neon-v44" > validation/plan.json
+          python3 integrations/flock-gym/neon/neon_gym.py assess integrations/flock-gym/neon/evidence.pending.json --evidence-root integrations/flock-gym/neon > validation/pending-assessment.json
+          python3 integrations/flock-gym/neon/make_bundle.py --check > validation/bundle.json
+          git rev-parse HEAD > validation/head.txt
+      - name: Reproduce public plans and verify resume
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 integrations/flock-gym/neon/neon_gym.py bootstrap --work-dir "$RUNNER_TEMP/pqgc-neon-v44" > validation/bootstrap.json
+          python3 integrations/flock-gym/neon/neon_gym.py run --work-dir "$RUNNER_TEMP/pqgc-neon-v44" --phase plans --budget-seconds 1200 --resume > validation/run.log 2>&1
+          cat validation/run.log
+          cp "$RUNNER_TEMP/pqgc-neon-v44/receipts/plan-gate.json" validation/plan-gate.json
+          cp "$RUNNER_TEMP/pqgc-neon-v44/state.json" validation/state-before-resume.json
+          python3 integrations/flock-gym/neon/neon_gym.py run --work-dir "$RUNNER_TEMP/pqgc-neon-v44" --phase plans --budget-seconds 60 --resume > validation/resume.log 2>&1
+          cp "$RUNNER_TEMP/pqgc-neon-v44/state.json" validation/state-after-resume.json
+          cmp validation/state-before-resume.json validation/state-after-resume.json
+          python3 - <<'PY'
+          import json
+          import re
+          from pathlib import Path
+          d = Path('validation')
+          get = lambda name: json.loads((d / name).read_text())
+          preflight = get('preflight.json')
+          pending = get('pending-assessment.json')
+          plan = get('plan-gate.json')
+          state = get('state-after-resume.json')
+          assert preflight['environment']['replay_ready'] is True
+          assert pending['status'] == 'PARTIAL'
+          assert plan['passed'] is True
+          assert state['phases'] == ['plans']
+          assert 'NEON_STEP' not in (d / 'resume.log').read_text()
+          tests = int(re.search(r'Ran (\d+) tests', (d / 'tests.log').read_text()).group(1))
+          assert tests >= 23
+          result = {
+              'schema': 'pqgc-neon-gym-ci/v1', 'passed': True,
+              'tested_commit': (d / 'head.txt').read_text().strip(),
+              'unit_test_methods': tests,
+              'frozen_v44_archive_verified': True,
+              'plans_reproduced': True, 'resume_hash_checks_passed': True,
+              'completed_baseline_phases': ['plans'],
+              'fresh_full_baseline_replayed': False,
+              'complete_verifier_implemented': False,
+              'pending_assessment': pending['status'],
+          }
+          (d / 'comparison.json').write_text(json.dumps(result, indent=2) + '\n')
+          print(json.dumps(result))
+          PY
+      - name: Hash validation evidence
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          from pathlib import Path
+          d = Path('validation')
+          d.mkdir(exist_ok=True)
+          files = sorted(p for p in d.rglob('*') if p.is_file() and p.name != 'SHA256SUMS')
+          lines = [hashlib.sha256(p.read_bytes()).hexdigest() + '  ' + p.relative_to(d).as_posix() for p in files]
+          (d / 'SHA256SUMS').write_text('\n'.join(lines) + '\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pqgc-neon-gym-validation
+          path: validation/
+          if-no-files-found: error
