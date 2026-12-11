@@ -54,6 +54,39 @@ programs. A future backend can preserve a validated structured region and
 use HF-08's specialized temporal evaluator. HFC-01 records no native-gate
 saving from that future lowering.
 
+## Use the command line
+
+Save the builder's `program` dictionary as JSON. The CLI accepts any program
+that passes the same bounded schema checks as the Python API:
+
+```sh
+python -m research.heckefolds.hfc01.cli plan --program program.json --output plan.json
+python -m research.heckefolds.hfc01.cli execute --program program.json --public public.json --private private.json --output execution.json
+python -m research.heckefolds.hfc01.cli verify --program program.json --instance execution.json --expected-public expected-public.json --expected-outputs expected-outputs.json
+```
+
+For the polynomial example above, the input files contain:
+
+| File | JSON contents |
+|---|---|
+| `public.json` | `{"x":3}` |
+| `private.json` | `{"y":7}` |
+| `expected-public.json` | `{"x":3}` |
+| `expected-outputs.json` | `{"result":52}` |
+
+`execute` writes every witness coordinate and the computed outputs in a
+`native_full_witness` envelope. The `private` input values remain visible in
+that file. `verify` reads expected public values from the caller's separate
+files and checks the complete ordinary relation. It also accepts a raw
+canonical native-instance document. An optional `--output verification.json`
+saves the verification result.
+
+Successful verification returns exit code zero. A failed relation or invalid
+input returns exit code one; malformed command-line arguments use argparse's
+exit code two. Files are opened with a nonblocking descriptor flag where
+available, checked for regular-file type and size, and read under a 1 MiB
+limit per input. Verification provides a native check of a visible witness.
+
 ## Fold relation
 
 For a fixed compiled shape `(A,B,C)`, an instance contains `z`, a scalar `u`,

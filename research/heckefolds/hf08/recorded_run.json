@@ -1,0 +1,34 @@
+{
+  "artifact": {
+    "bytes": 636830,
+    "file": "hf08-circuits-recorded.zip",
+    "id": 16493615080,
+    "sha256": "174206bd925b2946566ec3b95cfcf449bde55edb3c34d70138f5081397e102e9"
+  },
+  "cargo_lock_sha256": "5cf113cf445f35da0705a3d2ccdd7faf4c7e62bde021aa78a872bfb3b0e6e724",
+  "paths": {
+    "cargo_lock": "home/runner/work/zk-rusto-no-bitcoino/zk-rusto-no-bitcoino/research/heckefolds/hf08/circuit_adapter/Cargo.lock",
+    "environment": "tmp/hf08-environment.txt",
+    "requests": "tmp/hf08-requests",
+    "results": "tmp/hf08-results"
+  },
+  "schema": "heckefolds.hf08.recorded-run.v1",
+  "scope": "Exact emitted component gates before liveness pruning, 108 complete Boolean query executions, and a public nine-candidate selector. Full WHIR authentication, transcript-prefix consistency, materialized garbling and whole-verifier timing remain outside this component.",
+  "source_commit": "92c0ca340acde4d165241d2a3b5807a49e806db1",
+  "validation": {
+    "counted_query_arms": 405,
+    "executed_query_arms": 108,
+    "harness_rejections": 14,
+    "measured_source_python_tests_passed": 8,
+    "planned_candidate_circuits": 405,
+    "public_plan_queries": 45,
+    "public_twins_checked": 2,
+    "published_python_tests_passed": 15,
+    "registered_requests": 45,
+    "retained_hf07_candidate_identities": 336,
+    "rust_tests_passed": 32
+  },
+  "workflow_job_id": 149781176063,
+  "workflow_run_id": 48725281428,
+  "workflow_url": "https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48725281428"
+}

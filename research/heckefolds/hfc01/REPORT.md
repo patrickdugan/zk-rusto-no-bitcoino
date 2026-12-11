@@ -1,7 +1,7 @@
 # HFC-01 measured compiler and fold reference
 
 HFC-01 implements the first general circuit frontend in the HeckeFolds
-research tree. Its 25 Python tests pass. The deterministic study checks nine
+research tree. Its 30 Python tests pass. The deterministic study checks nine
 ordinary executions, 15 pairwise fold identities and three additional folds
 across a four-step state sequence. Six controlled rejection cases pass.
 
@@ -87,6 +87,15 @@ protocol analysis. The [framework design](../FRAMEWORK.md) records those
 interfaces and the Cairo-inspired direction.
 
 ## Evidence
+
+The command-line interface accepts arbitrary supported program files for
+public planning, native witness execution and verification against separate
+expected public-input and output files. Five subprocess tests cover its
+roundtrip, changed public claims, tampered witnesses and envelopes, malformed
+JSON, oversized input files, and a FIFO with no writer. The FIFO check uses
+a timeout and confirms that nonblocking open reaches controlled rejection.
+The arithmetic receipts and compiled counts
+retain their original bytes.
 
 The registered scope is in `EXPERIMENT.md`. `study.py --check` recreates the
 full deterministic examples and compares them with `examples.json` and

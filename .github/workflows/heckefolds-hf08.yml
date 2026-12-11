@@ -20,6 +20,15 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s research/heckefolds/hf08 -p 'test_*.py' -v
+      - name: Verify native recording and deterministic bundle
+        run: |
+          python -m research.heckefolds.hf08.verify_recorded_run --check-summary research/heckefolds/hf08/circuit_summary.json
+          python -m research.heckefolds.hf08.package_bundle --check
+      - name: Verify source and evidence digests
+        working-directory: research/heckefolds/hf08
+        run: |
+          sha256sum -c SHA256SUMS
+          sha256sum -c hf08-bundle.sha256
 
   circuit-components:
     runs-on: ubuntu-latest
@@ -51,6 +60,11 @@ jobs:
           python -m research.heckefolds.hf08.run_suite
           --binary research/heckefolds/hf08/circuit_adapter/target/release/heckefolds-circuit-hf08
           --requests /tmp/hf08-requests --output /tmp/hf08-results
+      - name: Reproduce every recorded component and public plan
+        run: >-
+          python -m research.heckefolds.hf08.verify_recorded_run
+          --check-summary research/heckefolds/hf08/circuit_summary.json
+          --compare-results /tmp/hf08-results
       - uses: actions/upload-artifact@v4
         if: always()
         with:

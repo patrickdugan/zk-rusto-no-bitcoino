@@ -1,4 +1,4 @@
-"""Audit eight factor circuits, public planning, and all frozen HF06 costs."""
+"""Audit nine circuits, public planning, and all frozen HF07 costs."""
 
 import argparse
 from copy import deepcopy
