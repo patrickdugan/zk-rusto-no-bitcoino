@@ -1,0 +1,63 @@
+name: HeckeFolds HF-08
+
+on:
+  pull_request:
+    paths:
+      - 'research/heckefolds/**'
+      - '.github/workflows/heckefolds-hf08.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s research/heckefolds/hf08 -p 'test_*.py' -v
+
+  circuit-components:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CARGO_TERM_COLOR: never
+      RAYON_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.100.1'
+      - name: Record environment
+        run: |
+          rustc -Vv > /tmp/hf08-environment.txt
+          uname -a >> /tmp/hf08-environment.txt
+          cat /etc/os-release >> /tmp/hf08-environment.txt
+      - name: Build weighted coefficient adapter
+        run: cargo build --locked --release --manifest-path research/heckefolds/hf08/circuit_adapter/Cargo.toml
+      - name: Execute primitive and weighted residual circuits
+        run: cargo test --locked --release --manifest-path research/heckefolds/hf08/circuit_adapter/Cargo.toml
+      - name: Prepare registered inputs
+        run: python -m research.heckefolds.hf08.prepare_requests --output-dir /tmp/hf08-requests
+      - name: Count nine arms and execute bounded circuits
+        run: >-
+          python -m research.heckefolds.hf08.run_suite
+          --binary research/heckefolds/hf08/circuit_adapter/target/release/heckefolds-circuit-hf08
+          --requests /tmp/hf08-requests --output /tmp/hf08-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hf08-circuit-components
+          path: |
+            /tmp/hf08-results
+            /tmp/hf08-requests
+            /tmp/hf08-environment.txt
+            research/heckefolds/hf08/circuit_adapter/Cargo.lock
+          if-no-files-found: warn
