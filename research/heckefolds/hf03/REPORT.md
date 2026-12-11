@@ -2,11 +2,74 @@
 
 Date: 2026-12-11. HF-02 base: `a46e9c5430f8de0c3125f810eda297e6edbb10c7`.
 
-## Results recorded before native timing
+## Result
 
-The exact reference establishes equality between dense and structured query representations. The additional Hecke generators expand the weight-192 operator algebra modulo three from dimension 11 to 15 and then 16.
+**Status: `STRUCTURED_QUERY_VERIFIER_GAIN_MEASURED`.**
 
-Native timing and proof receipts will be added after the paired CI experiment completes. The experiment contract is preserved in [EXPERIMENT.md](EXPERIMENT.md).
+The native run accepted all 54 proof arms and rejected all 378 negative cases. Public-only replay accepted the same 54 saved proofs. The paired benchmark preserves 1,674 measured verifier calls across 27 shared statements.
+
+At state dimension 16 and 1,024 transitions, the Hecke median full-verifier time fell from 6.218958 ms to 1.461182 ms, a 4.2561x ratio. The matching generic commuting and noncommuting cases gave 4.2899x and 4.2843x. Every operator family receives the same structured query representation.
+
+The additional Hecke generators expand the weight-192 operator algebra modulo three from dimension 11 to 15 and then 16. The exact presentation and explicit escape witnesses are recorded below.
+
+Measured source: `245ec84645ee7f9a6488e3f44c71ba1cf92dd4d3`. [Successful native run](https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48681490555). The exact Actions ZIP is preserved as `hf03-whir-recorded.zip`; `recorded_run.json` pins its provenance and digest. [EXPERIMENT.md](EXPERIMENT.md) fixes the comparison and timing scope.
+
+## Measured CPU performance
+
+The runner used Rust 1.100.1, LLVM 23.1.5, Ubuntu 26.04.1, x86-64, and one Rayon thread. Each arm received two warmups and 31 measured verifier repetitions, with the first arm alternating between pairs. All rows below are medians in milliseconds.
+
+| State dimension | Transitions | Dense Hecke verifier | Structured Hecke verifier | Ratio of medians |
+|---:|---:|---:|---:|---:|
+| 2 | 16 | 0.398605 | 0.392223 | 1.0163x |
+| 2 | 128 | 0.680883 | 0.621151 | 1.0962x |
+| 2 | 1,024 | 1.604590 | 1.112239 | 1.4427x |
+| 8 | 16 | 0.621692 | 0.584332 | 1.0639x |
+| 8 | 128 | 1.164488 | 0.859287 | 1.3552x |
+| 8 | 1,024 | 3.668528 | 1.334435 | 2.7491x |
+| 16 | 16 | 0.801900 | 0.727460 | 1.1023x |
+| 16 | 128 | 1.630299 | 1.012453 | 1.6102x |
+| 16 | 1,024 | 6.218958 | 1.461182 | 4.2561x |
+
+Across all 27 cases, ratios of full-verifier medians range from 1.0163x to 4.2899x. The smallest Hecke case has a paired 10th-to-90th percentile ratio of 0.9429x to 1.0874x. Its small median gain sits alongside individual samples favoring either arm. The largest Hecke case has a paired range of 4.0094x to 4.3171x over those percentiles.
+
+At d=2,n=16, the structured deferred MLE itself takes 27-30% longer across the families. In the Hecke case, it rises from 2.806 to 3.647 microseconds. The full verifier at this shape stays near parity because that component is small relative to the complete check.
+
+These are descriptive samples from repeated verification of fixed proof bytes on one runner. Cross-machine performance and independently sampled proof workloads require additional runs.
+
+### Where the largest-case time changes
+
+| Timed stage, d=16 and n=1024 | Dense median, ms | Structured median, ms |
+|---|---:|---:|
+| Query construction | 1.448648 | 0.052599 |
+| Native protocol, including its descriptor encoding | 3.398253 | 1.213509 |
+| Deferred MLE check | 1.310400 | 0.143077 |
+| Full verifier | 6.218958 | 1.461182 |
+
+Each stage has its own median. The full clock includes fresh public-instance transcript binding, query construction, native verification, deferred evaluation, and EOF checks. It starts from parsed public data and a reused configuration. JSON parsing, configuration derivation, and the extra diagnostic encoding pass are outside the clock.
+
+The separate diagnostic encoding median was 0.372597 ms for dense forms and 0.006362 ms for structured forms. The real encoding used by WHIR is already included in the native protocol stage.
+
+### Encoded query data and transmitted proof data
+
+| Largest Hecke case | Dense | Structured |
+|---|---:|---:|
+| Encoded linear forms | 1,572,922 B | 18,916 B |
+| Argument string | 1,280 B | 1,280 B |
+| Proof hints | 154,224 B | 154,064 B |
+| Complete proof payload | 155,504 B | 155,344 B |
+| Prover backend hash count | 66,553 | 66,553 |
+
+Encoded query data is reconstructed locally and hashed into the transcript. The 83.153x reduction in that data accompanies a 160-byte difference in the transmitted proof for this pair. Across the suite, proof-size differences go in both directions as representation-dependent transcript challenges change the opening queries. Both proof parts are preserved for every arm.
+
+Structured proof payloads are smaller in 14 pairs, equal in two, and larger in 11. Relative changes range from -1.532% to +0.996%. Each pair has the same argument-string length; the differences occur in hints.
+
+The raw unpadded trace in this largest Hecke case occupies 131,328 bytes as base-field words. All tested complete proof payloads remain larger than their corresponding raw traces. The improvement measured here is verifier work.
+
+Proving was timed once per arm, with dense generated first. For this Hecke case the observed totals were 42.276662 ms and 35.705447 ms. The full suite includes a structured prover observation slower than its dense counterpart. Those single observations have a different scope from the interleaved verifier measurements.
+
+That observed regression is the generic noncommuting d=2,n=1024 case: 5.607013 ms for dense and 7.339017 ms for structured. The other 26 single observations favor structured.
+
+The artifact validator regenerates all 27 requests, reconstructs every public-statement encoding, checks all 108 proof-part lengths and hashes, and recomputes timing distributions from the raw paired samples. Native saved-proof replay is a separate CI gate.
 
 ## 1. Factor the query across time and state coordinates
 
