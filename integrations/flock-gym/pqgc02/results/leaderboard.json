@@ -46,5 +46,53 @@
       }
     ],
     "review_required": true
+  },
+  {
+    "cohort": "security/65be911486826ce0e4bf1a954e9c923a3bde424dcbab75b8e184e1b10a03f769/CONFIRMATION_REPORTED_REVIEW_REQUIRED",
+    "leaderboard": [
+      {
+        "status": "CONFIRMATION_REPORTED_REVIEW_REQUIRED",
+        "track": "security",
+        "arm": "S1",
+        "lock_sha256": "65be911486826ce0e4bf1a954e9c923a3bde424dcbab75b8e184e1b10a03f769",
+        "code_commit": "d878c63dbcb466d0f6d5885502a76219645554a6",
+        "ci_run_id": 48790085256,
+        "runner": "wsl2-ubuntu-24.04-ryzen-ai-9-365-4t",
+        "threads": 4,
+        "cases": 20,
+        "gates": 1230788482,
+        "ands": 63356851,
+        "ciphertext_bytes": 2027419232,
+        "accounted_session_bytes": 2158315336,
+        "label_acquisition": "measured",
+        "median_garble_ns": 31143504486,
+        "median_evaluate_ns": 12287491320.5,
+        "peak_rss_bytes": 2123014144,
+        "resource_ok": true,
+        "thresholds": [
+          {
+            "bytes": 1000000000,
+            "core_ciphertext_met": false,
+            "accounted_payload_met": false
+          },
+          {
+            "bytes": 500000000,
+            "core_ciphertext_met": false,
+            "accounted_payload_met": false
+          },
+          {
+            "bytes": 100000000,
+            "core_ciphertext_met": false,
+            "accounted_payload_met": false
+          }
+        ],
+        "delta_vs_v48_bytes": null,
+        "execution_authenticated": false,
+        "security_qualified": false,
+        "scope": "Offline consistency only; independent replay, official CI and scope/security review required.",
+        "evidence_files_checked": 10
+      }
+    ],
+    "review_required": true
   }
 ]
