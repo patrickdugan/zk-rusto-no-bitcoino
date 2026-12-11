@@ -4,7 +4,8 @@ This audit derives the interval and periodic arithmetic used to evaluate the
 temporal factors of the residual query. The independent Python implementation
 uses the frozen HF-04 arbitrary-integer field oracle and compares its answers
 with dense coefficient vectors evaluated by the original multilinear routine.
-Native HF-06 gate measurements are a separate evidence stage.
+The measured evidence below records the native HF-06 run separately from the
+algebraic identities and their asymptotic scope.
 
 ## Field and point convention
 
@@ -246,6 +247,90 @@ Eleven tests pass in `test_temporal_algebra.py`. They use the frozen dense
 coefficient construction and bottom-up MLE as their comparison oracle. Tests
 also check bounded canonical helper inputs and confirm that evaluation leaves
 the input data and exact Claims bytes unchanged.
+
+## Native measurement and independent interpretation
+
+The native run used source commit
+[`0e6dea4750385a54db77454b3a709b25eabd246c`](https://github.com/patrickdugan/zk-rusto-no-bitcoino/tree/0e6dea4750385a54db77454b3a709b25eabd246c/research/heckefolds/hf06)
+in [Actions run 48705227173](https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48705227173).
+The preserved artifact has 600 members and 1,512,102 compressed bytes, with
+SHA-256
+`e1b1eca238d931fa63485eddb5db964f5fb6a5f658f8a27fd869e1bc310eb392`.
+
+An independent pass verified the artifact's length and digest, recomputed both
+periods for every request from its public arrays, and checked all nine fallback
+cases for exact equality between the interval and periodic component ledgers.
+The pass also compared the five large-shape residual answers below with the
+independent temporal oracle.
+
+| Native evidence | Result |
+|---|---:|
+| Registered full requests | 149 |
+| Counted query candidates | 894 |
+| Public plans | 149 |
+| Bounded full-query execution requests | 39 |
+| Executed full-query candidates | 234 |
+| Periodic-eligible requests | 140 |
+| Whole-arm fallback requests | 9 |
+| Strict nonfree improvement over the best frozen HF-05 candidate | 90 |
+| Requests retaining the best frozen HF-05 candidate | 59 |
+
+The selector chose `compact_periodic_sparse` on 84 requests,
+`compact_interval_sparse` on six, `compact_tensor_sparse` on 33, and
+`compact_dense_sparse` on 26. The periodic candidate's eligibility count is
+larger than its win count. Small finite prefixes can satisfy the period
+predicate while an existing arithmetic schedule still costs less.
+
+### Large-shape controls
+
+The following counts exclude fixture comparator gates. Every row has dimension
+16, 1,024 transitions, and 32,768 padded field words.
+
+| Public case | Verified periods `(schedule,b)` | Best HF-05 nonfree | Interval nonfree | Selected HF-06 nonfree |
+|---|---|---:|---:|---:|
+| Hecke | `(21,1)` | 296,429,267 | 243,503,918 | 33,966,069 |
+| Generic commuting | `(21,1)` | 293,599,682 | 240,674,333 | 31,136,484 |
+| Generic noncommuting | `(21,1)` | 294,679,826 | 241,754,477 | 32,216,628 |
+| Hecke matrices, aperiodic schedule, zero b | `(none,1)` | 296,429,465 | 243,504,116 | 243,504,116 |
+| Hecke matrices, period21 schedule, aperiodic b | `(21,none)` | 297,374,654 | 287,658,130 | 287,658,130 |
+
+The first three rows select the periodic candidate. Their residual MLE stage
+falls from 287,427,063 to 24,963,865 nonfree gates in each case. That common
+reduction locates the gain in temporal arithmetic. The remaining component
+differences include their public matrix and endpoint arithmetic.
+
+For the Hecke row, the complete component reduction is 88.541594%, with an
+HF-05/HF-06 nonfree ratio of 8.727217. The aperiodic-schedule control improves
+by 17.854281% through the interval candidate. The aperiodic-b control improves
+by 3.267435%. Its verified schedule period remains 21, but the whole-arm policy
+routes it to the linear operator/general-b path when the b sequence fails
+period verification. A candidate that specializes those two terms separately
+would require a further implementation and measurement.
+
+All five large cases retain 18,996 Claims bytes and 2,188,800 nonfree gates in
+Claims absorption. More generally, the unchanged compact frame has
+
+\[
+L=292+24d(K+4)+8K+16n\quad\text{bytes},
+\]
+
+and its measured nonfree absorption count follows
+
+\[
+19{,}200\left(\left\lfloor\frac{c+L}{168}\right\rfloor+1\right)
+\]
+
+at incoming cursor `c`. The serialized public arrays and their transcript
+absorption therefore retain a linear contribution to the complete component.
+Complete public period verification also scans every declared coefficient.
+
+The five large entries provide compiled Counter gate profiles. Complete
+component execution evidence comes from the 39 bounded requests. The measured
+Rust test suite also executes temporal helpers for period 32, rotated period
+21, general b, residue collisions, rho zero, and late fallback mutations. The
+component scope still begins with
+supplied field challenges and a retained TurboSHAKE128 state; full WHIR
+authentication and challenge-prefix consistency remain separate obligations.
 
 Relevant files:
 

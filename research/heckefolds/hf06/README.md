@@ -14,6 +14,11 @@ See [EXPERIMENT.md](EXPERIMENT.md) for the registration,
 [TEMPORAL_AUDIT.md](TEMPORAL_AUDIT.md) for the algebra, and
 [circuit_adapter/README.md](circuit_adapter/README.md) for the interface.
 
+The [report](REPORT.md) explains the measured comparison. All six candidate
+ledgers, public periods, selection keys and stage costs appear in
+[circuit_summary.json](circuit_summary.json). The exact Actions archive and its
+source commit are identified in [recorded_run.json](recorded_run.json).
+
 ## Run
 
 From the repository root with Python 3.12 and Rust 1.100.1:
@@ -24,7 +29,41 @@ cargo test --locked --release --manifest-path research/heckefolds/hf06/circuit_a
 cargo build --locked --release --manifest-path research/heckefolds/hf06/circuit_adapter/Cargo.toml
 python -m research.heckefolds.hf06.prepare_requests --output-dir /tmp/hf06-requests
 python -m research.heckefolds.hf06.run_suite --binary research/heckefolds/hf06/circuit_adapter/target/release/heckefolds-circuit-hf06 --requests /tmp/hf06-requests --output /tmp/hf06-results
+python -m research.heckefolds.hf06.verify_recorded_run --check-summary research/heckefolds/hf06/circuit_summary.json --compare-results /tmp/hf06-results
 ```
+
+## Verify the preserved evidence
+
+The artifact validator regenerates every registered request, checks the exact
+600-file archive, validates all receipts and public plans, and reproduces the
+summary. This path requires Python only:
+
+```sh
+python -m research.heckefolds.hf06.verify_recorded_run --check-summary research/heckefolds/hf06/circuit_summary.json
+python -m research.heckefolds.hf06.package_bundle --check
+cd research/heckefolds/hf06
+sha256sum -c SHA256SUMS
+sha256sum -c hf06-bundle.sha256
+```
+
+To replay the standalone bundle from a checkout, use a fresh directory:
+
+```sh
+mkdir /tmp/hf06-replay
+tar -xzf research/heckefolds/hf06/hf06-bundle.tar.gz -C /tmp/hf06-replay
+cp research/heckefolds/hf06/hf06-bundle.tar.gz research/heckefolds/hf06/hf06-bundle.sha256 /tmp/hf06-replay/research/heckefolds/hf06/
+cd /tmp/hf06-replay
+python -m unittest discover -s research/heckefolds/hf06 -p 'test_*.py' -v
+python -m research.heckefolds.hf06.verify_recorded_run --check-summary research/heckefolds/hf06/circuit_summary.json
+python -m research.heckefolds.hf06.package_bundle --check
+```
+
+The archive carries the inherited source and evidence needed by the frozen
+HF-05 regression checks. Native replay uses the build and execution commands
+above. Fresh receipts must match every deterministic recorded field; host
+timings are excluded from that comparison.
+
+## Public selection and scope
 
 The public period cap is 32. The schedule and recurrence coefficient periods
 are verified independently against their complete finite sequences. If either
