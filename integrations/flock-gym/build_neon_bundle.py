@@ -12,9 +12,15 @@ ROOT = HERE.parent.parent
 OUT_DIR = HERE / "neon-complete"
 START_COMMIT = "8d97bcddc7d58dab0cc3c0df845f7ce3d27ad8aa"
 V44_ARCHIVE_COMMIT = "97bab2b49563a3455ca7ad919513113b9af82653"
+MEASURED_PRODUCER_COMMIT = "8cf5c2d17bdf682cdc9b2eed3d5a4bcb3be8f131"
+ASSESSOR_TESTED_COMMIT = "ae0c12dd166ec2b513a53059ff6b19fbd1883206"
 
 SOURCE_REL_PATHS = [
     ".github/workflows/pqgc01b-neon-complete.yml",
+    "integrations/flock-gym/neon/EVIDENCE.md",
+    "integrations/flock-gym/neon/evidence.py",
+    "integrations/flock-gym/neon/stages.json",
+    "integrations/flock-gym/neon/test_evidence.py",
     "integrations/flock-gym/neon_contracts.mjs",
     "integrations/flock-gym/ring_switch_program_v45.mjs",
     "integrations/flock-gym/ring_switch_capture_v45.rs",
@@ -71,6 +77,8 @@ def collect_payloads():
         "repository": "patrickdugan/zk-rusto-no-bitcoino",
         "starting_commit": START_COMMIT,
         "v44_archive_commit": V44_ARCHIVE_COMMIT,
+        "measured_producer_commit": MEASURED_PRODUCER_COMMIT,
+        "assessor_tested_commit": ASSESSOR_TESTED_COMMIT,
         "pinned_dependencies": {
             "flock": "d5050a6baaccec3270c0609dd74c9f8d75dd5f24",
             "trace05b": "795666a6ab0912b876aad3ef35b7f9dc187574dc",
@@ -127,6 +135,8 @@ def main():
         "schema": "pqgc01b-neon-complete-bundle/v1",
         "starting_commit": START_COMMIT,
         "v44_archive_commit": V44_ARCHIVE_COMMIT,
+        "measured_producer_commit": MEASURED_PRODUCER_COMMIT,
+        "assessor_tested_commit": ASSESSOR_TESTED_COMMIT,
         "bundle": bundle.relative_to(ROOT).as_posix(),
         "bytes": len(blob),
         "sha256": hashlib.sha256(blob).hexdigest(),

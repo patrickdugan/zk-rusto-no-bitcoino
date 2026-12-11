@@ -10,7 +10,8 @@ This work completes all four Neon completion stages (`ring_switch`, `merged_assi
   - **`1,056,274,240` B** (`1,056.27 MB` = `1.056 GB`) emitted Half-Gates AES-CCR ciphertext (`16 B/AND`, `0` skipped ANDs) — **`17,826,928 B` (`-17.83 MB`) smaller** than V44's `1,074,101,168 B` historical conditional estimate
   - **1,361,728** external input bits (`170,216 B`) → **133,596** output bits, single final acceptance wire at bit **`133339`**
   - Canonical expanded `PQGCPB01` SHA-256: `45904fc73ddd93adb426b6b3da04bdc657478f6d123e281a3c67178fbaa83425` (15,487,948,944 B streamed digest, never materialized)
-  - **12 distinct-seed actual full-composition GSV garblings** (`1` honest + `11` causal rejection cases, exceeding the 8-seed minimum), **100% four-channel parity** (`native == independent == physical == garbled`) across `1,603,152` physical output bit checks, `live_slots_end = 0`, peak live label slots `4,811,466` (0.37% of gates), peak RSS `1,829,273,600 B` (**1.70 GiB**).
+  - **12 distinct-seed actual full-composition GSV garblings** (`1` honest + `11` causal rejection cases, exceeding the 8-seed minimum), **100% four-channel parity** (`native == independent == physical == garbled`) across `1,603,152` physical output bit checks, `live_slots_end = 0`, peak live label slots `4,811,466` (0.37% of gates), peak RSS `1.67 GiB` hosted (`1,790,533,632 B`, run `48593436313`, 6-shard `ubuntu-latest`, `43.3s` min / `56.5s` median garble) and `1.70 GiB` local WSL2 (`1,829,273,600 B`).
+  - **V48 Final Assessment (`ae0c12dd…`)**: **`EVIDENCE_COMPLETE`** on original, unaltered Manifest B (`bb5833f5…`) and genuine hosted receipts (`manifest_files_checked: 28`, `missing: []`, `execution_authenticated: false`, `security_qualified: false`; see `final-certification-receipt.json`).
 
 ---
 
@@ -18,13 +19,15 @@ This work completes all four Neon completion stages (`ring_switch`, `merged_assi
 
 | Component | Exact Pin |
 |---|---|
-| Starting commit (`research/pqgc01b-neon-finish`) | `8d97bcddc7d58dab0cc3c0df845f7ce3d27ad8aa` |
-| V44 archive (`research/pqgc01b-flock`) | `97bab2b49563a3455ca7ad919513113b9af82653` |
+| Measured verifier producer (`research/pqgc01b-neon-complete`) | `8cf5c2d17bdf682cdc9b2eed3d5a4bcb3be8f131` (hosted verifier CI run `48593436313`, 10/10 jobs `success`) |
+| V48 tested assessor revision (`research/pqgc01b-neon-complete`) | `ae0c12dd166ec2b513a53059ff6b19fbd1883206` (hosted gym CI run `48727556382`, Rust CI `48727556387` / `48727562786`, 26/26 gym tests) |
+| Original Neon handoff archive (`research/pqgc01b-neon-finish`) | `8d97bcddc7d58dab0cc3c0df845f7ce3d27ad8aa` (tested `7074c0e5…`, `neon-gym.zip` SHA-256 `8ff1f780…e786`, preserved at pin) |
+| Historical V44 archive (`research/pqgc01b-flock`) | `97bab2b49563a3455ca7ad919513113b9af82653` (tested `a45e1a3a…`, `sources_v44.zip` SHA-256 `3f8845d2…22da`, preserved at pin) |
 | V44 connected netlist SHA-256 | `ff14b66736a474dd32c893af95383d798930bc375ceb0214d4b56fa100041007` |
 | Upstream Flock (`succinctlabs/flock`) | `d5050a6baaccec3270c0609dd74c9f8d75dd5f24` |
 | TRACE05B integration | `795666a6ab0912b876aad3ef35b7f9dc187574dc` |
 | Garbler (`garbled-snark-verifier`) | `af374b4a5bb5a805ecaea749c61ff446986e8f10` |
-| Toolchain | Linux/WSL2, Python 3.12, Node 22, Rust `1.100.1` |
+| Toolchain | Linux/WSL2 & `ubuntu-latest`, Python 3.12, Node 22, Rust `1.100.1` |
 
 ---
 
@@ -112,20 +115,19 @@ Every component charge is reconciled **once** (no double counting); accounting s
 
 - **Historical V44 conditional ledger estimate**: `1,074,101,168 B` (measured full verifier is **`-17,826,928 B` smaller**).
 - **100 MB aspiration**: Not met (`1,056.27 MB = 10.56×` the `100 MB` aspiration; BLAKE3 Merkle and R1CS matrix discharge account for `76.3%` of total ciphertext).
-- **Measured Execution Resources (12 distinct-seed local trials on 3 concurrent shards)**:
-  - Garble time: min `118.2s`, median `367.8s`, max `487.3s`
-  - Evaluate time: median `303.7s`; Gate-trace evaluate time: median `395.7s`
-  - Peak RSS: `1,829,273,600 B` (`1.70 GiB`); Peak live label slots: `4,811,466`; `live_slots_end = 0` on all 12 trials
+- **Measured Execution Resources (12 distinct-seed actual garblings)**:
+  - **Hosted GitHub Actions (`ubuntu-latest`, 4 vCPU dedicated, run `48593436313`, 6 parallel shards)**: garble min `43.3s` / median `56.5s` / max `66.1s`, evaluate median `45.4s`, gate-trace evaluate median `47.3s`, peak RSS `1,790,533,632 B` (`1.67 GiB`), peak live label slots `4,811,466`, `live_slots_end = 0` on all 12 trials; hosted public receipts artifact `pqgc01b-neon-complete-receipts` (ID `16430275041`, `43,669 B`, SHA-256 `6fbab12573a8dab3bb0ba35a88b5e7899e5aab14160ad8402c315244be0083de`, `23/23` `SHA256SUMS` rehashed & 100% matched to local).
+  - **Local WSL2 (3 concurrent shards)**: garble min `118.2s` / median `367.8s` / max `487.3s`, evaluate median `303.7s`, gate-trace evaluate median `395.7s`, peak RSS `1,829,273,600 B` (`1.70 GiB`), peak live label slots `4,811,466`, `live_slots_end = 0` on all 12 trials.
   - All 6 cryptographic controls PASS (`ciphertext_flip`, `ciphertext_truncate`, `ciphertext_extend`, `wrong_input_label`, `wrong_output_commitment`, `cross_session_label`), `seed_replay_exact = true`, `label_material_published = false`.
 
 ---
 
-## Scope, Qualifications & Assessor Finding
+## Scope, Qualifications & V48 Assessor Closure (`EVIDENCE_COMPLETE`)
 
 1. **Retained V26/V38 Shared-Top Merkle Qualification**: Shared-top BLAKE3 Merkle acceptance implies all original native cap equalities; the converse requires absence of differing colliding BLAKE3 preimages (demonstrated by the 16-bit truncated BLAKE3 toy-collision control: `independent_cap_accept = true`, `shared_top_accept = false`, and `shared === independent` on all 12 real-proof cases).
-2. **Security Qualifications (all remain `false`)**: `post_quantum: false`, `malicious_garbling: false`, `evaluator_label_acquisition: false`, `production: false`.
-3. **Unmodified `evidence.py` Line 138 Contract Contradiction on `full_composition`**:
-   - `integrations/flock-gym/neon/EVIDENCE.md:96` specifies: *"An `inherited_reject` case sets the inherited flag false while the **new** predicates remain true"*.
-   - `integrations/flock-gym/neon/stages.json` puts all 10 predicates (6 inherited conjuncts of `prior_acceptance` + 4 new predicates) into `full_composition.required_predicates`.
-   - `integrations/flock-gym/neon/evidence.py:138` enforces `need(not prior and all(flags), "inherited predicate bypass")` across **all** keys in `predicate_values`, which for `full_composition` is algebraically unsatisfiable (`prior == transcript ∧ zerocheck ∧ matrix ∧ ring_switch ∧ merged ∧ assist` ⇒ `all(flags) → prior`, so `¬prior ∧ all(flags) ≡ ⊥`).
-   - In compliance with access/assessor integrity rules, `evidence.py` was **not** modified to bypass this check. Unmodified `neon_gym.py assess` passes baseline + Stage 1 + Stage 2 cleanly and rejects Stage 3's honest `inherited_reject` record with `inherited predicate bypass` (leaving unmodified `assess` at `BLOCKED` until `evidence.py:138` is scoped to new predicates per `EVIDENCE.md:96`).
+2. **Security Qualifications (all remain `false`)**: `post_quantum: false`, `malicious_garbling: false`, `evaluator_label_acquisition: false`, `production: false`, `execution_authenticated: false`, `security_qualified: false`, `label_material_published: false`.
+3. **V48 Assessor Closure & Physical Acceptance Partition (`ae0c12dd166ec2b513a53059ff6b19fbd1883206`)**:
+   - Confirmed directly against `connect_zerocheck_v42.mjs:52`, `connect_lincheck_v43.mjs:62`, and `pqgc01b_neon_complete_garble.rs:878-1041` that Stage 2's combined acceptance wire (`out[132179]`, i.e., `prior_acceptance` for `full_composition`) is the exact conjunction of the six inherited predicates (`transcript[33861]`, `zerocheck[33862]`, `matrix[65993]`, `ring_switch[66125]`, `merged[132178]`, `assist[132177]`), and `final_accept` (`out[133339]`) is the conjunction of `out[132179]` with the four newly introduced predicates (`public_binding[133337]`, `inner_sum[133332]`, `merkle[133336]`, `parser[133338]`).
+   - Under explicit V48 authorization, `stages.json`, `evidence.py`, `EVIDENCE.md`, and `test_evidence.py` register this partition explicitly, enforce `prior_acceptance == AND(inherited)`, `transcript_acceptance == predicate_values["transcript"]`, `acceptance == prior_acceptance AND AND(new)`, and `inherited_reject: (not prior_acceptance) AND AND(new)` (preserving Stage 1 and Stage 2 semantics unchanged), and verify all `2^10 = 1,024` combinations exhaustively (`26/26` gym tests pass locally and in hosted CI run `48727556382`, artifact `16493136329`, SHA-256 `1da58a99…28fc`).
+   - Running the corrected assessor on the original, unaltered Manifest B (`bb5833f533af85ba08cb356bdcf6379129fe109e83338caf16e194c8e2cdd788`) and genuine hosted receipts from run `48593436313` (measured producer `8cf5c2d17bdf682cdc9b2eed3d5a4bcb3be8f131`) returns **`status: "EVIDENCE_COMPLETE"`** (exit `0`, `manifest_files_checked: 28`, `missing: []`, `execution_authenticated: false`, `security_qualified: false`; full certification receipt in `final-certification-receipt.json`).
+   - **Changed Scope Statement**: Zero verifier circuits, native harnesses, fixture decisions, or measured garbling totals changed (`1,290,617,878` gates, `66,017,140` ANDs, `1,056,274,240 B` ciphertext, expanded netlist SHA-256 `45904fc7…3425` remain intact). Historical V44 (`97bab2b4`) and original Neon handoff (`8d97bcdd`) archives remain preserved at their existing Git pins.
