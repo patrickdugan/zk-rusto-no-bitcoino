@@ -1,0 +1,387 @@
+{
+  "schema": "pqgc02-p1-protocol-study/v1",
+  "status": "NATIVE_PROVER_VERIFIED_PLUS_ACCOUNTING_SCREENS",
+  "producer_commit": "d5050a6baaccec3270c0609dd74c9f8d75dd5f24",
+  "common_workload": {
+    "compressions": 256,
+    "rng_seed": "0xC0DE_001B",
+    "m": 22,
+    "r1cs_and_constraints": 2636288,
+    "registry_digest_sha256": "fa5c1de6b16dac27f12145d2cac8ccc5d5daa685c9d9cc5afc8681ebc85b6aa6",
+    "workload_inputs_sha256": "6dc90af071c8912ae2a29e08886b566953a2de32a5555378a0cbc3208ac3fe14"
+  },
+  "shipped_profiles": [
+    {
+      "name": "Slim",
+      "cohort": "128-bit work-normalized Johnson (V48 incumbent)",
+      "status": "NATIVE_MEASURED_AND_ACCOUNTING_SCREEN",
+      "m": 22,
+      "initial_k": 6,
+      "l0_active_lanes": 46,
+      "log_inv_rates": [
+        2,
+        4,
+        6
+      ],
+      "queries": [
+        119,
+        60,
+        41
+      ],
+      "query_grinding_bits": [
+        16,
+        16,
+        16
+      ],
+      "setup_ns": 7393726091,
+      "prove_ns": 9839660092,
+      "verify_ns": 1077802343,
+      "proof_bytes": 170212,
+      "commitment_cap_bytes": 2048,
+      "honest_verified": true,
+      "corrupted_rejected": true,
+      "native_merkle_leaf_calls": 220,
+      "native_merkle_leaf_compressions": 1832,
+      "native_merkle_pair_calls": 1059,
+      "native_gf128_muls": 267529,
+      "native_gf128_invs": 425,
+      "accounting_screen_f6_primitives": {
+        "fixed_core_ands": 27900000,
+        "pcs_v37_v32_ands": 6391480,
+        "pcs_merkle_ands": 28087024,
+        "total_ands": 62378504,
+        "ciphertext_bytes_16": 998056064
+      }
+    },
+    {
+      "name": "Fast",
+      "cohort": "128-bit work-normalized Johnson (rate 1/2)",
+      "status": "NATIVE_MEASURED_AND_ACCOUNTING_SCREEN",
+      "m": 22,
+      "initial_k": 6,
+      "l0_active_lanes": 46,
+      "log_inv_rates": [
+        1,
+        2,
+        4
+      ],
+      "queries": [
+        244,
+        119,
+        60
+      ],
+      "query_grinding_bits": [
+        16,
+        16,
+        16
+      ],
+      "setup_ns": 2533976230,
+      "prove_ns": 8856584383,
+      "verify_ns": 1529179717,
+      "proof_bytes": 287868,
+      "commitment_cap_bytes": 4096,
+      "honest_verified": true,
+      "corrupted_rejected": true,
+      "native_merkle_leaf_calls": 423,
+      "native_merkle_leaf_compressions": 3644,
+      "native_merkle_pair_calls": 1090,
+      "native_gf128_muls": 306964,
+      "native_gf128_invs": 425,
+      "accounting_screen_f6_primitives": {
+        "fixed_core_ands": 27900000,
+        "pcs_v37_v32_ands": 12739063,
+        "pcs_merkle_ands": 46151072,
+        "total_ands": 86790135,
+        "ciphertext_bytes_16": 1388642160
+      }
+    },
+    {
+      "name": "Slim100",
+      "cohort": "100-bit work-normalized Johnson (rate 1/4)",
+      "status": "NATIVE_MEASURED_AND_ACCOUNTING_SCREEN",
+      "m": 22,
+      "initial_k": 6,
+      "l0_active_lanes": 46,
+      "log_inv_rates": [
+        2,
+        3,
+        4
+      ],
+      "queries": [
+        90,
+        60,
+        45
+      ],
+      "query_grinding_bits": [
+        16,
+        16,
+        16
+      ],
+      "setup_ns": 4914167297,
+      "prove_ns": 9908033774,
+      "verify_ns": 1397633093,
+      "proof_bytes": 140028,
+      "commitment_cap_bytes": 2048,
+      "honest_verified": true,
+      "corrupted_rejected": true,
+      "native_merkle_leaf_calls": 195,
+      "native_merkle_leaf_compressions": 1500,
+      "native_merkle_pair_calls": 780,
+      "native_gf128_muls": 261472,
+      "native_gf128_invs": 425,
+      "accounting_screen_f6_primitives": {
+        "fixed_core_ands": 27900000,
+        "pcs_v37_v32_ands": 5245245,
+        "pcs_merkle_ands": 22260416,
+        "total_ands": 55405661,
+        "ciphertext_bytes_16": 886490576
+      }
+    },
+    {
+      "name": "Fast100",
+      "cohort": "100-bit work-normalized Johnson (rate 1/2, 0 PoW)",
+      "status": "NATIVE_MEASURED_AND_ACCOUNTING_SCREEN",
+      "m": 22,
+      "initial_k": 6,
+      "l0_active_lanes": 46,
+      "log_inv_rates": [
+        1,
+        2,
+        4
+      ],
+      "queries": [
+        218,
+        106,
+        53
+      ],
+      "query_grinding_bits": [
+        0,
+        0,
+        0
+      ],
+      "setup_ns": 3094377477,
+      "prove_ns": 6143501626,
+      "verify_ns": 1609267659,
+      "proof_bytes": 258732,
+      "commitment_cap_bytes": 4096,
+      "honest_verified": true,
+      "corrupted_rejected": true,
+      "native_merkle_leaf_calls": 377,
+      "native_merkle_leaf_compressions": 3252,
+      "native_merkle_pair_calls": 972,
+      "native_gf128_muls": 298462,
+      "native_gf128_invs": 425,
+      "accounting_screen_f6_primitives": {
+        "fixed_core_ands": 27900000,
+        "pcs_v37_v32_ands": 11368867,
+        "pcs_merkle_ands": 41542944,
+        "total_ands": 80811811,
+        "ciphertext_bytes_16": 1292988976
+      }
+    },
+    {
+      "name": "Secure",
+      "cohort": "120-bit proven UDR (no Johnson conjecture)",
+      "status": "NATIVE_MEASURED_AND_ACCOUNTING_SCREEN",
+      "m": 22,
+      "initial_k": 6,
+      "l0_active_lanes": 46,
+      "log_inv_rates": [
+        1,
+        2,
+        5
+      ],
+      "queries": [
+        298,
+        187,
+        131
+      ],
+      "query_grinding_bits": [
+        0,
+        0,
+        0
+      ],
+      "setup_ns": 2770164841,
+      "prove_ns": 6475327961,
+      "verify_ns": 1690813374,
+      "proof_bytes": 367948,
+      "commitment_cap_bytes": 8192,
+      "honest_verified": true,
+      "corrupted_rejected": true,
+      "native_merkle_leaf_calls": 616,
+      "native_merkle_leaf_compressions": 4848,
+      "native_merkle_pair_calls": 914,
+      "native_gf128_muls": 338908,
+      "native_gf128_invs": 425,
+      "accounting_screen_f6_primitives": {
+        "fixed_core_ands": 27900000,
+        "pcs_v37_v32_ands": 16953846,
+        "pcs_merkle_ands": 60474688,
+        "total_ands": 105328534,
+        "ciphertext_bytes_16": 1685256544
+      }
+    }
+  ],
+  "custom_ultraslim_candidates": [
+    {
+      "name": "P1-UltraSlim-R16-K6",
+      "cohort": "128-bit work-normalized Johnson (exact Slim soundness formula, custom high-rate/small-leaf)",
+      "status": "ACCOUNTING_ONLY_SOUNDNESS_VALIDATED",
+      "m": 22,
+      "initial_k": 6,
+      "l0_active_lanes": 46,
+      "log_inv_rates": [
+        4,
+        6,
+        7
+      ],
+      "log_msg_cols": [
+        9,
+        6,
+        3
+      ],
+      "queries": [
+        60,
+        41,
+        35
+      ],
+      "query_grinding_bits": [
+        16,
+        16,
+        16
+      ],
+      "min_work_normalized_query_bits": 128.2,
+      "l0_codeword_mib": 5.75,
+      "merkle_leaf_compressions": 1024,
+      "merkle_parent_compressions": 862,
+      "accounting_screen_f6_primitives": {
+        "fixed_core_ands": 27900000,
+        "pcs_v37_v32_ands": 3575546,
+        "pcs_merkle_ands": 19622688,
+        "total_ands": 51098234,
+        "ciphertext_bytes_16": 817571744,
+        "meets_bronze_1gb_accounting": true
+      }
+    },
+    {
+      "name": "P1-UltraSlim-R64-K6",
+      "cohort": "128-bit work-normalized Johnson (exact Slim soundness formula, custom high-rate/small-leaf)",
+      "status": "ACCOUNTING_ONLY_SOUNDNESS_VALIDATED",
+      "m": 22,
+      "initial_k": 6,
+      "l0_active_lanes": 46,
+      "log_inv_rates": [
+        6,
+        7,
+        8
+      ],
+      "log_msg_cols": [
+        9,
+        6,
+        3
+      ],
+      "queries": [
+        41,
+        35,
+        32
+      ],
+      "query_grinding_bits": [
+        16,
+        16,
+        16
+      ],
+      "min_work_normalized_query_bits": 128.2,
+      "l0_codeword_mib": 23.0,
+      "merkle_leaf_compressions": 760,
+      "merkle_parent_compressions": 858,
+      "accounting_screen_f6_primitives": {
+        "fixed_core_ands": 27900000,
+        "pcs_v37_v32_ands": 2657278,
+        "pcs_merkle_ands": 16859584,
+        "total_ands": 47416862,
+        "ciphertext_bytes_16": 758669792,
+        "meets_bronze_1gb_accounting": true
+      }
+    },
+    {
+      "name": "P1-UltraSlim-R16-K4",
+      "cohort": "128-bit work-normalized Johnson (exact Slim soundness formula, custom high-rate/small-leaf)",
+      "status": "ACCOUNTING_ONLY_SOUNDNESS_VALIDATED",
+      "m": 22,
+      "initial_k": 4,
+      "l0_active_lanes": 12,
+      "log_inv_rates": [
+        4,
+        6,
+        7
+      ],
+      "log_msg_cols": [
+        11,
+        7,
+        3
+      ],
+      "queries": [
+        60,
+        41,
+        35
+      ],
+      "query_grinding_bits": [
+        16,
+        16,
+        16
+      ],
+      "min_work_normalized_query_bits": 128.2,
+      "l0_codeword_mib": 6.0,
+      "merkle_leaf_compressions": 484,
+      "merkle_parent_compressions": 1023,
+      "accounting_screen_f6_primitives": {
+        "fixed_core_ands": 27900000,
+        "pcs_v37_v32_ands": 2284226,
+        "pcs_merkle_ands": 15763920,
+        "total_ands": 45948146,
+        "ciphertext_bytes_16": 735170336,
+        "meets_bronze_1gb_accounting": true
+      }
+    },
+    {
+      "name": "P1-UltraSlim-R64-K4",
+      "cohort": "128-bit work-normalized Johnson (exact Slim soundness formula, custom high-rate/small-leaf)",
+      "status": "ACCOUNTING_ONLY_SOUNDNESS_VALIDATED",
+      "m": 22,
+      "initial_k": 4,
+      "l0_active_lanes": 12,
+      "log_inv_rates": [
+        6,
+        7,
+        8
+      ],
+      "log_msg_cols": [
+        11,
+        7,
+        3
+      ],
+      "queries": [
+        41,
+        35,
+        32
+      ],
+      "query_grinding_bits": [
+        16,
+        16,
+        16
+      ],
+      "min_work_normalized_query_bits": 128.2,
+      "l0_codeword_mib": 24.0,
+      "merkle_leaf_compressions": 391,
+      "merkle_parent_compressions": 975,
+      "accounting_screen_f6_primitives": {
+        "fixed_core_ands": 27900000,
+        "pcs_v37_v32_ands": 1774876,
+        "pcs_merkle_ands": 14296168,
+        "total_ands": 43971044,
+        "ciphertext_bytes_16": 703536704,
+        "meets_bronze_1gb_accounting": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "pqgc02-runtime/v1",
+  "runner": "wsl2-ubuntu-24.04-ryzen-ai-9-365-4t",
+  "os": "Linux WSL2 Ubuntu 24.04 x86_64",
+  "cpu": "AMD Ryzen AI 9 365 w/ Radeon 880M (AES-NI, VAES, AVX-512, SHA-NI, GFNI)",
+  "threads": 4,
+  "ram_budget_bytes": 8589934592,
+  "node_version": "v22.16.0",
+  "rust_version": "1.100.1",
+  "python_version": "3.12.3",
+  "execution_policy": "Single candidate executed uncontended at a time under RAYON_NUM_THREADS=4 with fresh OsRng seeds per trial; temporary .ct files buffered in /dev/shm tmpfs and removed after each trial."
+}

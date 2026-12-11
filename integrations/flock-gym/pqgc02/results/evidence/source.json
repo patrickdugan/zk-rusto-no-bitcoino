@@ -1,0 +1,15 @@
+{
+  "schema": "pqgc02-source-pins/v1",
+  "baseline_archive_commit": "0af4c49a9205747814c8684912e68bbb2856e9cb",
+  "baseline_producer_commit": "8cf5c2d17bdf682cdc9b2eed3d5a4bcb3be8f131",
+  "flock_commit": "d5050a6baaccec3270c0609dd74c9f8d75dd5f24",
+  "trace05b_commit": "795666a6ab0912b876aad3ef35b7f9dc187574dc",
+  "gsv_rev": "af374b4a5bb5a805ecaea749c61ff446986e8f10",
+  "candidate_freeze_commit": "d878c63dbcb466d0f6d5885502a76219645554a6",
+  "confirmation_reveal_commit": "a48293917f8080a776edd856e1327e01177a3be6",
+  "entrants_dir": "integrations/flock-gym/pqgc02/entrants",
+  "protocol_screens": [
+    "integrations/flock-gym/pqgc02/entrants/round2_protocol/p1-protocol-study.json",
+    "integrations/flock-gym/pqgc02/entrants/round2_protocol/p2-p5-protocol-screens.json"
+  ]
+}

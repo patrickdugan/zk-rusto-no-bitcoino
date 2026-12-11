@@ -1,0 +1,35 @@
+name: PQGC-02 neon results verification
+on:
+  push:
+    branches: ['research/pqgc02-*']
+    paths: ['integrations/flock-gym/pqgc02/**', '.github/workflows/pqgc02-neon-results.yml']
+  pull_request:
+    paths: ['integrations/flock-gym/pqgc02/**', '.github/workflows/pqgc02-neon-results.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  entrants-and-results:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify PQGC-02 entrant certificates, ledgers and scored results
+        run: |
+          set -euo pipefail
+          d=integrations/flock-gym/pqgc02
+          node "$d/tournament.mjs" audit
+          node "$d/tournament.mjs" selftest
+          python3 "$d/verify_bundle.py"
+          if [ -f "$d/entrants/verify_entrants.mjs" ]; then
+            node "$d/entrants/verify_entrants.mjs"
+          fi
+          if [ -f "$d/results/verify_results.mjs" ]; then
+            node "$d/results/verify_results.mjs"
+          fi

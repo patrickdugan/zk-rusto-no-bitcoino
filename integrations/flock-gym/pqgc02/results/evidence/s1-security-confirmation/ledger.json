@@ -1,0 +1,61 @@
+{
+  "arm": "S1",
+  "bytes_per_and": 32,
+  "expanded_netlist_sha256": "ec49545782dc56e12ff034da70475c7c476f5de6d46ef33c422c6aa4675e48fa",
+  "gates": 1230788482,
+  "ands": 63356851,
+  "ciphertext_bytes": 2027419232,
+  "mul_stats": {
+    "gates": 23809,
+    "ands": 633
+  },
+  "word_mul_counts": {
+    "matrix": 30802,
+    "ring_switch": 828,
+    "merged_assist": 3832
+  },
+  "ledger": [
+    {
+      "id": "v43_prefix_transcript_zerocheck_lincheck",
+      "gates": 37133440,
+      "ands": 5140640,
+      "ciphertext_bytes": 164500480
+    },
+    {
+      "id": "v44_matrix_discharge_and_conjunction",
+      "gates": 753203823,
+      "ands": 19497794,
+      "ciphertext_bytes": 623929408
+    },
+    {
+      "id": "stage1_ring_switch_ab_c_and_conjunction",
+      "gates": 19862361,
+      "ands": 524380,
+      "ciphertext_bytes": 16780160
+    },
+    {
+      "id": "stage2_merged_multipoint_anchor_and_conjunction",
+      "gates": 107733081,
+      "ands": 2426040,
+      "ciphertext_bytes": 77633280
+    },
+    {
+      "id": "stage3_v37_split_f256_inner_arithmetic",
+      "gates": 139437089,
+      "ands": 6725405,
+      "ciphertext_bytes": 215212960
+    },
+    {
+      "id": "stage3_v38_shared_top_blake3_merkle_and_conjunction",
+      "gates": 173368173,
+      "ands": 29025438,
+      "ciphertext_bytes": 928814016
+    },
+    {
+      "id": "stage3_public_policy_initcap_shape_and_final_conjunction",
+      "gates": 50515,
+      "ands": 17154,
+      "ciphertext_bytes": 548928
+    }
+  ]
+}

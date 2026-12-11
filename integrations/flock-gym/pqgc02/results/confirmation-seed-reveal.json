@@ -1,0 +1,60 @@
+{
+  "schema": "pqgc02-confirmation-seed-reveal/v1",
+  "frozen_candidates": [
+    "d878c63dbcb466d0f6d5885502a76219645554a6"
+  ],
+  "frozen_ci_runs": {
+    "pqgc02_tournament_gym": 48790084903,
+    "pqgc02_neon_results_verification": 48790085256,
+    "rust_ci": 48790084986
+  },
+  "derivation": "u64_le(SHA256('pqgc02-fresh-confirmation-reveal/v1:' || frozen_commit || ':' || k)[0..8]) for k in 0..3",
+  "fresh_honest_cases": [
+    {
+      "id": "fresh_honest_0",
+      "index": 0,
+      "seed_formula": "SHA256('pqgc02-fresh-confirmation-reveal/v1:d878c63dbcb466d0f6d5885502a76219645554a6:0')[0..8]"
+    },
+    {
+      "id": "fresh_honest_1",
+      "index": 1,
+      "seed_formula": "SHA256('pqgc02-fresh-confirmation-reveal/v1:d878c63dbcb466d0f6d5885502a76219645554a6:1')[0..8]"
+    },
+    {
+      "id": "fresh_honest_2",
+      "index": 2,
+      "seed_formula": "SHA256('pqgc02-fresh-confirmation-reveal/v1:d878c63dbcb466d0f6d5885502a76219645554a6:2')[0..8]"
+    },
+    {
+      "id": "fresh_honest_3",
+      "index": 3,
+      "seed_formula": "SHA256('pqgc02-fresh-confirmation-reveal/v1:d878c63dbcb466d0f6d5885502a76219645554a6:3')[0..8]"
+    }
+  ],
+  "fresh_reject_cases": [
+    {
+      "id": "fresh_reject_matrix_0",
+      "parent": "fresh_honest_0",
+      "category": "matrix_endpoint",
+      "mutation": "lincheck.z_partial[3].lo ^= 1 + transcript regrind from lc_skip"
+    },
+    {
+      "id": "fresh_reject_ring_switch_1",
+      "parent": "fresh_honest_1",
+      "category": "ring_switch_endpoint",
+      "mutation": "pcs_open.ring_switches[1].s_hat_v[5].lo ^= 1 + transcript regrind from ring_r_1"
+    },
+    {
+      "id": "fresh_reject_inner_sum_2",
+      "parent": "fresh_honest_2",
+      "category": "inner_sum",
+      "mutation": "pcs_open.inner.ligerito.final_proof.yr[3].lo ^= 1 + transcript regrind 106..109"
+    },
+    {
+      "id": "fresh_reject_merkle_3",
+      "parent": "fresh_honest_3",
+      "category": "merkle_path",
+      "mutation": "repaired L2 opened_rows[0][0]+1, opened_rows[1][0]+delta1 preserving enforced_2 & inner_sum=true while merkle=false"
+    }
+  ]
+}
