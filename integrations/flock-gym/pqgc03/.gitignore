@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.ct
+*.part
+*.sqlite3*
+*.bin
+spool/
+generated/
