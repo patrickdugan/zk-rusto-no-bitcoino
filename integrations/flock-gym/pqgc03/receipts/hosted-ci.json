@@ -1,0 +1,161 @@
+{
+  "schema": "pqgc03-hosted-verification/v1",
+  "commit": "26e435468bfa0f129686bf2ee97dff7116d50c11",
+  "implementation_commit": "876f6df5a400c0600bded5123a3c4bb62bfe29bd",
+  "core_sha256": "1ff592b5bc6b6a5acf0b3868e8c0eac4392528bec2ee2be4edcd8185a79b99e8",
+  "verified_push_runs": [
+    {
+      "id": 48899103668,
+      "name": "Rust CI",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 1792,
+      "jobs_url": "https://api.github.com/repos/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48899103668/jobs",
+      "logs_url": "https://api.github.com/repos/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48899103668/logs",
+      "workflow_id": 392616634
+    },
+    {
+      "id": 48899103685,
+      "name": "PQGC-03 production integration",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 3,
+      "jobs_url": "https://api.github.com/repos/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48899103685/jobs",
+      "logs_url": "https://api.github.com/repos/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48899103685/logs",
+      "workflow_id": 450500130
+    }
+  ],
+  "pull_request_runs": [
+    {
+      "id": 48899110338,
+      "name": "Rust CI",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 1793,
+      "jobs_url": "https://api.github.com/repos/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48899110338/jobs",
+      "logs_url": "https://api.github.com/repos/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48899110338/logs",
+      "workflow_id": 392616634
+    },
+    {
+      "id": 48899110346,
+      "name": "PQGC-03 production integration",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 4,
+      "jobs_url": "https://api.github.com/repos/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48899110346/jobs",
+      "logs_url": "https://api.github.com/repos/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48899110346/logs",
+      "workflow_id": 450500130
+    }
+  ],
+  "python_tests": {
+    "run": 49,
+    "passed": 49,
+    "skipped": 0
+  },
+  "rust_helper_tests": {
+    "run": 6,
+    "passed": 6,
+    "method": "rustc --edition=2021 --test, executed through Python test wrapper"
+  },
+  "synthetic_transport_benchmark": {
+    "admission_state": "SYNTHETIC_TRANSPORT_VERIFIED",
+    "chunk_bytes": 4194304,
+    "chunk_count": 242,
+    "ciphertext_bytes": 1013709616,
+    "ciphertext_sha256": "8d13d7a02435dc8a075528bcd470d315f1be0b250642601a252b03799b008d32",
+    "fresh_full_garbling": false,
+    "full_file_rehashed": true,
+    "interrupted_after_bytes": 8388621,
+    "manifest_bytes": 26943,
+    "manifest_sha256": "812850f65e9d5707865205cf6cd38c68a6f41c626e91c73a129f34adefce43bb",
+    "peak_rss_bytes": 49635328,
+    "profile_id": "F6",
+    "profile_netlist_sha256": "ec49545782dc56e12ff034da70475c7c476f5de6d46ef33c422c6aa4675e48fa",
+    "recorded_at_utc": "2026-12-11T23:35:58.527634+00:00",
+    "retired_replay_rejected": true,
+    "retirement_state": "RETIRED",
+    "runtime": {
+      "machine": "x86_64",
+      "python": "3.12.16",
+      "system": "Linux"
+    },
+    "schema": "pqgc03-transport-benchmark/v1",
+    "scope": "synthetic transport only",
+    "security_flags": {
+      "evaluator_label_acquisition": false,
+      "malicious_garbling": false,
+      "post_quantum": false,
+      "production": false
+    },
+    "source_sha256": {
+      "benchmark_transport.py": "7bd0576601239cc77ec9765ac8d8c7c5e73b062cc1205df06cd34f63d1afad07",
+      "pqgc_session.py": "1ff592b5bc6b6a5acf0b3868e8c0eac4392528bec2ee2be4edcd8185a79b99e8"
+    },
+    "status": "PASS",
+    "synthetic_handoff_rejected": true,
+    "timings": {
+      "independent_rehash_seconds": 1.68737,
+      "materialize_seconds": 8.080167,
+      "pack_seconds": 1.724673,
+      "resumed_receive_seconds": 7.351434
+    },
+    "verified_resume_offset": 8388608
+  },
+  "prior_failure": {
+    "commit": "876f6df5a400c0600bded5123a3c4bb62bfe29bd",
+    "run_id": 48898902331,
+    "reason": "Default shallow checkout lacked frozen history for tournament audit; fixed with actions/checkout fetch-depth: 0."
+  },
+  "scope": "Transport, public export helper, and preserved receipts. Generated full GSV runner has not been built or fully garbled in this task.",
+  "espressovm_adapter": {
+    "commit": "bbc98a0f323f506fc5b92e372a4530a66bbab9f1",
+    "pull_request": "https://github.com/patrickdugan/EspressoVM/pull/2",
+    "source": "https://github.com/patrickdugan/EspressoVM/blob/bbc98a0f323f506fc5b92e372a4530a66bbab9f1/src/espressovm/artifact_admission.py",
+    "python_suite": {
+      "total": 41,
+      "new_adapter_tests": 16,
+      "status": "PASS",
+      "versions": [
+        "3.11",
+        "3.12"
+      ]
+    },
+    "push_run": {
+      "id": 48899432363,
+      "name": "EspressoVM Assurance CI",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 22,
+      "jobs_url": "https://api.github.com/repos/patrickdugan/EspressoVM/actions/runs/48899432363/jobs",
+      "logs_url": "https://api.github.com/repos/patrickdugan/EspressoVM/actions/runs/48899432363/logs",
+      "workflow_id": 447027133
+    },
+    "jobs": [
+      {
+        "id": 150386336806,
+        "name": "lean-formal-verification",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150386337126,
+        "name": "python-assurance (3.12)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150386337221,
+        "name": "native-core31-regtest",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150386337323,
+        "name": "python-assurance (3.11)",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "scope": "Artifact admission; positive client fixtures mocked; real pinned-core negative control; existing Lean and isolated Core31.1 controls preserved. Fresh F6 evaluator-to-settlement execution remains open."
+  }
+}
