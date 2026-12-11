@@ -1,0 +1,38 @@
+name: HeckeFolds HFC-01
+
+on:
+  pull_request:
+    paths:
+      - 'research/heckefolds/hfc01/**'
+      - 'research/heckefolds/hecke.py'
+      - 'research/heckefolds/FRAMEWORK.md'
+      - '.github/workflows/heckefolds-hfc01.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compiler-and-fold-algebra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check compiler, public bindings, folding and state continuity
+        run: python -m unittest discover -s research/heckefolds/hfc01 -p 'test_*.py' -v
+      - name: Replay deterministic examples and receipts
+        run: python -m research.heckefolds.hfc01.study --check research/heckefolds/hfc01/receipt.json
+      - name: Rebuild standalone bundle and verify digests
+        run: |
+          python -m research.heckefolds.hfc01.package_bundle --check
+          sha256sum -c research/heckefolds/hfc01/SHA256SUMS
+      - name: Replay a fresh bundle extraction
+        run: |
+          mkdir /tmp/hfc01-replay
+          tar -xzf research/heckefolds/hfc01/hfc01-bundle.tar.gz -C /tmp/hfc01-replay
+          cd /tmp/hfc01-replay
+          python -m unittest discover -s research/heckefolds/hfc01 -p 'test_*.py' -v
+          python -m research.heckefolds.hfc01.study --check research/heckefolds/hfc01/receipt.json
