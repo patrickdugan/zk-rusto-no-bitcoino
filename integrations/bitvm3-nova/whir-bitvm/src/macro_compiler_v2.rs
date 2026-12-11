@@ -133,11 +133,15 @@ impl FusedMemPathV2 {
             validate_static_mem_inst(inst)?;
             let last = i + 1 == pins.len();
             let next_pc = if last { exit_pc } else { pins[i + 1].pc };
-            if next_pc != inst.next_pc
-                && !(inst.sub_op == MTV2_BRANCH && next_pc == inst.branch_pc)
-            {
+            let is_asserting_branch = inst.sub_op == MTV2_BRANCH
+                && matches!(
+                    inst.flags & 0x0F,
+                    BR_ASSERT_EQ | BR_ASSERT_LE | BR_ASSERT_FALSE
+                );
+            let allows_branch_edge = inst.sub_op == MTV2_BRANCH && !is_asserting_branch;
+            if next_pc != inst.next_pc && !(allows_branch_edge && next_pc == inst.branch_pc) {
                 return Err(format!(
-                    "non-ROM control edge at offset {i}: pc={} -> {next_pc}",
+                    "non-ROM control edge at offset {i}: pc={} -> {next_pc} (asserting_branch={is_asserting_branch})",
                     pin.pc
                 ));
             }
@@ -172,7 +176,9 @@ impl FusedMemPathV2 {
 
     pub fn descriptor_id(&self, opt: MacroOptConfig) -> [u8; 32] {
         let mut h = Sha256::new();
-        h.update(b"WHIR-GPU-ZOO-02/fused-mem-path/v1");
+        h.update(b"WHIR-GPU-ZOO-03/fused-mem-path/v2");
+        h.update(self.program_id);
+        h.update(self.code_root);
         h.update([
             opt.mem_access_aggregation as u8,
             opt.proof_chunk_batching as u8,
@@ -312,6 +318,13 @@ enum ProofStepPlan {
 #[derive(Clone, Debug)]
 pub struct CompiledMacroPlan {
     pub opt: MacroOptConfig,
+    /// ZOO-03 path/plan cryptographic binding fields (fail-closed in encoder & circuit synthesis).
+    pub program_id: [u8; 32],
+    pub code_root: [u8; 32],
+    pub start_step: u32,
+    pub path_len: usize,
+    pub path_descriptor_id: [u8; 32],
+    pub plan_digest: [u8; 32],
     mem_steps: Vec<MemStepPlan>,
     final_mem_flushes: Vec<u32>,
     proof_steps: Vec<ProofStepPlan>,
@@ -321,6 +334,68 @@ pub struct CompiledMacroPlan {
     pub total_proof_merkle_openings: usize,
     pub proof_batched_reads: usize,
     pub proof_batches: usize,
+}
+
+fn compute_plan_digest(
+    path_descriptor_id: &[u8; 32],
+    mem_steps: &[MemStepPlan],
+    final_mem_flushes: &[u32],
+    proof_steps: &[ProofStepPlan],
+) -> [u8; 32] {
+    let mut h = Sha256::new();
+    h.update(b"WHIR-GPU-ZOO-03/compiled-macro-plan/v1");
+    h.update(path_descriptor_id);
+    h.update((mem_steps.len() as u32).to_le_bytes());
+    for ms in mem_steps {
+        match ms {
+            MemStepPlan::None => h.update([0u8]),
+            MemStepPlan::CacheHitRead { addr } => {
+                h.update([1u8]);
+                h.update(addr.to_le_bytes());
+            }
+            MemStepPlan::CacheWrite { addr } => {
+                h.update([2u8]);
+                h.update(addr.to_le_bytes());
+            }
+            MemStepPlan::StaticMerkleLoad { addr, cache_insert } => {
+                h.update([3u8, *cache_insert as u8]);
+                h.update(addr.to_le_bytes());
+            }
+            MemStepPlan::StaticMerkleStore { addr } => {
+                h.update([4u8]);
+                h.update(addr.to_le_bytes());
+            }
+            MemStepPlan::DynamicMerkleOp { flush_addrs } => {
+                h.update([5u8]);
+                h.update((flush_addrs.len() as u32).to_le_bytes());
+                for a in flush_addrs {
+                    h.update(a.to_le_bytes());
+                }
+            }
+        }
+    }
+    h.update((final_mem_flushes.len() as u32).to_le_bytes());
+    for a in final_mem_flushes {
+        h.update(a.to_le_bytes());
+    }
+    h.update((proof_steps.len() as u32).to_le_bytes());
+    for ps in proof_steps {
+        match ps {
+            ProofStepPlan::None => h.update([0u8]),
+            ProofStepPlan::BatchStart { batch_id, batch_len } => {
+                h.update([1u8]);
+                h.update((*batch_id as u32).to_le_bytes());
+                h.update((*batch_len as u32).to_le_bytes());
+            }
+            ProofStepPlan::BatchMember { batch_id, offset } => {
+                h.update([2u8]);
+                h.update((*batch_id as u32).to_le_bytes());
+                h.update((*offset as u32).to_le_bytes());
+            }
+            ProofStepPlan::SingleProofMerkle => h.update([3u8]),
+        }
+    }
+    h.finalize().into()
 }
 
 impl CompiledMacroPlan {
@@ -436,8 +511,21 @@ impl CompiledMacroPlan {
             }
         }
 
+        let path_descriptor_id = path.descriptor_id(opt);
+        let plan_digest = compute_plan_digest(
+            &path_descriptor_id,
+            &mem_steps,
+            &final_mem_flushes,
+            &proof_steps,
+        );
         Self {
             opt,
+            program_id: path.program_id,
+            code_root: path.code_root,
+            start_step: path.start_step,
+            path_len: n,
+            path_descriptor_id,
+            plan_digest,
             mem_steps,
             final_mem_flushes,
             proof_steps,
@@ -448,6 +536,48 @@ impl CompiledMacroPlan {
             proof_batched_reads,
             proof_batches,
         }
+    }
+
+    /// ZOO-03 fail-closed cryptographic path/plan binding verification.
+    /// Rejects any mismatched `program_id`, `code_root`, `start_step`, path length,
+    /// PC/ROM sequence (`path_descriptor_id`), or tampered internal plan schedule (`plan_digest`).
+    pub fn verify_bound_to(&self, path: &FusedMemPathV2) -> Result<(), String> {
+        if self.program_id != path.program_id {
+            return Err("CompiledMacroPlan program_id mismatch against FusedMemPathV2".into());
+        }
+        if self.code_root != path.code_root {
+            return Err("CompiledMacroPlan code_root mismatch against FusedMemPathV2".into());
+        }
+        if self.start_step != path.start_step {
+            return Err(format!(
+                "CompiledMacroPlan start_step {} != FusedMemPathV2 start_step {}",
+                self.start_step, path.start_step
+            ));
+        }
+        if self.path_len != path.len()
+            || self.mem_steps.len() != path.len()
+            || self.proof_steps.len() != path.len()
+        {
+            return Err(format!(
+                "CompiledMacroPlan length {} != FusedMemPathV2 length {}",
+                self.path_len,
+                path.len()
+            ));
+        }
+        let expected_path_id = path.descriptor_id(self.opt);
+        if self.path_descriptor_id != expected_path_id {
+            return Err("CompiledMacroPlan path_descriptor_id mismatch against FusedMemPathV2".into());
+        }
+        let expected_plan_digest = compute_plan_digest(
+            &expected_path_id,
+            &self.mem_steps,
+            &self.final_mem_flushes,
+            &self.proof_steps,
+        );
+        if self.plan_digest != expected_plan_digest {
+            return Err("CompiledMacroPlan internal plan_digest mismatch (tampered schedule)".into());
+        }
+        Ok(())
     }
 
     pub fn witness_bit_len(&self) -> usize {
@@ -477,11 +607,42 @@ pub fn encode_fused_macro_witness_bits(
     mem_before_window: &AuthenticatedMemoryV2,
     tape: &ProofTapeTree,
 ) -> Result<Vec<bool>, String> {
+    plan.verify_bound_to(path)?;
     if witnesses.len() != path.len() {
         return Err("witness length != path length".into());
     }
     let first = &witnesses[0];
     let last = &witnesses[witnesses.len() - 1];
+    if first.prev.program_id != path.program_id || first.prev.code_root != path.code_root {
+        return Err("witness program_id/code_root mismatch against FusedMemPathV2".into());
+    }
+    if first.prev.step_index != path.start_step {
+        return Err(format!(
+            "witness start step_index {} != FusedMemPathV2 start_step {}",
+            first.prev.step_index, path.start_step
+        ));
+    }
+    for (i, w) in witnesses.iter().enumerate() {
+        if w.prev.pc != path.pins[i].pc {
+            return Err(format!(
+                "witness pc {} != FusedMemPathV2 pin pc {} at offset {i}",
+                w.prev.pc, path.pins[i].pc
+            ));
+        }
+        if w.prev.step_index != path.start_step + i as u32 {
+            return Err(format!(
+                "witness step_index {} != expected {} at offset {i}",
+                w.prev.step_index,
+                path.start_step + i as u32
+            ));
+        }
+    }
+    if last.next.pc != path.exit.pc {
+        return Err(format!(
+            "witness exit pc {} != FusedMemPathV2 exit pc {}",
+            last.next.pc, path.exit.pc
+        ));
+    }
     if first.prev.mem_root != mem_before_window.root() {
         return Err("pre-window AuthenticatedMemoryV2 root mismatch".into());
     }
@@ -677,12 +838,15 @@ fn add_u4_const<C: CircuitContext>(c: &mut C, a: &[W; 3], k: u8) -> [W; 4] {
 }
 
 /// Emit the fused `W`-step (`1..=64`) Boolean verifier circuit for `path` under `plan`.
+/// Enforces ZOO-03 fail-closed cryptographic path/plan binding before reading any wire.
 pub fn step_circuit_v2_fused_macro<C: CircuitContext>(
     path: &FusedMemPathV2,
     plan: &CompiledMacroPlan,
     c: &mut C,
     wires: &Vec<WireId>,
 ) -> WireId {
+    plan.verify_bound_to(path)
+        .expect("ZOO-03 fail-closed: CompiledMacroPlan is not bound to FusedMemPathV2");
     assert_eq!(wires.len(), plan.witness_bit_len());
     let mut rd = WireReader::new(wires);
     let entry_sh = rd.digest256();
@@ -1287,16 +1451,153 @@ pub fn step_circuit_v2_fused_macro<C: CircuitContext>(
     ff::and_all_safe(c, &checks)
 }
 
+/// Fallible plain evaluation enforcing ZOO-03 path/plan binding without panicking on mismatch.
+pub fn try_eval_fused_macro_plain(
+    path: &FusedMemPathV2,
+    plan: &CompiledMacroPlan,
+    bits: Vec<bool>,
+) -> Result<(bool, u64), String> {
+    plan.verify_bound_to(path)?;
+    if bits.len() != plan.witness_bit_len() {
+        return Err(format!(
+            "witness bit len {} != plan witness_bit_len {}",
+            bits.len(),
+            plan.witness_bit_len()
+        ));
+    }
+    let r: StreamingResult<_, _, bool> = CircuitBuilder::run_streaming(
+        PlainBitsInV2(bits),
+        ExecuteMode::with_capacity(1 << 20),
+        |c, w| step_circuit_v2_fused_macro(path, plan, c, w),
+    );
+    Ok((r.output_value, r.gate_count.nonfree_gate_count()))
+}
+
 /// Evaluate a fused macro circuit in plain `ExecuteMode` and return `(verdict, nonfree_gates)`.
 pub fn eval_fused_macro_plain(
     path: &FusedMemPathV2,
     plan: &CompiledMacroPlan,
     bits: Vec<bool>,
 ) -> (bool, u64) {
-    let r: StreamingResult<_, _, bool> = CircuitBuilder::run_streaming(
-        PlainBitsInV2(bits),
-        ExecuteMode::with_capacity(1 << 20),
-        |c, w| step_circuit_v2_fused_macro(path, plan, c, w),
-    );
-    (r.output_value, r.gate_count.nonfree_gate_count())
+    try_eval_fused_macro_plain(path, plan, bits)
+        .expect("ZOO-03 fail-closed: path/plan binding or witness length failed")
+}
+
+#[cfg(test)]
+mod zoo03_path_plan_binding_tests {
+    use super::*;
+    use crate::trace_vm::StepKind;
+    use crate::trace_vm_v2::{
+        BR_ASSERT_EQ, InstructionV2, MTV2_BRANCH, MTV2_HALT, MTV2_R_ALU, MTV2_SET_CONST_U0,
+        ProgramImageV2,
+    };
+
+    fn synthetic_test_program() -> ProgramImageV2 {
+        let insts = vec![
+            InstructionV2 {
+                kind: StepKind::MemAndTranscript as u8,
+                sub_op: MTV2_SET_CONST_U0,
+                flags: 0,
+                aux: 0,
+                imm0: 42,
+                imm1: 0,
+                next_pc: 1,
+                branch_pc: 1,
+            },
+            InstructionV2 {
+                kind: StepKind::MemAndTranscript as u8,
+                sub_op: MTV2_SET_CONST_U0,
+                flags: 0,
+                aux: 0,
+                imm0: 99,
+                imm1: 0,
+                next_pc: 2,
+                branch_pc: 2,
+            },
+            InstructionV2 {
+                kind: StepKind::MemAndTranscript as u8,
+                sub_op: MTV2_BRANCH,
+                flags: BR_ASSERT_EQ,
+                aux: 0,
+                imm0: 0,
+                imm1: 0,
+                next_pc: 3,
+                branch_pc: 1, // deliberately distinct from next_pc for asserting-branch test!
+            },
+            InstructionV2 {
+                kind: StepKind::MemAndTranscript as u8,
+                sub_op: MTV2_R_ALU,
+                flags: 0,
+                aux: 0,
+                imm0: 7,
+                imm1: 0,
+                next_pc: 4,
+                branch_pc: 4,
+            },
+            InstructionV2 {
+                kind: StepKind::MemAndTranscript as u8,
+                sub_op: MTV2_HALT,
+                flags: 0,
+                aux: 0,
+                imm0: 0,
+                imm1: 0,
+                next_pc: 4,
+                branch_pc: 4,
+            },
+        ];
+        ProgramImageV2::build(
+            "test/zoo03-binding/v1",
+            "test-profile",
+            [0x11u8; 32],
+            insts,
+            4,
+            0,
+            0,
+            16,
+        )
+    }
+
+    #[test]
+    fn zoo03_rejects_mismatched_path_plan_start_step_opt_and_tampered_digest() {
+        let prog = synthetic_test_program();
+        let path_a = FusedMemPathV2::checked(&prog, prog.program_id, 0, &[0, 1], 2).unwrap();
+        let path_b = FusedMemPathV2::checked(&prog, prog.program_id, 0, &[1, 2], 3).unwrap();
+        let path_shifted = FusedMemPathV2::checked(&prog, prog.program_id, 5, &[0, 1], 2).unwrap();
+
+        let plan_a = CompiledMacroPlan::compile(&path_a, MacroOptConfig::FULL);
+        assert!(plan_a.verify_bound_to(&path_a).is_ok());
+
+        // 1. Mismatched PC sequence of identical width MUST fail!
+        assert!(plan_a.verify_bound_to(&path_b).is_err());
+        assert!(try_eval_fused_macro_plain(&path_b, &plan_a, vec![false; plan_a.witness_bit_len()]).is_err());
+
+        // 2. Mismatched start_step MUST fail!
+        assert!(plan_a.verify_bound_to(&path_shifted).is_err());
+
+        // 3. Mismatched program_id / code_root MUST fail!
+        let mut bad_prog_path = path_a.clone();
+        bad_prog_path.program_id[0] ^= 1;
+        assert!(plan_a.verify_bound_to(&bad_prog_path).is_err());
+        let mut bad_code_path = path_a.clone();
+        bad_code_path.code_root[0] ^= 1;
+        assert!(plan_a.verify_bound_to(&bad_code_path).is_err());
+
+        // 4. Mismatched MacroOptConfig produces distinct descriptor_id & plan_digest!
+        let plan_fused_only = CompiledMacroPlan::compile(&path_a, MacroOptConfig::FUSED_ONLY);
+        assert_ne!(plan_a.path_descriptor_id, plan_fused_only.path_descriptor_id);
+        assert_ne!(plan_a.plan_digest, plan_fused_only.plan_digest);
+
+        // 5. Tampered plan_digest MUST fail!
+        let mut tampered_plan = plan_a.clone();
+        tampered_plan.plan_digest[0] ^= 0xFF;
+        assert!(tampered_plan.verify_bound_to(&path_a).is_err());
+
+        // 6. Asserting branch taking `branch_pc != next_pc` MUST be rejected at `FusedMemPathV2::checked`!
+        assert!(
+            FusedMemPathV2::checked(&prog, prog.program_id, 0, &[1, 2], 1).is_err(),
+            "asserting branch taking branch_pc must be rejected cleanly without panic"
+        );
+        // Valid fallthrough (`2 -> 3`) succeeds!
+        assert!(FusedMemPathV2::checked(&prog, prog.program_id, 0, &[1, 2], 3).is_ok());
+    }
 }

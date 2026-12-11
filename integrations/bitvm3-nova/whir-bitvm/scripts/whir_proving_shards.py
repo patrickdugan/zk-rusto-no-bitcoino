@@ -542,9 +542,20 @@ class ProcessTreeMemoryEnforcer:
                             self.gpu_vram_samples += 1
                             self.peak_gpu_vram_used_mib = max(self.peak_gpu_vram_used_mib, used_mib)
                             self.peak_gpu_vram_delta_mib = max(self.peak_gpu_vram_delta_mib, delta_mib)
-                        if self.vram_cap_mib is not None and (
-                            delta_mib > self.vram_cap_mib or used_mib > self.vram_cap_mib
-                        ):
+                        total_mib = int(g.get("total_vram_mib", 0))
+                        ext_vram_lease = bool(os.environ.get("VRAMORAMA_LEASE"))
+                        spill_breach = total_mib > 0 and used_mib > (total_mib - 256)
+                        if ext_vram_lease:
+                            # Under a host-level vramorama lease, nvidia-smi reports card-wide usage across
+                            # co-scheduled Windows leases while the Rust prover still enforces --vram-cap-mib
+                            # per-process; guard against card-wide spill without false aborts from peers.
+                            breached = spill_breach
+                        else:
+                            breached = (
+                                self.vram_cap_mib is not None
+                                and (delta_mib > self.vram_cap_mib or used_mib > self.vram_cap_mib)
+                            )
+                        if breached:
                             msg = (
                                 f"GPU VRAM usage (used={used_mib} MiB, delta={delta_mib} MiB) exceeded hard cap "
                                 f"({self.vram_cap_mib} MiB)"
@@ -2698,6 +2709,478 @@ def cmd_prove_auction(args: argparse.Namespace) -> Dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
+# Subcommand 2c: `prove-ledger-v2` — SHZ-AUCTION-02 Field-Native Clearing Ledger
+# ---------------------------------------------------------------------------
+
+LEDGER_V2_VARIANTS = (
+    "v1_sha256_repaired",
+    "v2_p2fills_shastate",
+    "v3_p2state_direct",
+    "v4_p2_sorted",
+    "v5_p2_sorted_btc",
+)
+
+
+def validate_ledger_v2_continuity(
+    *,
+    variant: str,
+    workload: Dict[str, Any],
+    total_fills: int,
+    chunk_size: int,
+    epoch_id: int,
+    shard_colds: Sequence[Dict[str, Any]],
+    require_chained_state: bool = True,
+) -> Dict[str, Any]:
+    """Fail-closed continuity check across SHZ-AUCTION-02 clearing-ledger-v2 shards."""
+    if variant not in LEDGER_V2_VARIANTS:
+        raise ValueError(f"unknown ledger-v2 variant '{variant}'")
+    if total_fills <= 0 or total_fills % chunk_size != 0:
+        raise ValueError(f"total_fills ({total_fills}) must be divisible by chunk_size ({chunk_size})")
+    expected_shards = total_fills // chunk_size
+    if len(shard_colds) != expected_shards:
+        raise ValueError(f"expected {expected_shards} shard cold verdicts, got {len(shard_colds)}")
+    fills = workload["fills"][:total_fills]
+    if len(fills) != total_fills:
+        raise ValueError(f"workload only has {len(fills)} fills, requested {total_fills}")
+
+    expected_coll = sum(int(f["long_margin_sats"]) + int(f["short_margin_sats"]) for f in fills)
+    expected_pay = sum(int(f["long_payout_sats"]) + int(f["short_payout_sats"]) for f in fills)
+    expected_fee = sum(int(f["fee_sats"]) for f in fills)
+    if expected_coll != expected_pay + expected_fee:
+        raise ValueError("workload itself violates collateral == payout + fee conservation")
+
+    expected_vk: Optional[str] = None
+    expected_oracle_hdr: Optional[List[int]] = None
+    expected_fee_acct: Optional[int] = None
+    prev_post_root: Optional[List[int]] = None
+    initial_pre_root: Optional[List[int]] = None
+    terminal_post_root: Optional[List[int]] = None
+    terminal_btc_commit: Optional[str] = None
+    acc_coll = acc_pay = acc_fee = 0
+    chained_links_verified = 0
+
+    for idx, cold in enumerate(shard_colds):
+        if not cold.get("verified"):
+            raise ValueError(f"ledger-v2 shard {idx} failed pure-CPU cold verification")
+        vk_sha = str(cold.get("vk_sha256", ""))
+        if not vk_sha:
+            raise ValueError(f"ledger-v2 shard {idx} missing vk_sha256")
+        if expected_vk is None:
+            expected_vk = vk_sha
+        elif not compare_digest(vk_sha, expected_vk):
+            raise ValueError(f"ledger-v2 shard {idx} VK mismatch: {vk_sha} != {expected_vk}")
+
+        st = cold.get("decoded_public_state")
+        if not isinstance(st, dict):
+            raise ValueError(f"ledger-v2 shard {idx} missing decoded_public_state")
+        if int(st["epoch_id"]) != epoch_id:
+            raise ValueError(f"ledger-v2 shard {idx} epoch_id {st['epoch_id']} != {epoch_id}")
+        if int(st["shard_index"]) != idx:
+            raise ValueError(f"ledger-v2 shard {idx} shard_index {st['shard_index']} != {idx}")
+
+        exp_start_fid = int(fills[idx * chunk_size]["fill_id"])
+        exp_end_fid = int(fills[(idx + 1) * chunk_size - 1]["fill_id"])
+        if int(st["start_fill_id"]) != exp_start_fid or int(st["end_fill_id"]) != exp_end_fid:
+            raise ValueError(
+                f"ledger-v2 shard {idx} fill_id span [{st['start_fill_id']}..{st['end_fill_id']}] "
+                f"!= expected [{exp_start_fid}..{exp_end_fid}]"
+            )
+
+        hdr = [int(x) for x in st["oracle_hdr_felts"]]
+        if expected_oracle_hdr is None:
+            expected_oracle_hdr = hdr
+            expected_fee_acct = int(st["fee_account_id"])
+        else:
+            if hdr != expected_oracle_hdr:
+                raise ValueError(f"ledger-v2 shard {idx} oracle_hdr_felts diverged across epoch")
+            if int(st["fee_account_id"]) != expected_fee_acct:
+                raise ValueError(f"ledger-v2 shard {idx} fee_account_id diverged across epoch")
+
+        pre_r = [int(x) for x in st["pre_acct_root_felts"]]
+        post_r = [int(x) for x in st["post_acct_root_felts"]]
+        if idx == 0:
+            initial_pre_root = pre_r
+        if prev_post_root is not None:
+            if require_chained_state and pre_r != prev_post_root:
+                raise ValueError(
+                    f"ledger-v2 shard {idx} account-state continuity break: pre_acct_root != prev post_acct_root"
+                )
+            if pre_r == prev_post_root:
+                chained_links_verified += 1
+        prev_post_root = post_r
+        terminal_post_root = post_r
+
+        t_coll, t_pay, t_fee = [int(x) for x in st["totals_sats"]]
+        if t_coll != t_pay + t_fee:
+            raise ValueError(f"ledger-v2 shard {idx} violates collateral == payout + fee")
+        acc_coll += t_coll
+        acc_pay += t_pay
+        acc_fee += t_fee
+
+        btc_hex = st.get("btc_sha256_settlement_commit_hex")
+        if variant in ("v1_sha256_repaired", "v2_p2fills_shastate", "v5_p2_sorted_btc"):
+            if not isinstance(btc_hex, str) or len(btc_hex) != 64:
+                raise ValueError(f"ledger-v2 shard {idx} missing 32-byte btc_sha256_settlement_commit_hex")
+            terminal_btc_commit = btc_hex
+
+    if [acc_coll, acc_pay, acc_fee] != [expected_coll, expected_pay, expected_fee]:
+        raise ValueError(
+            f"ledger-v2 global totals {[acc_coll, acc_pay, acc_fee]} != expected {[expected_coll, expected_pay, expected_fee]}"
+        )
+
+    return {
+        "continuity_verified": True,
+        "variant": variant,
+        "epoch_id": epoch_id,
+        "shared_vk_sha256": expected_vk,
+        "oracle_hdr_felts": expected_oracle_hdr,
+        "fee_account_id": expected_fee_acct,
+        "shards_verified": expected_shards,
+        "total_fills_verified": total_fills,
+        "chained_state_links_verified": chained_links_verified,
+        "all_state_links_chained": chained_links_verified == max(0, expected_shards - 1),
+        "initial_pre_acct_root_felts": initial_pre_root,
+        "terminal_post_acct_root_felts": terminal_post_root,
+        "terminal_btc_sha256_settlement_commit_hex": terminal_btc_commit,
+        "epoch_totals_sats": [acc_coll, acc_pay, acc_fee],
+        "recursively_merged_snark": False,
+    }
+
+
+def cmd_prove_ledger_v2(args: argparse.Namespace) -> Dict[str, Any]:
+    """Execute resumable, bounded, GPU-accelerated & pure-CPU cold-verified SHZ-AUCTION-02 proving."""
+    started = time.perf_counter()
+    verifier_bin = Path(args.prover_bin).resolve(strict=True)
+    prover_backend = getattr(args, "prover_backend", "gpu") or "gpu"
+    vram_cap_mib = int(getattr(args, "vram_cap_mib", 12288))
+    reserve_vram_mib = int(getattr(args, "reserve_vram_mib", 1024))
+    gpu_prover_bin_arg = getattr(args, "gpu_prover_bin", None)
+    prover_bin = (
+        Path(gpu_prover_bin_arg).resolve(strict=True)
+        if (prover_backend == "gpu" and gpu_prover_bin_arg)
+        else verifier_bin
+    )
+    bin_sha = file_sha256(prover_bin)
+    verifier_bin_sha = file_sha256(verifier_bin)
+
+    wl_path = Path(args.workload).resolve(strict=True)
+    workload = read_json_strict(wl_path, limit=128 << 20)
+    wl_sha = file_sha256(wl_path)
+    total_fills = int(args.total_fills or workload["total_fills"])
+    chunk_size = int(args.chunk_size)
+    epoch_id = int(args.epoch_id)
+    acct_slots = int(args.acct_slots) if args.acct_slots is not None else None
+    chained = not bool(args.unchained)
+    if total_fills <= 0 or total_fills % chunk_size != 0:
+        raise ValueError(f"total_fills ({total_fills}) must be divisible by --chunk-size ({chunk_size})")
+    num_shards = total_fills // chunk_size
+    variant = str(args.variant)
+    whir_profile = str(args.whir_profile)
+    parallel = min(int(args.parallel), num_shards)
+    verify_parallel = min(int(args.verify_parallel or parallel), parallel)
+    threads = int(args.threads)
+    memory_mib = int(args.memory_mib)
+
+    _, free_ram = probe_host_memory()
+    gpu_info = probe_gpu_telemetry() if prover_backend == "gpu" else None
+    if prover_backend == "gpu" and (not gpu_info or not gpu_info.get("available")):
+        raise ValueError("GPU prover requested but nvidia-smi unavailable")
+    per_worker_vram_est = min(vram_cap_mib, 2400) if prover_backend == "gpu" else 0
+    budget = admit_whir_budget(
+        memory_mib=memory_mib,
+        parallel=parallel,
+        verify_parallel=verify_parallel,
+        total_memory_mib=int(args.total_memory_mib),
+        reserve_memory_mib=int(args.reserve_memory_mib),
+        available_bytes=free_ram,
+        gpu_vram_mib=per_worker_vram_est if prover_backend == "gpu" else 0,
+        gpu_parallel=parallel if prover_backend == "gpu" else 0,
+        reserve_vram_mib=reserve_vram_mib,
+        free_vram_mib=int(gpu_info["free_vram_mib"]) if gpu_info else None,
+    )
+
+    run_dir = Path(args.run_dir).resolve()
+    run_dir.mkdir(parents=True, exist_ok=True)
+    (run_dir / "logs").mkdir(exist_ok=True)
+    memo_dir = run_dir / "memo"
+    key_cache_dir = Path(args.key_cache).resolve() if args.key_cache else (run_dir / "key_cache")
+    key_cache_dir.mkdir(parents=True, exist_ok=True)
+
+    run_cfg = {
+        "schema": "shz-auction-02/shard-run-config/v1",
+        "workload_id": workload["workload_id"],
+        "workload_sha256": wl_sha,
+        "variant": variant,
+        "whir_profile": whir_profile,
+        "chunk_size": chunk_size,
+        "total_fills": total_fills,
+        "epoch_id": epoch_id,
+        "acct_slots": acct_slots,
+        "chained": chained,
+        "prover_backend": prover_backend,
+        "prover_binary_sha256": bin_sha,
+        "verifier_binary_sha256": verifier_bin_sha,
+    }
+    _, resumed = _load_or_init_run_config(run_dir, run_cfg)
+    run_digest = _run_config_digest(run_cfg)
+
+    cancel = threading.Event()
+    enforcer = ProcessTreeMemoryEnforcer(
+        total_memory_mib=int(args.total_memory_mib),
+        cancel_event=cancel,
+        track_gpu_vram=(prover_backend == "gpu"),
+        vram_cap_mib=vram_cap_mib if prover_backend == "gpu" else None,
+    )
+    prover_pool: Optional[WarmWorkerPool] = None
+    verifier_pool: Optional[WarmWorkerPool] = None
+
+    try:
+        shard_recs: List[Optional[Dict[str, Any]]] = [None] * num_shards
+        fresh_indices: List[int] = []
+        for idx in range(num_shards):
+            s_dir = run_dir / f"shard-{idx:04d}"
+            mkey = _memo_key(run_digest, variant, {"idx": idx, "start": idx * chunk_size, "end": (idx + 1) * chunk_size})
+            mpath = memo_dir / f"{mkey}.json"
+            if mpath.is_file() and (s_dir / "spark_proof.bin").is_file():
+                shard_recs[idx] = read_json_strict(mpath)
+            else:
+                fresh_indices.append(idx)
+
+        # If parallel > 1 and shard 0 isn't cached yet, warm-setup shard 0 single-worker so PK cache
+        # is atomically published on disk before spinning up 2 concurrent workers (strict <= 6 GiB RSS!).
+        if fresh_indices and parallel > 1:
+            warm_idx = fresh_indices.pop(0)
+            s_dir = run_dir / f"shard-{warm_idx:04d}"
+            mkey = _memo_key(run_digest, variant, {"idx": warm_idx, "start": warm_idx * chunk_size, "end": (warm_idx + 1) * chunk_size})
+            mpath = memo_dir / f"{mkey}.json"
+            out_p = run_dir / "logs" / f"warm-setup-{warm_idx:04d}.out"
+            err_p = run_dir / "logs" / f"warm-setup-{warm_idx:04d}.err"
+            cmd_args = [
+                "prove-ledger-v2",
+                "--variant", variant,
+                "--workload", str(wl_path),
+                "--start", str(warm_idx * chunk_size),
+                "--end", str((warm_idx + 1) * chunk_size),
+                "--epoch-id", str(epoch_id),
+                "--shard-index", str(warm_idx),
+                "--out-dir", str(s_dir),
+                "--whir-profile", whir_profile,
+                "--key-cache", str(key_cache_dir),
+            ]
+            if chained:
+                cmd_args += ["--chained-total-fills", str(total_fills)]
+            if acct_slots is not None:
+                cmd_args += ["--acct-slots", str(acct_slots)]
+            if prover_backend == "gpu":
+                cmd_args += ["--backend", "gpu", "--vram-cap-mib", str(vram_cap_mib)]
+            pres = run_bounded_worker(
+                prover_bin,
+                cmd_args,
+                cwd=run_dir,
+                owned_root=run_dir,
+                stdout_path=out_p,
+                stderr_path=err_p,
+                memory_mib=min(max(memory_mib, 4800), int(args.total_memory_mib) - 256),
+                wall_seconds=float(args.wall_seconds),
+                threads=threads,
+                allow_gpu=(prover_backend == "gpu"),
+                cancel_event=cancel,
+                enforcer=enforcer,
+                worker_label=f"ledger-v2-warm-setup-{warm_idx}",
+            )
+            if not pres["succeeded"]:
+                raise RuntimeError(f"ledger-v2 warm setup failed: {pres}")
+            rec = read_json_strict(out_p)
+            _atomic_write_json(mpath, rec)
+            shard_recs[warm_idx] = rec
+
+        t_warm_phase_start = time.perf_counter()
+        if fresh_indices:
+            pool_size = min(parallel, len(fresh_indices))
+            prover_pool = WarmWorkerPool(
+                executable=prover_bin,
+                role="prover",
+                size=pool_size,
+                cwd=run_dir,
+                logs_dir=run_dir / "logs",
+                memory_mib=memory_mib,
+                threads=threads,
+                enforcer=enforcer,
+                cancel_event=cancel,
+                backend=prover_backend,
+                vram_cap_mib=vram_cap_mib,
+            )
+
+            def prove_idx(idx: int) -> Tuple[int, Dict[str, Any]]:
+                assert prover_pool is not None
+                s_dir = run_dir / f"shard-{idx:04d}"
+                mkey = _memo_key(run_digest, variant, {"idx": idx, "start": idx * chunk_size, "end": (idx + 1) * chunk_size})
+                mpath = memo_dir / f"{mkey}.json"
+                req: Dict[str, Any] = {
+                    "op": "prove_ledger_v2",
+                    "variant": variant,
+                    "workload": str(wl_path),
+                    "start": idx * chunk_size,
+                    "end": (idx + 1) * chunk_size,
+                    "epoch_id": epoch_id,
+                    "shard_index": idx,
+                    "sparse_poseidon": True,
+                    "out_dir": str(s_dir),
+                    "whir_profile": whir_profile,
+                    "key_cache": str(key_cache_dir),
+                }
+                if chained:
+                    req["chained_total_fills"] = total_fills
+                if acct_slots is not None:
+                    req["acct_slots"] = acct_slots
+                rec, _ = prover_pool.submit(req, wall_seconds=float(args.wall_seconds))
+                _atomic_write_json(mpath, rec)
+                return idx, rec
+
+            with ThreadPoolExecutor(max_workers=pool_size) as pool:
+                for idx, rec in pool.map(prove_idx, fresh_indices):
+                    shard_recs[idx] = rec
+
+            prover_pool.close()
+            prover_pool = None
+        warm_phase_wall_s = round(time.perf_counter() - t_warm_phase_start, 3)
+
+        # Isolated pure-CPU cold verification on EVERY shard
+        verifier_pool = WarmWorkerPool(
+            executable=verifier_bin,
+            role="verifier",
+            size=verify_parallel,
+            cwd=run_dir,
+            logs_dir=run_dir / "logs",
+            memory_mib=min(memory_mib, 2048),
+            threads=threads,
+            enforcer=enforcer,
+            cancel_event=cancel,
+            backend="cpu",
+        )
+
+        def verify_shard(idx: int) -> Dict[str, Any]:
+            assert verifier_pool is not None
+            rec = shard_recs[idx]
+            assert rec is not None
+            s_dir = run_dir / f"shard-{idx:04d}"
+            cold, _ = verifier_pool.submit(
+                {
+                    "op": "cold_verify",
+                    "kind": variant,
+                    "artifact_dir": str(s_dir),
+                    "vk_bin": rec["vk_bin_path"],
+                },
+                wall_seconds=float(args.wall_seconds),
+            )
+            _atomic_write_json(s_dir / "cold_verify.json", cold)
+            return cold
+
+        with ThreadPoolExecutor(max_workers=verify_parallel) as pool:
+            shard_colds = list(pool.map(verify_shard, range(num_shards)))
+
+        verifier_pool.close()
+        verifier_pool = None
+
+        continuity = validate_ledger_v2_continuity(
+            variant=variant,
+            workload=workload,
+            total_fills=total_fills,
+            chunk_size=chunk_size,
+            epoch_id=epoch_id,
+            shard_colds=shard_colds,
+            require_chained_state=chained,
+        )
+        proc_tree_stats = enforcer.stop()
+        if proc_tree_stats.get("breach_reason"):
+            raise RuntimeError(f"process-tree memory breach: {proc_tree_stats['breach_reason']}")
+
+        wall_s = round(time.perf_counter() - started, 3)
+        recs_ok = [r for r in shard_recs if r is not None]
+        setup_s_sum = round(sum(float(r["timing_seconds"]["setup"]) for r in recs_ok), 3)
+        synth_s_sum = round(sum(float(r["timing_seconds"]["synthesis"]) for r in recs_ok), 3)
+        prove_s_sum = round(sum(float(r["timing_seconds"]["prove"]) for r in recs_ok), 3)
+        warm_recs = [r for r in recs_ok if r.get("key_in_memory_hit")]
+        warm_prove_mean_s = (
+            round(sum(float(r["timing_seconds"]["prove"]) for r in warm_recs) / len(warm_recs), 3)
+            if warm_recs
+            else round(prove_s_sum / max(1, len(recs_ok)), 3)
+        )
+        total_proof_bytes = sum(int(r["proof_bytes"]) for r in recs_ok)
+        total_cons = sum(int(r["component_breakdown"]["total_constraints"]) for r in recs_ok)
+        mean_verify_ms = round(
+            1000.0 * sum(float(c["verify_seconds"]) for c in shard_colds) / max(1, len(shard_colds)),
+            2,
+        )
+        if parallel == 1:
+            warm_fills_per_sec = round(chunk_size / max(warm_prove_mean_s, 1e-6), 3)
+        elif fresh_indices:
+            warm_fills_per_sec = round((len(fresh_indices) * chunk_size) / max(warm_phase_wall_s, 1e-6), 3)
+        else:
+            warm_fills_per_sec = round(total_fills / max(prove_s_sum, 1e-6), 3)
+
+        report = {
+            "schema": "shz-auction-02/sharded-ledger-verified/v1",
+            "passed": True,
+            "resumed_run": resumed,
+            "workload_id": workload["workload_id"],
+            "workload_sha256": wl_sha,
+            "variant": variant,
+            "relation_id": recs_ok[0]["relation_id"] if recs_ok else "",
+            "whir_profile": whir_profile,
+            "prover_backend": prover_backend,
+            "verifier_backend": "cpu-strictly-isolated",
+            "chunk_size": chunk_size,
+            "total_fills": total_fills,
+            "num_shards": num_shards,
+            "parallel": parallel,
+            "threads": threads,
+            "chained_state_mode": chained,
+            "memory_budget": budget,
+            "process_tree_memory": proc_tree_stats,
+            "component_breakdown_shard0": recs_ok[0]["component_breakdown"] if recs_ok else None,
+            "total_constraints_proved": total_cons,
+            "constraints_per_fill": round(total_cons / total_fills, 2),
+            "total_proof_bytes": total_proof_bytes,
+            "proof_bytes_per_fill": round(total_proof_bytes / total_fills, 2),
+            "single_shard_proof_bytes": int(recs_ok[0]["proof_bytes"]) if recs_ok else 0,
+            "timing_breakdown_seconds": {
+                "cold_or_disk_setup_sum": setup_s_sum,
+                "synthesis_sum": synth_s_sum,
+                "prove_sum": prove_s_sum,
+                "warm_phase_wall": warm_phase_wall_s,
+                "warm_mean_shard_prove": warm_prove_mean_s,
+                "total_wall": wall_s,
+            },
+            "warm_key_in_memory_hits": len(warm_recs),
+            "disk_key_cache_hits": sum(1 for r in recs_ok if r.get("key_cache_hit")),
+            "effective_end_to_end_fills_per_sec": round(total_fills / max(wall_s, 1e-6), 3),
+            "warm_steady_state_fills_per_sec": warm_fills_per_sec,
+            "mean_shard_cold_verify_ms": mean_verify_ms,
+            "all_shards_pure_cpu_cold_verified": all(bool(c.get("verified")) for c in shard_colds),
+            "continuity": continuity,
+            "capabilities": {
+                "production_ready": False,
+                "funded_verdict_binding": False,
+                "recursively_merged_snark": False,
+                "equivalent_to_shz_v2_600b_transcript": False,
+            },
+        }
+        _atomic_write_json(run_dir / "verified.json", report)
+        if args.summary_out:
+            _atomic_write_json(Path(args.summary_out).resolve(), report)
+        print(json.dumps(report, indent=2))
+        return report
+    finally:
+        cancel.set()
+        if prover_pool is not None:
+            prover_pool.close()
+        if verifier_pool is not None:
+            verifier_pool.close()
+        enforcer.stop()
+
+
+# ---------------------------------------------------------------------------
 # Subcommand 3: `status` — Summarize a Resumable Run Directory
 # ---------------------------------------------------------------------------
 
@@ -2786,6 +3269,31 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     p_auc.add_argument("--summary-out", default=None)
     p_auc.add_argument("--wall-seconds", type=float, default=900)
 
+    p_lv2 = sub.add_parser("prove-ledger-v2", help="Execute GPU-sharded SHZ-AUCTION-02 field-native clearing ledger proving")
+    p_lv2.add_argument("--prover-bin", required=True, help="Pure-CPU verifier binary")
+    p_lv2.add_argument("--gpu-prover-bin", default=None, help="RTX 5080 CUDA prover binary")
+    p_lv2.add_argument("--workload", required=True, help="Path to shz-auction-proof-workload/v1 JSON")
+    p_lv2.add_argument("--variant", choices=list(LEDGER_V2_VARIANTS), default="v5_p2_sorted_btc")
+    p_lv2.add_argument("--chunk-size", type=int, default=512)
+    p_lv2.add_argument("--total-fills", type=int, default=None)
+    p_lv2.add_argument("--epoch-id", type=int, default=1)
+    p_lv2.add_argument("--acct-slots", type=int, default=None)
+    p_lv2.add_argument("--unchained", action="store_true", help="Disable cross-shard account-state chaining")
+    p_lv2.add_argument("--whir-profile", default="r2_f6_4_p24")
+    p_lv2.add_argument("--run-dir", required=True)
+    p_lv2.add_argument("--key-cache", default=None)
+    p_lv2.add_argument("--prover-backend", choices=["cpu", "gpu"], default="gpu")
+    p_lv2.add_argument("--parallel", type=int, default=1)
+    p_lv2.add_argument("--verify-parallel", type=int, default=None)
+    p_lv2.add_argument("--threads", type=int, default=4)
+    p_lv2.add_argument("--memory-mib", type=int, default=4096)
+    p_lv2.add_argument("--total-memory-mib", type=int, default=6144)
+    p_lv2.add_argument("--reserve-memory-mib", type=int, default=512)
+    p_lv2.add_argument("--vram-cap-mib", type=int, default=12288)
+    p_lv2.add_argument("--reserve-vram-mib", type=int, default=1024)
+    p_lv2.add_argument("--summary-out", default=None)
+    p_lv2.add_argument("--wall-seconds", type=float, default=900)
+
     p_st = sub.add_parser("status", help="Inspect a sharded proving run directory")
     p_st.add_argument("--run-dir", required=True)
 
@@ -2796,6 +3304,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         cmd_prove(ns)
     elif ns.cmd == "prove-auction":
         cmd_prove_auction(ns)
+    elif ns.cmd == "prove-ledger-v2":
+        cmd_prove_ledger_v2(ns)
     elif ns.cmd == "status":
         cmd_status(ns)
     return 0
