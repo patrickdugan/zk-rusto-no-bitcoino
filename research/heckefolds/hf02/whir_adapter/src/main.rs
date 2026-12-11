@@ -5,6 +5,7 @@
 
 use std::{
     env, fs,
+    io::Read,
     panic::{catch_unwind, AssertUnwindSafe},
     path::{Path, PathBuf},
     time::Instant,
@@ -34,6 +35,7 @@ const UPSTREAM: &str = "6f8c499e64d004a9cff98f25e904939f96842780";
 const SCHEMA: &str = "heckefolds.hf02.whir-request.v1";
 const SESSION: &str = "heckefolds/hf02/adjoint-and-boundary/v1";
 const MAX_REQUEST_BYTES: u64 = 16 * 1024 * 1024;
+const MAX_PROOF_PART_BYTES: u64 = 64 * 1024 * 1024;
 const MAX_PADDED_WORDS: usize = 1 << 18;
 
 type Ext = Field64_3;
@@ -57,6 +59,7 @@ struct Statement {
 struct Request {
     schema: String,
     statement: Statement,
+    #[serde(default)]
     witness: Vec<String>,
 }
 
@@ -120,11 +123,10 @@ fn parse_vector(vector: &[String], expected: usize, name: &str) -> Result<Vec<u6
     vector.iter().map(|entry| residue(entry)).collect()
 }
 
-fn parse(request: Request) -> Result<Parsed, String> {
-    if request.schema != SCHEMA {
+fn parse_public(schema: &str, statement: Statement) -> Result<PublicData, String> {
+    if schema != SCHEMA {
         return Err("unsupported request schema".into());
     }
-    let statement = request.statement;
     if statement.label.is_empty() || statement.label.len() > 256 {
         return Err("statement label must contain 1 through 256 bytes".into());
     }
@@ -156,14 +158,19 @@ fn parse(request: Request) -> Result<Parsed, String> {
     if padded_words > MAX_PADDED_WORDS {
         return Err("padded witness exceeds the experiment limit".into());
     }
-    let mut witness: Vec<Field64> = parse_vector(&request.witness, trace_words, "witness")?
-        .into_iter().map(Field64::from).collect();
-    witness.resize(padded_words, Field64::ZERO);
     let public_encoding = PublicBytes(serde_json::to_vec(&statement).map_err(|e| e.to_string())?);
-    Ok(Parsed { public: PublicData {
+    Ok(PublicData {
         statement, public_encoding, operators, b, initial0, initial1, terminal,
         dimension: d, transitions: n, trace_words, padded_words,
-    }, witness })
+    })
+}
+
+fn parse(request: Request) -> Result<Parsed, String> {
+    let public = parse_public(&request.schema, request.statement)?;
+    let mut witness: Vec<Field64> = parse_vector(&request.witness, public.trace_words, "witness")?
+        .into_iter().map(Field64::from).collect();
+    witness.resize(public.padded_words, Field64::ZERO);
+    Ok(Parsed { public, witness })
 }
 
 fn configuration(size: usize) -> Result<Config, String> {
@@ -317,6 +324,13 @@ fn successor(value: &str) -> String {
     if v == BASE_MODULUS - 1 { "0".into() } else { (v + 1).to_string() }
 }
 
+fn debug_pattern(proof: &Proof) -> Value {
+    #[cfg(debug_assertions)]
+    { serde_json::to_value(&proof.pattern).expect("upstream debug pattern is serializable") }
+    #[cfg(not(debug_assertions))]
+    { let _ = proof; Value::Null }
+}
+
 fn run(request: Request, output: &Path) -> Result<Value, String> {
     let parsed = parse(request.clone())?;
     let start = Instant::now();
@@ -375,11 +389,14 @@ fn run(request: Request, output: &Path) -> Result<Value, String> {
         "backend": {"repository": "https://github.com/worldfnd/whir", "commit": UPSTREAM,
                     "mode": "Standard", "base_field_modulus": BASE_MODULUS.to_string(),
                     "challenge_extension_degree": 3, "requested_bits_per_checked_step": 128,
+                    "challenge_sampling": "40 transcript bytes reduced modulo p per base-field limb",
                     "pow_bits": 0, "decoding_regime": "Johnson", "hash": "BLAKE3",
-                    "folds": [2,2], "log_inverse_rate": 1, "rounds": config.num_rounds()},
+                    "folds": [2,2], "log_inverse_rate": 1, "rounds": config.num_rounds(),
+                    "derived_configuration_display": config.to_string()},
         "statement": {"dimension": parsed.dimension, "transitions": parsed.transitions,
                       "operator_count": parsed.operators.len(), "trace_field_words": parsed.trace_words,
                       "padded_field_words": parsed.padded_words,
+                      "padding_claim": "unused coordinates; application covectors assign zero weight",
                       "public_encoding_bytes": parsed.public_encoding.encode().len(),
                       "public_encoding_sha256": digest(&parsed.public_encoding.encode())},
         "queries": {"linear_claim_count": 2, "residual_claim_count": 1, "boundary_claim_count": 1,
@@ -399,7 +416,8 @@ fn run(request: Request, output: &Path) -> Result<Value, String> {
                   "narg_sha256": digest(&produced.proof.narg_string),
                   "hints_sha256": digest(&produced.proof.hints),
                   "narg_file": narg_path.file_name().unwrap().to_string_lossy(),
-                  "hints_file": hints_path.file_name().unwrap().to_string_lossy()},
+                  "hints_file": hints_path.file_name().unwrap().to_string_lossy(),
+                  "debug_interaction_pattern": debug_pattern(&produced.proof)},
         "timings_seconds": {"configuration": configuration_seconds,
                             "commit": produced.commit_seconds, "compile_queries": produced.compile_query_seconds,
                             "evaluate_claims": produced.evaluate_claims_seconds,
@@ -413,21 +431,100 @@ fn run(request: Request, output: &Path) -> Result<Value, String> {
     }))
 }
 
+fn bounded_file(path: &Path, limit: u64) -> Result<Vec<u8>, String> {
+    if fs::metadata(path).map_err(|e| e.to_string())?.len() > limit {
+        return Err(format!("file exceeds {limit} byte limit: {}", path.display()));
+    }
+    let mut bytes = Vec::new();
+    fs::File::open(path).map_err(|e| e.to_string())?
+        .take(limit + 1).read_to_end(&mut bytes).map_err(|e| e.to_string())?;
+    if bytes.len() as u64 > limit {
+        return Err(format!("file exceeds {limit} byte limit: {}", path.display()));
+    }
+    Ok(bytes)
+}
+
+/// Replay stored proof bytes using public data. The request may omit its witness.
+fn replay(request: Request, receipt_path: &Path) -> Result<Value, String> {
+    let public = parse_public(&request.schema, request.statement)?;
+    let receipt: Value = serde_json::from_slice(&bounded_file(receipt_path, MAX_REQUEST_BYTES)?)
+        .map_err(|e| e.to_string())?;
+    let statement_hash = digest(&public.public_encoding.encode());
+    if receipt["schema"] != "heckefolds.hf02.whir-receipt.v1"
+        || receipt["backend"]["commit"] != UPSTREAM
+        || receipt["backend"]["mode"] != "Standard"
+        || receipt["backend"]["base_field_modulus"] != BASE_MODULUS.to_string()
+        || receipt["backend"]["challenge_extension_degree"] != 3
+        || receipt["backend"]["requested_bits_per_checked_step"] != 128
+        || receipt["backend"]["pow_bits"] != 0
+        || receipt["backend"]["decoding_regime"] != "Johnson"
+        || receipt["backend"]["hash"] != "BLAKE3"
+        || receipt["backend"]["folds"] != json!([2, 2])
+        || receipt["backend"]["log_inverse_rate"] != 1
+    {
+        return Err("receipt backend parameters do not match this adapter".into());
+    }
+    if receipt["statement"]["public_encoding_sha256"] != statement_hash
+        || receipt["statement"]["dimension"] != public.dimension
+        || receipt["statement"]["transitions"] != public.transitions
+        || receipt["statement"]["padded_field_words"] != public.padded_words
+    {
+        return Err("receipt public statement does not match the request".into());
+    }
+    let narg_path = receipt_path.with_extension("narg.bin");
+    let hints_path = receipt_path.with_extension("hints.bin");
+    if receipt["proof"]["narg_file"] != narg_path.file_name().unwrap().to_string_lossy().as_ref()
+        || receipt["proof"]["hints_file"] != hints_path.file_name().unwrap().to_string_lossy().as_ref()
+    {
+        return Err("receipt proof file names must match its adjacent payload files".into());
+    }
+    let narg_string = bounded_file(&narg_path, MAX_PROOF_PART_BYTES)?;
+    let hints = bounded_file(&hints_path, MAX_PROOF_PART_BYTES)?;
+    if receipt["proof"]["narg_bytes"] != narg_string.len()
+        || receipt["proof"]["hint_bytes"] != hints.len()
+        || receipt["proof"]["total_bytes"] != narg_string.len() + hints.len()
+        || receipt["proof"]["narg_sha256"] != digest(&narg_string)
+        || receipt["proof"]["hints_sha256"] != digest(&hints)
+    {
+        return Err("stored proof payload length or SHA-256 mismatch".into());
+    }
+    let proof = Proof {
+        narg_string, hints,
+        #[cfg(debug_assertions)]
+        pattern: serde_json::from_value(receipt["proof"]["debug_interaction_pattern"].clone())
+            .map_err(|_| "release proof replay requires a --release adapter build")?,
+    };
+    let config = configuration(public.padded_words)?;
+    HASH_COUNTER.reset();
+    let start = Instant::now();
+    let result = outcome(&config, &public, &proof);
+    let elapsed = start.elapsed().as_secs_f64();
+    if result != "accepted" {
+        return Err(format!("stored WHIR proof verification {result}"));
+    }
+    Ok(json!({"schema": "heckefolds.hf02.whir-replay.v1", "verifier_outcome": result,
+        "public_encoding_sha256": statement_hash, "backend_commit": UPSTREAM,
+        "proof_total_bytes": proof.narg_string.len() + proof.hints.len(),
+        "verify_including_forms_and_eof_seconds": elapsed,
+        "backend_hash_invocations": HASH_COUNTER.get()}))
+}
+
 fn main() -> Result<(), String> {
     let args: Vec<_> = env::args_os().collect();
-    if args.len() != 3 {
-        return Err("usage: heckefolds-whir-hf02 REQUEST.json RECEIPT.json".into());
+    let verify_only = args.get(1).is_some_and(|arg| arg.to_str() == Some("--verify"));
+    let offset = usize::from(verify_only);
+    if args.len() != 3 + offset {
+        return Err("usage: heckefolds-whir-hf02 [--verify] REQUEST.json RECEIPT.json".into());
     }
-    let input = PathBuf::from(&args[1]);
-    let output = PathBuf::from(&args[2]);
-    if fs::metadata(&input).map_err(|e| e.to_string())?.len() > MAX_REQUEST_BYTES {
-        return Err("request exceeds 16 MiB limit".into());
+    let input = PathBuf::from(&args[1 + offset]);
+    let output = PathBuf::from(&args[2 + offset]);
+    let request: Request = serde_json::from_slice(&bounded_file(&input, MAX_REQUEST_BYTES)?)
+        .map_err(|e| e.to_string())?;
+    if verify_only {
+        let result = replay(request, &output)?;
+        println!("{}", serde_json::to_string_pretty(&result).map_err(|e| e.to_string())?);
+        return Ok(());
     }
-    let bytes = fs::read(&input).map_err(|e| e.to_string())?;
-    if bytes.len() as u64 > MAX_REQUEST_BYTES {
-        return Err("request exceeds 16 MiB limit".into());
-    }
-    let request: Request = serde_json::from_slice(&bytes).map_err(|e| e.to_string())?;
     let receipt = run(request, &output)?;
     fs::write(&output, serde_json::to_vec_pretty(&receipt).map_err(|e| e.to_string())?)
         .map_err(|e| e.to_string())?;
@@ -444,6 +541,13 @@ fn main() -> Result<(), String> {
 mod tests {
     use super::*;
 
+    fn valid_request_json() -> Value {
+        json!({"schema": SCHEMA, "statement": {
+            "label": "replay-test", "operators": [[["1"]]], "schedule": [0],
+            "b": ["0"], "initial0": ["0"], "initial1": ["1"], "terminal": ["1"]
+        }, "witness": ["0", "1", "1"]})
+    }
+
     #[test]
     fn residues_are_canonical_and_bounded() {
         assert_eq!(residue("0").unwrap(), 0);
@@ -455,6 +559,47 @@ mod tests {
 
     #[test]
     fn strict_request_rejects_unknown_fields() {
-        assert!(serde_json::from_str::<Request>(r#"{"schema":"x","statement":{},"witness":[],"extra":1}"#).is_err());
+        let valid = valid_request_json();
+        let request: Request = serde_json::from_value(valid.clone()).unwrap();
+        assert!(parse(request).is_ok());
+        let mut extra_top = valid.clone();
+        extra_top.as_object_mut().unwrap().insert("extra".into(), json!(1));
+        assert!(serde_json::from_value::<Request>(extra_top).unwrap_err()
+            .to_string().contains("unknown field"));
+        let mut extra_statement = valid;
+        extra_statement["statement"].as_object_mut().unwrap().insert("extra".into(), json!(1));
+        assert!(serde_json::from_value::<Request>(extra_statement).unwrap_err()
+            .to_string().contains("unknown field"));
+    }
+
+    #[test]
+    fn stored_proof_replay_uses_public_data_and_checks_proof_bytes() {
+        let nonce = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)
+            .unwrap().as_nanos();
+        let dir = env::temp_dir().join(format!("hf02-replay-{}-{nonce}", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("receipt.json");
+        let request: Request = serde_json::from_value(valid_request_json()).unwrap();
+        let mut receipt = run(request, &path).unwrap();
+        assert_eq!(receipt["honest"]["verifier_outcome"], "accepted");
+        assert_eq!(receipt["all_negative_tests_rejected"], true);
+        fs::write(&path, serde_json::to_vec(&receipt).unwrap()).unwrap();
+        let mut public_json = valid_request_json();
+        public_json.as_object_mut().unwrap().remove("witness");
+        let public_request: Request = serde_json::from_value(public_json).unwrap();
+        assert_eq!(replay(public_request.clone(), &path).unwrap()["verifier_outcome"], "accepted");
+
+        let narg_path = path.with_extension("narg.bin");
+        let mut corrupt = fs::read(&narg_path).unwrap();
+        corrupt[0] ^= 1;
+        fs::write(&narg_path, &corrupt).unwrap();
+        assert!(replay(public_request.clone(), &path).unwrap_err().contains("SHA-256 mismatch"));
+
+        // Updating metadata cannot make the modified commitment authenticate.
+        receipt["proof"]["narg_sha256"] = json!(digest(&corrupt));
+        fs::write(&path, serde_json::to_vec(&receipt).unwrap()).unwrap();
+        assert!(replay(public_request, &path).unwrap_err()
+            .contains("stored WHIR proof verification rejected"));
+        fs::remove_dir_all(&dir).unwrap();
     }
 }

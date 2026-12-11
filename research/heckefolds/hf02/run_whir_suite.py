@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 import subprocess
+from tempfile import TemporaryDirectory
 
 
 def main():
@@ -11,12 +12,24 @@ def main():
     parser.add_argument("--binary", type=Path, required=True)
     parser.add_argument("--requests", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--verify-only", action="store_true")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     receipts = []
     requests = sorted(args.requests.glob("*.json"))
     if not requests:
         raise SystemExit("No requests found")
+    if args.verify_only:
+        with TemporaryDirectory(prefix="hf02-public-") as temp:
+            for request in requests:
+                public = json.loads(request.read_text())
+                public.pop("witness", None)
+                public_path = Path(temp) / request.name
+                public_path.write_text(json.dumps(public, sort_keys=True) + "\n")
+                subprocess.run([str(args.binary.resolve()), "--verify", str(public_path),
+                                str(args.output / request.name)], check=True)
+        print(f"HF-02: replayed {len(requests)} saved proofs using public statements only")
+        return
     for request in requests:
         receipt = args.output / request.name
         subprocess.run([str(args.binary.resolve()), str(request), str(receipt)], check=True)

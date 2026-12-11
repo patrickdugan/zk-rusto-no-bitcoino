@@ -12,6 +12,8 @@ SCHEMA = "heckefolds.hf02.whir-request.v1"
 
 
 def noncommuting_module(dimension, field):
+    if type(dimension) is not int or dimension < 2:
+        raise ValueError("the noncommuting control requires dimension at least two")
     left = [[(3 + i * 7 + j * 11 + int(i == j)) % field
              for j in range(dimension)] for i in range(dimension)]
     right = [[(5 + i * i * 3 + j * 5 + 2 * int(i == j)) % field
