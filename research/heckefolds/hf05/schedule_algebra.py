@@ -9,6 +9,46 @@ arithmetic structure; the Rust Counter supplies Boolean gate costs.
 from research.heckefolds.hf04 import reference as f
 
 
+# Unique rank-five reconstruction from the 64 published HF-04 boundary stages.
+# These include the frozen gadgets' fresh output copies.  They predict HF-05's
+# unchanged boundary lowering; actual stage ledgers must check that prediction.
+BOUNDARY_GADGET_COSTS = {
+    "add": {"nonfree": 579, "free": 1824},
+    "sub": {"nonfree": 570, "free": 2010},
+    "mul": {"nonfree": 55325, "free": 116504},
+    "neg": {"nonfree": 567, "free": 1434},
+    "complement": {"nonfree": 566, "free": 1433},
+}
+
+
+def boundary_gate_delta(n):
+    """HF-04-derived prediction: equality boundary cost minus sparse cost."""
+    if type(n) is not int or n < 1:
+        raise ValueError("positive transition count required")
+    bits, hamming = (n + 1).bit_length(), (n + 1).bit_count()
+    return {"nonfree": 54731*bits + 580*hamming + 55911,
+            "free": 114287*bits + 1825*hamming + 117567}
+
+
+def boundary_gate_costs(n, d):
+    """Predict both complete boundary stages using the frozen gadget ledger."""
+    shape = boundary_tree_profile(n, d)
+    bits, hamming = shape["time_bits"], (n + 1).bit_count()
+    coordinate = shape["coordinate_interpolation_nodes"]
+    multiplicities = {
+        "sparse": {"add": coordinate + 2*bits - hamming,
+                   "sub": coordinate + 2, "mul": coordinate + 2*bits - 1,
+                   "neg": 2*bits - hamming - 2, "complement": 0},
+        "equality": {"add": coordinate + 2, "sub": coordinate,
+                     "mul": coordinate + 3*bits, "neg": 0,
+                     "complement": 3*bits - hamming - 1},
+    }
+    return {mode: {kind: sum(count * BOUNDARY_GADGET_COSTS[name][kind]
+                            for name, count in operations.items())
+                   for kind in ("nonfree", "free")}
+            for mode, operations in multiplicities.items()}
+
+
 def prefix_basis(point, needed):
     """Return chi_0 through chi_(needed-1), with MSB-first point coordinates."""
     bits = len(point)

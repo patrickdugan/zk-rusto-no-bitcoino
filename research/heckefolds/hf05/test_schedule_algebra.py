@@ -1,5 +1,8 @@
 import copy
+from fractions import Fraction
 import itertools
+import json
+from pathlib import Path
 import random
 import unittest
 
@@ -99,6 +102,52 @@ class ScheduleAlgebraTests(unittest.TestCase):
             self.assertEqual(tree["equality_dynamic_products"], 3*bits)
             self.assertEqual(a.prefix_tree_profile(n)["products_after_unit_folding"],
                              2*n + bits - hamming)
+            self.assertGreater(a.boundary_gate_delta(n)["nonfree"], 0)
+            self.assertGreater(a.boundary_gate_delta(n)["free"], 0)
+
+    def test_frozen_boundary_ledgers_reconstruct_gadget_costs_and_delta(self):
+        ledger = Path(__file__).resolve().parents[1] / "hf04" / "circuit_summary.json"
+        rows = json.loads(ledger.read_text())["rows"]
+        equations = []
+        checked = 0
+        for row in rows:
+            d, n = row["dimension"], row["transitions"]
+            bits, hamming, coordinate = (n + 1).bit_length(), (n + 1).bit_count(), 3*(d-1)
+            predicted = a.boundary_gate_costs(n, d)
+            for mode, label in (("dense", "sparse"), ("structured", "equality")):
+                actual = row["stages"][mode]["boundary_mle"]
+                self.assertEqual(predicted[label], actual, (row["label"], mode))
+                coefficients = ([coordinate + 2*bits - hamming, coordinate + 2,
+                                 coordinate + 2*bits - 1, 2*bits - hamming - 2, 0]
+                                if mode == "dense" else
+                                [coordinate + 2, coordinate, coordinate + 3*bits,
+                                 0, 3*bits - hamming - 1])
+                equations.append(list(map(Fraction, coefficients + [actual["nonfree"], actual["free"]])))
+                checked += 1
+            self.assertEqual(a.boundary_gate_delta(n),
+                             {kind: predicted["equality"][kind] - predicted["sparse"][kind]
+                              for kind in ("nonfree", "free")})
+        self.assertEqual(checked, 64)
+
+        # Recover the five operation pairs from the recorded stages themselves.
+        # Rank five establishes uniqueness; every other equation must agree.
+        pivot = 0
+        for column in range(5):
+            chosen = next((i for i in range(pivot, len(equations)) if equations[i][column]), None)
+            self.assertIsNotNone(chosen)
+            equations[pivot], equations[chosen] = equations[chosen], equations[pivot]
+            divisor = equations[pivot][column]
+            equations[pivot] = [value/divisor for value in equations[pivot]]
+            for i, equation in enumerate(equations):
+                if i != pivot and equation[column]:
+                    multiplier = equation[column]
+                    equations[i] = [x - multiplier*y for x, y in zip(equation, equations[pivot])]
+            pivot += 1
+        self.assertEqual(pivot, 5)
+        for name, equation in zip(("add", "sub", "mul", "neg", "complement"), equations[:5]):
+            self.assertEqual(equation[5:], [a.BOUNDARY_GADGET_COSTS[name]["nonfree"],
+                                           a.BOUNDARY_GADGET_COSTS[name]["free"]])
+        self.assertTrue(all(all(value == 0 for value in equation) for equation in equations[5:]))
 
     def test_public_identity_and_zero_operators(self):
         for d, n, profile in itertools.product((1, 2, 4), (1, 2, 7), ("identity", "zero")):

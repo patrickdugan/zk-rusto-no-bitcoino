@@ -26,6 +26,15 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s research/heckefolds/hf05 -p 'test_*.py' -v
+      - name: Verify recorded artifact and deterministic bundle
+        run: |
+          python -m research.heckefolds.hf05.verify_recorded_run --check-summary research/heckefolds/hf05/circuit_summary.json
+          python -m research.heckefolds.hf05.package_bundle --check
+      - name: Verify source and bundle digests
+        working-directory: research/heckefolds/hf05
+        run: |
+          sha256sum -c SHA256SUMS
+          sha256sum -c hf05-bundle.sha256
 
   circuit-components:
     runs-on: ubuntu-latest
@@ -57,6 +66,11 @@ jobs:
           python -m research.heckefolds.hf05.run_suite
           --binary research/heckefolds/hf05/circuit_adapter/target/release/heckefolds-circuit-hf05
           --requests /tmp/hf05-requests --output /tmp/hf05-results
+      - name: Reproduce every recorded circuit and public plan
+        run: >-
+          python -m research.heckefolds.hf05.verify_recorded_run
+          --check-summary research/heckefolds/hf05/circuit_summary.json
+          --compare-results /tmp/hf05-results
       - uses: actions/upload-artifact@v4
         if: always()
         with:

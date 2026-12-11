@@ -3,8 +3,9 @@
 This audit establishes that the four compact arithmetic schedules evaluate the
 same two multilinear forms. It derives their public interpolation structure
 and states the conditions under which an exact circuit cost can select a
-schedule. Recorded Boolean costs and crossover results belong in the experiment
-report after the native run has passed its checks.
+schedule. The preserved HF-05 native run confirms the boundary cost formulas
+for all 109 registered requests. The experiment report gives the complete
+crossover results.
 
 The frozen implementation under review is HF-04 at
 [`3feb6e169a5d3d75642662e254ad9e8b30d4a442`](https://github.com/patrickdugan/zk-rusto-no-bitcoino/tree/3feb6e169a5d3d75642662e254ad9e8b30d4a442/research/heckefolds/hf04).
@@ -157,6 +158,82 @@ These formulas explain why the boundary difference depends on the public time
 shape. The compiler supplies the gadget costs. They must retain any wire
 aliases and the fresh output copies described below.
 
+### Exact prediction from the frozen HF-04 ledger
+
+The 64 published boundary stages in
+[HF-04's circuit summary](../hf04/circuit_summary.json) determine the five
+operation costs in these equations uniquely. Treating \((A,S,M,G,Q)\) as
+unknowns produces a matrix of rank five. Independent rows come from the dense
+and structured stages of `fixture-general-b-d2-n3` and
+`fixture-high-limbs-d1-n1`, followed by the dense stage of
+`fixture-rho-zero-d2-n2`. Solving those equations gives:
+
+| Generic extension operation | Nonfree gates | Free gates |
+|---|---:|---:|
+| \(A\): addition | 579 | 1,824 |
+| \(S\): subtraction | 570 | 2,010 |
+| \(M\): multiplication | 55,325 | 116,504 |
+| \(G\): negation | 567 | 1,434 |
+| \(Q\): one minus a dynamic value | 566 | 1,433 |
+
+These pairs are reconstructed from the frozen component measurements. The
+source measurements use HF-04 commit
+[`dcd6606426675985fd5faeedbf8a4d298049cadc`](https://github.com/patrickdugan/zk-rusto-no-bitcoino/tree/dcd6606426675985fd5faeedbf8a4d298049cadc/research/heckefolds/hf04),
+as recorded by the summary's `source_commit`. The costs include the component
+wrapper's output copies. The local test reconstructs the pairs by rational
+row reduction and verifies the two structural formulas against every one of
+the 64 stages, including the equations beyond the five independent rows.
+
+Subtracting the sparse formula from the equality-product formula yields
+
+\[
+\begin{aligned}
+\Delta_{\rm nonfree}(n)&=54731\ell+580H+55911,\\
+\Delta_{\rm free}(n)&=114287\ell+1825H+117567.
+\end{aligned}
+\]
+
+Dimension cancels because both schedules use the same coordinate interpolation.
+For \(n\geq1\), one has \(\ell\geq2\) and \(H\geq1\), giving lower
+bounds of 165,953 nonfree gates and 347,966 free gates. Thus the frozen boundary
+lowering always favors sparse interpolation. HF-04's gadgets and the proven
+live-tree structure gave this prediction before the HF-05 results were read.
+The public helper `boundary_gate_delta(n)` exports the formula for the receipt
+checks. Enumeration of all four candidates detects lowering drift.
+
+### Confirmation in the preserved HF-05 run
+
+The measured native source is
+[`89e80585cb5f153a229a88f1811b21deb45a9327`](https://github.com/patrickdugan/zk-rusto-no-bitcoino/tree/89e80585cb5f153a229a88f1811b21deb45a9327/research/heckefolds/hf05),
+from [CI run 48700481978](https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48700481978).
+The preserved [run metadata](recorded_run.json) binds the archive
+`hf05-circuits-recorded.zip` to SHA-256
+`a735fc92176b3d1bc947c51544a3ea3dc7d09566e8e80420cb75473319c1a28d`.
+An independent read of that archive checked its byte length and digest, then
+compared every boundary stage with `boundary_gate_costs(n, d)`.
+
+| Archive check | Matched |
+|---|---:|
+| Registered requests | 109 |
+| Query boundary stages, across six arms per request | 654 |
+| Public-plan boundary stages, across four candidates per request | 436 |
+| Equality/sparse cost differences, across the baseline and two compact pairs | 327 |
+| Requests with actual Boolean execution | 31 |
+| Executed query arms with matching Counter and execution counts | 186 |
+
+Every complete boundary stage matches the formula in both gate classes. The
+measured nonfree differences range from 165,953 to 659,112; corresponding free
+differences range from 347,966 to 1,378,374. Each selected candidate uses sparse
+boundary interpolation. The residual selector chooses `compact_dense_sparse`
+for 22 requests and `compact_tensor_sparse` for 87, and the public-only plans
+make the same choices.
+
+The polynomial argument establishes functional equivalence for arbitrary
+cubic inputs. The live-tree proof describes every admissible public time shape
+under the frozen lowering. These archived measurements confirm the resulting
+cost model on the registered requests, with actual Boolean execution covering
+the 31 bounded cases.
+
 ## Residual operation sharing
 
 In the dense construction, each \(\rho^{r-1}a_j\) is computed once and
@@ -271,15 +348,18 @@ Run the independent algebra checks from the repository root:
 python -m unittest research.heckefolds.hf05.test_schedule_algebra -v
 ```
 
-The local run passed eight tests. They cover 168 combinations of arbitrary
+The local run passed nine tests. They cover 168 combinations of arbitrary
 cubic points, general recurrence scalars and rho values including zero, one
 and high limbs. A further 52 Boolean points traverse complete small cubes,
 including padding. Public identity and zero matrices exercise degenerate
 adjoints. Separate checks compare prefix weights with direct equality products
 and confirm the tree formulas for every transition count from 1 through 4,096.
 The sparse reference retains its structural trace when all supplied boundary
-values are numerically zero. These tests establish algebra and tree structure;
-the recorded native run must establish gate counts and actual circuit outputs.
+values are numerically zero. The ledger check reconstructs the five gadget
+cost pairs and reproduces all 64 frozen boundary stage counts. These tests
+establish algebra, tree structure and the HF-04-derived boundary prediction;
+the preserved HF-05 run supplies the compiled counts and bounded execution
+evidence described above.
 
 A crossover study should vary small dimensions and transition counts around
 power-of-two padding boundaries. Active operator count, public matrix aliases

@@ -15,6 +15,7 @@ from research.heckefolds.hf04.run_suite import (
     STAGES, integer, negative_requests, validate_receipt as validate_old_receipt,
 )
 from research.heckefolds.hf05.prepare_requests import registry, request_index
+from research.heckefolds.hf05.schedule_algebra import boundary_gate_delta
 
 
 LAB = Path(__file__).resolve().parent
@@ -25,6 +26,23 @@ SELECTOR_VERSION = "component-emitted-nonfree-free-stable-v1"
 KEY_SCHEMA = "heckefolds.hf05.selection-public-key.v1"
 OBJECTIVE = {"primary": "component_nonfree_gates", "secondary": "component_free_gates",
              "tertiary": "stable_candidate_order", "excluded_stage": "fixture_output_checks"}
+SEMANTIC_CONTRACT = {
+    "scope": "public selection among component circuits for query construction, two deferred MLE evaluations, canonical input checks, and exact HF03 Claims absorption into a supplied retained TurboSHAKE128 state; full WHIR proof authentication and prefix/challenge consistency outside circuit",
+    "constant_policy": "public matrices, schedule, b, endpoints and descriptor shape are compile-time constants in every arm; rho, projection, boundary weights, MLE point and incoming sponge state are dynamic inputs; all incoming field limbs are range checked",
+    "optimization_policy": "frozen canonical Goldilocks/cubic gadgets; known zeros and identical wires fold; each complete candidate is compiled independently; selector excludes fixture_output_checks",
+    "gate_count_semantics": "emitted AND-class and XOR/NOT-class gates before live-output skipping, including explicit free output copies at named component boundaries; exact component composition with normalized constants/aliases and collision-checked template keys; not a measured garbled ciphertext payload",
+}
+
+
+def exact(actual, expected):
+    """Type-strict JSON equality; bools cannot impersonate counts or limbs."""
+    if type(actual) is not type(expected):
+        return False
+    if isinstance(expected, dict):
+        return actual.keys() == expected.keys() and all(exact(actual[key], value) for key, value in expected.items())
+    if isinstance(expected, (list, tuple)):
+        return len(actual) == len(expected) and all(exact(a, b) for a, b in zip(actual, expected))
+    return actual == expected
 
 
 def public_request(request):
@@ -44,7 +62,7 @@ def expected_selection(request, arms):
     selected = min(scores, key=lambda item: (item["nonfree"], item["free"], item["tie_index"]))
     key = json.dumps(public_key(request), sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
     return {"selector_version": SELECTOR_VERSION, "public_key_schema": KEY_SCHEMA,
-            "public_key_sha256": sha256(key).hexdigest(), "objective": OBJECTIVE,
+            "public_key_sha256": sha256(key).hexdigest(), "objective": dict(OBJECTIVE),
             "stable_tie_order": list(CANDIDATES), "candidate_scores": scores,
             "selected_arm": selected["arm"]}
 
@@ -60,7 +78,7 @@ def require_controlled_rejection(exit_code, stderr):
 def checked_reference(request_bytes):
     request = json.loads(request_bytes)
     expected, frames, _ = r.evaluate(request["statement"], request["challenges"])
-    if expected != request["expected"]:
+    if not exact(expected, request["expected"]):
         raise ValueError("request disagrees with independent integer oracle")
     return expected, frames
 
@@ -69,19 +87,33 @@ def validate_receipt(request_bytes, receipt):
     request = json.loads(request_bytes)
     if request.get("schema") != "heckefolds.hf05.circuit-request.v1":
         raise ValueError("wrong request schema")
+    if type(request.get("execute")) is not bool:
+        raise ValueError("execution selection must be a Boolean")
     if receipt.get("schema") != "heckefolds.hf05.circuit-receipt.v1":
         raise ValueError("wrong receipt schema")
+    if any(not exact(receipt.get(key), value) for key, value in SEMANTIC_CONTRACT.items()):
+        raise ValueError("receipt component scope or circuit semantics differ from the native contract")
     if set(receipt.get("arms", {})) != set(ARMS):
         raise ValueError("exactly six registered arms are required")
     old_view = deepcopy(receipt)
     old_view["schema"] = "heckefolds.hf04.circuit-receipt.v1"
     old_view["arms"] = {mode: receipt["arms"]["baseline_"+mode] for mode in ("dense", "structured")}
     validate_old_receipt(request_bytes, old_view)
+    for key in ("dimension", "transitions", "padded_words", "active_operator_count", "dynamic_input_bits", "canonical_field_input_limbs"):
+        integer(receipt[key])
+    expected_transcript = {"algorithm": "TurboSHAKE128", "rate_bytes": 168, "rounds": 12,
+                           "domain_byte": 31, "squeeze_bytes": 120, "state_input_bytes": 200,
+                           "incoming_cursor": request["binding"]["cursor"],
+                           "challenge_field_reduction_included": False}
+    if not exact(receipt["transcript"], expected_transcript):
+        raise ValueError("transcript metadata JSON types differ")
     expected, frames = checked_reference(request_bytes)
     outputs = {key: expected[key] for key in ("residual_mle", "boundary_mle", "boundary_value")}
     output_prefix = b"".join(r.encode_ext(outputs[key]) for key in ("residual_mle", "boundary_mle", "boundary_value"))
     arms = receipt["arms"]
     for name, arm in arms.items():
+        for key in ("claims_bytes", "compiled_frame_bits", "memoized_templates", "component_calls"):
+            integer(arm[key])
         mode = "dense" if name == "baseline_dense" else "structured"
         residual = "dense_coefficients" if name in ("baseline_dense", *CANDIDATES[:2]) else "tensor"
         boundary = "sparse_interpolation" if name in ("baseline_dense", CANDIDATES[0], CANDIDATES[2]) else "tensor_equality"
@@ -91,7 +123,7 @@ def validate_receipt(request_bytes, receipt):
                 or arm.get("claims_sha256") != sha256(frames[mode]).hexdigest()
                 or arm.get("compiled_frame_bits") != 8*len(frames[mode])
                 or arm.get("challenge_hex") != request["binding"][mode+"_challenge_hex"]
-                or arm.get("native_outputs") != outputs):
+                or not exact(arm.get("native_outputs"), outputs)):
             raise ValueError("arm native output or compiled frame metadata differs")
         stages = arm.get("stages", [])
         if tuple(stage.get("stage") for stage in stages) != STAGES:
@@ -112,9 +144,13 @@ def validate_receipt(request_bytes, receipt):
                   "output_matches": True if request["execute"] else None,
                   "gate_counts_match": True if request["execute"] else None,
                   "output_bytes_sha256": output_digest if request["execute"] else None}
-        if execution != wanted:
+        if not exact(execution, wanted):
             raise ValueError("circuit execution evidence differs from independent expected bytes")
     dense, tensor = arms["baseline_dense"], arms["baseline_structured"]
+    boundary_delta = boundary_gate_delta(len(request["statement"]["schedule"]))
+    for kind in ("nonfree", "free"):
+        if tensor["stages"][5][kind] - dense["stages"][5][kind] != boundary_delta[kind]:
+            raise ValueError("boundary gap differs from exact structural/gadget formula")
     for i in range(3):
         if dense["stages"][i] != tensor["stages"][i]:
             raise ValueError("shared stage costs differ across baselines")
@@ -133,19 +169,19 @@ def validate_receipt(request_bytes, receipt):
     for key in ("frozen_structured_identity_checked", "frozen_stage_decomposition_checked"):
         if receipt.get(key) is not True:
             raise ValueError("frozen circuit identity check absent")
-    if receipt.get("selection") != expected_selection(request, arms):
+    if not exact(receipt.get("selection"), expected_selection(request, arms)):
         raise ValueError("selection is not the declared public lexicographic minimum")
     selected_name = receipt["selection"]["selected_arm"]
     selected = {"selected_arm": selected_name, **arms[selected_name]["execution"],
                 "evidence_kind": "reuse_of_independently_executed_selected_candidate" if request["execute"] else "counted_only"}
-    if receipt.get("selected_execution") != selected:
+    if not exact(receipt.get("selected_execution"), selected):
         raise ValueError("selected execution evidence differs from chosen circuit")
     invariants = {"candidate_order": list(CANDIDATES), "native_outputs_equal": True,
                   "native_claims_sha256_and_length_equal": True, "compiled_frame_lengths_equal": True,
                   "native_squeeze_equal": True, "executed_output_bytes_equal": True if request["execute"] else None,
                   "execution_evidence": ("all four independently evaluated circuit outputs equal the same checked native bytes"
                                          if request["execute"] else "native metadata and compiled frame lengths checked; circuit outputs were not evaluated")}
-    if receipt.get("compact_invariants") != invariants:
+    if not exact(receipt.get("compact_invariants"), invariants):
         raise ValueError("compact invariant evidence differs")
     return receipt
 
@@ -177,14 +213,17 @@ def validate_plan(public_bytes, plan, receipt):
     if plan.get("schema") != "heckefolds.hf05.public-plan.v1" or plan.get("request_sha256") != sha256(public_bytes).hexdigest():
         raise ValueError("public plan schema or request digest differs")
     expected = expected_selection({"statement": statement, "binding": {"cursor": cursor}}, receipt["arms"])
-    if (plan.get("selection") != expected or plan.get("transcript", {}).get("incoming_cursor") != cursor
+    if (not exact(plan.get("selection"), expected) or not exact(plan.get("transcript", {}).get("incoming_cursor"), cursor)
             or plan.get("label") != statement["label"]
             or (plan.get("dimension"), plan.get("transitions"), plan.get("padded_words")) != (d, n, N)):
         raise ValueError("public plan is not bound to its declared public inputs")
-    for key in ("label", "dimension", "transitions", "padded_words", "active_operator_count", "compiler_pin",
-                "whir_semantics_pin", "scope", "constant_policy", "optimization_policy", "transcript",
-                "dynamic_input_bits", "canonical_field_input_limbs", "gate_count_semantics", "selection"):
-        if plan.get(key) != receipt.get(key):
+    common = ("label", "dimension", "transitions", "padded_words", "active_operator_count", "compiler_pin",
+              "whir_semantics_pin", "scope", "constant_policy", "optimization_policy", "transcript",
+              "dynamic_input_bits", "canonical_field_input_limbs", "gate_count_semantics", "selection")
+    if set(plan) != set(common) | {"schema", "request_sha256", "planning_inputs", "candidates"}:
+        raise ValueError("public plan has unexpected output fields")
+    for key in common:
+        if not exact(plan.get(key), receipt.get(key)):
             raise ValueError("public plan differs from full component: "+key)
     if plan.get("planning_inputs") != "public statement and incoming cursor only; all challenge and sponge state bits allocated as dynamic wires":
         raise ValueError("public planner input scope differs")
@@ -196,7 +235,7 @@ def validate_plan(public_bytes, plan, receipt):
         expected = {key: arm[key] for key in ("residual_strategy", "boundary_strategy", "encoding", "claims_bytes",
                                                "compiled_frame_bits", "component_gate_counts")}
         expected["stages"] = arm["stages"][:-1]
-        if candidate != expected:
+        if not exact(candidate, expected):
             raise ValueError("public plan component costs differ or contain dynamic metadata")
     forbidden = {"arms", "native_reference_checked", "native_outputs", "compact_invariants", "selected_execution",
                  "expected", "challenges", "incoming_state_hex"}
