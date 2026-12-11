@@ -1,0 +1,127 @@
+{
+  "schema": "ramzk05.zetaproofs_koalabear.v1",
+  "statement_schema": "ramzk05.bounded_signed_int16_matrix_product.v1",
+  "separate_from_payment_circuit": true,
+  "circuit_accounting": {
+    "mode": "direct",
+    "dimension": 32,
+    "input_bits": 16,
+    "num_cons": 260504,
+    "num_vars": 255320,
+    "num_io": 2056,
+    "nnz_a": 1474180,
+    "nnz_b": 2205872,
+    "nnz_c": 139152,
+    "padded_cons": 262144,
+    "padded_vars": 262144,
+    "poseidon2_permutations": 138,
+    "shared_input_range_cons": 36864,
+    "poseidon2_commit_cons": 40856,
+    "core_arithmetic_cons": 100352,
+    "residue_and_quotient_linkage_cons": 0,
+    "carry_and_output_binding_cons": 82432,
+    "integer_residual_bound_h": 68719476736,
+    "max_equation_abs_bound": 14614656,
+    "koalabear_half_modulus": 1065353216,
+    "zero_wrap_certified": true,
+    "algebraic_soundness_error_desc": "0 (exact deterministic integer Karatsuba identity)",
+    "algebraic_soundness_bits": null,
+    "commitment_hex": "0fdc8abc443ca5df2cb1785012e6ab035082aa6529af3986111b7db21c94e9c5",
+    "r1cs_muls": 260504,
+    "r1cs_linear_entries": 3819204
+  },
+  "whir_run": {
+    "execution_layer": "native_whir_full_zk_spark_cpu",
+    "protocol_mode": "spartan_whir_spark_full_zk",
+    "zero_knowledge": true,
+    "backend": "cpu",
+    "security_profile": "115bit_classical_JohnsonBound_KoalaBear_Quintic_Poseidon2_ellzk3_mlr3",
+    "relation_digest_hex": "9752284766e6a1488031dd380dd8556d88b8c6f43550d81b5a908ba9cc5ecdcb",
+    "spark_verifier_ops": {
+      "layout": "SharedUnion",
+      "union_nnz": 2772688,
+      "padded_value_domain_size": 4194304,
+      "padded_memory_domain_size": 524288,
+      "max_matrix_nnz_padded": 4194304,
+      "proof_ops_layers": 22,
+      "proof_mem_layers": 19,
+      "proof_ops_sumcheck_rounds": 231,
+      "proof_mem_sumcheck_rounds": 171,
+      "total_product_sumcheck_rounds": 402,
+      "setup_commitments": 1,
+      "per_proof_commitments": 2,
+      "fixed_value_columns": 8,
+      "fixed_audit_columns": 2,
+      "fixed_audit_embedded": true,
+      "proof_time_read_columns": 10,
+      "read_commitment_count": 2,
+      "extension_element_bytes": 20
+    },
+    "vk_sha256": "d59e639ae7b4c2c34cd05851d282a0511fd22e442d74572c2cc0d5e1ffebc525",
+    "vk_bytes": 76385342,
+    "proof_sha256": "33c9756decba9959449eafcadb9231ddbf65049eef516cbfd753057a202af002",
+    "proof_bytes": 2425467,
+    "compressed_spc2_proof_bytes": 2030603,
+    "compressed_spc2_verify_ms": 192.12410999999997,
+    "compressed_spc2_verified": true,
+    "setup_ms": 12904.210182,
+    "hydration_ms": null,
+    "prove_stats": {
+      "samples_ms": [
+        22751.550226,
+        23205.027234,
+        21729.770033
+      ],
+      "min_ms": 21729.770033,
+      "median_ms": 22751.550226,
+      "mean_ms": 22562.115831000003,
+      "max_ms": 23205.027234
+    },
+    "verify_stats": {
+      "samples_ms": [
+        149.386214,
+        168.48323200000002,
+        137.574286
+      ],
+      "min_ms": 137.574286,
+      "median_ms": 149.386214,
+      "mean_ms": 151.81457733333335,
+      "max_ms": 168.48323200000002
+    },
+    "peak_rss_bytes": 3579940864,
+    "peak_rss_mib": 3414.09765625,
+    "peak_vram_bytes": null,
+    "peak_vram_mib": null,
+    "verified": true,
+    "verifier_backend": "cpu_unmodified_spartan_whir",
+    "tamper_checks": [
+      {
+        "name": "tampered_commitment_lane0",
+        "rejected": true,
+        "detail": "PublicInputMismatch"
+      },
+      {
+        "name": "tampered_commitment_lane7",
+        "rejected": true,
+        "detail": "PublicInputMismatch"
+      },
+      {
+        "name": "tampered_first_output_or_challenge",
+        "rejected": true,
+        "detail": "PublicInputMismatch"
+      },
+      {
+        "name": "tampered_last_public_element",
+        "rejected": true,
+        "detail": "PublicInputMismatch"
+      },
+      {
+        "name": "tampered_proof_midpoint_byte",
+        "rejected": true,
+        "detail": "WhirVerifyFailed"
+      }
+    ],
+    "gpu_hydration_telemetry": null,
+    "gpu_prove_telemetry": null
+  }
+}

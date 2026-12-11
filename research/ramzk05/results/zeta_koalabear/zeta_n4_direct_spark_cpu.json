@@ -1,0 +1,127 @@
+{
+  "schema": "ramzk05.zetaproofs_koalabear.v1",
+  "statement_schema": "ramzk05.bounded_signed_int16_matrix_product.v1",
+  "separate_from_payment_circuit": true,
+  "circuit_accounting": {
+    "mode": "direct",
+    "dimension": 4,
+    "input_bits": 16,
+    "num_cons": 3280,
+    "num_vars": 3192,
+    "num_io": 40,
+    "nnz_a": 25296,
+    "nnz_b": 44016,
+    "nnz_c": 1376,
+    "padded_cons": 4096,
+    "padded_vars": 4096,
+    "poseidon2_permutations": 4,
+    "shared_input_range_cons": 576,
+    "poseidon2_commit_cons": 1192,
+    "core_arithmetic_cons": 224,
+    "residue_and_quotient_linkage_cons": 0,
+    "carry_and_output_binding_cons": 1288,
+    "integer_residual_bound_h": 8589934592,
+    "max_equation_abs_bound": 7331856,
+    "koalabear_half_modulus": 1065353216,
+    "zero_wrap_certified": true,
+    "algebraic_soundness_error_desc": "0 (exact deterministic integer Karatsuba identity)",
+    "algebraic_soundness_bits": null,
+    "commitment_hex": "75b7d43170c4b83c3054358e6a92953f3a3dd84c3719599037daccc90f380e94",
+    "r1cs_muls": 3280,
+    "r1cs_linear_entries": 70688
+  },
+  "whir_run": {
+    "execution_layer": "native_whir_transparent_spark_cpu",
+    "protocol_mode": "spartan_whir_spark_no_zk",
+    "zero_knowledge": false,
+    "backend": "cpu",
+    "security_profile": "116bit_classical_JohnsonBound_KoalaBear_Quintic_Poseidon2_r1_f6_4_p16",
+    "relation_digest_hex": "bc72114d51c20d12f55aa2a3f2caf8ffb98280eb617ec4d38a8f19d50990e5b4",
+    "spark_verifier_ops": {
+      "layout": "SharedUnion",
+      "union_nnz": 48904,
+      "padded_value_domain_size": 65536,
+      "padded_memory_domain_size": 8192,
+      "max_matrix_nnz_padded": 65536,
+      "proof_ops_layers": 16,
+      "proof_mem_layers": 13,
+      "proof_ops_sumcheck_rounds": 120,
+      "proof_mem_sumcheck_rounds": 78,
+      "total_product_sumcheck_rounds": 198,
+      "setup_commitments": 1,
+      "per_proof_commitments": 2,
+      "fixed_value_columns": 8,
+      "fixed_audit_columns": 2,
+      "fixed_audit_embedded": true,
+      "proof_time_read_columns": 10,
+      "read_commitment_count": 2,
+      "extension_element_bytes": 20
+    },
+    "vk_sha256": "7ebf1d5b1554d685d9ef0591b0849f6c980aa913970639652649b9746289aca8",
+    "vk_bytes": 1414757,
+    "proof_sha256": "9a5614f64e25d344af7b3edf161c8966fb3e8ff176f526fc843d4bd2ee99845e",
+    "proof_bytes": 691389,
+    "compressed_spc2_proof_bytes": null,
+    "compressed_spc2_verify_ms": null,
+    "compressed_spc2_verified": null,
+    "setup_ms": 119.566236,
+    "hydration_ms": null,
+    "prove_stats": {
+      "samples_ms": [
+        643.566488,
+        538.5296619999999,
+        592.1953129999999
+      ],
+      "min_ms": 538.5296619999999,
+      "median_ms": 592.1953129999999,
+      "mean_ms": 591.4304876666666,
+      "max_ms": 643.566488
+    },
+    "verify_stats": {
+      "samples_ms": [
+        24.158348,
+        25.675077,
+        27.077761
+      ],
+      "min_ms": 24.158348,
+      "median_ms": 25.675077,
+      "mean_ms": 25.637062,
+      "max_ms": 27.077761
+    },
+    "peak_rss_bytes": 72572928,
+    "peak_rss_mib": 69.2109375,
+    "peak_vram_bytes": null,
+    "peak_vram_mib": null,
+    "verified": true,
+    "verifier_backend": "cpu_unmodified_spartan_whir",
+    "tamper_checks": [
+      {
+        "name": "tampered_commitment_lane0",
+        "rejected": true,
+        "detail": "PublicInputMismatch"
+      },
+      {
+        "name": "tampered_commitment_lane7",
+        "rejected": true,
+        "detail": "PublicInputMismatch"
+      },
+      {
+        "name": "tampered_first_output_or_challenge",
+        "rejected": true,
+        "detail": "PublicInputMismatch"
+      },
+      {
+        "name": "tampered_last_public_element",
+        "rejected": true,
+        "detail": "PublicInputMismatch"
+      },
+      {
+        "name": "tampered_proof_midpoint_byte",
+        "rejected": true,
+        "detail": "WhirVerifyFailed"
+      }
+    ],
+    "gpu_hydration_telemetry": null,
+    "gpu_prove_telemetry": null
+  }
+}

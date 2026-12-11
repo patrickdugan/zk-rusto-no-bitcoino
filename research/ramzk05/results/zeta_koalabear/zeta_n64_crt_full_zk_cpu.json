@@ -1,0 +1,127 @@
+{
+  "schema": "ramzk05.zetaproofs_koalabear.v1",
+  "statement_schema": "ramzk05.bounded_signed_int16_matrix_product.v1",
+  "separate_from_payment_circuit": true,
+  "circuit_accounting": {
+    "mode": "crt",
+    "dimension": 64,
+    "input_bits": 16,
+    "num_cons": 616104,
+    "num_vars": 610728,
+    "num_io": 3080,
+    "nnz_a": 4822368,
+    "nnz_b": 8194584,
+    "nnz_c": 358816,
+    "padded_cons": 1048576,
+    "padded_vars": 1048576,
+    "poseidon2_permutations": 548,
+    "shared_input_range_cons": 147456,
+    "poseidon2_commit_cons": 162216,
+    "core_arithmetic_cons": 196608,
+    "residue_and_quotient_linkage_cons": 109824,
+    "carry_and_output_binding_cons": 0,
+    "integer_residual_bound_h": 137438953472,
+    "max_equation_abs_bound": 518440063,
+    "koalabear_half_modulus": 1065353216,
+    "zero_wrap_certified": true,
+    "algebraic_soundness_error_desc": "<= (7919 * 7907) / prod_{12 primes} p_s = prod_{10 smallest} (1/p_s) (exact integer CRT)",
+    "algebraic_soundness_bits": 129.40784032041051,
+    "commitment_hex": "4f112acb150044426609f3004a12ba620db9c51d55f18d4c095758616ead733f",
+    "r1cs_muls": 616104,
+    "r1cs_linear_entries": 13375768
+  },
+  "whir_run": {
+    "execution_layer": "native_whir_full_zk_spark_cpu",
+    "protocol_mode": "spartan_whir_spark_full_zk",
+    "zero_knowledge": true,
+    "backend": "cpu",
+    "security_profile": "116bit_classical_JohnsonBound_KoalaBear_Quintic_Poseidon2_ellzk3_mlr3",
+    "relation_digest_hex": "879c4c4f642a2f5aa03fc541d71f2c1e8c66cf6840af65bd18256f544a293e5e",
+    "spark_verifier_ops": {
+      "layout": "SharedUnion",
+      "union_nnz": 9388048,
+      "padded_value_domain_size": 16777216,
+      "padded_memory_domain_size": 2097152,
+      "max_matrix_nnz_padded": 8388608,
+      "proof_ops_layers": 24,
+      "proof_mem_layers": 21,
+      "proof_ops_sumcheck_rounds": 276,
+      "proof_mem_sumcheck_rounds": 210,
+      "total_product_sumcheck_rounds": 486,
+      "setup_commitments": 1,
+      "per_proof_commitments": 2,
+      "fixed_value_columns": 8,
+      "fixed_audit_columns": 2,
+      "fixed_audit_embedded": true,
+      "proof_time_read_columns": 10,
+      "read_commitment_count": 2,
+      "extension_element_bytes": 20
+    },
+    "vk_sha256": "87b6be176e15cda8488a33c1c0775b2fb78e54b993f650e3dbfc786bebf975c1",
+    "vk_bytes": 267516382,
+    "proof_sha256": "554b26eadb015379be65da95e08a38da8897d2a3fea8a9e85e196e52eecdafbd",
+    "proof_bytes": 2487151,
+    "compressed_spc2_proof_bytes": 2000768,
+    "compressed_spc2_verify_ms": 162.848848,
+    "compressed_spc2_verified": true,
+    "setup_ms": 40345.732022,
+    "hydration_ms": null,
+    "prove_stats": {
+      "samples_ms": [
+        146255.996555,
+        90766.945867,
+        123479.534546
+      ],
+      "min_ms": 90766.945867,
+      "median_ms": 123479.534546,
+      "mean_ms": 120167.49232266664,
+      "max_ms": 146255.996555
+    },
+    "verify_stats": {
+      "samples_ms": [
+        152.584756,
+        151.596916,
+        642.4723180000001
+      ],
+      "min_ms": 151.596916,
+      "median_ms": 152.584756,
+      "mean_ms": 315.55133,
+      "max_ms": 642.4723180000001
+    },
+    "peak_rss_bytes": 13141000192,
+    "peak_rss_mib": 12532.234375,
+    "peak_vram_bytes": null,
+    "peak_vram_mib": null,
+    "verified": true,
+    "verifier_backend": "cpu_unmodified_spartan_whir",
+    "tamper_checks": [
+      {
+        "name": "tampered_commitment_lane0",
+        "rejected": true,
+        "detail": "PublicInputMismatch"
+      },
+      {
+        "name": "tampered_commitment_lane7",
+        "rejected": true,
+        "detail": "PublicInputMismatch"
+      },
+      {
+        "name": "tampered_first_output_or_challenge",
+        "rejected": true,
+        "detail": "PublicInputMismatch"
+      },
+      {
+        "name": "tampered_last_public_element",
+        "rejected": true,
+        "detail": "PublicInputMismatch"
+      },
+      {
+        "name": "tampered_proof_midpoint_byte",
+        "rejected": true,
+        "detail": "WhirVerifyFailed"
+      }
+    ],
+    "gpu_hydration_telemetry": null,
+    "gpu_prove_telemetry": null
+  }
+}

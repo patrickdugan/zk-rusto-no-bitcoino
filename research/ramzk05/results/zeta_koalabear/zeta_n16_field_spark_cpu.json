@@ -1,0 +1,127 @@
+{
+  "schema": "ramzk05.zetaproofs_koalabear.v1",
+  "statement_schema": "ramzk05.bounded_signed_int16_matrix_product.v1",
+  "separate_from_payment_circuit": true,
+  "circuit_accounting": {
+    "mode": "field",
+    "dimension": 16,
+    "input_bits": 16,
+    "num_cons": 50822,
+    "num_vars": 50193,
+    "num_io": 610,
+    "nnz_a": 322994,
+    "nnz_b": 569142,
+    "nnz_c": 21241,
+    "padded_cons": 65536,
+    "padded_vars": 65536,
+    "poseidon2_permutations": 36,
+    "shared_input_range_cons": 9216,
+    "poseidon2_commit_cons": 10664,
+    "core_arithmetic_cons": 10750,
+    "residue_and_quotient_linkage_cons": 0,
+    "carry_and_output_binding_cons": 20192,
+    "integer_residual_bound_h": 34359738368,
+    "max_equation_abs_bound": 8372256,
+    "koalabear_half_modulus": 1065353216,
+    "zero_wrap_certified": true,
+    "algebraic_soundness_error_desc": "3 / P_KoalaBear^5 (degree-2 gamma batching + F_P^5 Freivalds)",
+    "algebraic_soundness_bits": 153.35846093652515,
+    "commitment_hex": "02e2a9d058dfea102d947d8213aa49c176c9320f37c808ce2b01430b6a3fd1b1",
+    "r1cs_muls": 50822,
+    "r1cs_linear_entries": 913377
+  },
+  "whir_run": {
+    "execution_layer": "native_whir_transparent_spark_cpu",
+    "protocol_mode": "spartan_whir_spark_no_zk",
+    "zero_knowledge": false,
+    "backend": "cpu",
+    "security_profile": "116bit_classical_JohnsonBound_KoalaBear_Quintic_Poseidon2_r1_f6_4_p16",
+    "relation_digest_hex": "6c3c6110359975aef05a8b023c1aa05605d775ddb0a6be1580a292334735109f",
+    "spark_verifier_ops": {
+      "layout": "SharedUnion",
+      "union_nnz": 647764,
+      "padded_value_domain_size": 1048576,
+      "padded_memory_domain_size": 131072,
+      "max_matrix_nnz_padded": 1048576,
+      "proof_ops_layers": 20,
+      "proof_mem_layers": 17,
+      "proof_ops_sumcheck_rounds": 190,
+      "proof_mem_sumcheck_rounds": 136,
+      "total_product_sumcheck_rounds": 326,
+      "setup_commitments": 1,
+      "per_proof_commitments": 2,
+      "fixed_value_columns": 8,
+      "fixed_audit_columns": 2,
+      "fixed_audit_embedded": true,
+      "proof_time_read_columns": 10,
+      "read_commitment_count": 2,
+      "extension_element_bytes": 20
+    },
+    "vk_sha256": "25bd6fdb030afc29dfd862435e1403e8e5eafb158d5a772b4b349741ad3e0f50",
+    "vk_bytes": 18268537,
+    "proof_sha256": "2db5823a56885d5ca4da98df5100c9e1c778e0a9ed21b14622d0382a8493c9b7",
+    "proof_bytes": 1005001,
+    "compressed_spc2_proof_bytes": null,
+    "compressed_spc2_verify_ms": null,
+    "compressed_spc2_verified": null,
+    "setup_ms": 1780.310075,
+    "hydration_ms": null,
+    "prove_stats": {
+      "samples_ms": [
+        4814.220046,
+        4774.026932,
+        4726.03325
+      ],
+      "min_ms": 4726.03325,
+      "median_ms": 4774.026932,
+      "mean_ms": 4771.426742666667,
+      "max_ms": 4814.220046
+    },
+    "verify_stats": {
+      "samples_ms": [
+        48.679363,
+        37.573141,
+        46.682451
+      ],
+      "min_ms": 37.573141,
+      "median_ms": 46.682451,
+      "mean_ms": 44.31165166666667,
+      "max_ms": 48.679363
+    },
+    "peak_rss_bytes": 903909376,
+    "peak_rss_mib": 862.03515625,
+    "peak_vram_bytes": null,
+    "peak_vram_mib": null,
+    "verified": true,
+    "verifier_backend": "cpu_unmodified_spartan_whir",
+    "tamper_checks": [
+      {
+        "name": "tampered_commitment_lane0",
+        "rejected": true,
+        "detail": "PublicInputMismatch"
+      },
+      {
+        "name": "tampered_commitment_lane7",
+        "rejected": true,
+        "detail": "PublicInputMismatch"
+      },
+      {
+        "name": "tampered_first_output_or_challenge",
+        "rejected": true,
+        "detail": "PublicInputMismatch"
+      },
+      {
+        "name": "tampered_last_public_element",
+        "rejected": true,
+        "detail": "PublicInputMismatch"
+      },
+      {
+        "name": "tampered_proof_midpoint_byte",
+        "rejected": true,
+        "detail": "WhirVerifyFailed"
+      }
+    ],
+    "gpu_hydration_telemetry": null,
+    "gpu_prove_telemetry": null
+  }
+}

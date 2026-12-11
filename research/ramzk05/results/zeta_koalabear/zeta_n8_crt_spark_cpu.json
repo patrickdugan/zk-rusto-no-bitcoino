@@ -1,0 +1,127 @@
+{
+  "schema": "ramzk05.zetaproofs_koalabear.v1",
+  "statement_schema": "ramzk05.bounded_signed_int16_matrix_product.v1",
+  "separate_from_payment_circuit": true,
+  "circuit_accounting": {
+    "mode": "crt",
+    "dimension": 8,
+    "input_bits": 16,
+    "num_cons": 21496,
+    "num_vars": 20824,
+    "num_io": 392,
+    "nnz_a": 102372,
+    "nnz_b": 158192,
+    "nnz_c": 6032,
+    "padded_cons": 32768,
+    "padded_vars": 32768,
+    "poseidon2_permutations": 10,
+    "shared_input_range_cons": 2304,
+    "poseidon2_commit_cons": 2968,
+    "core_arithmetic_cons": 3072,
+    "residue_and_quotient_linkage_cons": 13152,
+    "carry_and_output_binding_cons": 0,
+    "integer_residual_bound_h": 17179869184,
+    "max_equation_abs_bound": 64805007,
+    "koalabear_half_modulus": 1065353216,
+    "zero_wrap_certified": true,
+    "algebraic_soundness_error_desc": "<= (7919 * 7907) / prod_{12 primes} p_s = prod_{10 smallest} (1/p_s) (exact integer CRT)",
+    "algebraic_soundness_bits": 129.40784032041051,
+    "commitment_hex": "5e041950348fa03a47ee8cae51a06e925b6a9669708117dd5e0a4f9553df8310",
+    "r1cs_muls": 21496,
+    "r1cs_linear_entries": 266596
+  },
+  "whir_run": {
+    "execution_layer": "native_whir_transparent_spark_cpu",
+    "protocol_mode": "spartan_whir_spark_no_zk",
+    "zero_knowledge": false,
+    "backend": "cpu",
+    "security_profile": "116bit_classical_JohnsonBound_KoalaBear_Quintic_Poseidon2_r1_f6_4_p16",
+    "relation_digest_hex": "844b925b5d25d330206cb5d85de6d560117ab5e08308a9f336960e7349b6eb8f",
+    "spark_verifier_ops": {
+      "layout": "SharedUnion",
+      "union_nnz": 189552,
+      "padded_value_domain_size": 262144,
+      "padded_memory_domain_size": 65536,
+      "max_matrix_nnz_padded": 262144,
+      "proof_ops_layers": 18,
+      "proof_mem_layers": 16,
+      "proof_ops_sumcheck_rounds": 153,
+      "proof_mem_sumcheck_rounds": 120,
+      "total_product_sumcheck_rounds": 273,
+      "setup_commitments": 1,
+      "per_proof_commitments": 2,
+      "fixed_value_columns": 8,
+      "fixed_audit_columns": 2,
+      "fixed_audit_embedded": true,
+      "proof_time_read_columns": 10,
+      "read_commitment_count": 2,
+      "extension_element_bytes": 20
+    },
+    "vk_sha256": "430314285e746339e9f3a392f5183b8135d561b22a228be4f5aab6b3dd5732be",
+    "vk_bytes": 5332917,
+    "proof_sha256": "5463bfc6742fda220350250997d73f7b1463fffb4252898acafe683f61b47f90",
+    "proof_bytes": 868692,
+    "compressed_spc2_proof_bytes": null,
+    "compressed_spc2_verify_ms": null,
+    "compressed_spc2_verified": null,
+    "setup_ms": 484.356625,
+    "hydration_ms": null,
+    "prove_stats": {
+      "samples_ms": [
+        1916.244608,
+        1488.5549899999999,
+        1575.7895560000002
+      ],
+      "min_ms": 1488.5549899999999,
+      "median_ms": 1575.7895560000002,
+      "mean_ms": 1660.1963846666667,
+      "max_ms": 1916.244608
+    },
+    "verify_stats": {
+      "samples_ms": [
+        33.421342,
+        32.483117,
+        34.430582
+      ],
+      "min_ms": 32.483117,
+      "median_ms": 33.421342,
+      "mean_ms": 33.44501366666667,
+      "max_ms": 34.430582
+    },
+    "peak_rss_bytes": 261574656,
+    "peak_rss_mib": 249.45703125,
+    "peak_vram_bytes": null,
+    "peak_vram_mib": null,
+    "verified": true,
+    "verifier_backend": "cpu_unmodified_spartan_whir",
+    "tamper_checks": [
+      {
+        "name": "tampered_commitment_lane0",
+        "rejected": true,
+        "detail": "PublicInputMismatch"
+      },
+      {
+        "name": "tampered_commitment_lane7",
+        "rejected": true,
+        "detail": "PublicInputMismatch"
+      },
+      {
+        "name": "tampered_first_output_or_challenge",
+        "rejected": true,
+        "detail": "PublicInputMismatch"
+      },
+      {
+        "name": "tampered_last_public_element",
+        "rejected": true,
+        "detail": "PublicInputMismatch"
+      },
+      {
+        "name": "tampered_proof_midpoint_byte",
+        "rejected": true,
+        "detail": "WhirVerifyFailed"
+      }
+    ],
+    "gpu_hydration_telemetry": null,
+    "gpu_prove_telemetry": null
+  }
+}
