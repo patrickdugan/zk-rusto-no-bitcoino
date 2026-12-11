@@ -3,7 +3,9 @@
 HF-07 evaluates the operator and previous-state temporal factors with separate
 public policies. The six HF-06 candidates remain frozen at
 [parent commit `1799a699abcaf7a073b2625fa1638a0a6fcd5719`](https://github.com/patrickdugan/zk-rusto-no-bitcoino/commit/1799a699abcaf7a073b2625fa1638a0a6fcd5719).
-Native HF-07 measurements are pending at this source checkpoint.
+Native measurements completed at
+[source commit `0425a58fbb568f4f32660724a21207f9ea5c6ca6`](https://github.com/patrickdugan/zk-rusto-no-bitcoino/tree/0425a58fbb568f4f32660724a21207f9ea5c6ca6/research/heckefolds/hf07)
+in [Actions run 48710089164](https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48710089164).
 
 ## Candidate contract
 
@@ -185,6 +187,103 @@ The focused validation suite passed 29 local tests before native publication:
 late public coefficients, delegation flags, stage and template ledgers,
 selection keys, public-plan inputs and output evidence. The retained-arm test
 checks all six frozen candidates while permitting changed host timings.
+
+## Measured evidence
+
+The native run passed all 40 Python tests and 27 Rust tests. The preserved
+Actions ZIP is 2,085,539 bytes, with SHA-256
+`4f1898b16ef6d8e74984a073b734408945f31a873e87636813928ab0b93b75aa`.
+An independent pass over its member set, receipts and public plans reproduced
+the published comparison. The archived lock matches its digest and the
+published dependency file. Fresh registry regeneration reproduced all 189
+request byte strings and the complete request index exactly.
+
+| Evidence | Verified count |
+|---|---:|
+| Exact archive files | 760 |
+| Registered full requests | 189 |
+| Complete candidate profiles | 1,512 |
+| Bounded complete-query executions | 400 across 50 requests |
+| Separate public plans | 189 |
+| Candidate profiles inside public planning | 1,512 |
+| Retained HF-06 inputs | 149 |
+| Frozen candidate identities | 894 |
+| Dynamic twins with unchanged public costs | 8 |
+| Controlled malformed or stale input rejections | 14 |
+
+The independent pass rebuilt the complete public factor profiles and planning
+key hashes, recomputed candidate minima, checked every plan's stage ledger,
+and verified bounded output payload digests against independently encoded
+frames. Every inherited request matches its HF-06 bytes after the schema
+change. Its six retained arm dictionaries match after removal of host timers.
+
+All declared delegate identities pass, including template and component-call
+metadata. The recorded paths occur with these frequencies:
+
+| New candidate | Mixed evaluation | Delegate to interval | Delegate to periodic |
+|---|---:|---:|---:|
+| Periodic operator, linear b | 42 | 21 | 126 |
+| Linear operator, periodic b | 41 | 148 | 0 |
+
+There are 295 checked delegate identities across the two new arms. The
+operator candidate matches the frozen periodic circuit on all 126 zero-b
+inputs with an admitted schedule period. The b candidate delegates to the
+frozen interval circuit on 148 inputs with zero b or no admitted b period.
+
+### Selection and candidate costs
+
+Public selection improves the primary nonfree count on nine requests and
+matches the frozen minimum on 180. Every one of the 27 retained original
+matrix-grid rows keeps its HF-06 minimum. The selected candidates are:
+
+| Candidate | Requests |
+|---|---:|
+| Frozen periodic | 92 |
+| Frozen tensor with sparse boundary | 47 |
+| Frozen dense with sparse boundary | 34 |
+| Frozen interval | 7 |
+| Periodic operator, linear b | 5 |
+| Linear operator, periodic b | 4 |
+
+Across the full registry, the declared periodic-operator candidate costs less
+than the best HF-06 candidate on five requests, ties on 92 and costs more on
+92. The declared periodic-b candidate wins four, ties ten and costs more on
+175. These counts include their explicit delegate paths. The complete
+eight-candidate portfolio preserves the frozen optimum whenever a new arm is
+more expensive.
+
+Eight improvements occur on profiles where only one public sequence admits a
+period: four with periodic operators and four with periodic b. The remaining
+improvement is the bounded trailing-zero fixture at dimension one and 30
+transitions. Its component drops from 7,168,610 to 6,431,056 nonfree gates,
+using periodic operator masks and the shortened linear-b prefix. Both finite
+sequences admit periods in that case; the measured circuit cost chooses the
+mixed calculation.
+
+### Matched large cases
+
+The following component counts use dimension 16 and 1,024 transitions. The
+comparator is excluded, and each row compares the candidate portfolio on its
+own exact public statement.
+
+| Public recurrence | Best HF-06 nonfree | HF-07 selected nonfree | Saving |
+|---|---:|---:|---:|
+| Retained Hecke, period-21 schedule, zero b | 33,966,069 | 33,966,069 | 0% |
+| Retained matched aperiodic-b control | 287,658,130 | 247,851,319 | 13.838236% |
+| New grid, periodic schedule and aperiodic b | 290,908,776 | 251,101,965 | 13.683606% |
+| New grid, aperiodic schedule and periodic b | 290,653,154 | 248,678,996 | 14.441322% |
+| New grid, both public sequences aperiodic | 290,909,730 | 290,909,730 | 0% |
+
+The retained target saves 39,806,811 nonfree gates. The new b-only-periodic
+case saves 41,974,158. Each retains a linear temporal contribution for the
+sequence evaluated directly. At dimension two and 1,024 transitions, the
+new b-only-periodic case gives the largest observed ratio, 1.174414:
+282,632,414 nonfree gates become 240,658,256.
+
+These large rows provide exact compiled profiles. The bounded trailing-zero
+case also executes its complete Boolean query. Independent finite-field
+checks and the direct temporal tests cover the partially periodic identities
+used by the large profiles.
 
 ## Scope
 

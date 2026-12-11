@@ -1,0 +1,32 @@
+{
+  "artifact": {
+    "bytes": 2085539,
+    "file": "hf07-circuits-recorded.zip",
+    "id": 16486561888,
+    "sha256": "4f1898b16ef6d8e74984a073b734408945f31a873e87636813928ab0b93b75aa"
+  },
+  "cargo_lock_sha256": "f58796bbceb378b6e6ebf0e2a64bbf7d158fbd56907d8b8d6a409852fd2d698d",
+  "paths": {
+    "cargo_lock": "home/runner/work/zk-rusto-no-bitcoino/zk-rusto-no-bitcoino/research/heckefolds/hf07/circuit_adapter/Cargo.lock",
+    "environment": "tmp/hf07-environment.txt",
+    "requests": "tmp/hf07-requests",
+    "results": "tmp/hf07-results"
+  },
+  "schema": "heckefolds.hf07.recorded-run.v1",
+  "scope": "Exact emitted component gates and bounded Boolean execution with fixed HF03 structured Claims encoding and independent public temporal factors. Full WHIR authentication, prefix/challenge consistency, squeeze-to-field reduction, materialized garbling and post-liveness counts remain outside this study.",
+  "source_commit": "0425a58fbb568f4f32660724a21207f9ea5c6ca6",
+  "validation": {
+    "counted_query_arms": 1512,
+    "executed_query_arms": 400,
+    "harness_rejections": 14,
+    "measured_source_python_tests_passed": 40,
+    "planned_candidate_circuits": 1512,
+    "public_plan_queries": 189,
+    "public_twins_checked": 8,
+    "registered_requests": 189,
+    "rust_tests_passed": 27
+  },
+  "workflow_job_id": 149730888879,
+  "workflow_run_id": 48710089164,
+  "workflow_url": "https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48710089164"
+}

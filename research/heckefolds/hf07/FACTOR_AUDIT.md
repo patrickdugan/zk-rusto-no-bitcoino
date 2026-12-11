@@ -11,7 +11,8 @@ The frozen parent is
 The independent Python implementation reuses its anchored interval engine.
 Linear factors use direct powers and equality-polynomial sums. The original
 HF-04 dense coefficient construction and bottom-up MLE provide the comparison
-oracle. Native gate measurements form a separate evidence stage.
+oracle. The native measurement results appear below with their recorded source
+and archive identifiers.
 
 ## Why the factors can be chosen independently
 
@@ -227,6 +228,168 @@ zeros, stops after the last public nonzero entry, and uses a shared prefix
 basis with `O(m+ell)` construction. Whole-query delegation occurs before
 additional circuit construction, preserving the frozen candidate's ledger.
 Native execution and emitted-count checks remain the measurement gates.
+
+## Recorded native evidence
+
+The native run used
+[source `0425a58fbb568f4f32660724a21207f9ea5c6ca6`](https://github.com/patrickdugan/zk-rusto-no-bitcoino/tree/0425a58fbb568f4f32660724a21207f9ea5c6ca6/research/heckefolds/hf07)
+in [Actions run 48710089164](https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48710089164).
+The preserved ZIP contains 760 files and 2,085,539 bytes. Its SHA-256 is
+`4f1898b16ef6d8e74984a073b734408945f31a873e87636813928ab0b93b75aa`.
+The completed source run passed 40 Python tests and 27 Rust tests. It counted
+1,512 complete candidate circuits across 189 requests and executed 400 circuits
+on 50 bounded fixtures. Each request also has an independent public plan.
+
+This audit independently checked the archive length and hash, reconstructed
+all 189 factor profiles from their full public sequences, recomputed the
+eight-candidate minima, and checked every declared delegation against its
+frozen arm. Delegated receipts agree after removing the declared strategy
+name and the two host timing fields.
+
+### Factor eligibility and delegation
+
+| Public sequence profile | Requests |
+|---|---:|
+| Both periods verified; b nonzero | 31 |
+| Schedule period verified; b identically zero | 126 |
+| Schedule period absent; b identically zero | 5 |
+| Schedule period verified; b period absent | 11 |
+| Schedule period absent; nonzero b period verified | 10 |
+| Both periods absent | 6 |
+
+The operator candidate uses its dedicated mixed circuit on 42 requests. It
+delegates to the frozen periodic candidate on 126 and to the interval candidate
+on 21. The coefficient candidate uses its dedicated mixed circuit on 41
+requests and delegates to interval on 148. These decisions follow the complete
+public sequences and agree with the native metadata.
+
+Across the entire registry, selection improves nonfree counts on nine requests
+and retains the previous minimum on 180. The new operator candidate wins five
+requests; the new coefficient candidate wins four. The other winners are the
+frozen periodic candidate on 92, tensor/sparse on 47, dense/sparse on 34, and
+interval on seven.
+
+### Original mixed-factor target
+
+The retained `hf06-aperiodic-b-d16-n1024.json` fixture has schedule period 21
+and no coefficient period within the cap. The operator candidate preserves
+the periodic masks and evaluates the full nonzero coefficient support linearly.
+
+| Quantity | Best HF-06 | Selected HF-07 |
+|---|---:|---:|
+| Complete component nonfree gates | 287,658,130 | 247,851,319 |
+| Residual MLE nonfree gates | 278,652,080 | 238,845,269 |
+| Complete component free gates | 616,566,649 | 532,249,579 |
+| Claims bytes | 18,996 | 18,996 |
+| Claims absorption nonfree gates | 2,188,800 | 2,188,800 |
+
+The component saves 39,806,811 nonfree gates, or 13.838236%, with an
+HF-06/HF-07 ratio of 1.160608. The residual stage accounts for the complete
+reduction and still contributes 96.366350% of the selected nonfree count.
+All other stages retain their frozen costs.
+
+### Registered factor grid
+
+The added 24-case grid crosses dimensions 2 and 16, lengths 65, 128 and 1,024,
+and the four combinations of periodic/aperiodic schedules and nonzero
+coefficients. Periodic schedules have period 21; periodic b has period five.
+There are six grid improvements.
+
+| Length | Both periodic | Periodic schedule, aperiodic b | Aperiodic schedule, periodic b | Both aperiodic |
+|---:|---|---|---|---|
+| 65 | Frozen periodic | Frozen tensor | Frozen tensor | Frozen tensor |
+| 128 | Frozen periodic | Frozen tensor | New periodic b | Frozen tensor |
+| 1,024 | Frozen periodic | New periodic operator | New periodic b | Frozen interval |
+
+These selections agree in both registered dimensions. At dimension 16 and
+1,024 transitions, the four public cases give:
+
+| Public periods `(schedule,b)` | Best HF-06 nonfree | Selected HF-07 nonfree | Saving |
+|---|---:|---:|---:|
+| `(21,5)` | 39,145,926 | 39,145,926 | 0 |
+| `(21,none)` | 290,908,776 | 251,101,965 | 39,806,811 |
+| `(none,5)` | 290,653,154 | 248,678,996 | 41,974,158 |
+| `(none,none)` | 290,909,730 | 290,909,730 | 0 |
+
+At dimension two, the corresponding length-1,024 partial-period cases save
+the same gate amounts. Periodic b at length 128 saves 1,182,305 nonfree gates
+in each dimension. The equal deltas across dimensions locate these changes
+in the temporal calculation; matrix and endpoint arithmetic retain their
+separate contribution to component totals.
+
+The remaining improvements occur on the original mixed-factor target, the
+retained length-65 period-33 b fixture, and the new bounded trailing-zero b
+fixture. The latter has n=30 and m=3. Its selected component uses 6,431,056
+nonfree gates against the frozen minimum of 7,168,610, saving 737,554
+(10.288661%). This is a complete Boolean execution fixture. Its 30-entry
+coefficient array remains encoded, and the b period is its full length 30.
+
+### Candidates that exceed the frozen minimum
+
+The public period predicate describes an available representation. Native
+costs determine whether that representation is selected.
+
+| New candidate | Lower than best HF-06 | Equal | Higher |
+|---|---:|---:|---:|
+| Periodic operator, linear b | 5 | 92 | 92 |
+| Linear operator, periodic b | 4 | 10 | 175 |
+
+These totals include delegated cases whose interval or periodic target can
+lose to another frozen candidate. Considering dedicated mixed circuits alone,
+the operator candidate has five improvements and 37 losses; the coefficient
+candidate has four improvements and 37 losses.
+
+For the length-1,024 grid with both factors periodic, dimension 16, the fully
+periodic frozen component costs 39,145,926 nonfree gates. The new operator
+candidate costs 250,851,122 because it evaluates b linearly. The new coefficient
+candidate costs 248,683,775 because it evaluates the operator masks linearly.
+Public selection keeps the fully periodic candidate.
+
+Short partial-period cases also show overhead. In the dimension-16, length-65
+periodic-schedule/aperiodic-b grid row, the new operator candidate costs
+32,135,645 against the frozen tensor minimum of 27,702,352. The complementary
+aperiodic-schedule/periodic-b row costs 29,636,458 through the new coefficient
+candidate against 27,729,805 through frozen tensor evaluation.
+
+## Next temporal arithmetic target
+
+The mixed-factor result leaves the retained aperiodic-b target's residual at
+238,845,269 nonfree gates. The both-periodic grid supplies a matched candidate
+comparison: switching from the whole-periodic candidate to the periodic-operator
+mixed candidate raises the dimension-16, length-1,024 residual from 30,140,074
+to 241,845,270 nonfree gates. These aggregate stage counts include shared
+residual work.
+
+A next candidate can fold the public coefficient vector with the weighted
+time coordinates directly. For a suffix of s bits, define
+
+\[
+H_s(c)=\sum_{u=0}^{2^s-1}c_u\rho^u\chi_u(x_{\ell-s},\ldots,x_{\ell-1}).
+\]
+
+With `z=x[ell-1-s]` and the coefficient vector split into equal halves,
+
+\[
+H_{s+1}(c)
+=(1-z)H_s(c_{\mathrm{left}})
++z\rho^{2^s}H_s(c_{\mathrm{right}}),
+\qquad H_0(c)=c_0.
+\]
+
+Padding b by zeros to the time-cube length makes `H_ell(b)` equal to B.
+Repeated powers and the weighted coordinate factors can be shared across
+tree nodes. Identical public coefficient sub-vectors at the same depth can
+also share the resulting circuit wires. Every exponent stays nonnegative,
+preserving rho zero. This representation keeps an O(n) worst-case bound for
+arbitrary b and gives a concrete way to measure constant-factor savings and
+public sub-vector reuse. Its emitted-gate benefit requires a fresh comparison
+against the frozen HF-07 portfolio.
+
+The measured large grid rows provide compiler counts and independent native
+functional checks. Complete query execution remains bounded to the 50
+registered fixtures; native temporal tests separately cover length 65. Full
+WHIR authentication and the incoming transcript/challenge relationship remain
+outside this component boundary.
 
 Relevant files:
 
