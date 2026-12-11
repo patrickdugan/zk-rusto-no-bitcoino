@@ -1,0 +1,155 @@
+{
+  "broken_chain_relaxed_fold_accepts": true,
+  "chain_fold_identities": 3,
+  "challenges_are_public_test_constants": [
+    0,
+    1,
+    2,
+    47,
+    18446744069414584320
+  ],
+  "controlled_rejections": {
+    "broken_state_continuity_rejected": true,
+    "changed_expected_output_rejected": true,
+    "changed_expected_public_input_rejected": true,
+    "linear_instead_of_squared_error_coefficient_rejected": true,
+    "nonboolean_selection_rejected": true,
+    "omitted_nonlinear_cross_term_rejected": true
+  },
+  "examples_sha256": "6a473fe8dd965807c1fd6f859cdee836222ada62e4c6aaf64f4ba145516557c1",
+  "field": 18446744069414584321,
+  "native_executions": 9,
+  "pair_fold_identities": 15,
+  "programs": {
+    "conditional_accumulator": {
+      "direct_outputs": [
+        {
+          "next": 8
+        },
+        {
+          "next": 8
+        },
+        {
+          "next": 33
+        },
+        {
+          "next": 82
+        }
+      ],
+      "evidence_sha256": "a6a9e998b9864e81e763f07f10078370170a9d1f805379ae5afb120b7a90f478",
+      "fold_identities": 5,
+      "nonzero_cross_term_entries": 3,
+      "ordinary_instances": 4,
+      "plan": {
+        "constraints": 10,
+        "cost_unit": "sparse R1CS rows; no Boolean gate or cryptographic verifier measurement",
+        "field": 18446744069414584321,
+        "lowering": "sparse-r1cs-goldilocks-v1",
+        "matrix_nonzeros": 33,
+        "node_count": 12,
+        "operations": {
+          "add": 2,
+          "constant": 2,
+          "input": 3,
+          "mul": 3,
+          "sub": 2
+        },
+        "outputs": 1,
+        "private_inputs": 1,
+        "program_digest": "106f45c66d86385f791662ec83325574f0da98f5c5f06ee6a0f33f77f120bab9",
+        "public_inputs": 2,
+        "schema": "heckefolds.hfc01.public-plan.v1",
+        "shape_digest": "94683adaaf3934060c04f5de3ce7f89806752da3edb295fedebf9d32f8f7b724",
+        "variables_including_u": 13
+      }
+    },
+    "hecke_recurrence": {
+      "direct_outputs": [
+        {
+          "terminal0": 4858403762007842679,
+          "terminal1": 17595990143508168279
+        },
+        {
+          "terminal0": 16479699838612601234,
+          "terminal1": 15587985702565190865
+        }
+      ],
+      "evidence_sha256": "b5adac19de352d8ba31f20b535c7d457bb0373241024b3c490a933e7106bb062",
+      "fold_identities": 5,
+      "nonzero_cross_term_entries": 0,
+      "ordinary_instances": 2,
+      "plan": {
+        "constraints": 96,
+        "cost_unit": "sparse R1CS rows; no Boolean gate or cryptographic verifier measurement",
+        "field": 18446744069414584321,
+        "lowering": "sparse-r1cs-goldilocks-v1",
+        "matrix_nonzeros": 323,
+        "node_count": 100,
+        "operations": {
+          "add": 24,
+          "constant": 12,
+          "input": 16,
+          "mul": 36,
+          "sub": 12
+        },
+        "outputs": 2,
+        "private_inputs": 12,
+        "program_digest": "521ec880e0c678bcc019f40e7253dc001cc54b3cec97b3c65a7111c4574ecd41",
+        "public_inputs": 4,
+        "schema": "heckefolds.hfc01.public-plan.v1",
+        "shape_digest": "5b50639306b487e5fcb1a62b753e2ad925e96f5da9711b920eb0c6bf43d59307",
+        "variables_including_u": 101
+      }
+    },
+    "polynomial": {
+      "direct_outputs": [
+        {
+          "result": 52
+        },
+        {
+          "result": 126
+        },
+        {
+          "result": 18446744069414584320
+        }
+      ],
+      "evidence_sha256": "8121049c19bb5cb01325147c822228f856c06dea984fc09dd0163e765147aa3d",
+      "fold_identities": 5,
+      "nonzero_cross_term_entries": 1,
+      "ordinary_instances": 3,
+      "plan": {
+        "constraints": 2,
+        "cost_unit": "sparse R1CS rows; no Boolean gate or cryptographic verifier measurement",
+        "field": 18446744069414584321,
+        "lowering": "sparse-r1cs-goldilocks-v1",
+        "matrix_nonzeros": 7,
+        "node_count": 4,
+        "operations": {
+          "add": 1,
+          "constant": 0,
+          "input": 2,
+          "mul": 1,
+          "sub": 0
+        },
+        "outputs": 1,
+        "private_inputs": 1,
+        "program_digest": "b1c16185e6b093c5122478f6f0fa0e8e010f71a35870f4b084fc4f0a1955d20b",
+        "public_inputs": 1,
+        "schema": "heckefolds.hfc01.public-plan.v1",
+        "shape_digest": "3c651e1b4e00c7d487f95b2c151ed17430b6c8bee041421c7866448b4c2e45f6",
+        "variables_including_u": 5
+      }
+    }
+  },
+  "schema": "heckefolds.hfc01.receipt.v1",
+  "scope": {
+    "cairo_compatibility": false,
+    "cryptographic_fold_proof": false,
+    "hf07_native_gate_comparison": false,
+    "hf08_specialized_backend": false,
+    "recursive_verifier": false,
+    "witnesses_visible": true,
+    "zero_knowledge": false
+  },
+  "status": "NATIVE_COMPILER_AND_FOLD_ALGEBRA_VERIFIED"
+}
