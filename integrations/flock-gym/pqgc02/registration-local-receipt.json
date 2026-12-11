@@ -1,0 +1,81 @@
+{
+  "schema": "pqgc02-registration-local/v1",
+  "baseline_archive": "0af4c49a9205747814c8684912e68bbb2856e9cb",
+  "producer_commit": "8cf5c2d17bdf682cdc9b2eed3d5a4bcb3be8f131",
+  "baseline_sources": [
+    {
+      "path": "integrations/flock-gym/neon-complete/NEON_COMPLETE.md",
+      "git_blob": "8fa5fa4eec774d0bc9985fe048816325a2d5457e",
+      "sha256": "a6f4e9cceada28e8d24eb02f23ed2b92d552b8d523a5437deab97aba6fd22b32"
+    },
+    {
+      "path": "integrations/flock-gym/neon-complete/stage4/final-cost-ledger.json",
+      "git_blob": "ddbb4cdc8904c91af1fef1a4cfb999ccf842c353",
+      "sha256": "cb6631e2f57295dcf8881bdf910d834cb987bf2d05bff4867ac22d90636b2d01"
+    },
+    {
+      "path": "integrations/flock-gym/neon-complete/final-certification-receipt.json",
+      "git_blob": "4414c2d1ee034613de3f119bd805a51297751c65",
+      "sha256": "c5f9bc1860331e8722c9b861a5ac5b4d3fabbdcb6b1a9b44c93153d7f011ba28"
+    },
+    {
+      "path": "integrations/flock-gym/neon-complete/stage4/measurement-report.json",
+      "git_blob": "3e2abce7416021ecc0daa870ad7ede6d578404e1",
+      "sha256": "f1fe0f65707a565886c49bb74da2a7d6d92c2790f0261b9d5230b2a942223f28"
+    },
+    {
+      "path": "integrations/flock-gym/neon-complete/stage3/full-composition-replay-receipt.json",
+      "git_blob": "7c11adc47753c7e784968026897bd43a7cfee456",
+      "sha256": "7243418b3c4190a0ee1c18ff052388eb88976034f7c37a2efae626e2c07b67de"
+    }
+  ],
+  "tests": {
+    "passed": 38,
+    "scope": "Synthetic scorer logic tests; zero new entrant measurements"
+  },
+  "frontier": {
+    "scope": "Arithmetic screening, not measured savings",
+    "baseline_bytes": 1056274240,
+    "matrix_ands": 21313253,
+    "merkle_ands": 29030186,
+    "targets": [
+      {
+        "bytes": 1000000000,
+        "max_ands": 62500000,
+        "ands_to_remove": 3517140,
+        "percent_of_all": 5.327616434156342,
+        "percent_of_matrix": 16.50212663454049,
+        "percent_of_merkle": 12.115458027034343,
+        "percent_of_both": 6.986292692479749
+      },
+      {
+        "bytes": 500000000,
+        "max_ands": 31250000,
+        "ands_to_remove": 34767140,
+        "percent_of_all": 52.66380821707817,
+        "percent_of_matrix": 163.12451224597203,
+        "percent_of_merkle": 119.76202977135593,
+        "percent_of_both": 69.05992258494697
+      },
+      {
+        "bytes": 100000000,
+        "max_ands": 6250000,
+        "ands_to_remove": 59767140,
+        "percent_of_all": 90.53276164341564,
+        "percent_of_matrix": 280.42242073511727,
+        "percent_of_merkle": 205.87928716681319,
+        "percent_of_both": 118.71882649892075
+      }
+    ],
+    "remainder_without_matrix_merkle_bytes": 250779216,
+    "matrix_only_bronze_multiplier": {
+      "products": 31575,
+      "old_ands_per_product": 675,
+      "max_ands_per_product": 563,
+      "assumes_other_counts_unchanged": true
+    }
+  },
+  "fresh_full_replay": false,
+  "entrant_measurements": 0,
+  "hosted_pending": true
+}
