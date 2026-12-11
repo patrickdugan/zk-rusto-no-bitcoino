@@ -1,0 +1,55 @@
+name: RAMZK-06 memory-efficient ZetaProofs, GPU full-ZK, 128-bit security, and batch clearing
+
+on:
+  push:
+    paths:
+      - 'research/ramzk06/**'
+      - '.github/workflows/ramzk06.yml'
+  pull_request:
+    paths:
+      - 'research/ramzk06/**'
+      - '.github/workflows/ramzk06.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ramzk06-rust-cpu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Verify default sidecar crate (zero unsafe, unchanged)
+        run: cargo test
+      - name: Verify spartan-whir-ramzk06 staged proving, streamed fixed evals, and 128-bit Poseidon12OcticEngine
+        env:
+          RAYON_NUM_THREADS: '4'
+        run: |
+          cargo test --manifest-path research/ramzk06/spartan-whir-ramzk06/Cargo.toml --release --features parallel --lib ramzk06_ext -- --nocapture
+      - name: Verify whir-ramzk06 compact SHA-256/Poseidon2, unmodified upstream verification, 128-bit proofs, and batch clearing
+        env:
+          RAYON_NUM_THREADS: '4'
+        run: |
+          cargo test --manifest-path research/ramzk06/whir-ramzk06/Cargo.toml --locked --release --test ramzk06_tests -- --nocapture
+
+  ramzk06-summary-and-bundle:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Verify RAMZK-06 receipts, summary, cold-verify evidence, and POSIX-sorted bundle
+        run: |
+          python research/ramzk06/summarize.py --check
+          python research/ramzk06/bundle.py --check
+      - name: Verify frozen RAMZK-01, RAMZK-02, RAMZK-04, and RAMZK-05 bundles remain intact
+        run: |
+          python research/ramzk01/run.py --check research/ramzk01/results
+          python research/ramzk02/bundle.py --check
+          python research/ramzk04/bundle.py --check
+          python research/ramzk05/bundle.py --check

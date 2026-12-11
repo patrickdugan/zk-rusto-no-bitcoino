@@ -1,0 +1,43 @@
+{
+  "schema": "ramzk06.zeta_koalabear.v1",
+  "compact_circuit": false,
+  "circuit_accounting": {
+    "mode": "crt",
+    "dimension": 128,
+    "input_bits": 16,
+    "num_cons": 2246040,
+    "num_vars": 2235288,
+    "num_io": 6152,
+    "nnz_a": 18844932,
+    "nnz_b": 32331120,
+    "nnz_c": 1433488,
+    "padded_cons": 4194304,
+    "padded_vars": 4194304,
+    "poseidon2_permutations": 2186,
+    "shared_input_range_cons": 589824,
+    "poseidon2_commit_cons": 647064,
+    "core_arithmetic_cons": 786432,
+    "residue_and_quotient_linkage_cons": 222720,
+    "carry_and_output_binding_cons": 0,
+    "integer_residual_bound_h": 274877906944,
+    "max_equation_abs_bound": 1036880127,
+    "koalabear_half_modulus": 1065353216,
+    "zero_wrap_certified": true,
+    "algebraic_soundness_error_desc": "<= (7919 * 7907) / prod_{12 primes} p_s = prod_{10 smallest} (1/p_s) (exact integer CRT)",
+    "algebraic_soundness_bits": 129.40784032041051,
+    "commitment_hex": "2663afdb7ec78b370d3d37a466da0a66761a551b30ea548e28bb7aeb2a332e9e",
+    "r1cs_muls": 2246040,
+    "r1cs_linear_entries": 52609540
+  },
+  "spark_metadata": {
+    "layout": "SharedUnion",
+    "row_memory_size": 4194304,
+    "col_memory_size": 8388608,
+    "value_domain_size": 67108864,
+    "matrix_nnz_padded": 33554432
+  },
+  "security_budget": null,
+  "security_budget_error": "inspect_spark_security_budget: InvalidConfig(Generic)",
+  "proof_run": null,
+  "peak_hwm_mib": 8627.15625
+}
