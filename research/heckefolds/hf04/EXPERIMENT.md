@@ -78,11 +78,14 @@ delimiter 0x1f. A squeeze finalizes a clone of the absorbing state. A later
 nonempty absorb discards the reader and resumes the retained absorbing state.
 
 With two forms and two cubic-field evaluations, Claims adds 80 bytes to the sum
-of the two form encodings. The grid fixes the incoming retained-state cursor at
-47. Small fixtures also use cursors 0, 1, and 167. These are explicit component
-parameters, independent of the positions reached by recorded HF-03 proofs.
-Report the permutation-count range over all 168 possible incoming cursors so
-this distinction remains visible.
+of the two form encodings. The grid derives the incoming cursor from the exact
+HF-03 public statement encoding: `(247 + J) mod 168`, where `J` is the compact
+statement JSON byte length in its Rust struct field order. The 247 bytes include
+initialization, instance framing, and one 32-byte commitment root in Standard mode.
+The supplied retained state comes from a deterministic diagnostic prefix; its
+cursor matches the HF-03 statement while its contents remain component inputs.
+Small fixtures use cursors 0, 1, 47, and 167. Report the permutation-count range
+over all 168 possible cursors alongside the protocol-matched cursor result.
 
 ## Independent checks
 

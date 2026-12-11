@@ -50,7 +50,7 @@ pub struct Binding {
     pub dense_challenge_hex: String,
     pub structured_challenge_hex: String,
     #[serde(default)]
-    pub prefix_hex: String,
+    pub prefix_hex: Option<String>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -193,10 +193,12 @@ pub fn prepare(request: Request) -> Result<Prepared, String> {
     }
     let state=decode_hex(&request.binding.incoming_state_hex,200)?;
     if request.binding.cursor >= 168 { return Err("incoming TurboSHAKE cursor must be in 0..167".into()); }
-    if request.binding.prefix_hex.len()>32768 { return Err("diagnostic prefix exceeds bound".into()); }
-    let prefix=decode_hex(&request.binding.prefix_hex,request.binding.prefix_hex.len()/2)?;
-    let (prefix_state,prefix_cursor)=crate::transcript::native_absorbing_state(&prefix);
-    if prefix_state.as_slice()!=state || prefix_cursor!=request.binding.cursor {return Err("diagnostic prefix does not produce supplied retained state and cursor".into());}
+    if let Some(prefix_hex)=&request.binding.prefix_hex {
+        if prefix_hex.len()>32768 { return Err("diagnostic prefix exceeds bound".into()); }
+        let prefix=decode_hex(prefix_hex,prefix_hex.len()/2)?;
+        let (prefix_state,prefix_cursor)=crate::transcript::native_absorbing_state(&prefix);
+        if prefix_state.as_slice()!=state || prefix_cursor!=request.binding.cursor {return Err("diagnostic prefix does not produce supplied retained state and cursor".into());}
+    }
     let squeeze=[decode_hex(&request.binding.dense_challenge_hex,120)?,decode_hex(&request.binding.structured_challenge_hex,120)?];
     for mode in 0..2 {
         let actual=crate::transcript::native_absorb_and_squeeze(&state,request.binding.cursor,&frames[mode],120);

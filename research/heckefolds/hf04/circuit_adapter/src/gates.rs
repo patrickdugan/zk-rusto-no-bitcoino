@@ -171,6 +171,43 @@ pub fn component<C: CircuitContext>(
         }).collect();
         let out = body(ctx, &mapped);
         assert_eq!(out.len(), arity);
-        out
+        // The upstream metadata pass models every child output as a fresh
+        // dynamic wire. Preserve that contract during execution, including
+        // constant and aliased body outputs. These explicit free copies must
+        // bypass xor's constant folding and are included in gate counts.
+        out.into_iter().map(|source| {
+            let target=ctx.issue_wire();
+            ctx.add_gate(Gate::xor(source,FALSE_WIRE,target));
+            target
+        }).collect()
     }, arity)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::harness::{execute,Counter};
+
+    fn alias_outputs<C:CircuitContext>(c:&mut C,w:&[W])->Vec<W> {
+        let copied=component(c,*b"aliasT01",w,3,|_,input|vec![input[0],TRUE_WIRE,input[0]]);
+        let difference=xor(c,copied[0],copied[2]);
+        let first=and(c,copied[0],copied[1]);
+        let choice=mux(c,difference,first,w[1]);
+        let live=xor(c,choice,w[1]);
+        vec![difference,first,choice,live]
+    }
+
+    #[test]
+    fn named_component_constant_and_alias_outputs_keep_both_passes_equal() {
+        let mut counter=Counter::new();let w=counter.inputs(2);
+        let _=alias_outputs(&mut counter,&w);let expected=counter.counts();
+        // A second call also exercises cached output reconstruction.
+        let before=counter.counts();let _=alias_outputs(&mut counter,&w);
+        assert_eq!(counter.counts().minus(before),expected);
+        for a in [false,true] {for b in [false,true] {
+            let (output,counts)=execute(vec![a,b],alias_outputs);
+            assert_eq!(output,vec![false,a,a,a^b]);
+            assert_eq!(counts,expected);
+        }}
+    }
 }

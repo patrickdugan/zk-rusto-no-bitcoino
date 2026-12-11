@@ -95,7 +95,7 @@ fn run()->Result<(),String> {
         "transcript":{"algorithm":"TurboSHAKE128","rate_bytes":168,"rounds":12,"domain_byte":31,"squeeze_bytes":120,"incoming_cursor":prepared.request.binding.cursor,"state_input_bytes":prepared.state.len(),"challenge_field_reduction_included":false},
         "dynamic_input_bits":prepared.input_bytes.len()*8,
         "canonical_field_input_limbs":(prepared.input_bytes.len()-200)/8,
-        "gate_count_semantics":"emitted AND-class and XOR/NOT-class gates; exact component composition with normalized constants/aliases and collision-checked template keys; not a measured garbled ciphertext payload",
+        "gate_count_semantics":"emitted AND-class and XOR/NOT-class gates including explicit free output copies at named component boundaries; exact component composition with normalized constants/aliases and collision-checked template keys; not a measured garbled ciphertext payload",
         "arms":{"dense":dense,"structured":structured},
     });
     let output=Path::new(&args[3]);
@@ -107,3 +107,28 @@ fn run()->Result<(),String> {
 }
 
 fn main() {if let Err(error)=run() {eprintln!("HF04 error: {error}");std::process::exit(1);}}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn fixed_component_rejects_noncanonical_field_and_changed_dynamic_state() {
+        let request:Request=serde_json::from_str(include_str!("../testdata/high-limbs-d1-n1.json")).unwrap();
+        let prepared=model::prepare(request).unwrap();
+        for mode in [Mode::Dense,Mode::Structured] {
+            for invalid in [field::P,u64::MAX] {
+                let mut bytes=prepared.input_bytes.clone();
+                bytes[..8].copy_from_slice(&invalid.to_le_bytes());
+                let (out,_)=harness::execute(harness::bits_le(&bytes),|c,w|query::build(c,&prepared,mode,w).output);
+                assert!(!out[0],"noncanonical raw challenge must fail the circuit range check");
+                assert!(!out[1],"noncanonical raw challenge must fail component acceptance");
+            }
+            let mut bytes=prepared.input_bytes.clone();
+            let state_start=bytes.len()-200;bytes[state_start]^=1;
+            let (out,_)=harness::execute(harness::bits_le(&bytes),|c,w|query::build(c,&prepared,mode,w).output);
+            assert!(out[0],"state mutation leaves field encodings canonical");
+            assert!(!out[1],"changed dynamic state must fail the fixed expected squeeze");
+        }
+    }
+}

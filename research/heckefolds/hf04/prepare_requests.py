@@ -22,8 +22,20 @@ class Draw:
         return [int.from_bytes(raw[i:i+16], "little") % r.P for i in range(0, 48, 16)]
 
 
-def make_request(statement, *, cursor=47, execute=False, rho=None, boolean_point=None):
+def hf03_retained_cursor(statement):
+    # Exact serde_json struct field order in the frozen HF-03 adapter. Standard
+    # mode absorbs168 initialization bytes, U32(instance length), the35-byte
+    # instance tag, U64(JSON length), JSON, then one32-byte Merkle root.
+    keys = ("label", "operators", "schedule", "b", "initial0", "initial1", "terminal")
+    encoded = json.dumps({key: statement[key] for key in keys}, ensure_ascii=False,
+                         separators=(",", ":")).encode()
+    return (247 + len(encoded)) % 168
+
+
+def make_request(statement, *, cursor=None, execute=False, rho=None, boolean_point=None):
     label = statement["label"]
+    if cursor is None:
+        cursor = hf03_retained_cursor(statement)
     d, n = len(statement["operators"][0]), len(statement["schedule"])
     N = (1 << (n+1).bit_length()) * d
     draw = Draw(label)

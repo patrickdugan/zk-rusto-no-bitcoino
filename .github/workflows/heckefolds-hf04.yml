@@ -53,12 +53,7 @@ jobs:
           uname -a >> /tmp/hf04-environment.txt
           cat /etc/os-release >> /tmp/hf04-environment.txt
       - name: Build component adapter
-        run: |
-          if test -f research/heckefolds/hf04/circuit_adapter/Cargo.lock; then
-            cargo build --locked --release --manifest-path research/heckefolds/hf04/circuit_adapter/Cargo.toml
-          else
-            cargo build --release --manifest-path research/heckefolds/hf04/circuit_adapter/Cargo.toml
-          fi
+        run: cargo build --locked --release --manifest-path research/heckefolds/hf04/circuit_adapter/Cargo.toml
       - name: Execute primitive circuits and conformance tests
         run: cargo test --locked --release --manifest-path research/heckefolds/hf04/circuit_adapter/Cargo.toml
       - name: Prepare independent component inputs
