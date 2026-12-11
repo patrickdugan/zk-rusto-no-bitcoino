@@ -15,6 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -33,7 +34,7 @@ jobs:
           node integrations/flock-gym/pqgc02/results/verify_results.mjs
           python3 -m unittest discover -s "$d" -p 'test_*.py' -v
           python3 "$d/prepare_export_runner.py" --check
-          if [ -f "$d/bundle.json" ]; then python3 "$d/verify_bundle.py"; fi
+          python3 "$d/verify_bundle.py"
       - name: Materialize, interrupt and resume a complete F6-sized transport
         run: |
           python3 integrations/flock-gym/pqgc03/benchmark_transport.py \
