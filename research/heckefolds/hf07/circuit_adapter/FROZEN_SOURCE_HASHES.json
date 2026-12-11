@@ -1,0 +1,50 @@
+{
+  "files": [
+    {
+      "path": "research/heckefolds/hf04/circuit_adapter/src/field.rs",
+      "sha256": "8900d40c4e9a2324e1a3701e79dd2e1e959ee22c6354c4acdc82f3754a359b3e"
+    },
+    {
+      "path": "research/heckefolds/hf04/circuit_adapter/src/gates.rs",
+      "sha256": "de7f0ffeef84e99608c5bb447ef67044faf05973a9322c2a0f15b0056ead34c9"
+    },
+    {
+      "path": "research/heckefolds/hf04/circuit_adapter/src/harness.rs",
+      "sha256": "377a319d4c266749c158a84423405de7012c1910e8fc2de3478141fa60dd1a12"
+    },
+    {
+      "path": "research/heckefolds/hf04/circuit_adapter/src/query.rs",
+      "sha256": "af0e39d071879544f1bbbddf178587c83ec32e715bdf0ca2c12d62a00175c634"
+    },
+    {
+      "path": "research/heckefolds/hf04/circuit_adapter/src/transcript.rs",
+      "sha256": "6cc361c034c117a927312c83780aa863265905fe8458e7404f7fb6441db2aff2"
+    },
+    {
+      "path": "research/heckefolds/hf05/circuit_adapter/src/query.rs",
+      "sha256": "5e918d27d9f11f54927747176d9b6ab469e5dc7144d7ad3e60e05f0de76ce351"
+    },
+    {
+      "path": "research/heckefolds/hf06/circuit_adapter/src/query.rs",
+      "sha256": "7001c5bff0b07d4908ea094d7e749cc7431c8509e450283e5f0e7814ffa9d393"
+    },
+    {
+      "path": "research/heckefolds/hf06/circuit_adapter/src/temporal.rs",
+      "sha256": "bb25b3df1e957fb543ae28134401553ad7654af36d9f93702fff70acf1141d5a"
+    },
+    {
+      "path": "research/heckefolds/hf06/circuit_adapter/src/model.rs",
+      "sha256": "6ef1a6a2a76988c56c4b456481ad14729e3b98fc911f1e9b13e6a5d3027bfae0"
+    },
+    {
+      "path": "research/heckefolds/hf06/circuit_adapter/Cargo.toml",
+      "sha256": "132a9dc8118dc92cb82981a66413969b0e13e29281809b5da40cfa811a87c68e"
+    },
+    {
+      "path": "research/heckefolds/hf06/circuit_adapter/Cargo.lock",
+      "sha256": "4e0c96212f9c9923b416f4eb2aac7a3ec584b83dd08032caaf4cd8fc1be5d1ee"
+    }
+  ],
+  "schema": "heckefolds.hf07.frozen-sources.v1",
+  "source_commit": "1799a699abcaf7a073b2625fa1638a0a6fcd5719"
+}
