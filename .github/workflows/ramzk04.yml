@@ -1,0 +1,57 @@
+name: RAMZK-04 native WHIR payment proof, ZetaProofs linkage, and RamFRI arm
+
+on:
+  push:
+    paths:
+      - 'research/ramzk04/**'
+      - '.github/workflows/ramzk04.yml'
+  pull_request:
+    paths:
+      - 'research/ramzk04/**'
+      - '.github/workflows/ramzk04.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  whir-payment-cpu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Verify default sidecar crate (zero unsafe)
+        run: cargo test
+      - name: Verify RAMZK-04 R1CS payment circuit, tamper suite, and live Full-ZK WHIR proof
+        env:
+          RAYON_NUM_THREADS: '4'
+        run: |
+          cargo test --manifest-path research/ramzk04/whir-payment/Cargo.toml --locked --release --test payment_inclusion -- --nocapture
+
+  zeta-ramfri-replay:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install native Ristretto255 dependency
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libsodium23
+      - name: Run RAMZK-04 ZetaProofs and RamFRI unit tests
+        run: PYTHONPATH=research/ramzk01:research/ramzk02:research/ramzk04 python -m unittest discover -s research/ramzk04/tests -v
+      - name: Verify RAMZK-04 receipts, manifest, and reproducibility bundle
+        run: |
+          python research/ramzk04/run.py --check research/ramzk04/results
+          python research/ramzk04/bundle.py --check
+      - name: Verify frozen RAMZK-01 and RAMZK-02 regressions
+        run: |
+          PYTHONPATH=research/ramzk01 python -m unittest discover -s research/ramzk01/tests -v
+          python research/ramzk01/run.py --check research/ramzk01/results
+          PYTHONPATH=research/ramzk01:research/ramzk02 python -m unittest discover -s research/ramzk02/tests -v
+          python research/ramzk02/run.py --check research/ramzk02/results
+          python research/ramzk02/bundle.py --check

@@ -1,0 +1,52 @@
+{
+  "base_commit_bitvm_arena": "a12ac407b268fc09ef9f2f197823b1a0ae9ee379",
+  "base_commit_zk_rusto": "988e8f964984f9709a384ff2831b4d0cff499519",
+  "date": "2026-12-11",
+  "frozen_dependencies": {
+    "ramzk01": {
+      "checked_files": 13,
+      "commit": "94be68da3cd901d0ba77fb6eb2e71e4948e70c2c",
+      "manifest_sha256": "85c3f28deda793685b1248ac1885c3041b6bdd8c1c6663936f15b914ca8e6c3c"
+    },
+    "ramzk02": {
+      "checked_files": 12,
+      "commit": "988e8f964984f9709a384ff2831b4d0cff499519",
+      "manifest_sha256": "c78a91afe28407528bf62c849a38f493cc97d83668b954f3b915442d1e7140ee"
+    }
+  },
+  "receipt_sha256": {
+    "ramfri_arm.json": "4eec7a56a77888f76a045a3bab13415599ffe830b2478ce31aaf9916a4d09bd1",
+    "summary.json": "497254b3c35201e7929168d0bbb2d79a362138510efd85afa8f4d19ed8916083",
+    "whir_cold_cpu_verify_of_cpu_proof.json": "1a985c6f9198f97214698d543411d7a737c0300c8e15270254fd430266499e97",
+    "whir_cold_cpu_verify_of_gpu_proof.json": "e88d5ccaba31000176372b557faf853fc4c36a34d2636c5e5474c066e5e6b699",
+    "whir_full_zk_cpu.json": "0249ebf62166592acf081bb9fde87f0f69e3518d0c8f02995bcb294331f73a05",
+    "whir_spark_cpu.json": "5d7d6da85ce7b4e1b1ac575659e6727f248590bb02cdcc3b71a7e4609ae7d428",
+    "whir_spark_gpu.json": "684c32a91d24ce1bb7aa546b301d5a83bea5bd66596f1ae680d89f384f48e93a",
+    "zetaproofs_payment.json": "aad62e35c3fed3b35cef227f4a468160e7d1cd46d374b80dfde88b7a17cdbc7b"
+  },
+  "schema": "ramzk04.manifest.v1",
+  "source_sha256": {
+    ".gitignore": "a2728e1eb106979c61fa861761b56496f6dd6d7372f7bf9d17c2bb39db4d70f3",
+    "RAMFRI_REQUIREMENTS.md": "a5caf24eaa522f243b873068149372a295ada8e90f642228362a0302ed7ec49d",
+    "README.md": "d5e6eb86f7c7654c196bfcb7da58f081dc740b940e2a3d04bcd8fb76bf3761d8",
+    "REPORT.md": "cd5f89ab79c31bf7198c6eb3be69b4e9df3a1efaa4bc9776824a64b8d4ab6654",
+    "STATEMENT.md": "46851be6b7611c8cd12dfd0088dc44a630c2daf36beb64876f5ac46d6dc045c5",
+    "ZETAPROOFS_LINKAGE.md": "fce617649e0b3ba8f95cd99fd324ca58697442e28830081f15f28a7c485f40db",
+    "bundle.py": "9993f5f82e2874e5bdf2c677847d6482efcdcb1012b83b6612c38087b0c8890e",
+    "fixtures/ramzk03_honest_payment.json": "56bc928991a6590b396b685da2351fd34d7e65eee501608bc9036b584de2ad29",
+    "ramzk04/__init__.py": "45f54479ce335b50909719328ba0f919d942f5cfd4eff9b3614c811c4f2604c7",
+    "ramzk04/ramfri_arm.py": "5b52a91a7335e1ac86c2750d36b39bb78cb7950b6a98bee670e00c53027ce845",
+    "ramzk04/zeta_payment.py": "9b1bf95fb409538b24fb6b95b34a3301909f3a2cca38fdf0798c5d9e9968ccce",
+    "run.py": "fcd0fa0b099220de55cc23c96dd4e2dd86e0793bffca60cf24171b95db192ef8",
+    "tests/test_ramfri_arm.py": "cbfc85bfdb067f2f5e1fe1f69c46b9cf046cec3bc9f018eb89836490850f5f06",
+    "tests/test_zeta_payment.py": "058621f2cd3067340e070b473dbf733d13b96f93347096698db40bd43a07e973",
+    "validation.json": "49eabf92670db0132f0fbc4c9923b858e1b16a68c3fcbd4f9761b326fb981d73",
+    "whir-payment/Cargo.lock": "2c71675041840e10abd0db02f50482f87fb5ea62f518310b8bc28798f2b606c5",
+    "whir-payment/Cargo.toml": "4d6a3639c0014d0b91e30b45c66c13a79ed77429bb8ded986b7daaa6500f85ac",
+    "whir-payment/src/bitcoin_tx.rs": "b5bf1e9608b2f46abcbfbc05ddbedc9954d4726571b21a1513369a91f360836b",
+    "whir-payment/src/lib.rs": "6ce97dc8b7e27a290b2e24f8f57eebcd2b62f9eaa4123fb9a0edcbf95ee230af",
+    "whir-payment/src/main.rs": "46582afac112e7a3a52f8dae9034e94e7bc4db607b46cf8d570c13a769a56411",
+    "whir-payment/src/r1cs.rs": "aaaf3b4fcd1abfec414874eeda493f740095408f92d41f425e070cc35cb97352",
+    "whir-payment/tests/payment_inclusion.rs": "04acab4799c3ba0f153686c924e27db7e06acaf8020252dff94992d76c768109"
+  }
+}

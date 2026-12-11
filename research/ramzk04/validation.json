@@ -1,0 +1,24 @@
+{
+  "schema": "ramzk04.local_validation.v1",
+  "date": "2026-12-11",
+  "environment": {
+    "os": "WSL2 Ubuntu 24.04 on Windows",
+    "cpu": "AMD Ryzen AI 9 365 (10C/20T, RAYON_NUM_THREADS=4)",
+    "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU (16,303 MiB VRAM, sm_120, Driver 577.05)",
+    "cuda": "nvcc 12.8.93",
+    "rust": "rustc 1.100.1 / cargo 1.100.1",
+    "python": "Python 3.12.3",
+    "libsodium": "1.0.18",
+    "bitcoin_core": "v31.1.0 (Linux x86_64 tarball SHA-256 b80d9c3e04da78fb6f0569685673418cf686fadba9042d926d13fb87ff503f9e)"
+  },
+  "checks": {
+    "root_sidecar_cargo_test": "21/21 passed",
+    "ramzk04_whir_r1cs_and_full_zk_tests": "3/3 passed (regtest + synthetic depths 0..4 invariance + 13 negative tamper/parser controls + live Full-ZK WHIR proof)",
+    "ramzk04_whir_cpu_full_zk_cli": "verified=true, zk=true, proof_bytes=2223011, prove_ms=41470.59, verify_ms=150.18, peak_rss_mib=3260.7, 6/6 tamper rejected",
+    "ramzk04_whir_cpu_spark_cli": "verified=true, proof_bytes=1191872, prove_ms=29357.83, cold_verify_ms=27.30, peak_rss_mib=3275.3",
+    "ramzk04_whir_gpu_rtx5080_spark_cli": "verified=true, vk_matches_cpu=true, proof_bytes=1193440, prove_ms=21782.75 (1.35x speedup), peak_vram_mib=580.87, cold_pure_cpu_verify_ms=44.27",
+    "ramzk04_python_zeta_and_ramfri_tests": "7/7 passed",
+    "ramzk04_run_check_and_bundle_check": "verified",
+    "frozen_ramzk01_ramzk02_regressions": "verified"
+  }
+}

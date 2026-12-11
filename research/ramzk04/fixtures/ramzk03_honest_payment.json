@@ -1,0 +1,37 @@
+{
+  "active_chain_snapshot_verified": true,
+  "amount_sat": 10000,
+  "binary_sha256": {
+    "bitcoin-cli": "4e3a0fde23ec768a61cdd193602be937b29b6e8f21bcb614af87a2786bf86034",
+    "bitcoind": "986e63b3c8770f08d0059820ad3dd085d1ab9e1bea23946c243f858a06888a08"
+  },
+  "bitvm_settlement_executed": false,
+  "block_txids": [
+    "c16e2be37f46b5dccbc100624343119a8e2502165efc86f8337170e8c6754f44",
+    "234b893eea8d8db40f8fe469a4068676e721a53ab51b60037b4670a17de3091b"
+  ],
+  "blockhash": "6dda1d7eed7de2e45488fac045908e207082ef2faee7d79db1867020c45036e3",
+  "chain": "regtest",
+  "confirmations": 6,
+  "core_inclusion_verified": true,
+  "core_txoutproof_bytes": 151,
+  "core_txoutproof_hex": "000000201efab75e4a4db390a42868f2819c788ff06631a5f1be75d58f55fdf7579b220ce55fb5cf1a211f64a1d04a171e8b77d0667d69fe622ea2fd666043a8229d058239581b6bffff7f20000000000200000002444f75c6e8707133f886fc5e1602258e9a1143436200c1cbdcb5467fe32b6ec11b09e37da170467b03601bb53aa521e7768606a469e48f0fb48d8dea3e894b230105",
+  "core_version": 310100,
+  "exact_invoice_verified": true,
+  "execution_layer": "bitcoin_core_regtest_payment_inclusion",
+  "header_hex": "000000201efab75e4a4db390a42868f2819c788ff06631a5f1be75d58f55fdf7579b220ce55fb5cf1a211f64a1d04a171e8b77d0667d69fe622ea2fd666043a8229d058239581b6bffff7f2000000000",
+  "height": 102,
+  "independent_merkle_root_verified": true,
+  "invoice_script_hex": "001474e3a1da42d2fe9e759967543a2bf687f8a64f06",
+  "merkle_root": "82059d22a8436066fda22e62fe697d66d0778b1e174ad0a1641f211acfb55fe5",
+  "post_quantum_security_claim": false,
+  "raw_transaction_hex": "020000000001018ae245bc647947e1eeb6cecd56e63c9778e1667e8a686a258dab67beb77e96110000000000fdffffff02ecbf052a01000000160014c15347c494cd5b0ed7ad1811ebb8d923c14144a1102700000000000016001474e3a1da42d2fe9e759967543a2bf687f8a64f060247304402202d61dacc980d389314bb668e5643b0042d504d908d379e2ad92d6de245174df10220705fa2074f8686a8cf2508f1e2b82b5f9091e4fc82b317ff38ed655413b0bddd0121038af51caed8eff5deca9fbc70857b0ad4f115acee12b5ce3409bf42ce5c62392b65000000",
+  "required_confirmations": 6,
+  "schema": "ramzk03.honest_native_payment.v1",
+  "tip": "2be8b797d1b841d9deb040f947fd50ea5aa4baeb641c64d88b26d92cba33939b",
+  "transaction_count": 2,
+  "transaction_index": 1,
+  "txid": "234b893eea8d8db40f8fe469a4068676e721a53ab51b60037b4670a17de3091b",
+  "vout": 1,
+  "zk_proof_executed": false
+}
