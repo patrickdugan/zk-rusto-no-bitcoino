@@ -1,0 +1,165 @@
+{
+  "schema": "ramzk05.whir_batch_payment_proof.v1",
+  "statement_schema": "ramzk05.bitcoin_batch_payment_inclusion.v1",
+  "topology": "same_block",
+  "strategy": "shared_merkle_multiproof",
+  "batch_size": 8,
+  "proof_count": 1,
+  "circuit_accounting": {
+    "strategy": "shared_merkle_multiproof",
+    "topology": "same_block",
+    "batch_size": 8,
+    "unique_blocks": 1,
+    "max_merkle_depth": 6,
+    "num_cons": 2383149,
+    "num_vars": 2302816,
+    "num_io": 416,
+    "nnz_a": 5259662,
+    "nnz_b": 4447725,
+    "nnz_c": 4317134,
+    "padded_cons": 4194304,
+    "padded_vars": 4194304,
+    "sha256_compression_blocks": 74,
+    "header_sha256_blocks": 3,
+    "tx_sha256_blocks": 32,
+    "merkle_sha256_blocks": 39,
+    "merkle_internal_nodes": 13,
+    "merkle_external_siblings": 6,
+    "r1cs_muls": 2383149,
+    "r1cs_linear_entries": 14024521,
+    "witness_hiding_topology_note": "Canonical Merkle multiproof hashes each unique header and shared internal Merkle node once; Full-ZK hides all header preimages, tx bytes, txids, change outputs, and sibling hashes, while the circuit VK encodes the batch merge skeleton."
+  },
+  "whir_run": {
+    "execution_layer": "native_whir_transparent_spark_gpu_cuda_cpu_verified",
+    "protocol_mode": "spartan_whir_spark_no_zk",
+    "zero_knowledge": false,
+    "backend": "gpu_cuda_rtx5080",
+    "security_profile": "116bit_classical_JohnsonBound_KoalaBear_Quintic_Poseidon2_r1_f6_4_p16",
+    "relation_digest_hex": "7ef23c3b22629adcd5a77c40f543bfcf31f5854baa667ca06962649144b9d820",
+    "spark_verifier_ops": {
+      "layout": "SharedUnion",
+      "union_nnz": 10507038,
+      "padded_value_domain_size": 16777216,
+      "padded_memory_domain_size": 8388608,
+      "max_matrix_nnz_padded": 8388608,
+      "proof_ops_layers": 24,
+      "proof_mem_layers": 23,
+      "proof_ops_sumcheck_rounds": 276,
+      "proof_mem_sumcheck_rounds": 253,
+      "total_product_sumcheck_rounds": 529,
+      "setup_commitments": 1,
+      "per_proof_commitments": 2,
+      "fixed_value_columns": 8,
+      "fixed_audit_columns": 2,
+      "fixed_audit_embedded": true,
+      "proof_time_read_columns": 10,
+      "read_commitment_count": 2,
+      "extension_element_bytes": 20
+    },
+    "vk_sha256": "e313ff40166e85988d6f1407a3c0002dddeebcdebb199afc66a8d6b935f82a21",
+    "vk_bytes": 280491417,
+    "proof_sha256": "f04381b2a8be43903d84293f3b14a4cc1c7fb0405b90f5f50ed816e7fd7435dd",
+    "proof_bytes": 1463672,
+    "compressed_spc2_proof_bytes": null,
+    "compressed_spc2_verify_ms": null,
+    "compressed_spc2_verified": null,
+    "setup_ms": 19810.569506,
+    "hydration_ms": 11334.303802999999,
+    "prove_stats": {
+      "samples_ms": [
+        26588.955991,
+        29158.775719,
+        31417.844388999998
+      ],
+      "min_ms": 26588.955991,
+      "median_ms": 29158.775719,
+      "mean_ms": 29055.192033,
+      "max_ms": 31417.844388999998
+    },
+    "verify_stats": {
+      "samples_ms": [
+        28.425625999999998,
+        28.533765,
+        28.480303
+      ],
+      "min_ms": 28.425625999999998,
+      "median_ms": 28.480303,
+      "mean_ms": 28.479898000000002,
+      "max_ms": 28.533765
+    },
+    "peak_rss_bytes": 12670070784,
+    "peak_rss_mib": 12083.12109375,
+    "peak_vram_bytes": 2291855328,
+    "peak_vram_mib": 2185.683563232422,
+    "verified": true,
+    "verifier_backend": "cpu_unmodified_spartan_whir",
+    "tamper_checks": [
+      {
+        "name": "tampered_blockhash_byte0",
+        "rejected": true,
+        "detail": "PublicInputMismatch"
+      },
+      {
+        "name": "tampered_first_statement_byte",
+        "rejected": true,
+        "detail": "PublicInputMismatch"
+      },
+      {
+        "name": "tampered_midpoint_public_byte",
+        "rejected": true,
+        "detail": "PublicInputMismatch"
+      },
+      {
+        "name": "tampered_last_amount_byte",
+        "rejected": true,
+        "detail": "PublicInputMismatch"
+      }
+    ],
+    "gpu_hydration_telemetry": {
+      "fixed_gpu_commit_ms": 4966.1642329999995,
+      "gpu_d2h_bytes": 1207959520,
+      "gpu_d2h_ms": 103.46889591217041,
+      "gpu_h2d_bytes": 1073741824,
+      "gpu_h2d_ms": 132.1336005635094,
+      "gpu_kernel_ms": 126.05718612670898,
+      "peak_vram_bytes": 2285895648,
+      "resident_handoff_hits": 1,
+      "spark_tables_ms": 6245.895109,
+      "vk_fixed_commitments_matched": true
+    },
+    "gpu_prove_telemetry": {
+      "backend": "cuda-rtx5080-sm120-zero-fork",
+      "cpu_fallback_dft_calls": 0,
+      "gpu_d2h_bytes": 1899042272,
+      "gpu_d2h_ms": 280.88585321605206,
+      "gpu_dft_calls": 17,
+      "gpu_h2d_bytes": 2930950144,
+      "gpu_h2d_ms": 746.4962450606981,
+      "gpu_kernel_ms": 296.81174098700285,
+      "gpu_mle_eval_calls": 3,
+      "gpu_mmcs_calls": 17,
+      "peak_vram_bytes": 2291855328,
+      "phase_timings_ms": {
+        "fixed_ood_prep": 51.502477999999996,
+        "observe_and_pad": 11.491862000000001,
+        "r1cs_outer_inner": 1133.5774430000001,
+        "read_commit": 3763.7940519999997,
+        "read_tables_compute": 553.049633,
+        "spark_fixed_open": 5041.166851,
+        "spark_products": 12058.60579,
+        "spark_read_open": 3425.8399910000003,
+        "wire_convert": 0.97779,
+        "witness_commit": 119.960002,
+        "witness_open": 411.701807
+      },
+      "resident_handoff_hits": 3,
+      "vram_cap_bytes": 4294967296
+    }
+  },
+  "amortized_total_proof_bytes": 1463672,
+  "amortized_bytes_per_payment": 182959.0,
+  "amortized_spc2_bytes_per_payment": null,
+  "amortized_prove_median_ms_per_payment": 3644.846964875,
+  "amortized_verify_median_ms_per_payment": 3.560037875,
+  "external_chain_policy_note": "Header PoW, cumulative work, active-chain selection, and >=6 confirmations are independently observed by Bitcoin Core 31.1 regtest and are NOT proved in-circuit."
+}

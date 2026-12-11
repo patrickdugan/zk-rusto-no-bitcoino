@@ -1,0 +1,31 @@
+{
+  "base_commit": "b1eeb8ccb397d8f50518ea4acbd85ce1badbce56",
+  "dependencies": "Python >=3.11 standard library",
+  "deterministic_fixtures": true,
+  "experiment_date": "2026-12-11",
+  "receipt_sha256": {
+    "authentication.json": "ec9a1545c42683ece57abf077f01eec66060038ec97f0bbb380390e832974fc2",
+    "committed_membership.json": "d44ed031b58b16d95857103a6280968d023d79fdcb05512d2a6b735e03d46c33",
+    "parameters.json": "5c7e531beb398451d1a32c9762c4e3ab83a610c4007d9bd80ea3411a399e75d9",
+    "ramfri.json": "6849121cbe8c463deeb977708bd7c74ba67f9265e20004f1492b7c44d45b7250",
+    "zetaproofs.json": "8256ea6537f40b690407d7c2d514a745039706fd2f4a292045fc2d22bb2cae4e"
+  },
+  "repository": "https://github.com/patrickdugan/zk-rusto-no-bitcoino",
+  "schema": "ramzk01.receipt_manifest.v1",
+  "security_claim": "public reference kernels and membership openings; no complete ZK/PQ argument",
+  "source_sha256": {
+    "bundle.py": "8542d7edd5ad0ec105dcd77066e0c1dd59f5c10facd0b854d1458c3c15e57543",
+    "ramzk/__init__.py": "a2086771d4295089f0e39347e76baa625ea508f154c231951614fb390c30e464",
+    "ramzk/auth.py": "2dab34dcc1a3eec1186e8ed19343c604de05e9b99c4dd9ce8d343114a458ee9c",
+    "ramzk/committed.py": "7f1818aab180acb743f28474bb55362249c328ad143d03ec8992bf75ee50a687",
+    "ramzk/parameters.py": "d8679850df5216d565e3bea139efb5f2591122721c0ed41e0d8b2669d04ad3f1",
+    "ramzk/ramfri.py": "02ebaae4878d55779b86fd4b151e4118fe9bd70a65cd961d14ffcfd998c2cc8b",
+    "ramzk/zetaproofs.py": "25f9a9ea7b9b6a5b66ac80177d2ae000125f6ee443a1d8824c858a5601072d67",
+    "run.py": "89ee354a8c82ab77baefb3f840609497f51c051fd616497a8567b3313d5b0760",
+    "tests/test_auth.py": "d8b912be328ad77e3ba10300e9d6f5abbc22f4bf1f64daf39fe6a0217304f5af",
+    "tests/test_committed.py": "394408b0eacb0545a87b939fde8cb1709dffd7bd8f0f0b7a061bdca6af2c764b",
+    "tests/test_parameters.py": "acfea36553648ae7c64816389173f25e46c6556be60ab92c01c3bcf69acf95fd",
+    "tests/test_ramfri.py": "1fe98fe4f20851051d56d56083561f0ae3a5890639750b80c7d48d7e3fcefeee",
+    "tests/test_zetaproofs.py": "57a6e7a89e4d376cfece6676c37f60c435bcab69febdebc8cf8ede1d890f3021"
+  }
+}

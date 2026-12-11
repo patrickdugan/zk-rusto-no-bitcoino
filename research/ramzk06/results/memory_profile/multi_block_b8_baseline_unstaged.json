@@ -1,0 +1,197 @@
+{
+  "schema": "ramzk06.batch_payment.v1",
+  "compact_circuit": false,
+  "circuit_accounting": {
+    "strategy": "shared_merkle_multiproof",
+    "topology": "multi_block",
+    "batch_size": 8,
+    "unique_blocks": 4,
+    "max_merkle_depth": 4,
+    "num_cons": 3317268,
+    "num_vars": 3217344,
+    "num_io": 512,
+    "nnz_a": 7333704,
+    "nnz_b": 5774564,
+    "nnz_c": 6050632,
+    "padded_cons": 4194304,
+    "padded_vars": 4194304,
+    "sha256_compression_blocks": 104,
+    "header_sha256_blocks": 12,
+    "tx_sha256_blocks": 32,
+    "merkle_sha256_blocks": 60,
+    "merkle_internal_nodes": 20,
+    "merkle_external_siblings": 16,
+    "r1cs_muls": 3317268,
+    "r1cs_linear_entries": 19158900,
+    "witness_hiding_topology_note": "Canonical Merkle multiproof hashes each unique header and shared internal Merkle node once; Full-ZK hides all header preimages, tx bytes, txids, change outputs, and sibling hashes, while the circuit VK encodes the batch merge skeleton."
+  },
+  "security_budget": {
+    "engine_digest_elems": 8,
+    "extension_degree": 5,
+    "extension_field_bits": 155,
+    "max_merkle_security_bits": 123,
+    "digest_total_bits": 247.9094774995941,
+    "classical_collision_bits": 123.95473874979704,
+    "quantum_bht_collision_bits": 82.6364924998647,
+    "requested_security_bits": 116,
+    "requested_merkle_security_bits": 116,
+    "soundness_assumption": "JohnsonBound",
+    "derived_component_security_bits": 120,
+    "composed_budget": {
+      "requested_bits": 116,
+      "attainable_bits": 116,
+      "algebraic_error_terms": 92276787,
+      "whir_argument_count": 4,
+      "commitment_binding_events": 33,
+      "whir_slack_bits": 4,
+      "merkle_slack_bits": 7,
+      "dominant_component": "PoseidonCommitments"
+    },
+    "witness_num_vars": 22,
+    "witness_whir_rounds": 2,
+    "witness_final_queries": 46,
+    "witness_final_pow_bits": 11,
+    "witness_mask_queries": 88,
+    "witness_starting_pow_bits": 12,
+    "fixed_value_num_vars": 27,
+    "fixed_value_queries_round0": 243,
+    "fixed_value_final_queries": 22,
+    "fixed_value_pow_bits": 12,
+    "read_group_num_vars": [
+      27,
+      25
+    ],
+    "read_group_final_queries": [
+      22,
+      31
+    ],
+    "spark_metadata": {
+      "layout": "SharedUnion",
+      "row_memory_size": 4194304,
+      "col_memory_size": 8388608,
+      "value_domain_size": 16777216,
+      "matrix_nnz_padded": 8388608
+    }
+  },
+  "proof_run": {
+    "mode": "full_zk_cpu_baseline",
+    "engine": "PoseidonQuinticEngine(8-elem Poseidon2-16, F_P^5)",
+    "security_bits_requested": 116,
+    "soundness_assumption": "JohnsonBound",
+    "witness_hiding": true,
+    "compact_circuit": false,
+    "setup_ms": 29609.334334,
+    "prove_stats": {
+      "reps": 1,
+      "samples_ms": [
+        82208.62247300001
+      ],
+      "median_ms": 82208.62247300001,
+      "mean_ms": 82208.62247300001,
+      "min_ms": 82208.62247300001,
+      "max_ms": 82208.62247300001
+    },
+    "verify_stats": {
+      "reps": 1,
+      "samples_ms": [
+        111.876593
+      ],
+      "median_ms": 111.876593,
+      "mean_ms": 111.876593,
+      "min_ms": 111.876593,
+      "max_ms": 111.876593
+    },
+    "proof_bytes": 2579011,
+    "vk_bytes": 383179022,
+    "verified_in_process": true,
+    "tamper_rejected_in_process": true,
+    "verified_by_unmodified_upstream_cpu": null,
+    "upstream_cold_verify_ms": null,
+    "peak_rss_mib": 1486.69921875,
+    "peak_hwm_mib": 11595.16796875,
+    "peak_swap_mib": 20.0078125,
+    "setup_phases": [
+      {
+        "phase": "baseline_setup_start",
+        "elapsed_ms": 0.0,
+        "vm_rss_mib": 487.859375,
+        "vm_hwm_mib": 3005.5390625,
+        "vm_swap_mib": 0.0
+      },
+      {
+        "phase": "baseline_setup_done",
+        "elapsed_ms": 29609.334334,
+        "vm_rss_mib": 3856.39453125,
+        "vm_hwm_mib": 4293.34375,
+        "vm_swap_mib": 0.0
+      }
+    ],
+    "prove_phases": [
+      {
+        "phase": "baseline_prove_done",
+        "elapsed_ms": 82208.62247300001,
+        "vm_rss_mib": 3480.28125,
+        "vm_hwm_mib": 11595.16796875,
+        "vm_swap_mib": 988.25
+      }
+    ],
+    "security_budget": {
+      "engine_digest_elems": 8,
+      "extension_degree": 5,
+      "extension_field_bits": 155,
+      "max_merkle_security_bits": 123,
+      "digest_total_bits": 247.9094774995941,
+      "classical_collision_bits": 123.95473874979704,
+      "quantum_bht_collision_bits": 82.6364924998647,
+      "requested_security_bits": 116,
+      "requested_merkle_security_bits": 116,
+      "soundness_assumption": "JohnsonBound",
+      "derived_component_security_bits": 120,
+      "composed_budget": {
+        "requested_bits": 116,
+        "attainable_bits": 116,
+        "algebraic_error_terms": 92276787,
+        "whir_argument_count": 4,
+        "commitment_binding_events": 33,
+        "whir_slack_bits": 4,
+        "merkle_slack_bits": 7,
+        "dominant_component": "PoseidonCommitments"
+      },
+      "witness_num_vars": 22,
+      "witness_whir_rounds": 2,
+      "witness_final_queries": 46,
+      "witness_final_pow_bits": 11,
+      "witness_mask_queries": 88,
+      "witness_starting_pow_bits": 12,
+      "fixed_value_num_vars": 27,
+      "fixed_value_queries_round0": 243,
+      "fixed_value_final_queries": 22,
+      "fixed_value_pow_bits": 12,
+      "read_group_num_vars": [
+        27,
+        25
+      ],
+      "read_group_final_queries": [
+        22,
+        31
+      ],
+      "spark_metadata": {
+        "layout": "SharedUnion",
+        "row_memory_size": 4194304,
+        "col_memory_size": 8388608,
+        "value_domain_size": 16777216,
+        "matrix_nnz_padded": 8388608
+      }
+    },
+    "gpu_vram_cap_mib": null,
+    "gpu_peak_vram_mib": null,
+    "gpu_mmcs_commits": null,
+    "gpu_cpu_mask_fallbacks": null,
+    "gpu_cpu_vram_fallbacks": null,
+    "gpu_dft_cpu_fallbacks": null,
+    "gpu_resident_handoff_hits": null,
+    "gpu_device_name": null,
+    "proof_dump_dir": null
+  },
+  "peak_hwm_mib": 11595.16796875
+}

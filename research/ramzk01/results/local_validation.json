@@ -1,0 +1,29 @@
+{
+  "companion_gate_tests": {
+    "passed": 5,
+    "run": 5
+  },
+  "date": "2026-12-11",
+  "deterministic_receipts_replayed": 6,
+  "existing_arena_core": {
+    "passed": 41,
+    "run": 50,
+    "skip_reason": "optional ControlArena SDK absent",
+    "skipped": 9
+  },
+  "existing_ntt_baseline": {
+    "command": "python -m unittest research.rh_crypto26.test_ntt_prime_scan -v",
+    "passed": 4,
+    "run": 4
+  },
+  "formal_lean_compiled": false,
+  "primary_tests": {
+    "command": "PYTHONPATH=research/ramzk01 python -m unittest discover -s research/ramzk01/tests -v",
+    "passed": 56,
+    "run": 56,
+    "skipped": 0
+  },
+  "python": "3.12.16",
+  "rust_toolchain_available": false,
+  "schema": "ramzk01.local_validation.v1"
+}

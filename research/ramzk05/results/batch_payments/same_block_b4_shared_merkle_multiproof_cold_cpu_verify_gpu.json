@@ -1,0 +1,14 @@
+{
+  "schema": "ramzk05.independent_cpu_verify.v1",
+  "execution_layer": "independent_pure_cpu_cold_verifier",
+  "vk_sha256": "bb66239fc6e2f934b3bd0b2b151d4b2c5608180dad0dc8024b51f0a21f2e089a",
+  "proof_sha256": "5a4a3c8afcfe4f73dbc30b954444691ba4ca6d2e1c852c08f132f90bc464a1c9",
+  "proof_bytes": 1388296,
+  "public_inputs_count": 224,
+  "vk_authenticate_ms": 8528.298662,
+  "verify_ms": 25.840522,
+  "peak_rss_bytes": 2093989888,
+  "peak_rss_mib": 1996.984375,
+  "verified": true,
+  "tamper_rejected": true
+}

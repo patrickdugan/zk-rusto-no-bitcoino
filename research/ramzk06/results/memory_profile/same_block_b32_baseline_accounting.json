@@ -1,0 +1,39 @@
+{
+  "schema": "ramzk06.batch_payment.v1",
+  "compact_circuit": false,
+  "circuit_accounting": {
+    "strategy": "shared_merkle_multiproof",
+    "topology": "same_block",
+    "batch_size": 32,
+    "unique_blocks": 1,
+    "max_merkle_depth": 6,
+    "num_cons": 7846885,
+    "num_vars": 7560133,
+    "num_io": 1568,
+    "nnz_a": 17299382,
+    "nnz_b": 15398549,
+    "nnz_c": 14141987,
+    "padded_cons": 8388608,
+    "padded_vars": 8388608,
+    "sha256_compression_blocks": 242,
+    "header_sha256_blocks": 3,
+    "tx_sha256_blocks": 128,
+    "merkle_sha256_blocks": 111,
+    "merkle_internal_nodes": 37,
+    "merkle_external_siblings": 1,
+    "r1cs_muls": 7846885,
+    "r1cs_linear_entries": 46839918,
+    "witness_hiding_topology_note": "Canonical Merkle multiproof hashes each unique header and shared internal Merkle node once; Full-ZK hides all header preimages, tx bytes, txids, change outputs, and sibling hashes, while the circuit VK encodes the batch merge skeleton."
+  },
+  "spark_metadata": {
+    "layout": "SharedUnion",
+    "row_memory_size": 8388608,
+    "col_memory_size": 16777216,
+    "value_domain_size": 67108864,
+    "matrix_nnz_padded": 33554432
+  },
+  "security_budget": null,
+  "security_budget_error": "inspect_spark_security_budget: InvalidConfig(Generic)",
+  "proof_run": null,
+  "peak_hwm_mib": 7991.7109375
+}

@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+whir-batch/target/
+*.bin

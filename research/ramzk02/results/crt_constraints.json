@@ -1,0 +1,402 @@
+{
+  "execution_layer": "exact_integer_witness_and_constraint_compiler",
+  "fixtures": [
+    {
+      "counts": {
+        "cost_scope": "proof component counts under the documented constructions; no time or total security estimate",
+        "dimension": 2,
+        "direct": {
+          "auxiliary_commitments": 8,
+          "bit_or_proofs": 32,
+          "input_commitments": 8,
+          "linear_proofs": 4,
+          "multiplication_proofs": 8
+        },
+        "input_bits": 4,
+        "large_field_freivalds": {
+          "V_commitment": "homomorphic combination of fixed B commitments",
+          "auxiliary_commitments": 4,
+          "bit_or_proofs": 32,
+          "input_commitments": 8,
+          "linear_proofs": 2,
+          "multiplication_proofs": 4
+        },
+        "shards": 11,
+        "small_prime_crt": {
+          "additional_bit_or_proofs": 968,
+          "auxiliary_commitments": 110,
+          "bit_or_proofs": 1000,
+          "input_commitments": 8,
+          "linear_proofs": 44,
+          "multiplication_proofs": 44,
+          "quotient_signed_bits": 6
+        }
+      },
+      "dimension": 2,
+      "honest_constraints_hold": true,
+      "input_bits": 4,
+      "no_wrap_bounds": {
+        "group_order": 7237005577332262213973186563042994240857116359379907606001950938285454250989,
+        "input_magnitude_bound": 8,
+        "integer_residual_bound": 179,
+        "prime_product": 94495258446799540332894614496730034017311781866195269,
+        "shards": [
+          {
+            "canonical_complement_abs_upper_bound": 196590,
+            "linear_residual_abs_upper_bound": 3210512,
+            "prime": 65521,
+            "quotient_magnitude_bound": 32,
+            "quotient_signed_bits": 6
+          },
+          {
+            "canonical_complement_abs_upper_bound": 196588,
+            "linear_residual_abs_upper_bound": 3210414,
+            "prime": 65519,
+            "quotient_magnitude_bound": 32,
+            "quotient_signed_bits": 6
+          },
+          {
+            "canonical_complement_abs_upper_bound": 196566,
+            "linear_residual_abs_upper_bound": 3209336,
+            "prime": 65497,
+            "quotient_magnitude_bound": 32,
+            "quotient_signed_bits": 6
+          },
+          {
+            "canonical_complement_abs_upper_bound": 196548,
+            "linear_residual_abs_upper_bound": 3208454,
+            "prime": 65479,
+            "quotient_magnitude_bound": 32,
+            "quotient_signed_bits": 6
+          },
+          {
+            "canonical_complement_abs_upper_bound": 196518,
+            "linear_residual_abs_upper_bound": 3206984,
+            "prime": 65449,
+            "quotient_magnitude_bound": 32,
+            "quotient_signed_bits": 6
+          },
+          {
+            "canonical_complement_abs_upper_bound": 196516,
+            "linear_residual_abs_upper_bound": 3206886,
+            "prime": 65447,
+            "quotient_magnitude_bound": 32,
+            "quotient_signed_bits": 6
+          },
+          {
+            "canonical_complement_abs_upper_bound": 196506,
+            "linear_residual_abs_upper_bound": 3206396,
+            "prime": 65437,
+            "quotient_magnitude_bound": 32,
+            "quotient_signed_bits": 6
+          },
+          {
+            "canonical_complement_abs_upper_bound": 196492,
+            "linear_residual_abs_upper_bound": 3205710,
+            "prime": 65423,
+            "quotient_magnitude_bound": 32,
+            "quotient_signed_bits": 6
+          },
+          {
+            "canonical_complement_abs_upper_bound": 196488,
+            "linear_residual_abs_upper_bound": 3205514,
+            "prime": 65419,
+            "quotient_magnitude_bound": 32,
+            "quotient_signed_bits": 6
+          },
+          {
+            "canonical_complement_abs_upper_bound": 196482,
+            "linear_residual_abs_upper_bound": 3205220,
+            "prime": 65413,
+            "quotient_magnitude_bound": 32,
+            "quotient_signed_bits": 6
+          },
+          {
+            "canonical_complement_abs_upper_bound": 196476,
+            "linear_residual_abs_upper_bound": 3204926,
+            "prime": 65407,
+            "quotient_magnitude_bound": 32,
+            "quotient_signed_bits": 6
+          }
+        ]
+      },
+      "one_cell_corruption_has_nonzero_constraint": true
+    },
+    {
+      "counts": {
+        "cost_scope": "proof component counts under the documented constructions; no time or total security estimate",
+        "dimension": 3,
+        "direct": {
+          "auxiliary_commitments": 27,
+          "bit_or_proofs": 72,
+          "input_commitments": 18,
+          "linear_proofs": 9,
+          "multiplication_proofs": 27
+        },
+        "input_bits": 4,
+        "large_field_freivalds": {
+          "V_commitment": "homomorphic combination of fixed B commitments",
+          "auxiliary_commitments": 9,
+          "bit_or_proofs": 72,
+          "input_commitments": 18,
+          "linear_proofs": 3,
+          "multiplication_proofs": 9
+        },
+        "shards": 11,
+        "small_prime_crt": {
+          "additional_bit_or_proofs": 1452,
+          "auxiliary_commitments": 198,
+          "bit_or_proofs": 1524,
+          "input_commitments": 18,
+          "linear_proofs": 66,
+          "multiplication_proofs": 99,
+          "quotient_signed_bits": 6
+        }
+      },
+      "dimension": 3,
+      "honest_constraints_hold": true,
+      "input_bits": 4,
+      "no_wrap_bounds": {
+        "group_order": 7237005577332262213973186563042994240857116359379907606001950938285454250989,
+        "input_magnitude_bound": 8,
+        "integer_residual_bound": 264,
+        "prime_product": 94495258446799540332894614496730034017311781866195269,
+        "shards": [
+          {
+            "canonical_complement_abs_upper_bound": 196590,
+            "linear_residual_abs_upper_bound": 3734672,
+            "prime": 65521,
+            "quotient_magnitude_bound": 32,
+            "quotient_signed_bits": 6
+          },
+          {
+            "canonical_complement_abs_upper_bound": 196588,
+            "linear_residual_abs_upper_bound": 3734558,
+            "prime": 65519,
+            "quotient_magnitude_bound": 32,
+            "quotient_signed_bits": 6
+          },
+          {
+            "canonical_complement_abs_upper_bound": 196566,
+            "linear_residual_abs_upper_bound": 3733304,
+            "prime": 65497,
+            "quotient_magnitude_bound": 32,
+            "quotient_signed_bits": 6
+          },
+          {
+            "canonical_complement_abs_upper_bound": 196548,
+            "linear_residual_abs_upper_bound": 3732278,
+            "prime": 65479,
+            "quotient_magnitude_bound": 32,
+            "quotient_signed_bits": 6
+          },
+          {
+            "canonical_complement_abs_upper_bound": 196518,
+            "linear_residual_abs_upper_bound": 3730568,
+            "prime": 65449,
+            "quotient_magnitude_bound": 32,
+            "quotient_signed_bits": 6
+          },
+          {
+            "canonical_complement_abs_upper_bound": 196516,
+            "linear_residual_abs_upper_bound": 3730454,
+            "prime": 65447,
+            "quotient_magnitude_bound": 32,
+            "quotient_signed_bits": 6
+          },
+          {
+            "canonical_complement_abs_upper_bound": 196506,
+            "linear_residual_abs_upper_bound": 3729884,
+            "prime": 65437,
+            "quotient_magnitude_bound": 32,
+            "quotient_signed_bits": 6
+          },
+          {
+            "canonical_complement_abs_upper_bound": 196492,
+            "linear_residual_abs_upper_bound": 3729086,
+            "prime": 65423,
+            "quotient_magnitude_bound": 32,
+            "quotient_signed_bits": 6
+          },
+          {
+            "canonical_complement_abs_upper_bound": 196488,
+            "linear_residual_abs_upper_bound": 3728858,
+            "prime": 65419,
+            "quotient_magnitude_bound": 32,
+            "quotient_signed_bits": 6
+          },
+          {
+            "canonical_complement_abs_upper_bound": 196482,
+            "linear_residual_abs_upper_bound": 3728516,
+            "prime": 65413,
+            "quotient_magnitude_bound": 32,
+            "quotient_signed_bits": 6
+          },
+          {
+            "canonical_complement_abs_upper_bound": 196476,
+            "linear_residual_abs_upper_bound": 3728174,
+            "prime": 65407,
+            "quotient_magnitude_bound": 32,
+            "quotient_signed_bits": 6
+          }
+        ]
+      },
+      "one_cell_corruption_has_nonzero_constraint": true
+    },
+    {
+      "counts": {
+        "cost_scope": "proof component counts under the documented constructions; no time or total security estimate",
+        "dimension": 4,
+        "direct": {
+          "auxiliary_commitments": 64,
+          "bit_or_proofs": 128,
+          "input_commitments": 32,
+          "linear_proofs": 16,
+          "multiplication_proofs": 64
+        },
+        "input_bits": 4,
+        "large_field_freivalds": {
+          "V_commitment": "homomorphic combination of fixed B commitments",
+          "auxiliary_commitments": 16,
+          "bit_or_proofs": 128,
+          "input_commitments": 32,
+          "linear_proofs": 4,
+          "multiplication_proofs": 16
+        },
+        "shards": 11,
+        "small_prime_crt": {
+          "additional_bit_or_proofs": 2024,
+          "auxiliary_commitments": 308,
+          "bit_or_proofs": 2152,
+          "input_commitments": 32,
+          "linear_proofs": 88,
+          "multiplication_proofs": 176,
+          "quotient_signed_bits": 7
+        }
+      },
+      "dimension": 4,
+      "honest_constraints_hold": true,
+      "input_bits": 4,
+      "no_wrap_bounds": {
+        "group_order": 7237005577332262213973186563042994240857116359379907606001950938285454250989,
+        "input_magnitude_bound": 8,
+        "integer_residual_bound": 366,
+        "prime_product": 94495258446799540332894614496730034017311781866195269,
+        "shards": [
+          {
+            "canonical_complement_abs_upper_bound": 196590,
+            "linear_residual_abs_upper_bound": 6355504,
+            "prime": 65521,
+            "quotient_magnitude_bound": 64,
+            "quotient_signed_bits": 7
+          },
+          {
+            "canonical_complement_abs_upper_bound": 196588,
+            "linear_residual_abs_upper_bound": 6355310,
+            "prime": 65519,
+            "quotient_magnitude_bound": 64,
+            "quotient_signed_bits": 7
+          },
+          {
+            "canonical_complement_abs_upper_bound": 196566,
+            "linear_residual_abs_upper_bound": 6353176,
+            "prime": 65497,
+            "quotient_magnitude_bound": 64,
+            "quotient_signed_bits": 7
+          },
+          {
+            "canonical_complement_abs_upper_bound": 196548,
+            "linear_residual_abs_upper_bound": 6351430,
+            "prime": 65479,
+            "quotient_magnitude_bound": 64,
+            "quotient_signed_bits": 7
+          },
+          {
+            "canonical_complement_abs_upper_bound": 196518,
+            "linear_residual_abs_upper_bound": 6348520,
+            "prime": 65449,
+            "quotient_magnitude_bound": 64,
+            "quotient_signed_bits": 7
+          },
+          {
+            "canonical_complement_abs_upper_bound": 196516,
+            "linear_residual_abs_upper_bound": 6348326,
+            "prime": 65447,
+            "quotient_magnitude_bound": 64,
+            "quotient_signed_bits": 7
+          },
+          {
+            "canonical_complement_abs_upper_bound": 196506,
+            "linear_residual_abs_upper_bound": 6347356,
+            "prime": 65437,
+            "quotient_magnitude_bound": 64,
+            "quotient_signed_bits": 7
+          },
+          {
+            "canonical_complement_abs_upper_bound": 196492,
+            "linear_residual_abs_upper_bound": 6345998,
+            "prime": 65423,
+            "quotient_magnitude_bound": 64,
+            "quotient_signed_bits": 7
+          },
+          {
+            "canonical_complement_abs_upper_bound": 196488,
+            "linear_residual_abs_upper_bound": 6345610,
+            "prime": 65419,
+            "quotient_magnitude_bound": 64,
+            "quotient_signed_bits": 7
+          },
+          {
+            "canonical_complement_abs_upper_bound": 196482,
+            "linear_residual_abs_upper_bound": 6345028,
+            "prime": 65413,
+            "quotient_magnitude_bound": 64,
+            "quotient_signed_bits": 7
+          },
+          {
+            "canonical_complement_abs_upper_bound": 196476,
+            "linear_residual_abs_upper_bound": 6344446,
+            "prime": 65407,
+            "quotient_magnitude_bound": 64,
+            "quotient_signed_bits": 7
+          }
+        ]
+      },
+      "one_cell_corruption_has_nonzero_constraint": true
+    }
+  ],
+  "group_proofs_executed_by_this_module": false,
+  "planned_dimension128": {
+    "cost_scope": "proof component counts under the documented constructions; no time or total security estimate",
+    "dimension": 128,
+    "direct": {
+      "auxiliary_commitments": 2097152,
+      "bit_or_proofs": 524288,
+      "input_commitments": 32768,
+      "linear_proofs": 16384,
+      "multiplication_proofs": 2097152
+    },
+    "input_bits": 16,
+    "large_field_freivalds": {
+      "V_commitment": "homomorphic combination of fixed B commitments",
+      "auxiliary_commitments": 16384,
+      "bit_or_proofs": 524288,
+      "input_commitments": 32768,
+      "linear_proofs": 128,
+      "multiplication_proofs": 16384
+    },
+    "shards": 11,
+    "small_prime_crt": {
+      "additional_bit_or_proofs": 112640,
+      "auxiliary_commitments": 184448,
+      "bit_or_proofs": 636928,
+      "input_commitments": 32768,
+      "linear_proofs": 2816,
+      "multiplication_proofs": 180224,
+      "quotient_signed_bits": 24
+    }
+  },
+  "public_plan_independent_of_private_inputs": true,
+  "schema": "ramzk02.crt_constraint_compiler.v1",
+  "security_scope": "Requires a binding group backend, verified ranges, fresh verifier challenges, and protocol composition"
+}

@@ -1,0 +1,306 @@
+{
+  "schema": "ramzk06.batch_clearing.v1",
+  "circuit_accounting": {
+    "mode": "crt",
+    "dimension": 8,
+    "num_cons": 47151,
+    "num_vars": 46249,
+    "num_io": 890,
+    "nnz_a": 154975,
+    "nnz_b": 68856,
+    "nnz_c": 16384,
+    "padded_cons": 65536,
+    "padded_vars": 65536,
+    "poseidon2_permutations": 32,
+    "input_qp_range_cons": 2304,
+    "settlement_e_range_cons": 2688,
+    "balance_and_solvency_cons": 928,
+    "conservation_cons": 26,
+    "commitment_linkage_cons": 17013,
+    "matrix_core_cons": 6912,
+    "matrix_linkage_and_carry_cons": 17280,
+    "matrix_benefiting_fraction": 0.5130750143157091,
+    "max_equation_abs_bound": 129483327,
+    "koalabear_half_modulus": 1065353216,
+    "zero_wrap_certified": true,
+    "algebraic_soundness_error_desc": "<= prod_{10 smallest} (1/p_s) (exact integer 12-prime CRT on private clearing legs)",
+    "algebraic_soundness_bits": 129.40784032041051,
+    "com_pre_hex": "79dd574f4aa1a3d7301a26013cd57c786cd974f469fea187198535cf7470cf2a",
+    "com_e_hex": "2136655b34203d3f374ed9a077831ff61f951fec3ea6bebf1f3c73fa4d47b3ad",
+    "com_post_hex": "07e0a7e3427314f665ab70af0824bb3f39d8c0a723a6f9524d138f1d777a041b",
+    "total_initial_balance": 16066420807,
+    "r1cs_muls": 47151,
+    "r1cs_linear_entries": 240215
+  },
+  "security_budget": {
+    "engine_digest_elems": 8,
+    "extension_degree": 5,
+    "extension_field_bits": 155,
+    "max_merkle_security_bits": 123,
+    "digest_total_bits": 247.9094774995941,
+    "classical_collision_bits": 123.95473874979704,
+    "quantum_bht_collision_bits": 82.6364924998647,
+    "requested_security_bits": 116,
+    "requested_merkle_security_bits": 116,
+    "soundness_assumption": "JohnsonBound",
+    "derived_component_security_bits": 120,
+    "composed_budget": {
+      "requested_bits": 116,
+      "attainable_bits": 116,
+      "algebraic_error_terms": 1443045,
+      "whir_argument_count": 4,
+      "commitment_binding_events": 25,
+      "whir_slack_bits": 4,
+      "merkle_slack_bits": 7,
+      "dominant_component": "PoseidonCommitments"
+    },
+    "witness_num_vars": 16,
+    "witness_whir_rounds": 1,
+    "witness_final_queries": 46,
+    "witness_final_pow_bits": 11,
+    "witness_mask_queries": 87,
+    "witness_starting_pow_bits": 12,
+    "fixed_value_num_vars": 21,
+    "fixed_value_queries_round0": 243,
+    "fixed_value_final_queries": 31,
+    "fixed_value_pow_bits": 14,
+    "read_group_num_vars": [
+      21,
+      19
+    ],
+    "read_group_final_queries": [
+      31,
+      54
+    ],
+    "spark_metadata": {
+      "layout": "SharedUnion",
+      "row_memory_size": 65536,
+      "col_memory_size": 131072,
+      "value_domain_size": 262144,
+      "matrix_nnz_padded": 262144
+    }
+  },
+  "proof_run": {
+    "mode": "full_zk_cpu_staged",
+    "engine": "PoseidonQuinticEngine(8-elem Poseidon2-16, F_P^5)",
+    "security_bits_requested": 116,
+    "soundness_assumption": "JohnsonBound",
+    "witness_hiding": true,
+    "compact_circuit": true,
+    "setup_ms": 2312.45318,
+    "prove_stats": {
+      "reps": 3,
+      "samples_ms": [
+        6250.247275,
+        3495.62502,
+        3718.656184
+      ],
+      "median_ms": 3718.656184,
+      "mean_ms": 4488.1761596666665,
+      "min_ms": 3495.62502,
+      "max_ms": 6250.247275
+    },
+    "verify_stats": {
+      "reps": 3,
+      "samples_ms": [
+        208.766767,
+        102.110107,
+        178.062579
+      ],
+      "median_ms": 178.062579,
+      "mean_ms": 162.97981766666666,
+      "min_ms": 102.110107,
+      "max_ms": 208.766767
+    },
+    "proof_bytes": 1506752,
+    "vk_bytes": 4805322,
+    "verified_in_process": true,
+    "tamper_rejected_in_process": true,
+    "verified_by_unmodified_upstream_cpu": null,
+    "upstream_cold_verify_ms": null,
+    "peak_rss_mib": 170.7109375,
+    "peak_hwm_mib": 170.7109375,
+    "peak_swap_mib": 0.0,
+    "setup_phases": [
+      {
+        "phase": "setup_start",
+        "elapsed_ms": 0.5027309999999999,
+        "vm_rss_mib": 16.36328125,
+        "vm_hwm_mib": 46.37109375,
+        "vm_swap_mib": 0.0
+      },
+      {
+        "phase": "setup_spark_preprocessed",
+        "elapsed_ms": 834.6562789999999,
+        "vm_rss_mib": 33.39453125,
+        "vm_hwm_mib": 46.37109375,
+        "vm_swap_mib": 0.0
+      },
+      {
+        "phase": "setup_fixed_value_committed",
+        "elapsed_ms": 2254.176195,
+        "vm_rss_mib": 54.32421875,
+        "vm_hwm_mib": 54.32421875,
+        "vm_swap_mib": 0.0
+      },
+      {
+        "phase": "setup_fixed_value_dropped",
+        "elapsed_ms": 2293.385549,
+        "vm_rss_mib": 38.3203125,
+        "vm_hwm_mib": 53.25,
+        "vm_swap_mib": 0.0
+      },
+      {
+        "phase": "setup_done",
+        "elapsed_ms": 2312.44752,
+        "vm_rss_mib": 38.3203125,
+        "vm_hwm_mib": 53.25,
+        "vm_swap_mib": 0.0
+      }
+    ],
+    "prove_phases": [
+      {
+        "phase": "prove_start",
+        "elapsed_ms": 0.275161,
+        "vm_rss_mib": 32.875,
+        "vm_hwm_mib": 53.25,
+        "vm_swap_mib": 0.0
+      },
+      {
+        "phase": "witness_committed",
+        "elapsed_ms": 188.38046599999998,
+        "vm_rss_mib": 32.9453125,
+        "vm_hwm_mib": 53.25,
+        "vm_swap_mib": 0.0
+      },
+      {
+        "phase": "outer_sumcheck_done",
+        "elapsed_ms": 269.450441,
+        "vm_rss_mib": 34.65625,
+        "vm_hwm_mib": 53.25,
+        "vm_swap_mib": 0.0
+      },
+      {
+        "phase": "inner_sumcheck_done",
+        "elapsed_ms": 438.23839799999996,
+        "vm_rss_mib": 45.57421875,
+        "vm_hwm_mib": 53.25,
+        "vm_swap_mib": 0.0
+      },
+      {
+        "phase": "spark_fixed_ood_streamed",
+        "elapsed_ms": 485.503463,
+        "vm_rss_mib": 45.57421875,
+        "vm_hwm_mib": 53.25,
+        "vm_swap_mib": 0.0
+      },
+      {
+        "phase": "spark_read_tables_computed",
+        "elapsed_ms": 521.138414,
+        "vm_rss_mib": 51.1328125,
+        "vm_hwm_mib": 53.25,
+        "vm_swap_mib": 0.0
+      },
+      {
+        "phase": "spark_read_committed",
+        "elapsed_ms": 2184.599209,
+        "vm_rss_mib": 91.6328125,
+        "vm_hwm_mib": 91.6328125,
+        "vm_swap_mib": 0.0
+      },
+      {
+        "phase": "spark_memory_products_done_read_tables_dropped",
+        "elapsed_ms": 4180.243116,
+        "vm_rss_mib": 162.578125,
+        "vm_hwm_mib": 162.578125,
+        "vm_swap_mib": 0.0
+      },
+      {
+        "phase": "spark_read_opened_and_dropped",
+        "elapsed_ms": 4904.526871,
+        "vm_rss_mib": 164.76171875,
+        "vm_hwm_mib": 164.76171875,
+        "vm_swap_mib": 0.0
+      },
+      {
+        "phase": "spark_fixed_value_hydrated",
+        "elapsed_ms": 5517.545439,
+        "vm_rss_mib": 164.76171875,
+        "vm_hwm_mib": 164.76171875,
+        "vm_swap_mib": 0.0
+      },
+      {
+        "phase": "spark_fixed_value_opened_and_dropped",
+        "elapsed_ms": 6016.742133,
+        "vm_rss_mib": 165.890625,
+        "vm_hwm_mib": 165.890625,
+        "vm_swap_mib": 0.0
+      },
+      {
+        "phase": "witness_relation_opened",
+        "elapsed_ms": 6250.243508,
+        "vm_rss_mib": 165.890625,
+        "vm_hwm_mib": 165.890625,
+        "vm_swap_mib": 0.0
+      }
+    ],
+    "security_budget": {
+      "engine_digest_elems": 8,
+      "extension_degree": 5,
+      "extension_field_bits": 155,
+      "max_merkle_security_bits": 123,
+      "digest_total_bits": 247.9094774995941,
+      "classical_collision_bits": 123.95473874979704,
+      "quantum_bht_collision_bits": 82.6364924998647,
+      "requested_security_bits": 116,
+      "requested_merkle_security_bits": 116,
+      "soundness_assumption": "JohnsonBound",
+      "derived_component_security_bits": 120,
+      "composed_budget": {
+        "requested_bits": 116,
+        "attainable_bits": 116,
+        "algebraic_error_terms": 1443045,
+        "whir_argument_count": 4,
+        "commitment_binding_events": 25,
+        "whir_slack_bits": 4,
+        "merkle_slack_bits": 7,
+        "dominant_component": "PoseidonCommitments"
+      },
+      "witness_num_vars": 16,
+      "witness_whir_rounds": 1,
+      "witness_final_queries": 46,
+      "witness_final_pow_bits": 11,
+      "witness_mask_queries": 87,
+      "witness_starting_pow_bits": 12,
+      "fixed_value_num_vars": 21,
+      "fixed_value_queries_round0": 243,
+      "fixed_value_final_queries": 31,
+      "fixed_value_pow_bits": 14,
+      "read_group_num_vars": [
+        21,
+        19
+      ],
+      "read_group_final_queries": [
+        31,
+        54
+      ],
+      "spark_metadata": {
+        "layout": "SharedUnion",
+        "row_memory_size": 65536,
+        "col_memory_size": 131072,
+        "value_domain_size": 262144,
+        "matrix_nnz_padded": 262144
+      }
+    },
+    "gpu_vram_cap_mib": null,
+    "gpu_peak_vram_mib": null,
+    "gpu_mmcs_commits": null,
+    "gpu_cpu_mask_fallbacks": null,
+    "gpu_cpu_vram_fallbacks": null,
+    "gpu_dft_cpu_fallbacks": null,
+    "gpu_resident_handoff_hits": null,
+    "gpu_device_name": null,
+    "proof_dump_dir": null
+  },
+  "peak_hwm_mib": 170.53125
+}

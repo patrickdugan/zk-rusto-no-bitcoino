@@ -1,0 +1,137 @@
+{
+  "execution_layer": "native_public_byte_authentication",
+  "hash": "SHA-256",
+  "payload_excludes": [
+    "root",
+    "verifier_query_indices",
+    "statement_context",
+    "challenge_generation"
+  ],
+  "pq_security_proved": false,
+  "rows": [
+    {
+      "all_authenticated": true,
+      "individual_path_sibling_hashes": 40,
+      "leaves": 21,
+      "multiproof_payload_bytes": 452,
+      "opened": 8,
+      "root_hex": "868948065c6cbda202aeda6a4808e37020a7f6981ce2d8612239bce4876d72f7",
+      "sibling_hashes": 7,
+      "verifier_sha256_calls": 23,
+      "verifier_sha256_compression_blocks": 60
+    },
+    {
+      "all_authenticated": true,
+      "individual_path_sibling_hashes": 105,
+      "leaves": 21,
+      "multiproof_payload_bytes": 484,
+      "opened": 21,
+      "root_hex": "868948065c6cbda202aeda6a4808e37020a7f6981ce2d8612239bce4876d72f7",
+      "sibling_hashes": 3,
+      "verifier_sha256_calls": 45,
+      "verifier_sha256_compression_blocks": 113
+    },
+    {
+      "all_authenticated": true,
+      "individual_path_sibling_hashes": 48,
+      "leaves": 52,
+      "multiproof_payload_bytes": 1068,
+      "opened": 8,
+      "root_hex": "6b7de92c58c66fa1090b0078d1f0e7424af2206c66c6e59cdd2ef0922efc2dba",
+      "sibling_hashes": 21,
+      "verifier_sha256_calls": 37,
+      "verifier_sha256_compression_blocks": 102
+    },
+    {
+      "all_authenticated": true,
+      "individual_path_sibling_hashes": 192,
+      "leaves": 52,
+      "multiproof_payload_bytes": 1320,
+      "opened": 32,
+      "root_hex": "6b7de92c58c66fa1090b0078d1f0e7424af2206c66c6e59cdd2ef0922efc2dba",
+      "sibling_hashes": 18,
+      "verifier_sha256_calls": 82,
+      "verifier_sha256_compression_blocks": 213
+    },
+    {
+      "all_authenticated": true,
+      "individual_path_sibling_hashes": 64,
+      "leaves": 186,
+      "multiproof_payload_bytes": 1596,
+      "opened": 8,
+      "root_hex": "e8511e1bdad4d7bc06e032e44ff6d7330d7f32126c2583d7779982d2767be1ec",
+      "sibling_hashes": 33,
+      "verifier_sha256_calls": 49,
+      "verifier_sha256_compression_blocks": 138
+    },
+    {
+      "all_authenticated": true,
+      "individual_path_sibling_hashes": 256,
+      "leaves": 186,
+      "multiproof_payload_bytes": 3476,
+      "opened": 32,
+      "root_hex": "e8511e1bdad4d7bc06e032e44ff6d7330d7f32126c2583d7779982d2767be1ec",
+      "sibling_hashes": 67,
+      "verifier_sha256_calls": 131,
+      "verifier_sha256_compression_blocks": 360
+    },
+    {
+      "all_authenticated": true,
+      "individual_path_sibling_hashes": 72,
+      "leaves": 456,
+      "multiproof_payload_bytes": 1992,
+      "opened": 8,
+      "root_hex": "a7e8ac774892092680403ac1a2800b49fe753914a1d487c9e8249a34d6dab4ab",
+      "sibling_hashes": 42,
+      "verifier_sha256_calls": 58,
+      "verifier_sha256_compression_blocks": 165
+    },
+    {
+      "all_authenticated": true,
+      "individual_path_sibling_hashes": 288,
+      "leaves": 456,
+      "multiproof_payload_bytes": 5280,
+      "opened": 32,
+      "root_hex": "a7e8ac774892092680403ac1a2800b49fe753914a1d487c9e8249a34d6dab4ab",
+      "sibling_hashes": 108,
+      "verifier_sha256_calls": 172,
+      "verifier_sha256_compression_blocks": 483
+    },
+    {
+      "all_authenticated": true,
+      "individual_path_sibling_hashes": 88,
+      "leaves": 1596,
+      "multiproof_payload_bytes": 2784,
+      "opened": 8,
+      "root_hex": "24a5a66cc4f417cb832726fb30ca68ec9db911e48057628d0bcfbf49497a73c2",
+      "sibling_hashes": 60,
+      "verifier_sha256_calls": 76,
+      "verifier_sha256_compression_blocks": 219
+    },
+    {
+      "all_authenticated": true,
+      "individual_path_sibling_hashes": 352,
+      "leaves": 1596,
+      "multiproof_payload_bytes": 7172,
+      "opened": 32,
+      "root_hex": "24a5a66cc4f417cb832726fb30ca68ec9db911e48057628d0bcfbf49497a73c2",
+      "sibling_hashes": 151,
+      "verifier_sha256_calls": 215,
+      "verifier_sha256_compression_blocks": 612
+    }
+  ],
+  "schema": "ramzk01.auth.v1",
+  "sha_call_note": "calls to hashlib.sha256; variable length inputs can require multiple compression blocks",
+  "tamper_cases_rejected": {
+    "altered_value": true,
+    "changed_context": true,
+    "changed_expected_queries": true,
+    "changed_leaf_count": true,
+    "changed_root": true,
+    "duplicate_query": true,
+    "extra_sibling": true,
+    "missing_query": true,
+    "missing_sibling": true
+  },
+  "zero_knowledge": false
+}

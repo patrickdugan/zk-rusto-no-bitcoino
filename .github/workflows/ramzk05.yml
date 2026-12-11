@@ -1,0 +1,52 @@
+name: RAMZK-05 batched WHIR payment proofs, KoalaBear ZetaProofs, and RamFRI arm
+
+on:
+  push:
+    paths:
+      - 'research/ramzk05/**'
+      - '.github/workflows/ramzk05.yml'
+  pull_request:
+    paths:
+      - 'research/ramzk05/**'
+      - '.github/workflows/ramzk05.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  whir-batch-and-zeta-cpu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Verify default sidecar crate (zero unsafe, unchanged)
+        run: cargo test
+      - name: Verify RAMZK-05 Poseidon2 parity, batched payment R1CS, ZetaProofs wrap controls, and live Full-ZK + SPC2 proof
+        env:
+          RAYON_NUM_THREADS: '4'
+        run: |
+          cargo test --manifest-path research/ramzk05/whir-batch/Cargo.toml --locked --release --test ramzk05_tests -- --nocapture
+
+  summary-ramfri-and-bundle:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run RAMZK-05 RamFRI stronger local codes and evaluation-binding unit tests
+        run: |
+          PYTHONPATH=research/ramzk01:research/ramzk02:research/ramzk05 python -m unittest discover -s research/ramzk05/tests -v
+      - name: Verify RAMZK-05 receipts, summary, manifest, RamFRI replay, and POSIX-sorted bundle
+        run: |
+          python research/ramzk05/summarize.py --check
+          python research/ramzk05/bundle.py --check
+      - name: Verify frozen RAMZK-01, RAMZK-02, and RAMZK-04 bundles remain intact
+        run: |
+          python research/ramzk01/run.py --check research/ramzk01/results
+          python research/ramzk02/bundle.py --check
+          python research/ramzk04/bundle.py --check

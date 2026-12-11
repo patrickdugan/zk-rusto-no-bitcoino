@@ -1,0 +1,13 @@
+{
+  "schema": "ramzk06.upstream_cold_cpu_verify.v1",
+  "upstream_crate": "ethereum/spartan-whir@14d6da4211eda59e65cfd0af5e2dcd89d523edc3",
+  "cuda_visible_devices": "",
+  "vk_bytes": 520832942,
+  "proof_bytes": 2695448,
+  "num_public_inputs": 896,
+  "vk_authenticated_on_pure_cpu": true,
+  "authenticate_ms": 39877.638217,
+  "verify_ms": 89.281756,
+  "tamper_rejected": true,
+  "peak_hwm_mib": 7632.4765625
+}

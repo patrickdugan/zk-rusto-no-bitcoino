@@ -1,0 +1,160 @@
+{
+  "schema": "ramzk05.zetaproofs_koalabear.v1",
+  "statement_schema": "ramzk05.bounded_signed_int16_matrix_product.v1",
+  "separate_from_payment_circuit": true,
+  "circuit_accounting": {
+    "mode": "crt",
+    "dimension": 8,
+    "input_bits": 16,
+    "num_cons": 21496,
+    "num_vars": 20824,
+    "num_io": 392,
+    "nnz_a": 102372,
+    "nnz_b": 158192,
+    "nnz_c": 6032,
+    "padded_cons": 32768,
+    "padded_vars": 32768,
+    "poseidon2_permutations": 10,
+    "shared_input_range_cons": 2304,
+    "poseidon2_commit_cons": 2968,
+    "core_arithmetic_cons": 3072,
+    "residue_and_quotient_linkage_cons": 13152,
+    "carry_and_output_binding_cons": 0,
+    "integer_residual_bound_h": 17179869184,
+    "max_equation_abs_bound": 64805007,
+    "koalabear_half_modulus": 1065353216,
+    "zero_wrap_certified": true,
+    "algebraic_soundness_error_desc": "<= (7919 * 7907) / prod_{12 primes} p_s = prod_{10 smallest} (1/p_s) (exact integer CRT)",
+    "algebraic_soundness_bits": 129.40784032041051,
+    "commitment_hex": "5e041950348fa03a47ee8cae51a06e925b6a9669708117dd5e0a4f9553df8310",
+    "r1cs_muls": 21496,
+    "r1cs_linear_entries": 266596
+  },
+  "whir_run": {
+    "execution_layer": "native_whir_transparent_spark_gpu_cuda_cpu_verified",
+    "protocol_mode": "spartan_whir_spark_no_zk",
+    "zero_knowledge": false,
+    "backend": "gpu_cuda_rtx5080",
+    "security_profile": "116bit_classical_JohnsonBound_KoalaBear_Quintic_Poseidon2_r1_f6_4_p16",
+    "relation_digest_hex": "844b925b5d25d330206cb5d85de6d560117ab5e08308a9f336960e7349b6eb8f",
+    "spark_verifier_ops": {
+      "layout": "SharedUnion",
+      "union_nnz": 189552,
+      "padded_value_domain_size": 262144,
+      "padded_memory_domain_size": 65536,
+      "max_matrix_nnz_padded": 262144,
+      "proof_ops_layers": 18,
+      "proof_mem_layers": 16,
+      "proof_ops_sumcheck_rounds": 153,
+      "proof_mem_sumcheck_rounds": 120,
+      "total_product_sumcheck_rounds": 273,
+      "setup_commitments": 1,
+      "per_proof_commitments": 2,
+      "fixed_value_columns": 8,
+      "fixed_audit_columns": 2,
+      "fixed_audit_embedded": true,
+      "proof_time_read_columns": 10,
+      "read_commitment_count": 2,
+      "extension_element_bytes": 20
+    },
+    "vk_sha256": "430314285e746339e9f3a392f5183b8135d561b22a228be4f5aab6b3dd5732be",
+    "vk_bytes": 5332917,
+    "proof_sha256": "e98576678d83083a227f1fdc9ee3cbaa27c1f99b5b926fb5ce6612e82f3488f3",
+    "proof_bytes": 870996,
+    "compressed_spc2_proof_bytes": null,
+    "compressed_spc2_verify_ms": null,
+    "compressed_spc2_verified": null,
+    "setup_ms": 402.75662,
+    "hydration_ms": 1061.3600940000001,
+    "prove_stats": {
+      "samples_ms": [
+        2084.220137,
+        2198.0074329999998,
+        1978.5190780000003
+      ],
+      "min_ms": 1978.5190780000003,
+      "median_ms": 2084.220137,
+      "mean_ms": 2086.9155493333333,
+      "max_ms": 2198.0074329999998
+    },
+    "verify_stats": {
+      "samples_ms": [
+        30.813678,
+        30.736074,
+        32.318991
+      ],
+      "min_ms": 30.736074,
+      "median_ms": 30.813678,
+      "mean_ms": 31.289581,
+      "max_ms": 32.318991
+    },
+    "peak_rss_bytes": 343130112,
+    "peak_rss_mib": 327.234375,
+    "peak_vram_bytes": 38678496,
+    "peak_vram_mib": 36.886688232421875,
+    "verified": true,
+    "verifier_backend": "cpu_unmodified_spartan_whir",
+    "tamper_checks": [
+      {
+        "name": "tampered_commitment_lane0",
+        "rejected": true,
+        "detail": "PublicInputMismatch"
+      },
+      {
+        "name": "tampered_commitment_lane7",
+        "rejected": true,
+        "detail": "PublicInputMismatch"
+      },
+      {
+        "name": "tampered_first_output_or_challenge",
+        "rejected": true,
+        "detail": "PublicInputMismatch"
+      },
+      {
+        "name": "tampered_last_public_element",
+        "rejected": true,
+        "detail": "PublicInputMismatch"
+      }
+    ],
+    "gpu_hydration_telemetry": {
+      "fixed_gpu_commit_ms": 966.639079,
+      "gpu_d2h_bytes": 20971488,
+      "gpu_d2h_ms": 14.013791561126709,
+      "gpu_h2d_bytes": 16777216,
+      "gpu_h2d_ms": 13.590751830488443,
+      "gpu_kernel_ms": 200.02639770507812,
+      "peak_vram_bytes": 37879776,
+      "resident_handoff_hits": 1,
+      "spark_tables_ms": 91.925797,
+      "vk_fixed_commitments_matched": true
+    },
+    "gpu_prove_telemetry": {
+      "backend": "cuda-rtx5080-sm120-zero-fork",
+      "cpu_fallback_dft_calls": 0,
+      "gpu_d2h_bytes": 33713760,
+      "gpu_d2h_ms": 33.22137627005577,
+      "gpu_dft_calls": 13,
+      "gpu_h2d_bytes": 41271296,
+      "gpu_h2d_ms": 31.698783897329122,
+      "gpu_kernel_ms": 644.2644789814949,
+      "gpu_mle_eval_calls": 1,
+      "gpu_mmcs_calls": 13,
+      "peak_vram_bytes": 38678496,
+      "phase_timings_ms": {
+        "fixed_ood_prep": 6.7246500000000005,
+        "observe_and_pad": 0.504364,
+        "r1cs_outer_inner": 28.455309000000003,
+        "read_commit": 395.924323,
+        "read_tables_compute": 11.273139,
+        "spark_fixed_open": 402.80282,
+        "spark_products": 456.829217,
+        "spark_read_open": 626.787632,
+        "wire_convert": 1.39021,
+        "witness_commit": 31.868812000000002,
+        "witness_open": 121.06072599999999
+      },
+      "resident_handoff_hits": 3,
+      "vram_cap_bytes": 8589934592
+    }
+  }
+}
