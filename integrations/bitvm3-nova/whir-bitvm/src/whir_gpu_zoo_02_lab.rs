@@ -1529,3 +1529,158 @@ fn whir_gpu_zoo_02_phase_d_profile_trace_eval() {
         })
     );
 }
+
+fn find_late_w64_mem_window(
+    prog: &ProgramImageV2,
+    spec: &SparkVerifierSpec,
+    proof: &[u8],
+    pi: &[u8],
+) -> u32 {
+    let (pub_u32, tape) = decode_proof_tape(spec, proof, pi).unwrap();
+    let mut mem_run_len: usize = 0;
+    let mut last_valid_start: Option<u32> = None;
+    let run = execute_program_v2_with_observer(
+        prog,
+        &pub_u32,
+        &tape,
+        CapturePolicyV2::None,
+        |inst, hdr, _regs, _mem| {
+            if inst.kind == StepKind::MemAndTranscript as u8 {
+                mem_run_len += 1;
+                if mem_run_len >= 64 {
+                    last_valid_start = Some(hdr.step_index + 1 - 64);
+                }
+            } else {
+                mem_run_len = 0;
+            }
+            Ok(())
+        },
+    )
+    .unwrap();
+    assert!(run.summary.accepted);
+    last_valid_start.expect("expected at least one 64-step contiguous MemAndTranscript window")
+}
+
+#[test]
+#[ignore = "SHZ-AUCTION-01 Phase C/E Trace-VM V2 + Fused-64 streaming garbling audit"]
+fn shz_auction_01_trace_and_garbling_audit() {
+    let t_all = Instant::now();
+    let spec_path = PathBuf::from(
+        std::env::var("SHZ_AUCTION_AUDIT_SPEC").expect("SHZ_AUCTION_AUDIT_SPEC"),
+    );
+    let out_path = PathBuf::from(
+        std::env::var("SHZ_AUCTION_AUDIT_OUT").expect("SHZ_AUCTION_AUDIT_OUT"),
+    );
+    let scratch = PathBuf::from(
+        std::env::var("SHZ_AUCTION_AUDIT_SCRATCH").expect("SHZ_AUCTION_AUDIT_SCRATCH"),
+    );
+    fs::create_dir_all(out_path.parent().unwrap()).unwrap();
+    fs::create_dir_all(&scratch).unwrap();
+
+    let spec_json: serde_json::Value =
+        serde_json::from_slice(&fs::read(&spec_path).expect("read audit spec")).unwrap();
+    let items = spec_json["entries"].as_array().expect("entries array");
+
+    let mut rows = Vec::new();
+    for item in items {
+        let label = item["label"].as_str().unwrap();
+        let relation_id = item["relation_id"].as_str().unwrap();
+        let profile = item["whir_profile"].as_str().unwrap();
+        let soundness = item["soundness_assumption"].as_str().unwrap();
+        let dir = PathBuf::from(item["artifact_dir"].as_str().unwrap());
+        let run_garble = item["run_garbled_leaf"].as_bool().unwrap_or(false);
+        let fills_in_shard = item["fills_in_shard"].as_u64().unwrap_or(1);
+        let total_shards_for_settlement = item["total_shards_for_settlement"].as_u64().unwrap_or(1);
+
+        let mut base = eval_security_profile_dir(
+            profile,
+            soundness,
+            relation_id,
+            &dir,
+            false,
+            false, // run our length-adaptive late-window streaming garbler below!
+            &scratch,
+        );
+
+        // Adaptive W=64 streaming garbled ciphertext measurement on any trace length
+        if run_garble {
+            let vk: CompactSparkVkJson = serde_json::from_slice(
+                &fs::read(dir.join("spark_vk_compact.json")).unwrap(),
+            )
+            .unwrap();
+            let vk_id = vk.vk_sha256_bytes().unwrap();
+            let vspec = vk.to_verifier_spec(false);
+            let profile_id = format!("{relation_id}/{profile}/v1");
+            let prog = compile_spark_verifier_program_v2(&vspec, vk_id, relation_id, &profile_id);
+            let proof = fs::read(dir.join("spark_proof.bin")).unwrap();
+            let pi = fs::read(dir.join("public_inputs.bin")).unwrap();
+
+            let st_late = find_late_w64_mem_window(&prog, &vspec, &proof, &pi);
+            let (tape_w, cap) =
+                capture_windows_with_memory(&prog, &vspec, &proof, &pi, &[(st_late, 64)]);
+            let ws = &cap[0].witnesses;
+            let pcs: Vec<u32> = ws.iter().map(|w| w.prev.pc).collect();
+            let path =
+                FusedMemPathV2::checked(&prog, prog.program_id, st_late, &pcs, ws[63].next.pc)
+                    .unwrap();
+            let plan = CompiledMacroPlan::compile(&path, MacroOptConfig::FULL);
+            let bits = encode_fused_macro_witness_bits(&path, &plan, ws, &cap[0].mem_before, &tape_w)
+                .unwrap();
+            let mut bad = bits.clone();
+            bad[256] ^= true;
+            let g_ok = run_streaming_garble_and_eval!(&bits, true, &scratch, |c, w| {
+                step_circuit_v2_fused_macro(&path, &plan, c, w)
+            });
+            let g_bad = run_streaming_garble_and_eval!(&bad, false, &scratch, |c, w| {
+                step_circuit_v2_fused_macro(&path, &plan, c, w)
+            });
+            base["actual_garbled_w64_leaf"] = json!({
+                "window_start_step": st_late,
+                "width": 64,
+                "measured_ciphertext_bytes": g_ok["measured_ciphertext_bytes"],
+                "honest_verdict": g_ok["verdict"],
+                "exit_tamper_verdict": g_bad["verdict"],
+                "honest_ciphertext_sha256": g_ok["ciphertext_sha256"],
+                "garble_seconds": g_ok["garble_seconds"],
+                "eval_seconds": g_ok["eval_seconds"],
+            });
+        }
+
+        let fused64_single_shard = base["extrapolated_fused64_whole_trace_bytes"]
+            .as_u64()
+            .unwrap_or(0);
+        let naive_single_shard = base["extrapolated_naive_generic_whole_trace_bytes"]
+            .as_u64()
+            .unwrap_or(0);
+        base["label"] = json!(label);
+        base["fills_in_shard"] = json!(fills_in_shard);
+        base["total_shards_for_settlement"] = json!(total_shards_for_settlement);
+        base["cost_separation"] = json!({
+            "sampled_w64_leaf_measured_bytes": base["actual_garbled_w64_leaf"]["measured_ciphertext_bytes"],
+            "single_shard_extrapolated_fused64_bytes": fused64_single_shard,
+            "single_shard_extrapolated_fused64_gib": ((fused64_single_shard as f64 / (1024.0 * 1024.0 * 1024.0)) * 100.0).round() / 100.0,
+            "single_shard_extrapolated_naive_bytes": naive_single_shard,
+            "per_fill_extrapolated_fused64_gib": (((fused64_single_shard as f64 / fills_in_shard.max(1) as f64) / (1024.0 * 1024.0 * 1024.0)) * 100.0).round() / 100.0,
+            "complete_settlement_extrapolated_fused64_tib": (((fused64_single_shard as f64 * total_shards_for_settlement as f64) / (1024.0_f64.powi(4))) * 100.0).round() / 100.0,
+        });
+        rows.push(base);
+    }
+
+    assert_eq!(fs::read_dir(&scratch).unwrap().count(), 0);
+    let report = json!({
+        "schema": "shz-auction-01/bitvm-trace-and-garbling-audit/v1",
+        "entries": rows,
+        "elapsed_seconds": t_all.elapsed().as_secs_f64(),
+        "production_ready": false,
+        "funded_verdict_binding": false,
+    });
+    fs::write(&out_path, serde_json::to_string_pretty(&report).unwrap()).unwrap();
+    println!(
+        "SHZ_AUCTION_AUDIT_SUMMARY {}",
+        json!({
+            "entries_verified": report["entries"].as_array().unwrap().len(),
+            "elapsed_seconds": report["elapsed_seconds"],
+            "out_path": out_path.to_string_lossy(),
+        })
+    );
+}

@@ -1,0 +1,2130 @@
+{
+  "elapsed_seconds": 186.069,
+  "entries": [
+    {
+      "actual_garbled_w64_leaf": null,
+      "cold_cpu_verify_ok": true,
+      "cost_separation": {
+        "complete_settlement_extrapolated_fused64_tib": 327.69,
+        "per_fill_extrapolated_fused64_gib": 20972.12,
+        "sampled_w64_leaf_measured_bytes": null,
+        "single_shard_extrapolated_fused64_bytes": 22518643969248,
+        "single_shard_extrapolated_fused64_gib": 20972.12,
+        "single_shard_extrapolated_naive_bytes": 366028926922944
+      },
+      "extrapolated_fused64_reduction_vs_own_naive_x": 16.25,
+      "extrapolated_fused64_whole_trace_bytes": 22518643969248,
+      "extrapolated_naive_generic_whole_trace_bytes": 366028926922944,
+      "fills_in_shard": 1,
+      "fused64_total_dispute_leaves": 586468,
+      "gpu_peak_vram_mib": 290.9,
+      "label": "rel1_k1_r1_f6_4_p16",
+      "native_verify_seconds": 0.025844189,
+      "ok": true,
+      "profile": "r1_f6_4_p16",
+      "proof_bytes": 1099130,
+      "proof_sha256": "d71d625f86217c085f31dc24e91944c6b094546c669bb5027ac0a4529fd9f78c",
+      "prove_seconds": 4.094043607,
+      "prover_peak_rss_mib": 1696.8,
+      "relation_id": "lnmarkets/sha256-transcript-accounting/v2",
+      "rom_code_len": 96602,
+      "setup_seconds": 6.724548302,
+      "soundness_assumption": "JohnsonBound",
+      "spark_spec_parameters": {
+        "audit_embedded": true,
+        "mem_layer_count": 20,
+        "num_cons": 524288,
+        "num_io": 144,
+        "num_rounds_x": 19,
+        "num_rounds_y": 20,
+        "num_vars": 524288,
+        "openings": [
+          {
+            "commitment_ood_samples": 1,
+            "final_merkle_depth": 11,
+            "final_poly_len": 8,
+            "final_pow_bits": 14,
+            "final_queries": 27,
+            "initial_folding_factor": 4,
+            "max_merkle_depth": 17,
+            "name": "witness",
+            "num_rounds": 3,
+            "num_variables": 19,
+            "round_folding_factors": [
+              4,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              17,
+              13,
+              12
+            ],
+            "round_pow_bits": [
+              16,
+              16,
+              16
+            ],
+            "round_queries": [
+              112,
+              112,
+              43
+            ],
+            "starting_folding_pow_bits": 6,
+            "sum_queries_times_merkle_depth": 4173,
+            "sum_queries_times_row_width": 4704,
+            "total_queries_all_rounds": 294
+          },
+          {
+            "commitment_ood_samples": 1,
+            "final_merkle_depth": 13,
+            "final_poly_len": 64,
+            "final_pow_bits": 14,
+            "final_queries": 31,
+            "initial_folding_factor": 6,
+            "max_merkle_depth": 19,
+            "name": "fixed_value",
+            "num_rounds": 3,
+            "num_variables": 24,
+            "round_folding_factors": [
+              6,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              19,
+              15,
+              14
+            ],
+            "round_pow_bits": [
+              16,
+              16,
+              16
+            ],
+            "round_queries": [
+              243,
+              243,
+              54
+            ],
+            "starting_folding_pow_bits": 8,
+            "sum_queries_times_merkle_depth": 9421,
+            "sum_queries_times_row_width": 20800,
+            "total_queries_all_rounds": 571
+          },
+          {
+            "commitment_ood_samples": 1,
+            "final_merkle_depth": 13,
+            "final_poly_len": 64,
+            "final_pow_bits": 14,
+            "final_queries": 31,
+            "initial_folding_factor": 6,
+            "max_merkle_depth": 19,
+            "name": "read_0",
+            "num_rounds": 3,
+            "num_variables": 24,
+            "round_folding_factors": [
+              6,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              19,
+              15,
+              14
+            ],
+            "round_pow_bits": [
+              16,
+              16,
+              16
+            ],
+            "round_queries": [
+              243,
+              243,
+              54
+            ],
+            "starting_folding_pow_bits": 8,
+            "sum_queries_times_merkle_depth": 9421,
+            "sum_queries_times_row_width": 20800,
+            "total_queries_all_rounds": 571
+          },
+          {
+            "commitment_ood_samples": 1,
+            "final_merkle_depth": 11,
+            "final_poly_len": 16,
+            "final_pow_bits": 14,
+            "final_queries": 31,
+            "initial_folding_factor": 6,
+            "max_merkle_depth": 17,
+            "name": "read_1",
+            "num_rounds": 3,
+            "num_variables": 22,
+            "round_folding_factors": [
+              6,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              17,
+              13,
+              12
+            ],
+            "round_pow_bits": [
+              16,
+              16,
+              16
+            ],
+            "round_queries": [
+              243,
+              243,
+              54
+            ],
+            "starting_folding_pow_bits": 6,
+            "sum_queries_times_merkle_depth": 8279,
+            "sum_queries_times_row_width": 20800,
+            "total_queries_all_rounds": 571
+          }
+        ],
+        "ops_layer_count": 21,
+        "total_queries_times_merkle_depth": 31294,
+        "total_queries_times_row_width": 67104,
+        "total_whir_queries_across_all_arguments": 2007,
+        "whir_argument_count": 4
+      },
+      "status": "proved_fresh_zoo02",
+      "step_counts": [
+        2304,
+        8858,
+        156610,
+        71976,
+        16688,
+        6931043
+      ],
+      "total_shards_for_settlement": 16,
+      "trace_root": "ed93c898593aacb3b2daf81d6a26cf3d83c4de3c0018ce8d36b8c7ab4cae98ca",
+      "trace_vm_accepted": true,
+      "trace_vm_seconds": 6.718125505,
+      "trace_vm_steps": 7187479,
+      "vk_bytes": 48864877,
+      "vk_sha256": "2c63be2e270271ccb9383ee405a85de095d2f6d381e964d9c54ab24316703271"
+    },
+    {
+      "actual_garbled_w64_leaf": {
+        "eval_seconds": null,
+        "exit_tamper_verdict": false,
+        "garble_seconds": 5.248797699,
+        "honest_ciphertext_sha256": "fec7f87ce474551145c9131d4689b0f69ef66ba23f47da05e4f279cde3c50178",
+        "honest_verdict": true,
+        "measured_ciphertext_bytes": 247254880,
+        "width": 64,
+        "window_start_step": 3334803
+      },
+      "cold_cpu_verify_ok": true,
+      "cost_separation": {
+        "complete_settlement_extrapolated_fused64_tib": 167.49,
+        "per_fill_extrapolated_fused64_gib": 10719.45,
+        "sampled_w64_leaf_measured_bytes": 247254880,
+        "single_shard_extrapolated_fused64_bytes": 11509917813520,
+        "single_shard_extrapolated_fused64_gib": 10719.45,
+        "single_shard_extrapolated_naive_bytes": 173677833622736
+      },
+      "extrapolated_fused64_reduction_vs_own_naive_x": 15.09,
+      "extrapolated_fused64_whole_trace_bytes": 11509917813520,
+      "extrapolated_naive_generic_whole_trace_bytes": 173677833622736,
+      "fills_in_shard": 1,
+      "fused64_total_dispute_leaves": 312024,
+      "gpu_peak_vram_mib": 579.9,
+      "label": "rel1_k1_r2_f6_4_p24",
+      "native_verify_seconds": 0.026658362,
+      "ok": true,
+      "profile": "r2_f6_4_p24",
+      "proof_bytes": 663730,
+      "proof_sha256": "1070de0e4c3ca5842369948bc88ffd1036393a90d762b3ab3b88969728244b22",
+      "prove_seconds": 6.345920909,
+      "prover_peak_rss_mib": 2060.6,
+      "relation_id": "lnmarkets/sha256-transcript-accounting/v2",
+      "rom_code_len": 96694,
+      "setup_seconds": 11.340797266,
+      "soundness_assumption": "JohnsonBound",
+      "spark_spec_parameters": {
+        "audit_embedded": true,
+        "mem_layer_count": 20,
+        "num_cons": 524288,
+        "num_io": 144,
+        "num_rounds_x": 19,
+        "num_rounds_y": 20,
+        "num_vars": 524288,
+        "openings": [
+          {
+            "commitment_ood_samples": 1,
+            "final_merkle_depth": 11,
+            "final_poly_len": 8,
+            "final_pow_bits": 22,
+            "final_queries": 25,
+            "initial_folding_factor": 4,
+            "max_merkle_depth": 17,
+            "name": "witness",
+            "num_rounds": 3,
+            "num_variables": 19,
+            "round_folding_factors": [
+              4,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              17,
+              13,
+              12
+            ],
+            "round_pow_bits": [
+              24,
+              24,
+              23
+            ],
+            "round_queries": [
+              104,
+              104,
+              40
+            ],
+            "starting_folding_pow_bits": 6,
+            "sum_queries_times_merkle_depth": 3875,
+            "sum_queries_times_row_width": 4368,
+            "total_queries_all_rounds": 273
+          },
+          {
+            "commitment_ood_samples": 1,
+            "final_merkle_depth": 14,
+            "final_poly_len": 64,
+            "final_pow_bits": 22,
+            "final_queries": 25,
+            "initial_folding_factor": 6,
+            "max_merkle_depth": 20,
+            "name": "fixed_value",
+            "num_rounds": 3,
+            "num_variables": 24,
+            "round_folding_factors": [
+              6,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              20,
+              16,
+              15
+            ],
+            "round_pow_bits": [
+              24,
+              24,
+              23
+            ],
+            "round_queries": [
+              104,
+              104,
+              40
+            ],
+            "starting_folding_pow_bits": 11,
+            "sum_queries_times_merkle_depth": 4694,
+            "sum_queries_times_row_width": 9360,
+            "total_queries_all_rounds": 273
+          },
+          {
+            "commitment_ood_samples": 1,
+            "final_merkle_depth": 14,
+            "final_poly_len": 64,
+            "final_pow_bits": 22,
+            "final_queries": 25,
+            "initial_folding_factor": 6,
+            "max_merkle_depth": 20,
+            "name": "read_0",
+            "num_rounds": 3,
+            "num_variables": 24,
+            "round_folding_factors": [
+              6,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              20,
+              16,
+              15
+            ],
+            "round_pow_bits": [
+              24,
+              24,
+              23
+            ],
+            "round_queries": [
+              104,
+              104,
+              40
+            ],
+            "starting_folding_pow_bits": 11,
+            "sum_queries_times_merkle_depth": 4694,
+            "sum_queries_times_row_width": 9360,
+            "total_queries_all_rounds": 273
+          },
+          {
+            "commitment_ood_samples": 1,
+            "final_merkle_depth": 12,
+            "final_poly_len": 16,
+            "final_pow_bits": 22,
+            "final_queries": 25,
+            "initial_folding_factor": 6,
+            "max_merkle_depth": 18,
+            "name": "read_1",
+            "num_rounds": 3,
+            "num_variables": 22,
+            "round_folding_factors": [
+              6,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              18,
+              14,
+              13
+            ],
+            "round_pow_bits": [
+              24,
+              24,
+              23
+            ],
+            "round_queries": [
+              104,
+              104,
+              40
+            ],
+            "starting_folding_pow_bits": 9,
+            "sum_queries_times_merkle_depth": 4148,
+            "sum_queries_times_row_width": 9360,
+            "total_queries_all_rounds": 273
+          }
+        ],
+        "ops_layer_count": 21,
+        "total_queries_times_merkle_depth": 17411,
+        "total_queries_times_row_width": 32448,
+        "total_whir_queries_across_all_arguments": 1092,
+        "whir_argument_count": 4
+      },
+      "status": "proved_fresh_zoo02",
+      "step_counts": [
+        2188,
+        4732,
+        85965,
+        36460,
+        10647,
+        3279670
+      ],
+      "total_shards_for_settlement": 16,
+      "trace_root": "014b554af669bc67ddfc7636685522107a0c0a4976b65e6b8eb8e6277e0a12fd",
+      "trace_vm_accepted": true,
+      "trace_vm_seconds": 2.945024518,
+      "trace_vm_steps": 3419662,
+      "vk_bytes": 48864877,
+      "vk_sha256": "3b8125b77bd55a5cdec1dae2aa04b5b12947c3efd7eeb4a677be978b30b38404"
+    },
+    {
+      "actual_garbled_w64_leaf": null,
+      "cold_cpu_verify_ok": true,
+      "cost_separation": {
+        "complete_settlement_extrapolated_fused64_tib": 276.32,
+        "per_fill_extrapolated_fused64_gib": 17684.19,
+        "sampled_w64_leaf_measured_bytes": null,
+        "single_shard_extrapolated_fused64_bytes": 18988259173488,
+        "single_shard_extrapolated_fused64_gib": 17684.19,
+        "single_shard_extrapolated_naive_bytes": 306729688100624
+      },
+      "extrapolated_fused64_reduction_vs_own_naive_x": 16.15,
+      "extrapolated_fused64_whole_trace_bytes": 18988259173488,
+      "extrapolated_naive_generic_whole_trace_bytes": 306729688100624,
+      "fills_in_shard": 1,
+      "fused64_total_dispute_leaves": 486405,
+      "gpu_peak_vram_mib": 579.9,
+      "label": "rel1_k1_r2_f6_4_p24_unique",
+      "native_verify_seconds": 0.030461344,
+      "ok": true,
+      "profile": "r2_f6_4_p24_unique",
+      "proof_bytes": 1077178,
+      "proof_sha256": "26c668290bdad8c062d01251b54680d47acf0abde780a91dfcc154517255924d",
+      "prove_seconds": 6.9852058150000005,
+      "prover_peak_rss_mib": 2060.9,
+      "relation_id": "lnmarkets/sha256-transcript-accounting/v2",
+      "rom_code_len": 92536,
+      "setup_seconds": 10.974366591,
+      "soundness_assumption": "UniqueDecoding",
+      "spark_spec_parameters": {
+        "audit_embedded": true,
+        "mem_layer_count": 20,
+        "num_cons": 524288,
+        "num_io": 144,
+        "num_rounds_x": 19,
+        "num_rounds_y": 20,
+        "num_vars": 524288,
+        "openings": [
+          {
+            "commitment_ood_samples": 0,
+            "final_merkle_depth": 11,
+            "final_poly_len": 8,
+            "final_pow_bits": 24,
+            "final_queries": 97,
+            "initial_folding_factor": 4,
+            "max_merkle_depth": 17,
+            "name": "witness",
+            "num_rounds": 3,
+            "num_variables": 19,
+            "round_folding_factors": [
+              4,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              17,
+              13,
+              12
+            ],
+            "round_pow_bits": [
+              24,
+              24,
+              24
+            ],
+            "round_queries": [
+              142,
+              142,
+              101
+            ],
+            "starting_folding_pow_bits": 0,
+            "sum_queries_times_merkle_depth": 6539,
+            "sum_queries_times_row_width": 7712,
+            "total_queries_all_rounds": 482
+          },
+          {
+            "commitment_ood_samples": 0,
+            "final_merkle_depth": 14,
+            "final_poly_len": 64,
+            "final_pow_bits": 24,
+            "final_queries": 97,
+            "initial_folding_factor": 6,
+            "max_merkle_depth": 20,
+            "name": "fixed_value",
+            "num_rounds": 3,
+            "num_variables": 24,
+            "round_folding_factors": [
+              6,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              20,
+              16,
+              15
+            ],
+            "round_pow_bits": [
+              24,
+              24,
+              24
+            ],
+            "round_queries": [
+              142,
+              142,
+              101
+            ],
+            "starting_folding_pow_bits": 0,
+            "sum_queries_times_merkle_depth": 7985,
+            "sum_queries_times_row_width": 14528,
+            "total_queries_all_rounds": 482
+          },
+          {
+            "commitment_ood_samples": 0,
+            "final_merkle_depth": 14,
+            "final_poly_len": 64,
+            "final_pow_bits": 24,
+            "final_queries": 97,
+            "initial_folding_factor": 6,
+            "max_merkle_depth": 20,
+            "name": "read_0",
+            "num_rounds": 3,
+            "num_variables": 24,
+            "round_folding_factors": [
+              6,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              20,
+              16,
+              15
+            ],
+            "round_pow_bits": [
+              24,
+              24,
+              24
+            ],
+            "round_queries": [
+              142,
+              142,
+              101
+            ],
+            "starting_folding_pow_bits": 0,
+            "sum_queries_times_merkle_depth": 7985,
+            "sum_queries_times_row_width": 14528,
+            "total_queries_all_rounds": 482
+          },
+          {
+            "commitment_ood_samples": 0,
+            "final_merkle_depth": 12,
+            "final_poly_len": 16,
+            "final_pow_bits": 24,
+            "final_queries": 97,
+            "initial_folding_factor": 6,
+            "max_merkle_depth": 18,
+            "name": "read_1",
+            "num_rounds": 3,
+            "num_variables": 22,
+            "round_folding_factors": [
+              6,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              18,
+              14,
+              13
+            ],
+            "round_pow_bits": [
+              24,
+              24,
+              24
+            ],
+            "round_queries": [
+              142,
+              142,
+              101
+            ],
+            "starting_folding_pow_bits": 0,
+            "sum_queries_times_merkle_depth": 7021,
+            "sum_queries_times_row_width": 14528,
+            "total_queries_all_rounds": 482
+          }
+        ],
+        "ops_layer_count": 21,
+        "total_queries_times_merkle_depth": 29530,
+        "total_queries_times_row_width": 51296,
+        "total_whir_queries_across_all_arguments": 1928,
+        "whir_argument_count": 4
+      },
+      "status": "proved_fresh_zoo02",
+      "step_counts": [
+        2270,
+        8646,
+        119798,
+        65964,
+        16385,
+        5808209
+      ],
+      "total_shards_for_settlement": 16,
+      "trace_root": "e90cc47f33d1b032a52a59ac9ad77ce7fc400992e877f62144c5488b553ea98e",
+      "trace_vm_accepted": true,
+      "trace_vm_seconds": 5.169199742,
+      "trace_vm_steps": 6021272,
+      "vk_bytes": 48864877,
+      "vk_sha256": "0705fcb2a7ee8ad7f2b48630cf174d5724540800b367a97bfab38dda5637a0ed"
+    },
+    {
+      "actual_garbled_w64_leaf": null,
+      "cold_cpu_verify_ok": true,
+      "cost_separation": {
+        "complete_settlement_extrapolated_fused64_tib": 2607.6,
+        "per_fill_extrapolated_fused64_gib": 2607.6,
+        "sampled_w64_leaf_measured_bytes": null,
+        "single_shard_extrapolated_fused64_bytes": 22399101895088,
+        "single_shard_extrapolated_fused64_gib": 20860.79,
+        "single_shard_extrapolated_naive_bytes": 363229744650608
+      },
+      "extrapolated_fused64_reduction_vs_own_naive_x": 16.22,
+      "extrapolated_fused64_whole_trace_bytes": 22399101895088,
+      "extrapolated_naive_generic_whole_trace_bytes": 363229744650608,
+      "fills_in_shard": 8,
+      "fused64_total_dispute_leaves": 585620,
+      "gpu_peak_vram_mib": 290.9,
+      "label": "rel2_m8_r1_f6_4_p16",
+      "native_verify_seconds": 0.101611069,
+      "ok": true,
+      "profile": "r1_f6_4_p16",
+      "proof_bytes": 1098506,
+      "proof_sha256": "08cffda8c5f489f5cfac370cc628b8f821e2e7bb60b66c8306e563b9c163df31",
+      "prove_seconds": 24.66074688,
+      "prover_peak_rss_mib": 1674.1,
+      "relation_id": "experimental/shz-auction-shared-oracle-batch/v1",
+      "rom_code_len": 96602,
+      "setup_seconds": 31.100284663,
+      "soundness_assumption": "JohnsonBound",
+      "spark_spec_parameters": {
+        "audit_embedded": true,
+        "mem_layer_count": 20,
+        "num_cons": 524288,
+        "num_io": 148,
+        "num_rounds_x": 19,
+        "num_rounds_y": 20,
+        "num_vars": 524288,
+        "openings": [
+          {
+            "commitment_ood_samples": 1,
+            "final_merkle_depth": 11,
+            "final_poly_len": 8,
+            "final_pow_bits": 14,
+            "final_queries": 27,
+            "initial_folding_factor": 4,
+            "max_merkle_depth": 17,
+            "name": "witness",
+            "num_rounds": 3,
+            "num_variables": 19,
+            "round_folding_factors": [
+              4,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              17,
+              13,
+              12
+            ],
+            "round_pow_bits": [
+              16,
+              16,
+              16
+            ],
+            "round_queries": [
+              112,
+              112,
+              43
+            ],
+            "starting_folding_pow_bits": 6,
+            "sum_queries_times_merkle_depth": 4173,
+            "sum_queries_times_row_width": 4704,
+            "total_queries_all_rounds": 294
+          },
+          {
+            "commitment_ood_samples": 1,
+            "final_merkle_depth": 13,
+            "final_poly_len": 64,
+            "final_pow_bits": 14,
+            "final_queries": 31,
+            "initial_folding_factor": 6,
+            "max_merkle_depth": 19,
+            "name": "fixed_value",
+            "num_rounds": 3,
+            "num_variables": 24,
+            "round_folding_factors": [
+              6,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              19,
+              15,
+              14
+            ],
+            "round_pow_bits": [
+              16,
+              16,
+              16
+            ],
+            "round_queries": [
+              243,
+              243,
+              54
+            ],
+            "starting_folding_pow_bits": 8,
+            "sum_queries_times_merkle_depth": 9421,
+            "sum_queries_times_row_width": 20800,
+            "total_queries_all_rounds": 571
+          },
+          {
+            "commitment_ood_samples": 1,
+            "final_merkle_depth": 13,
+            "final_poly_len": 64,
+            "final_pow_bits": 14,
+            "final_queries": 31,
+            "initial_folding_factor": 6,
+            "max_merkle_depth": 19,
+            "name": "read_0",
+            "num_rounds": 3,
+            "num_variables": 24,
+            "round_folding_factors": [
+              6,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              19,
+              15,
+              14
+            ],
+            "round_pow_bits": [
+              16,
+              16,
+              16
+            ],
+            "round_queries": [
+              243,
+              243,
+              54
+            ],
+            "starting_folding_pow_bits": 8,
+            "sum_queries_times_merkle_depth": 9421,
+            "sum_queries_times_row_width": 20800,
+            "total_queries_all_rounds": 571
+          },
+          {
+            "commitment_ood_samples": 1,
+            "final_merkle_depth": 11,
+            "final_poly_len": 16,
+            "final_pow_bits": 14,
+            "final_queries": 31,
+            "initial_folding_factor": 6,
+            "max_merkle_depth": 17,
+            "name": "read_1",
+            "num_rounds": 3,
+            "num_variables": 22,
+            "round_folding_factors": [
+              6,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              17,
+              13,
+              12
+            ],
+            "round_pow_bits": [
+              16,
+              16,
+              16
+            ],
+            "round_queries": [
+              243,
+              243,
+              54
+            ],
+            "starting_folding_pow_bits": 6,
+            "sum_queries_times_merkle_depth": 8279,
+            "sum_queries_times_row_width": 20800,
+            "total_queries_all_rounds": 571
+          }
+        ],
+        "ops_layer_count": 21,
+        "total_queries_times_merkle_depth": 31294,
+        "total_queries_times_row_width": 67104,
+        "total_whir_queries_across_all_arguments": 2007,
+        "whir_argument_count": 4
+      },
+      "status": "proved_fresh_zoo02",
+      "step_counts": [
+        2305,
+        8858,
+        156618,
+        71976,
+        16668,
+        6877136
+      ],
+      "total_shards_for_settlement": 128,
+      "trace_root": "d2e11ad304736f87dfe97e43ff0a397cb5636c46fff4277f94c970c4e6f0267a",
+      "trace_vm_accepted": true,
+      "trace_vm_seconds": 5.926861215,
+      "trace_vm_steps": 7133561,
+      "vk_bytes": 39005577,
+      "vk_sha256": "777260e96dccce507ca5c5b8eacda4814af4ce94fff7c028b0cec817aaa19c3d"
+    },
+    {
+      "actual_garbled_w64_leaf": {
+        "eval_seconds": null,
+        "exit_tamper_verdict": false,
+        "garble_seconds": 4.624684461,
+        "honest_ciphertext_sha256": "9f139f0667bb6e3c3bbad39695f533106ecf63cc2afb9daf376bc04683be8808",
+        "honest_verdict": true,
+        "measured_ciphertext_bytes": 247254880,
+        "width": 64,
+        "window_start_step": 3340877
+      },
+      "cold_cpu_verify_ok": true,
+      "cost_separation": {
+        "complete_settlement_extrapolated_fused64_tib": 1341.63,
+        "per_fill_extrapolated_fused64_gib": 1341.63,
+        "sampled_w64_leaf_measured_bytes": 247254880,
+        "single_shard_extrapolated_fused64_bytes": 11524546997344,
+        "single_shard_extrapolated_fused64_gib": 10733.07,
+        "single_shard_extrapolated_naive_bytes": 173992526665024
+      },
+      "extrapolated_fused64_reduction_vs_own_naive_x": 15.1,
+      "extrapolated_fused64_whole_trace_bytes": 11524546997344,
+      "extrapolated_naive_generic_whole_trace_bytes": 173992526665024,
+      "fills_in_shard": 8,
+      "fused64_total_dispute_leaves": 312165,
+      "gpu_peak_vram_mib": 579.9,
+      "label": "rel2_m8_r2_f6_4_p24",
+      "native_verify_seconds": 0.023914338,
+      "ok": true,
+      "profile": "r2_f6_4_p24",
+      "proof_bytes": 664514,
+      "proof_sha256": "d9fe9bd5e1f064f0f50f9dd553e1833eb9e853ad068c96f96f1956ad68e0b13e",
+      "prove_seconds": 8.10882728,
+      "prover_peak_rss_mib": 2038.4,
+      "relation_id": "experimental/shz-auction-shared-oracle-batch/v1",
+      "rom_code_len": 96694,
+      "setup_seconds": 14.449701436,
+      "soundness_assumption": "JohnsonBound",
+      "spark_spec_parameters": {
+        "audit_embedded": true,
+        "mem_layer_count": 20,
+        "num_cons": 524288,
+        "num_io": 148,
+        "num_rounds_x": 19,
+        "num_rounds_y": 20,
+        "num_vars": 524288,
+        "openings": [
+          {
+            "commitment_ood_samples": 1,
+            "final_merkle_depth": 11,
+            "final_poly_len": 8,
+            "final_pow_bits": 22,
+            "final_queries": 25,
+            "initial_folding_factor": 4,
+            "max_merkle_depth": 17,
+            "name": "witness",
+            "num_rounds": 3,
+            "num_variables": 19,
+            "round_folding_factors": [
+              4,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              17,
+              13,
+              12
+            ],
+            "round_pow_bits": [
+              24,
+              24,
+              23
+            ],
+            "round_queries": [
+              104,
+              104,
+              40
+            ],
+            "starting_folding_pow_bits": 6,
+            "sum_queries_times_merkle_depth": 3875,
+            "sum_queries_times_row_width": 4368,
+            "total_queries_all_rounds": 273
+          },
+          {
+            "commitment_ood_samples": 1,
+            "final_merkle_depth": 14,
+            "final_poly_len": 64,
+            "final_pow_bits": 22,
+            "final_queries": 25,
+            "initial_folding_factor": 6,
+            "max_merkle_depth": 20,
+            "name": "fixed_value",
+            "num_rounds": 3,
+            "num_variables": 24,
+            "round_folding_factors": [
+              6,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              20,
+              16,
+              15
+            ],
+            "round_pow_bits": [
+              24,
+              24,
+              23
+            ],
+            "round_queries": [
+              104,
+              104,
+              40
+            ],
+            "starting_folding_pow_bits": 11,
+            "sum_queries_times_merkle_depth": 4694,
+            "sum_queries_times_row_width": 9360,
+            "total_queries_all_rounds": 273
+          },
+          {
+            "commitment_ood_samples": 1,
+            "final_merkle_depth": 14,
+            "final_poly_len": 64,
+            "final_pow_bits": 22,
+            "final_queries": 25,
+            "initial_folding_factor": 6,
+            "max_merkle_depth": 20,
+            "name": "read_0",
+            "num_rounds": 3,
+            "num_variables": 24,
+            "round_folding_factors": [
+              6,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              20,
+              16,
+              15
+            ],
+            "round_pow_bits": [
+              24,
+              24,
+              23
+            ],
+            "round_queries": [
+              104,
+              104,
+              40
+            ],
+            "starting_folding_pow_bits": 11,
+            "sum_queries_times_merkle_depth": 4694,
+            "sum_queries_times_row_width": 9360,
+            "total_queries_all_rounds": 273
+          },
+          {
+            "commitment_ood_samples": 1,
+            "final_merkle_depth": 12,
+            "final_poly_len": 16,
+            "final_pow_bits": 22,
+            "final_queries": 25,
+            "initial_folding_factor": 6,
+            "max_merkle_depth": 18,
+            "name": "read_1",
+            "num_rounds": 3,
+            "num_variables": 22,
+            "round_folding_factors": [
+              6,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              18,
+              14,
+              13
+            ],
+            "round_pow_bits": [
+              24,
+              24,
+              23
+            ],
+            "round_queries": [
+              104,
+              104,
+              40
+            ],
+            "starting_folding_pow_bits": 9,
+            "sum_queries_times_merkle_depth": 4148,
+            "sum_queries_times_row_width": 9360,
+            "total_queries_all_rounds": 273
+          }
+        ],
+        "ops_layer_count": 21,
+        "total_queries_times_merkle_depth": 17411,
+        "total_queries_times_row_width": 32448,
+        "total_whir_queries_across_all_arguments": 1092,
+        "whir_argument_count": 4
+      },
+      "status": "proved_fresh_zoo02",
+      "step_counts": [
+        2189,
+        4732,
+        85973,
+        36460,
+        10671,
+        3285711
+      ],
+      "total_shards_for_settlement": 128,
+      "trace_root": "793c3683ec272f779dec27355fb9aae6e275a7cf694fac45a4cdd358662fc317",
+      "trace_vm_accepted": true,
+      "trace_vm_seconds": 2.80010761,
+      "trace_vm_steps": 3425736,
+      "vk_bytes": 39005577,
+      "vk_sha256": "998dd9c3fd947afb0a7542448347b5ad44dbaf96977f8a1ee8cb38799a61daff"
+    },
+    {
+      "actual_garbled_w64_leaf": {
+        "eval_seconds": null,
+        "exit_tamper_verdict": false,
+        "garble_seconds": 3.010879329,
+        "honest_ciphertext_sha256": "f39593af2b88fe7d85860979660418c75f34469abf9554b6006b6c7d68dfef3b",
+        "honest_verdict": true,
+        "measured_ciphertext_bytes": 247254944,
+        "width": 64,
+        "window_start_step": 5888804
+      },
+      "cold_cpu_verify_ok": true,
+      "cost_separation": {
+        "complete_settlement_extrapolated_fused64_tib": 2209.49,
+        "per_fill_extrapolated_fused64_gib": 2209.49,
+        "sampled_w64_leaf_measured_bytes": 247254944,
+        "single_shard_extrapolated_fused64_bytes": 18979342775472,
+        "single_shard_extrapolated_fused64_gib": 17675.89,
+        "single_shard_extrapolated_naive_bytes": 306455701790096
+      },
+      "extrapolated_fused64_reduction_vs_own_naive_x": 16.15,
+      "extrapolated_fused64_whole_trace_bytes": 18979342775472,
+      "extrapolated_naive_generic_whole_trace_bytes": 306455701790096,
+      "fills_in_shard": 8,
+      "fused64_total_dispute_leaves": 486378,
+      "gpu_peak_vram_mib": 579.9,
+      "label": "rel2_m8_r2_f6_4_p24_unique",
+      "native_verify_seconds": 0.030745238,
+      "ok": true,
+      "profile": "r2_f6_4_p24_unique",
+      "proof_bytes": 1078250,
+      "proof_sha256": "507ec6d7762cace35115f2d97d011308e8b0c7f0623f7504982729ec45971a05",
+      "prove_seconds": 6.010690198,
+      "prover_peak_rss_mib": 2037.8,
+      "relation_id": "experimental/shz-auction-shared-oracle-batch/v1",
+      "rom_code_len": 92536,
+      "setup_seconds": 11.576457951,
+      "soundness_assumption": "UniqueDecoding",
+      "spark_spec_parameters": {
+        "audit_embedded": true,
+        "mem_layer_count": 20,
+        "num_cons": 524288,
+        "num_io": 148,
+        "num_rounds_x": 19,
+        "num_rounds_y": 20,
+        "num_vars": 524288,
+        "openings": [
+          {
+            "commitment_ood_samples": 0,
+            "final_merkle_depth": 11,
+            "final_poly_len": 8,
+            "final_pow_bits": 24,
+            "final_queries": 97,
+            "initial_folding_factor": 4,
+            "max_merkle_depth": 17,
+            "name": "witness",
+            "num_rounds": 3,
+            "num_variables": 19,
+            "round_folding_factors": [
+              4,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              17,
+              13,
+              12
+            ],
+            "round_pow_bits": [
+              24,
+              24,
+              24
+            ],
+            "round_queries": [
+              142,
+              142,
+              101
+            ],
+            "starting_folding_pow_bits": 0,
+            "sum_queries_times_merkle_depth": 6539,
+            "sum_queries_times_row_width": 7712,
+            "total_queries_all_rounds": 482
+          },
+          {
+            "commitment_ood_samples": 0,
+            "final_merkle_depth": 14,
+            "final_poly_len": 64,
+            "final_pow_bits": 24,
+            "final_queries": 97,
+            "initial_folding_factor": 6,
+            "max_merkle_depth": 20,
+            "name": "fixed_value",
+            "num_rounds": 3,
+            "num_variables": 24,
+            "round_folding_factors": [
+              6,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              20,
+              16,
+              15
+            ],
+            "round_pow_bits": [
+              24,
+              24,
+              24
+            ],
+            "round_queries": [
+              142,
+              142,
+              101
+            ],
+            "starting_folding_pow_bits": 0,
+            "sum_queries_times_merkle_depth": 7985,
+            "sum_queries_times_row_width": 14528,
+            "total_queries_all_rounds": 482
+          },
+          {
+            "commitment_ood_samples": 0,
+            "final_merkle_depth": 14,
+            "final_poly_len": 64,
+            "final_pow_bits": 24,
+            "final_queries": 97,
+            "initial_folding_factor": 6,
+            "max_merkle_depth": 20,
+            "name": "read_0",
+            "num_rounds": 3,
+            "num_variables": 24,
+            "round_folding_factors": [
+              6,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              20,
+              16,
+              15
+            ],
+            "round_pow_bits": [
+              24,
+              24,
+              24
+            ],
+            "round_queries": [
+              142,
+              142,
+              101
+            ],
+            "starting_folding_pow_bits": 0,
+            "sum_queries_times_merkle_depth": 7985,
+            "sum_queries_times_row_width": 14528,
+            "total_queries_all_rounds": 482
+          },
+          {
+            "commitment_ood_samples": 0,
+            "final_merkle_depth": 12,
+            "final_poly_len": 16,
+            "final_pow_bits": 24,
+            "final_queries": 97,
+            "initial_folding_factor": 6,
+            "max_merkle_depth": 18,
+            "name": "read_1",
+            "num_rounds": 3,
+            "num_variables": 22,
+            "round_folding_factors": [
+              6,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              18,
+              14,
+              13
+            ],
+            "round_pow_bits": [
+              24,
+              24,
+              24
+            ],
+            "round_queries": [
+              142,
+              142,
+              101
+            ],
+            "starting_folding_pow_bits": 0,
+            "sum_queries_times_merkle_depth": 7021,
+            "sum_queries_times_row_width": 14528,
+            "total_queries_all_rounds": 482
+          }
+        ],
+        "ops_layer_count": 21,
+        "total_queries_times_merkle_depth": 29530,
+        "total_queries_times_row_width": 51296,
+        "total_whir_queries_across_all_arguments": 1928,
+        "whir_argument_count": 4
+      },
+      "status": "proved_fresh_zoo02",
+      "step_counts": [
+        2271,
+        8646,
+        119806,
+        65964,
+        16418,
+        5802905
+      ],
+      "total_shards_for_settlement": 128,
+      "trace_root": "50d404e44e9f2a37a8a110cc78cacee236a028589769d0b6884f85b29ad35d39",
+      "trace_vm_accepted": true,
+      "trace_vm_seconds": 8.557418477,
+      "trace_vm_steps": 6016010,
+      "vk_bytes": 39005577,
+      "vk_sha256": "a1767b9114a7b5e10b9bc0f67ee85f778397a34bad4ee0aaeb4246bdbdafeca9"
+    },
+    {
+      "actual_garbled_w64_leaf": {
+        "eval_seconds": null,
+        "exit_tamper_verdict": false,
+        "garble_seconds": 3.07425171,
+        "honest_ciphertext_sha256": "0a27e88a31017e3810c24a8a0e400f47b0b6def1a377dad470916837901d88a2",
+        "honest_verdict": true,
+        "measured_ciphertext_bytes": 247254832,
+        "width": 64,
+        "window_start_step": 3347050
+      },
+      "cold_cpu_verify_ok": true,
+      "cost_separation": {
+        "complete_settlement_extrapolated_fused64_tib": 167.94,
+        "per_fill_extrapolated_fused64_gib": 2687.04,
+        "sampled_w64_leaf_measured_bytes": 247254832,
+        "single_shard_extrapolated_fused64_bytes": 11540760000576,
+        "single_shard_extrapolated_fused64_gib": 10748.17,
+        "single_shard_extrapolated_naive_bytes": 174309521437824
+      },
+      "extrapolated_fused64_reduction_vs_own_naive_x": 15.1,
+      "extrapolated_fused64_whole_trace_bytes": 11540760000576,
+      "extrapolated_naive_generic_whole_trace_bytes": 174309521437824,
+      "fills_in_shard": 4,
+      "fused64_total_dispute_leaves": 312485,
+      "gpu_peak_vram_mib": 579.9,
+      "label": "rel3_m4_r2_f6_4_p24",
+      "native_verify_seconds": 0.019287563,
+      "ok": true,
+      "profile": "r2_f6_4_p24",
+      "proof_bytes": 664066,
+      "proof_sha256": "77fb3674819c033994d0d373a0ac77e867d9598dbeff281f7293722d88f9f7a4",
+      "prove_seconds": 9.519603901,
+      "prover_peak_rss_mib": 2055.1,
+      "relation_id": "experimental/shz-auction-account-accum-validity/v1",
+      "rom_code_len": 96694,
+      "setup_seconds": 16.25894572,
+      "soundness_assumption": "JohnsonBound",
+      "spark_spec_parameters": {
+        "audit_embedded": true,
+        "mem_layer_count": 20,
+        "num_cons": 524288,
+        "num_io": 212,
+        "num_rounds_x": 19,
+        "num_rounds_y": 20,
+        "num_vars": 524288,
+        "openings": [
+          {
+            "commitment_ood_samples": 1,
+            "final_merkle_depth": 11,
+            "final_poly_len": 8,
+            "final_pow_bits": 22,
+            "final_queries": 25,
+            "initial_folding_factor": 4,
+            "max_merkle_depth": 17,
+            "name": "witness",
+            "num_rounds": 3,
+            "num_variables": 19,
+            "round_folding_factors": [
+              4,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              17,
+              13,
+              12
+            ],
+            "round_pow_bits": [
+              24,
+              24,
+              23
+            ],
+            "round_queries": [
+              104,
+              104,
+              40
+            ],
+            "starting_folding_pow_bits": 6,
+            "sum_queries_times_merkle_depth": 3875,
+            "sum_queries_times_row_width": 4368,
+            "total_queries_all_rounds": 273
+          },
+          {
+            "commitment_ood_samples": 1,
+            "final_merkle_depth": 14,
+            "final_poly_len": 64,
+            "final_pow_bits": 22,
+            "final_queries": 25,
+            "initial_folding_factor": 6,
+            "max_merkle_depth": 20,
+            "name": "fixed_value",
+            "num_rounds": 3,
+            "num_variables": 24,
+            "round_folding_factors": [
+              6,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              20,
+              16,
+              15
+            ],
+            "round_pow_bits": [
+              24,
+              24,
+              23
+            ],
+            "round_queries": [
+              104,
+              104,
+              40
+            ],
+            "starting_folding_pow_bits": 11,
+            "sum_queries_times_merkle_depth": 4694,
+            "sum_queries_times_row_width": 9360,
+            "total_queries_all_rounds": 273
+          },
+          {
+            "commitment_ood_samples": 1,
+            "final_merkle_depth": 14,
+            "final_poly_len": 64,
+            "final_pow_bits": 22,
+            "final_queries": 25,
+            "initial_folding_factor": 6,
+            "max_merkle_depth": 20,
+            "name": "read_0",
+            "num_rounds": 3,
+            "num_variables": 24,
+            "round_folding_factors": [
+              6,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              20,
+              16,
+              15
+            ],
+            "round_pow_bits": [
+              24,
+              24,
+              23
+            ],
+            "round_queries": [
+              104,
+              104,
+              40
+            ],
+            "starting_folding_pow_bits": 11,
+            "sum_queries_times_merkle_depth": 4694,
+            "sum_queries_times_row_width": 9360,
+            "total_queries_all_rounds": 273
+          },
+          {
+            "commitment_ood_samples": 1,
+            "final_merkle_depth": 12,
+            "final_poly_len": 16,
+            "final_pow_bits": 22,
+            "final_queries": 25,
+            "initial_folding_factor": 6,
+            "max_merkle_depth": 18,
+            "name": "read_1",
+            "num_rounds": 3,
+            "num_variables": 22,
+            "round_folding_factors": [
+              6,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              18,
+              14,
+              13
+            ],
+            "round_pow_bits": [
+              24,
+              24,
+              23
+            ],
+            "round_queries": [
+              104,
+              104,
+              40
+            ],
+            "starting_folding_pow_bits": 9,
+            "sum_queries_times_merkle_depth": 4148,
+            "sum_queries_times_row_width": 9360,
+            "total_queries_all_rounds": 273
+          }
+        ],
+        "ops_layer_count": 21,
+        "total_queries_times_merkle_depth": 17411,
+        "total_queries_times_row_width": 32448,
+        "total_whir_queries_across_all_arguments": 1092,
+        "whir_argument_count": 4
+      },
+      "status": "proved_fresh_zoo02",
+      "step_counts": [
+        2197,
+        4732,
+        86101,
+        36460,
+        10649,
+        3291770
+      ],
+      "total_shards_for_settlement": 16,
+      "trace_root": "ae9b408038461d45963bbe5f3184e3986fefac0e7736b9fdefc109835f04ec5b",
+      "trace_vm_accepted": true,
+      "trace_vm_seconds": 1.894293469,
+      "trace_vm_steps": 3431909,
+      "vk_bytes": 47506537,
+      "vk_sha256": "4bb4aa6e792c15e2c10bf8c415070623cb38fc7ea1c1b89333292e63e7e43578"
+    },
+    {
+      "actual_garbled_w64_leaf": {
+        "eval_seconds": null,
+        "exit_tamper_verdict": false,
+        "garble_seconds": 3.36534596,
+        "honest_ciphertext_sha256": "ca75a894c1e451e104ecef7646480eaa148cc5fea8ae48b3606b90ca6cea5d0b",
+        "honest_verdict": true,
+        "measured_ciphertext_bytes": 247254848,
+        "width": 64,
+        "window_start_step": 3348492
+      },
+      "cold_cpu_verify_ok": false,
+      "cost_separation": {
+        "complete_settlement_extrapolated_fused64_tib": 1342.03,
+        "per_fill_extrapolated_fused64_gib": 1342.03,
+        "sampled_w64_leaf_measured_bytes": 247254848,
+        "single_shard_extrapolated_fused64_bytes": 11527911186224,
+        "single_shard_extrapolated_fused64_gib": 10736.2,
+        "single_shard_extrapolated_naive_bytes": 174398262178192
+      },
+      "extrapolated_fused64_reduction_vs_own_naive_x": 15.13,
+      "extrapolated_fused64_whole_trace_bytes": 11527911186224,
+      "extrapolated_naive_generic_whole_trace_bytes": 174398262178192,
+      "fills_in_shard": 8,
+      "fused64_total_dispute_leaves": 311609,
+      "gpu_peak_vram_mib": 579.9,
+      "label": "rel4_leaf_m8_r2_f6_4_p24",
+      "native_verify_seconds": 0.021700093,
+      "ok": true,
+      "profile": "r2_f6_4_p24",
+      "proof_bytes": 664210,
+      "proof_sha256": "0b296004ee6e78f859c4deb74c8fb3a2459700ffecc6490232c6154ca20b109f",
+      "prove_seconds": 5.426119647,
+      "prover_peak_rss_mib": 2061.5,
+      "relation_id": "experimental/shz-auction-leaf/v1",
+      "rom_code_len": 96686,
+      "setup_seconds": 9.035834288,
+      "soundness_assumption": "JohnsonBound",
+      "spark_spec_parameters": {
+        "audit_embedded": true,
+        "mem_layer_count": 20,
+        "num_cons": 524288,
+        "num_io": 96,
+        "num_rounds_x": 19,
+        "num_rounds_y": 20,
+        "num_vars": 524288,
+        "openings": [
+          {
+            "commitment_ood_samples": 1,
+            "final_merkle_depth": 11,
+            "final_poly_len": 8,
+            "final_pow_bits": 22,
+            "final_queries": 25,
+            "initial_folding_factor": 4,
+            "max_merkle_depth": 17,
+            "name": "witness",
+            "num_rounds": 3,
+            "num_variables": 19,
+            "round_folding_factors": [
+              4,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              17,
+              13,
+              12
+            ],
+            "round_pow_bits": [
+              24,
+              24,
+              23
+            ],
+            "round_queries": [
+              104,
+              104,
+              40
+            ],
+            "starting_folding_pow_bits": 6,
+            "sum_queries_times_merkle_depth": 3875,
+            "sum_queries_times_row_width": 4368,
+            "total_queries_all_rounds": 273
+          },
+          {
+            "commitment_ood_samples": 1,
+            "final_merkle_depth": 14,
+            "final_poly_len": 64,
+            "final_pow_bits": 22,
+            "final_queries": 25,
+            "initial_folding_factor": 6,
+            "max_merkle_depth": 20,
+            "name": "fixed_value",
+            "num_rounds": 3,
+            "num_variables": 24,
+            "round_folding_factors": [
+              6,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              20,
+              16,
+              15
+            ],
+            "round_pow_bits": [
+              24,
+              24,
+              23
+            ],
+            "round_queries": [
+              104,
+              104,
+              40
+            ],
+            "starting_folding_pow_bits": 11,
+            "sum_queries_times_merkle_depth": 4694,
+            "sum_queries_times_row_width": 9360,
+            "total_queries_all_rounds": 273
+          },
+          {
+            "commitment_ood_samples": 1,
+            "final_merkle_depth": 14,
+            "final_poly_len": 64,
+            "final_pow_bits": 22,
+            "final_queries": 25,
+            "initial_folding_factor": 6,
+            "max_merkle_depth": 20,
+            "name": "read_0",
+            "num_rounds": 3,
+            "num_variables": 24,
+            "round_folding_factors": [
+              6,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              20,
+              16,
+              15
+            ],
+            "round_pow_bits": [
+              24,
+              24,
+              23
+            ],
+            "round_queries": [
+              104,
+              104,
+              40
+            ],
+            "starting_folding_pow_bits": 11,
+            "sum_queries_times_merkle_depth": 4694,
+            "sum_queries_times_row_width": 9360,
+            "total_queries_all_rounds": 273
+          },
+          {
+            "commitment_ood_samples": 1,
+            "final_merkle_depth": 12,
+            "final_poly_len": 16,
+            "final_pow_bits": 22,
+            "final_queries": 25,
+            "initial_folding_factor": 6,
+            "max_merkle_depth": 18,
+            "name": "read_1",
+            "num_rounds": 3,
+            "num_variables": 22,
+            "round_folding_factors": [
+              6,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              18,
+              14,
+              13
+            ],
+            "round_pow_bits": [
+              24,
+              24,
+              23
+            ],
+            "round_queries": [
+              104,
+              104,
+              40
+            ],
+            "starting_folding_pow_bits": 9,
+            "sum_queries_times_merkle_depth": 4148,
+            "sum_queries_times_row_width": 9360,
+            "total_queries_all_rounds": 273
+          }
+        ],
+        "ops_layer_count": 21,
+        "total_queries_times_merkle_depth": 17411,
+        "total_queries_times_row_width": 32448,
+        "total_whir_queries_across_all_arguments": 1092,
+        "whir_argument_count": 4
+      },
+      "status": "proved_fresh_zoo02",
+      "step_counts": [
+        2183,
+        4732,
+        85615,
+        36460,
+        10668,
+        3293693
+      ],
+      "total_shards_for_settlement": 128,
+      "trace_root": "12aa498f9a46716d8f38395a885de1a2e0f2660a2fe82340710c07531e14c2d8",
+      "trace_vm_accepted": true,
+      "trace_vm_seconds": 1.8820003,
+      "trace_vm_steps": 3433351,
+      "vk_bytes": 49339597,
+      "vk_sha256": "0cb07ff93fd3f92768f8f345d8b693ac4fa9bb0b601ad865cb1be97b1106db57"
+    },
+    {
+      "actual_garbled_w64_leaf": null,
+      "cold_cpu_verify_ok": true,
+      "cost_separation": {
+        "complete_settlement_extrapolated_fused64_tib": 276.57,
+        "per_fill_extrapolated_fused64_gib": 2212.56,
+        "sampled_w64_leaf_measured_bytes": null,
+        "single_shard_extrapolated_fused64_bytes": 19005704213504,
+        "single_shard_extrapolated_fused64_gib": 17700.44,
+        "single_shard_extrapolated_naive_bytes": 307252853932736
+      },
+      "extrapolated_fused64_reduction_vs_own_naive_x": 16.17,
+      "extrapolated_fused64_whole_trace_bytes": 19005704213504,
+      "extrapolated_naive_generic_whole_trace_bytes": 307252853932736,
+      "fills_in_shard": 8,
+      "fused64_total_dispute_leaves": 486037,
+      "gpu_peak_vram_mib": 579.9,
+      "label": "rel4_leaf_m8_r2_f6_4_p24_unique",
+      "native_verify_seconds": 0.032928628,
+      "ok": true,
+      "profile": "r2_f6_4_p24_unique",
+      "proof_bytes": 1079578,
+      "proof_sha256": "eebc9b26f2f0c62c05e25a3fb09add469f03cfcc29a26a4798f2cb5b15a6947f",
+      "prove_seconds": 5.229855956,
+      "prover_peak_rss_mib": 2062.0,
+      "relation_id": "experimental/shz-auction-leaf/v1",
+      "rom_code_len": 92528,
+      "setup_seconds": 7.782327905,
+      "soundness_assumption": "UniqueDecoding",
+      "spark_spec_parameters": {
+        "audit_embedded": true,
+        "mem_layer_count": 20,
+        "num_cons": 524288,
+        "num_io": 96,
+        "num_rounds_x": 19,
+        "num_rounds_y": 20,
+        "num_vars": 524288,
+        "openings": [
+          {
+            "commitment_ood_samples": 0,
+            "final_merkle_depth": 11,
+            "final_poly_len": 8,
+            "final_pow_bits": 24,
+            "final_queries": 97,
+            "initial_folding_factor": 4,
+            "max_merkle_depth": 17,
+            "name": "witness",
+            "num_rounds": 3,
+            "num_variables": 19,
+            "round_folding_factors": [
+              4,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              17,
+              13,
+              12
+            ],
+            "round_pow_bits": [
+              24,
+              24,
+              24
+            ],
+            "round_queries": [
+              142,
+              142,
+              101
+            ],
+            "starting_folding_pow_bits": 0,
+            "sum_queries_times_merkle_depth": 6539,
+            "sum_queries_times_row_width": 7712,
+            "total_queries_all_rounds": 482
+          },
+          {
+            "commitment_ood_samples": 0,
+            "final_merkle_depth": 14,
+            "final_poly_len": 64,
+            "final_pow_bits": 24,
+            "final_queries": 97,
+            "initial_folding_factor": 6,
+            "max_merkle_depth": 20,
+            "name": "fixed_value",
+            "num_rounds": 3,
+            "num_variables": 24,
+            "round_folding_factors": [
+              6,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              20,
+              16,
+              15
+            ],
+            "round_pow_bits": [
+              24,
+              24,
+              24
+            ],
+            "round_queries": [
+              142,
+              142,
+              101
+            ],
+            "starting_folding_pow_bits": 0,
+            "sum_queries_times_merkle_depth": 7985,
+            "sum_queries_times_row_width": 14528,
+            "total_queries_all_rounds": 482
+          },
+          {
+            "commitment_ood_samples": 0,
+            "final_merkle_depth": 14,
+            "final_poly_len": 64,
+            "final_pow_bits": 24,
+            "final_queries": 97,
+            "initial_folding_factor": 6,
+            "max_merkle_depth": 20,
+            "name": "read_0",
+            "num_rounds": 3,
+            "num_variables": 24,
+            "round_folding_factors": [
+              6,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              20,
+              16,
+              15
+            ],
+            "round_pow_bits": [
+              24,
+              24,
+              24
+            ],
+            "round_queries": [
+              142,
+              142,
+              101
+            ],
+            "starting_folding_pow_bits": 0,
+            "sum_queries_times_merkle_depth": 7985,
+            "sum_queries_times_row_width": 14528,
+            "total_queries_all_rounds": 482
+          },
+          {
+            "commitment_ood_samples": 0,
+            "final_merkle_depth": 12,
+            "final_poly_len": 16,
+            "final_pow_bits": 24,
+            "final_queries": 97,
+            "initial_folding_factor": 6,
+            "max_merkle_depth": 18,
+            "name": "read_1",
+            "num_rounds": 3,
+            "num_variables": 22,
+            "round_folding_factors": [
+              6,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              18,
+              14,
+              13
+            ],
+            "round_pow_bits": [
+              24,
+              24,
+              24
+            ],
+            "round_queries": [
+              142,
+              142,
+              101
+            ],
+            "starting_folding_pow_bits": 0,
+            "sum_queries_times_merkle_depth": 7021,
+            "sum_queries_times_row_width": 14528,
+            "total_queries_all_rounds": 482
+          }
+        ],
+        "ops_layer_count": 21,
+        "total_queries_times_merkle_depth": 29530,
+        "total_queries_times_row_width": 51296,
+        "total_whir_queries_across_all_arguments": 1928,
+        "whir_argument_count": 4
+      },
+      "status": "proved_fresh_zoo02",
+      "step_counts": [
+        2264,
+        8646,
+        119448,
+        65964,
+        16466,
+        5818392
+      ],
+      "total_shards_for_settlement": 16,
+      "trace_root": "2f7e47a20ff4215a61deb948492b8bb60de66ce3027728bf5aad99b160117bb9",
+      "trace_vm_accepted": true,
+      "trace_vm_seconds": 3.482843794,
+      "trace_vm_steps": 6031180,
+      "vk_bytes": 49339597,
+      "vk_sha256": "ad9886c7315cebee65313407c568f7bbf9ed0520cedc538320534a6610e2e933"
+    },
+    {
+      "actual_garbled_w64_leaf": {
+        "eval_seconds": null,
+        "exit_tamper_verdict": false,
+        "garble_seconds": 5.411735313,
+        "honest_ciphertext_sha256": "fcc80bf517446c9d2546ebbf0b1897857a072a226a1057409a9c8e74160e2fe6",
+        "honest_verdict": true,
+        "measured_ciphertext_bytes": 370618928,
+        "width": 64,
+        "window_start_step": 3636123
+      },
+      "cold_cpu_verify_ok": true,
+      "cost_separation": {
+        "complete_settlement_extrapolated_fused64_tib": 11.16,
+        "per_fill_extrapolated_fused64_gib": 11.16,
+        "sampled_w64_leaf_measured_bytes": 370618928,
+        "single_shard_extrapolated_fused64_bytes": 12275680420624,
+        "single_shard_extrapolated_fused64_gib": 11432.62,
+        "single_shard_extrapolated_naive_bytes": 184738136759472
+      },
+      "extrapolated_fused64_reduction_vs_own_naive_x": 15.05,
+      "extrapolated_fused64_whole_trace_bytes": 12275680420624,
+      "extrapolated_naive_generic_whole_trace_bytes": 184738136759472,
+      "fills_in_shard": 1024,
+      "fused64_total_dispute_leaves": 329752,
+      "gpu_peak_vram_mib": 1158.9,
+      "label": "rel4_epoch_1024_r2_f6_4_p24",
+      "native_verify_seconds": 0.015608092,
+      "ok": true,
+      "profile": "r2_f6_4_p24",
+      "proof_bytes": 722732,
+      "proof_sha256": "4c7b70aac08d59769f873dad0a9aa8b716d3d0b610d59cea524de9679849f402",
+      "prove_seconds": 7.62437687,
+      "prover_peak_rss_mib": 3784.4,
+      "relation_id": "experimental/shz-auction-epoch-agg/v1",
+      "rom_code_len": 102114,
+      "setup_seconds": 14.157695976,
+      "soundness_assumption": "JohnsonBound",
+      "spark_spec_parameters": {
+        "audit_embedded": true,
+        "mem_layer_count": 21,
+        "num_cons": 1048576,
+        "num_io": 160,
+        "num_rounds_x": 20,
+        "num_rounds_y": 21,
+        "num_vars": 1048576,
+        "openings": [
+          {
+            "commitment_ood_samples": 1,
+            "final_merkle_depth": 12,
+            "final_poly_len": 16,
+            "final_pow_bits": 22,
+            "final_queries": 25,
+            "initial_folding_factor": 4,
+            "max_merkle_depth": 18,
+            "name": "witness",
+            "num_rounds": 3,
+            "num_variables": 20,
+            "round_folding_factors": [
+              4,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              18,
+              14,
+              13
+            ],
+            "round_pow_bits": [
+              24,
+              24,
+              23
+            ],
+            "round_queries": [
+              104,
+              104,
+              40
+            ],
+            "starting_folding_pow_bits": 7,
+            "sum_queries_times_merkle_depth": 4148,
+            "sum_queries_times_row_width": 4368,
+            "total_queries_all_rounds": 273
+          },
+          {
+            "commitment_ood_samples": 1,
+            "final_merkle_depth": 14,
+            "final_poly_len": 8,
+            "final_pow_bits": 23,
+            "final_queries": 18,
+            "initial_folding_factor": 6,
+            "max_merkle_depth": 21,
+            "name": "fixed_value",
+            "num_rounds": 4,
+            "num_variables": 25,
+            "round_folding_factors": [
+              6,
+              4,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              21,
+              17,
+              16,
+              15
+            ],
+            "round_pow_bits": [
+              24,
+              24,
+              23,
+              22
+            ],
+            "round_queries": [
+              104,
+              104,
+              40,
+              25
+            ],
+            "starting_folding_pow_bits": 12,
+            "sum_queries_times_merkle_depth": 5219,
+            "sum_queries_times_row_width": 9648,
+            "total_queries_all_rounds": 291
+          },
+          {
+            "commitment_ood_samples": 1,
+            "final_merkle_depth": 14,
+            "final_poly_len": 8,
+            "final_pow_bits": 23,
+            "final_queries": 18,
+            "initial_folding_factor": 6,
+            "max_merkle_depth": 21,
+            "name": "read_0",
+            "num_rounds": 4,
+            "num_variables": 25,
+            "round_folding_factors": [
+              6,
+              4,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              21,
+              17,
+              16,
+              15
+            ],
+            "round_pow_bits": [
+              24,
+              24,
+              23,
+              22
+            ],
+            "round_queries": [
+              104,
+              104,
+              40,
+              25
+            ],
+            "starting_folding_pow_bits": 12,
+            "sum_queries_times_merkle_depth": 5219,
+            "sum_queries_times_row_width": 9648,
+            "total_queries_all_rounds": 291
+          },
+          {
+            "commitment_ood_samples": 1,
+            "final_merkle_depth": 13,
+            "final_poly_len": 32,
+            "final_pow_bits": 22,
+            "final_queries": 25,
+            "initial_folding_factor": 6,
+            "max_merkle_depth": 19,
+            "name": "read_1",
+            "num_rounds": 3,
+            "num_variables": 23,
+            "round_folding_factors": [
+              6,
+              4,
+              4
+            ],
+            "round_merkle_depths": [
+              19,
+              15,
+              14
+            ],
+            "round_pow_bits": [
+              24,
+              24,
+              23
+            ],
+            "round_queries": [
+              104,
+              104,
+              40
+            ],
+            "starting_folding_pow_bits": 10,
+            "sum_queries_times_merkle_depth": 4421,
+            "sum_queries_times_row_width": 9360,
+            "total_queries_all_rounds": 273
+          }
+        ],
+        "ops_layer_count": 22,
+        "total_queries_times_merkle_depth": 19007,
+        "total_queries_times_row_width": 33024,
+        "total_whir_queries_across_all_arguments": 1128,
+        "whir_argument_count": 4
+      },
+      "status": "proved_fresh_zoo02",
+      "step_counts": [
+        2274,
+        4912,
+        93744,
+        34658,
+        12103,
+        3488663
+      ],
+      "total_shards_for_settlement": 1,
+      "trace_root": "469b466ebacc8644ac6b4db1e768036b9487c59fdfdcca782bec0e9001b493b1",
+      "trace_vm_accepted": true,
+      "trace_vm_seconds": 2.386503735,
+      "trace_vm_steps": 3636354,
+      "vk_bytes": 70287297,
+      "vk_sha256": "8299ba67cd98ef58e12734b33ab2f214db3c67e6b9eb79bf7ac0cb79b570741f"
+    }
+  ],
+  "funded_verdict_binding": false,
+  "production_ready": false,
+  "schema": "shz-auction-01/bitvm-trace-and-garbling-audit/v1"
+}

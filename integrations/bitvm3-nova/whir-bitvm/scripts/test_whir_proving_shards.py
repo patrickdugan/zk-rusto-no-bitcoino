@@ -272,6 +272,149 @@ class WhirProvingShardsTests(unittest.TestCase):
         self.assertIsNotNone(stats["breach_reason"])
         self.assertGreaterEqual(stats["max_concurrent_tree_pids"], 2)
 
+    def test_auction_shard_continuity_rel2_rel3_and_rel4_negative_controls(self):
+        def h(tag: str) -> str:
+            return wps.sha256(tag.encode()).hexdigest()
+
+        maturity = {
+            "maturity_id": 0,
+            "oracle_event_id": list(bytes.fromhex(h("oracle-ev"))),
+            "oracle_pubkey": list(bytes.fromhex(h("oracle-pk"))),
+            "settlement_price_usd": 102_000,
+        }
+        oracle_hdr = wps._expected_auction_oracle_header_sha(maturity)
+        workload = {
+            "workload_id": "unit-auction-16",
+            "maturity": maturity,
+            "total_fills": 16,
+            "total_collateral_sats": 16_000,
+            "total_payout_sats": 16_000,
+            "total_fee_sats": 0,
+            "epoch_settlement_root_hex": h("epoch-settle-root"),
+        }
+
+        # Rel2 valid continuity across 2 x 8-fill shards
+        c1 = h("rel2-c1")
+        c2 = h("rel2-c2")
+        rel2_colds = [
+            {
+                "verified": True,
+                "kind": "rel2_shared_oracle",
+                "vk_sha256": h("vk-rel2"),
+                "decoded_public_state": {
+                    "oracle_header_sha_hex": oracle_hdr,
+                    "start_chain_hex": oracle_hdr,
+                    "end_chain_hex": c1,
+                    "start_totals": [0, 0, 0],
+                    "end_totals": [8_000, 8_000, 0],
+                    "fill_count": 8,
+                },
+            },
+            {
+                "verified": True,
+                "kind": "rel2_shared_oracle",
+                "vk_sha256": h("vk-rel2"),
+                "decoded_public_state": {
+                    "oracle_header_sha_hex": oracle_hdr,
+                    "start_chain_hex": c1,
+                    "end_chain_hex": c2,
+                    "start_totals": [8_000, 8_000, 0],
+                    "end_totals": [16_000, 16_000, 0],
+                    "fill_count": 8,
+                },
+            },
+        ]
+        res2 = wps.validate_auction_shard_continuity(
+            relation="rel2_shared_oracle", workload=workload, chunk_size=8, shard_colds=rel2_colds
+        )
+        self.assertTrue(res2["continuity_verified"])
+
+        # Negative: wrong oracle header rejected
+        bad_hdr = copy.deepcopy(rel2_colds)
+        bad_hdr[1]["decoded_public_state"]["oracle_header_sha_hex"] = "00" * 32
+        with self.assertRaisesRegex(ValueError, "oracle_header_sha mismatch"):
+            wps.validate_auction_shard_continuity(
+                relation="rel2_shared_oracle", workload=workload, chunk_size=8, shard_colds=bad_hdr
+            )
+
+        # Negative: chain discontinuity rejected
+        bad_chain = copy.deepcopy(rel2_colds)
+        bad_chain[1]["decoded_public_state"]["start_chain_hex"] = "ff" * 32
+        with self.assertRaisesRegex(ValueError, "start_chain discontinuity"):
+            wps.validate_auction_shard_continuity(
+                relation="rel2_shared_oracle", workload=workload, chunk_size=8, shard_colds=bad_chain
+            )
+
+        # Rel4 hierarchical (2 leaves + 1 Tier-2 epoch proof)
+        import struct as _struct
+        ld0 = h("leaf0")
+        ld1 = h("leaf1")
+        hr = wps.sha256(b"SHZ-AUCTION-01/rel4-epoch-leaves-v2\0")
+        hr.update(_struct.pack("<IIQQQ", 0, 8, 8_000, 8_000, 0) + bytes.fromhex(ld0))
+        hr.update(_struct.pack("<IIQQQ", 1, 8, 8_000, 8_000, 0) + bytes.fromhex(ld1))
+        r = hr.digest()
+        rel4_leaves = [
+            {
+                "verified": True,
+                "kind": "rel4_leaf",
+                "vk_sha256": h("vk-rel4-leaf"),
+                "decoded_public_state": {
+                    "oracle_header_sha_hex": oracle_hdr,
+                    "leaf_digest_hex": ld0,
+                    "totals": [8_000, 8_000, 0],
+                    "leaf_index": 0,
+                    "fill_count": 8,
+                },
+            },
+            {
+                "verified": True,
+                "kind": "rel4_leaf",
+                "vk_sha256": h("vk-rel4-leaf"),
+                "decoded_public_state": {
+                    "oracle_header_sha_hex": oracle_hdr,
+                    "leaf_digest_hex": ld1,
+                    "totals": [8_000, 8_000, 0],
+                    "leaf_index": 1,
+                    "fill_count": 8,
+                },
+            },
+        ]
+        rel4_epoch = {
+            "verified": True,
+            "kind": "rel4_epoch",
+            "vk_sha256": h("vk-rel4-epoch"),
+            "decoded_public_state": {
+                "oracle_header_sha_hex": oracle_hdr,
+                "epoch_leaves_root_hex": r.hex(),
+                "epoch_settlement_root_hex": workload["epoch_settlement_root_hex"],
+                "epoch_commitment_digest_hex": h("epoch-commit"),
+                "epoch_totals": [16_000, 16_000, 0],
+                "leaf_count": 2,
+                "total_fills": 16,
+            },
+        }
+        res4 = wps.validate_auction_shard_continuity(
+            relation="rel4_hierarchical",
+            workload=workload,
+            chunk_size=8,
+            shard_colds=rel4_leaves,
+            epoch_cold=rel4_epoch,
+        )
+        self.assertTrue(res4["continuity_verified"])
+        self.assertTrue(res4["non_recursive_tier2_obligation"])
+
+        # Negative: tampered leaf digest breaks epoch_leaves_root!
+        bad_leaf = copy.deepcopy(rel4_leaves)
+        bad_leaf[1]["decoded_public_state"]["leaf_digest_hex"] = "aa" * 32
+        with self.assertRaisesRegex(ValueError, "epoch_leaves_root"):
+            wps.validate_auction_shard_continuity(
+                relation="rel4_hierarchical",
+                workload=workload,
+                chunk_size=8,
+                shard_colds=bad_leaf,
+                epoch_cold=rel4_epoch,
+            )
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
