@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-11",
+  "executed_adversarial_controls_passed": 16,
+  "fixture_scope": "public synthetic witnesses and deterministic fixture randomness",
+  "frozen_predecessor_receipts_matched": 6,
+  "frozen_predecessor_tests": {
+    "passed": 56,
+    "run": 56,
+    "skipped": 0
+  },
+  "honest_native_protocol_executions": 6,
+  "hosted_ci_status": "tracked externally on the published commit",
+  "integer_dot_target_audit_cases": 43470,
+  "libsodium": "1.0.18",
+  "new_tests": {
+    "passed": 57,
+    "run": 57,
+    "skipped": 0
+  },
+  "new_tests_by_module": {
+    "cost_plan": 7,
+    "crt_integer_bounds": 5,
+    "private_matrix": 20,
+    "ramfri_soundness": 11,
+    "sigma": 14
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "schema": "ramzk02.local_validation.v1",
+  "source_review": "independent protocol and integer-bound reviews completed; no open blocking defect"
+}

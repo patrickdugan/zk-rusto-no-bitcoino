@@ -1,0 +1,29 @@
+{
+  "constant_time_python": false,
+  "fiat_shamir": false,
+  "fixture_randomness": "seeded synthetic data only",
+  "generator_g_hex": "e2f2ae0a6abc4e71a884a961c500515f58e30b6aa582dd8db6a65945e08d2d76",
+  "generator_h_derivation": "RistrettoFromHash(SHA-512(ramzk02/Pedersen/H/v1))",
+  "generator_h_hex": "14810c34c749ec38939698624ec20801220f24d1ebee7511595fa449e9b12001",
+  "group": "libsodium Ristretto255",
+  "group_order": "7237005577332262213973186563042994240857116359379907606001950938285454250989",
+  "honest_accepted": true,
+  "malicious_verifier_zk_proved": false,
+  "mutation_rejections": {
+    "changed_challenge": true,
+    "changed_product_commitment": true,
+    "changed_range_statement": true,
+    "noncanonical_scalar": true
+  },
+  "post_quantum": false,
+  "primitive_security": "interactive special honest-verifier zero knowledge; computational binding under discrete log",
+  "public_transcript_json_bytes": 21615,
+  "public_transcript_sha256": "5c29d5171360416e1134fbd4a8b14e146a3862aff334de7e4e40232930f3ea5d",
+  "range_bits_per_input": 16,
+  "schema": "ramzk02.sigma.v1",
+  "simulator_acceptances": {
+    "linked_signed_range": true,
+    "multiplication": true
+  },
+  "zero_knowledge_scope": "atomic protocols and linked signed range, with externally fresh challenge"
+}

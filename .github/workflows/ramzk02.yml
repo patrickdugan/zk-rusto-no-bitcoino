@@ -1,0 +1,41 @@
+name: RAMZK-02 CPU and native crypto
+
+on:
+  push:
+    paths:
+      - 'research/ramzk02/**'
+      - '.github/workflows/ramzk02.yml'
+  pull_request:
+    paths:
+      - 'research/ramzk02/**'
+      - '.github/workflows/ramzk02.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install the native group-operation backend
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libsodium23
+      - name: New protocol and soundness tests
+        run: PYTHONPATH=research/ramzk01:research/ramzk02 python -m unittest discover -s research/ramzk02/tests -v
+      - name: Frozen predecessor regression
+        run: |
+          PYTHONPATH=research/ramzk01 python -m unittest discover -s research/ramzk01/tests -v
+          python research/ramzk01/run.py --check research/ramzk01/results
+      - name: Exact receipt and bundle replay
+        run: |
+          python research/ramzk02/run.py --check research/ramzk02/results
+          python research/ramzk02/bundle.py --check

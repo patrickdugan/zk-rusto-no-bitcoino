@@ -1,0 +1,41 @@
+{
+  "base_commit": "94be68da3cd901d0ba77fb6eb2e71e4948e70c2c",
+  "date": "2026-12-11",
+  "dependencies": {
+    "commit": "94be68da3cd901d0ba77fb6eb2e71e4948e70c2c",
+    "reference_manifest_sha256": "85c3f28deda793685b1248ac1885c3041b6bdd8c1c6663936f15b914ca8e6c3c",
+    "source_sha256": {
+      "ramzk/__init__.py": "a2086771d4295089f0e39347e76baa625ea508f154c231951614fb390c30e464",
+      "ramzk/auth.py": "2dab34dcc1a3eec1186e8ed19343c604de05e9b99c4dd9ce8d343114a458ee9c",
+      "ramzk/committed.py": "7f1818aab180acb743f28474bb55362249c328ad143d03ec8992bf75ee50a687",
+      "ramzk/parameters.py": "d8679850df5216d565e3bea139efb5f2591122721c0ed41e0d8b2669d04ad3f1",
+      "ramzk/ramfri.py": "02ebaae4878d55779b86fd4b151e4118fe9bd70a65cd961d14ffcfd998c2cc8b",
+      "ramzk/zetaproofs.py": "25f9a9ea7b9b6a5b66ac80177d2ae000125f6ee443a1d8824c858a5601072d67"
+    }
+  },
+  "post_quantum_protocol": false,
+  "receipt_sha256": {
+    "crt_constraints.json": "ca9e4ced893fed0e44d84ac3f965ecc67a908ebf2e173d4de52080b25ea32894",
+    "private_matrix.json": "03d4295f6111beffaccea45eff733a45d2af5eadafbf58a916e535110ee05914",
+    "ramfri_soundness.json": "e22eade60910da6b275c6abdee58c5ce58afdce210ab985fa6674bcab739f346",
+    "sigma.json": "81f42da0b82430f4294eb1a54141a0e9dcad242032255459ec2c2ff714985abd"
+  },
+  "runtime": "Python >=3.11, libsodium with Ristretto255 API (>=1.0.18)",
+  "schema": "ramzk02.manifest.v1",
+  "seeded_data_scope": "public reproducibility fixtures; live verifier defaults to operating-system randomness",
+  "source_sha256": {
+    "bundle.py": "8e4022e1f2f21bc7745a045d8ef635679e41c6db3fcadc522b42c537b03f124b",
+    "ramzk02/__init__.py": "757341f7efacf494827175b821749a8a1f882949b29f73a8717080cbdd17b7f6",
+    "ramzk02/cost_plan.py": "c6d6657c61fe4f7ca8d1fca6f7b0b025cc01b3a4cd17cafefa4bd518670133e6",
+    "ramzk02/private_matrix.py": "ea63bde6bdc75c35bca57f845bdba35553d46a29e034509d73f3d567d1bc3a92",
+    "ramzk02/ramfri_soundness.py": "cdb85084848022ffecfa4b062d7f0452c99313b05c9a2b2c706ce1ccf149dcf8",
+    "ramzk02/sigma.py": "216cade91fb70ee06477097c0d002f005fc9cf30d77895afc28aea77c2926841",
+    "run.py": "607d5ccdaa90384c2665cff87aea6183212291c680c5fb799e14251e92231473",
+    "tests/test_cost_plan.py": "626a08009ca548aafadeafab2364806bc1609bc83e4334584e80c00aa8daece0",
+    "tests/test_crt_integer_bounds.py": "312ff50d0109afd0aecc887cf184070b8af07fe8ea20d00161711a1944df9f2d",
+    "tests/test_private_matrix.py": "494cd865f968df880b4c58db07f188c9ed0f46214bc355d5c397bc5cd2d3da7d",
+    "tests/test_ramfri_soundness.py": "90930134143c507723c3a7a4718324b11be89e2ea0c6befeabed7142ef902abd",
+    "tests/test_sigma.py": "6a5d02b4c17d0cc34d2af71917e5b5c9221afba81c1b3c9c2440a3df08226c7c"
+  },
+  "zero_knowledge_scope": "interactive honest-verifier protocols with classical binding assumptions"
+}
