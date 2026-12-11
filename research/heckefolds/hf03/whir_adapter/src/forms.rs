@@ -92,7 +92,7 @@ fn from_challenges(public: &PublicData, rho: Ext, projection: Vec<Ext>, boundary
         active.then_some(index)
     ).collect();
     let mut remap = vec![0; public.operators.len()];
-    let mut adjoints = Vec::with_capacity(active.len());
+    let mut adjoints: Vec<Vec<Ext>> = Vec::with_capacity(active.len());
     for (slot, &operator_index) in active.iter().enumerate() {
         remap[operator_index] = slot;
         let matrix = &public.operators[operator_index];
