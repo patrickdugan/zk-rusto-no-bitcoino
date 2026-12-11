@@ -129,30 +129,39 @@ def probe_gpu_telemetry() -> Optional[Dict[str, Any]]:
     smi = shutil.which("nvidia-smi")
     if not smi:
         return None
-    try:
-        out = subprocess.check_output(
-            [
-                smi,
-                "--query-gpu=name,memory.total,memory.used,memory.free,utilization.gpu",
-                "--format=csv,noheader,nounits",
-            ],
-            stderr=subprocess.DEVNULL,
-            timeout=5,
-            text=True,
-        ).strip()
-        if not out:
-            return None
-        first = [p.strip() for p in out.splitlines()[0].split(",")]
-        return {
-            "available": True,
-            "name": first[0],
-            "total_vram_mib": int(float(first[1])),
-            "used_vram_mib": int(float(first[2])),
-            "free_vram_mib": int(float(first[3])),
-            "utilization_pct": int(float(first[4])),
-        }
-    except Exception:
-        return None
+    for attempt in range(3):
+        try:
+            out = subprocess.check_output(
+                [
+                    smi,
+                    "--query-gpu=name,memory.total,memory.used,memory.free,utilization.gpu",
+                    "--format=csv,noheader,nounits",
+                ],
+                stderr=subprocess.DEVNULL,
+                timeout=10,
+                text=True,
+            ).strip()
+            if not out:
+                time.sleep(0.5)
+                continue
+            first = [p.strip() for p in out.splitlines()[0].split(",")]
+            util_raw = first[4] if len(first) > 4 else "0"
+            try:
+                util_pct = int(float(util_raw))
+            except ValueError:
+                util_pct = 0
+            return {
+                "available": True,
+                "name": first[0],
+                "total_vram_mib": int(float(first[1])),
+                "used_vram_mib": int(float(first[2])),
+                "free_vram_mib": int(float(first[3])),
+                "utilization_pct": util_pct,
+            }
+        except Exception:
+            if attempt < 2:
+                time.sleep(0.5)
+    return None
 
 
 def admit_whir_budget(
@@ -1570,6 +1579,9 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
         "k": plan.k,
         "gc_tuned": plan.gc_tuned,
     }
+    whir_profile = getattr(args, "whir_profile", None)
+    if whir_profile:
+        run_cfg["whir_profile"] = whir_profile
     if prover_backend == "gpu":
         run_cfg["prover_backend"] = "gpu"
         run_cfg["vram_cap_mib"] = vram_cap_mib
@@ -1643,6 +1655,7 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
     prover_backend_flags: List[str] = (
         ["--backend", "gpu", "--vram-cap-mib", str(vram_cap_mib)] if prover_backend == "gpu" else []
     )
+    whir_profile_flags: List[str] = ["--whir-profile", whir_profile] if whir_profile else []
     use_gpu_for_prover = prover_backend == "gpu"
 
     prover_pool: Optional[WarmWorkerPool] = None
@@ -1670,6 +1683,7 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
                     "--out-dir",
                     str(anchor_dir),
                     *(["--gc-tuned"] if plan.gc_tuned else []),
+                    *whir_profile_flags,
                     "--key-cache",
                     str(key_cache_dir),
                     *prover_backend_flags,
@@ -1731,6 +1745,7 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
                     "--out-dir",
                     str(s_dir),
                     *(["--gc-tuned"] if plan.gc_tuned else []),
+                    *whir_profile_flags,
                     "--key-cache",
                     str(key_cache_dir),
                     *prover_backend_flags,
@@ -1813,16 +1828,19 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
                     assert prover_pool is not None
                     s_dir, mkey, mpath = shard_memo_info(spec)
                     try:
+                        req_payload: Dict[str, Any] = {
+                            "op": "prove_shard",
+                            "batch": str(batch_path),
+                            "start": spec.start_row,
+                            "end": spec.end_row,
+                            "out_dir": str(s_dir),
+                            "gc_tuned": plan.gc_tuned,
+                            "key_cache": str(key_cache_dir),
+                        }
+                        if whir_profile:
+                            req_payload["whir_profile"] = whir_profile
                         rec, pres = prover_pool.submit(
-                            {
-                                "op": "prove_shard",
-                                "batch": str(batch_path),
-                                "start": spec.start_row,
-                                "end": spec.end_row,
-                                "out_dir": str(s_dir),
-                                "gc_tuned": plan.gc_tuned,
-                                "key_cache": str(key_cache_dir),
-                            },
+                            req_payload,
                             wall_seconds=args.wall_seconds,
                         )
                     except BaseException:
@@ -2151,6 +2169,534 @@ def cmd_prove(args: argparse.Namespace) -> Dict[str, Any]:
         enforcer.stop()
 
 
+def _whir_profile_cache_suffix(whir_profile: Optional[str], gc_tuned: bool) -> str:
+    mapping = {
+        "gc-tuned": "gc1",
+        "r1_f6_4_p16": "gc1",
+        "r1-f6-4-p16": "gc1",
+        "r2_f6_4_p24": "r2_f6_4_p24",
+        "r2-f6-4-p24": "r2_f6_4_p24",
+        "r6_f7_4_p24": "r6_f7_4_p24",
+        "r6-f7-4-p24": "r6_f7_4_p24",
+        "r1_f6_4_p16_unique": "r1_f6_4_p16_unique",
+        "r1-f6-4-p16-unique": "r1_f6_4_p16_unique",
+        "r2_f6_4_p24_unique": "r2_f6_4_p24_unique",
+        "r2-f6-4-p24-unique": "r2_f6_4_p24_unique",
+        "recommended": "gc0",
+    }
+    if whir_profile:
+        if whir_profile not in mapping:
+            raise ValueError(f"unsupported whir_profile '{whir_profile}'")
+        return mapping[whir_profile]
+    return "gc1" if gc_tuned else "gc0"
+
+
+def _expected_auction_oracle_header_sha(maturity: Dict[str, Any]) -> str:
+    h = sha256()
+    h.update(b"SHZ-AUCTION-01/shared-oracle-header/v1\0")
+    h.update(bytes(maturity["oracle_event_id"]))
+    h.update(bytes(maturity["oracle_pubkey"]))
+    h.update(struct.pack("<I", int(maturity["maturity_id"])))
+    h.update(struct.pack("<Q", int(maturity["settlement_price_usd"])))
+    return h.hexdigest()
+
+
+def validate_auction_shard_continuity(
+    *,
+    relation: str,
+    workload: Dict[str, Any],
+    chunk_size: int,
+    shard_colds: Sequence[Dict[str, Any]],
+    epoch_cold: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    """Fail-closed cryptographic continuity verifier for SHZ-AUCTION-01 Relations 2, 3, and 4."""
+    expected_oracle_hdr = _expected_auction_oracle_header_sha(workload["maturity"])
+    total_fills = int(workload["total_fills"])
+    if total_fills <= 0 or total_fills % chunk_size != 0:
+        raise ValueError(f"total_fills ({total_fills}) must be a positive multiple of chunk_size ({chunk_size})")
+    expected_shards = total_fills // chunk_size
+    if len(shard_colds) != expected_shards:
+        raise ValueError(f"expected {expected_shards} shard cold verifies, got {len(shard_colds)}")
+
+    expected_vk: Optional[str] = None
+    expected_totals = [
+        int(workload["total_collateral_sats"]),
+        int(workload["total_payout_sats"]),
+        int(workload["total_fee_sats"]),
+    ]
+
+    if relation in ("rel2_shared_oracle", "rel3_account_accum"):
+        cur_chain = expected_oracle_hdr
+        cur_totals = [0, 0, 0]
+        for idx, cold in enumerate(shard_colds):
+            if not cold.get("verified"):
+                raise ValueError(f"auction shard {idx} failed cold verification")
+            if cold.get("kind") != relation:
+                raise ValueError(f"auction shard {idx} kind mismatch: {cold.get('kind')} != {relation}")
+            vk = str(cold.get("vk_sha256", ""))
+            if expected_vk is None:
+                expected_vk = vk
+            elif not compare_digest(vk, expected_vk):
+                raise ValueError(f"auction shard {idx} vk_sha256 differs from shard 0")
+            st = cold["decoded_public_state"]
+            if not compare_digest(str(st["oracle_header_sha_hex"]), expected_oracle_hdr):
+                raise ValueError(f"auction shard {idx} oracle_header_sha mismatch")
+            if int(st["fill_count"]) != chunk_size:
+                raise ValueError(f"auction shard {idx} fill_count {st['fill_count']} != {chunk_size}")
+            if not compare_digest(str(st["start_chain_hex"]), cur_chain):
+                raise ValueError(f"auction shard {idx} start_chain discontinuity")
+            if [int(x) for x in st["start_totals"]] != cur_totals:
+                raise ValueError(f"auction shard {idx} start_totals discontinuity")
+            cur_chain = str(st["end_chain_hex"])
+            cur_totals = [int(x) for x in st["end_totals"]]
+        if cur_totals != expected_totals:
+            raise ValueError(f"final auction totals {cur_totals} != expected {expected_totals}")
+        return {
+            "continuity_verified": True,
+            "relation": relation,
+            "oracle_header_sha_hex": expected_oracle_hdr,
+            "shared_vk_sha256": expected_vk,
+            "shards_verified": expected_shards,
+            "total_fills_verified": total_fills,
+            "final_chain_hex": cur_chain,
+            "final_totals": cur_totals,
+            "recursively_merged_snark": False,
+        }
+
+    if relation == "rel4_hierarchical":
+        if epoch_cold is None or not epoch_cold.get("verified"):
+            raise ValueError("rel4_hierarchical requires verified Tier-2 epoch_cold proof")
+        if epoch_cold.get("kind") != "rel4_epoch":
+            raise ValueError(f"unexpected epoch kind: {epoch_cold.get('kind')}")
+        acc_totals = [0, 0, 0]
+        leaf_tuples: List[Tuple[int, int, int, int, int, bytes]] = []
+        for idx, cold in enumerate(shard_colds):
+            if not cold.get("verified") or cold.get("kind") != "rel4_leaf":
+                raise ValueError(f"rel4 leaf {idx} failed cold verification")
+            vk = str(cold.get("vk_sha256", ""))
+            if expected_vk is None:
+                expected_vk = vk
+            elif not compare_digest(vk, expected_vk):
+                raise ValueError(f"rel4 leaf {idx} vk_sha256 differs from leaf 0")
+            st = cold["decoded_public_state"]
+            if not compare_digest(str(st["oracle_header_sha_hex"]), expected_oracle_hdr):
+                raise ValueError(f"rel4 leaf {idx} oracle_header_sha mismatch")
+            if int(st["leaf_index"]) != idx or int(st["fill_count"]) != chunk_size:
+                raise ValueError(f"rel4 leaf {idx} index/count mismatch")
+            t0, t1, t2 = (int(st["totals"][0]), int(st["totals"][1]), int(st["totals"][2]))
+            acc_totals[0] += t0
+            acc_totals[1] += t1
+            acc_totals[2] += t2
+            leaf_tuples.append((idx, chunk_size, t0, t1, t2, bytes.fromhex(str(st["leaf_digest_hex"]))))
+
+        group_size = 1 if expected_shards <= 32 else (expected_shards + 15) // 16
+        h_root = sha256(b"SHZ-AUCTION-01/rel4-epoch-leaves-v2\0")
+        if group_size == 1:
+            for idx, cnt, t0, t1, t2, ld in leaf_tuples:
+                h_root.update(struct.pack("<IIQQQ", idx, cnt, t0, t1, t2))
+                h_root.update(ld)
+        else:
+            for g_idx in range(0, len(leaf_tuples), group_size):
+                chunk = leaf_tuples[g_idx : g_idx + group_size]
+                hg = sha256(b"SHZ-AUCTION-01/rel4-subepoch/v1\0")
+                gc = gp = gf = g_fills = 0
+                for idx, cnt, t0, t1, t2, ld in chunk:
+                    hg.update(struct.pack("<IIQQQ", idx, cnt, t0, t1, t2))
+                    hg.update(ld)
+                    g_fills += cnt
+                    gc += t0
+                    gp += t1
+                    gf += t2
+                gd = hg.digest()
+                h_root.update(struct.pack("<IIQQQ", g_idx // group_size, g_fills, gc, gp, gf))
+                h_root.update(gd)
+        leaves_root = h_root.digest()
+
+        est = epoch_cold["decoded_public_state"]
+        if not compare_digest(str(est["oracle_header_sha_hex"]), expected_oracle_hdr):
+            raise ValueError("rel4 epoch oracle_header_sha mismatch")
+        if not compare_digest(str(est["epoch_leaves_root_hex"]), leaves_root.hex()):
+            raise ValueError("rel4 epoch_leaves_root does not match hashed Tier-1 leaf digests")
+        if not compare_digest(str(est["epoch_settlement_root_hex"]), str(workload["epoch_settlement_root_hex"])):
+            raise ValueError("rel4 epoch_settlement_root mismatch")
+        if [int(x) for x in est["epoch_totals"]] != expected_totals or acc_totals != expected_totals:
+            raise ValueError("rel4 epoch totals conservation mismatch")
+        if int(est["leaf_count"]) != expected_shards or int(est["total_fills"]) != total_fills:
+            raise ValueError("rel4 epoch leaf_count/total_fills mismatch")
+        return {
+            "continuity_verified": True,
+            "relation": relation,
+            "oracle_header_sha_hex": expected_oracle_hdr,
+            "shared_leaf_vk_sha256": expected_vk,
+            "epoch_vk_sha256": str(epoch_cold.get("vk_sha256", "")),
+            "leaves_verified": expected_shards,
+            "total_fills_verified": total_fills,
+            "epoch_leaves_root_hex": leaves_root.hex(),
+            "epoch_commitment_digest_hex": str(est["epoch_commitment_digest_hex"]),
+            "epoch_totals": acc_totals,
+            "recursively_merged_snark": False,
+            "non_recursive_tier2_obligation": True,
+        }
+
+    raise ValueError(f"unsupported auction relation '{relation}'")
+
+
+def cmd_prove_auction(args: argparse.Namespace) -> Dict[str, Any]:
+    """Execute resumable, bounded, GPU-accelerated & pure-CPU cold-verified SHZ-AUCTION-01 proving."""
+    started = time.perf_counter()
+    verifier_bin = Path(args.prover_bin).resolve(strict=True)
+    prover_backend = getattr(args, "prover_backend", "gpu") or "gpu"
+    vram_cap_mib = int(getattr(args, "vram_cap_mib", 12288))
+    reserve_vram_mib = int(getattr(args, "reserve_vram_mib", 1024))
+    gpu_prover_bin_arg = getattr(args, "gpu_prover_bin", None)
+    prover_bin = (
+        Path(gpu_prover_bin_arg).resolve(strict=True)
+        if (prover_backend == "gpu" and gpu_prover_bin_arg)
+        else verifier_bin
+    )
+    bin_sha = file_sha256(prover_bin)
+    verifier_bin_sha = file_sha256(verifier_bin)
+
+    wl_path = Path(args.workload).resolve(strict=True)
+    workload = read_json_strict(wl_path, limit=64 << 20)
+    wl_sha = file_sha256(wl_path)
+    total_fills = int(workload["total_fills"])
+    chunk_size = int(args.chunk_size)
+    if total_fills <= 0 or total_fills % chunk_size != 0:
+        raise ValueError(f"workload fills ({total_fills}) must be divisible by --chunk-size ({chunk_size})")
+    num_shards = total_fills // chunk_size
+    relation = str(args.relation)
+    whir_profile = str(args.whir_profile)
+    parallel = min(int(args.parallel), num_shards)
+    verify_parallel = min(int(args.verify_parallel or parallel), parallel)
+    threads = int(args.threads)
+    memory_mib = int(args.memory_mib)
+
+    total_ram, free_ram = probe_host_memory()
+    gpu_info = probe_gpu_telemetry() if prover_backend == "gpu" else None
+    if prover_backend == "gpu" and (not gpu_info or not gpu_info.get("available")):
+        raise ValueError("GPU prover requested but nvidia-smi unavailable")
+    per_worker_vram_est = min(vram_cap_mib, 2048) if prover_backend == "gpu" else 0
+    budget = admit_whir_budget(
+        memory_mib=memory_mib,
+        parallel=parallel,
+        verify_parallel=verify_parallel,
+        total_memory_mib=int(args.total_memory_mib),
+        reserve_memory_mib=int(args.reserve_memory_mib),
+        available_bytes=free_ram,
+        gpu_vram_mib=per_worker_vram_est if prover_backend == "gpu" else 0,
+        gpu_parallel=parallel if prover_backend == "gpu" else 0,
+        reserve_vram_mib=reserve_vram_mib,
+        free_vram_mib=int(gpu_info["free_vram_mib"]) if gpu_info else None,
+    )
+
+    run_dir = Path(args.run_dir).resolve()
+    run_dir.mkdir(parents=True, exist_ok=True)
+    (run_dir / "logs").mkdir(exist_ok=True)
+    memo_dir = run_dir / "memo"
+    key_cache_dir = Path(args.key_cache).resolve() if args.key_cache else (run_dir / "key_cache")
+    key_cache_dir.mkdir(parents=True, exist_ok=True)
+
+    run_cfg = {
+        "schema": "shz-auction-01/shard-run-config/v1",
+        "workload_id": workload["workload_id"],
+        "workload_sha256": wl_sha,
+        "relation": relation,
+        "whir_profile": whir_profile,
+        "chunk_size": chunk_size,
+        "total_fills": total_fills,
+        "prover_backend": prover_backend,
+        "prover_binary_sha256": bin_sha,
+        "verifier_binary_sha256": verifier_bin_sha,
+    }
+    _, resumed = _load_or_init_run_config(run_dir, run_cfg)
+    run_digest = _run_config_digest(run_cfg)
+
+    cancel = threading.Event()
+    enforcer = ProcessTreeMemoryEnforcer(
+        total_memory_mib=int(args.total_memory_mib),
+        cancel_event=cancel,
+        track_gpu_vram=(prover_backend == "gpu"),
+        vram_cap_mib=vram_cap_mib if prover_backend == "gpu" else None,
+    )
+    prover_pool: Optional[WarmWorkerPool] = None
+    verifier_pool: Optional[WarmWorkerPool] = None
+    shard_rel = "rel4_leaf" if relation == "rel4_hierarchical" else relation
+    suffix = _whir_profile_cache_suffix(whir_profile, True)
+
+    try:
+        shard_recs: List[Optional[Dict[str, Any]]] = [None] * num_shards
+        fresh_indices: List[int] = []
+        for idx in range(num_shards):
+            s_dir = run_dir / f"shard-{idx:04d}"
+            mkey = _memo_key(run_digest, shard_rel, {"idx": idx, "start": idx * chunk_size, "end": (idx + 1) * chunk_size})
+            mpath = memo_dir / f"{mkey}.json"
+            if mpath.is_file() and (s_dir / "spark_proof.bin").is_file():
+                shard_recs[idx] = read_json_strict(mpath)
+            else:
+                fresh_indices.append(idx)
+
+        # Warm first shard single-threaded if its disk PK cache isn't yet materialized
+        cache_prefix = (
+            f"rel2_v2_m{chunk_size}" if shard_rel == "rel2_shared_oracle"
+            else f"rel3_v2_m{chunk_size}" if shard_rel == "rel3_account_accum"
+            else f"rel4_leaf_v2_m{chunk_size}"
+        )
+        first_pk = key_cache_dir / f"{cache_prefix}_{suffix}.pk.bin"
+        if fresh_indices and parallel > 1 and not first_pk.is_file():
+            warm_idx = fresh_indices.pop(0)
+            s_dir = run_dir / f"shard-{warm_idx:04d}"
+            mkey = _memo_key(run_digest, shard_rel, {"idx": warm_idx, "start": warm_idx * chunk_size, "end": (warm_idx + 1) * chunk_size})
+            mpath = memo_dir / f"{mkey}.json"
+            out_p = run_dir / "logs" / f"warm-setup-{warm_idx:04d}.out"
+            err_p = run_dir / "logs" / f"warm-setup-{warm_idx:04d}.err"
+            pres = run_bounded_worker(
+                prover_bin,
+                [
+                    "prove-auction-rel",
+                    "--relation", shard_rel,
+                    "--workload", str(wl_path),
+                    "--start", str(warm_idx * chunk_size),
+                    "--end", str((warm_idx + 1) * chunk_size),
+                    "--leaf-index", str(warm_idx),
+                    "--out-dir", str(s_dir),
+                    "--whir-profile", whir_profile,
+                    "--key-cache", str(key_cache_dir),
+                    *(["--backend", "gpu", "--vram-cap-mib", str(vram_cap_mib)] if prover_backend == "gpu" else []),
+                ],
+                cwd=run_dir,
+                owned_root=run_dir,
+                stdout_path=out_p,
+                stderr_path=err_p,
+                memory_mib=memory_mib,
+                wall_seconds=float(args.wall_seconds),
+                threads=threads,
+                allow_gpu=(prover_backend == "gpu"),
+                cancel_event=cancel,
+                enforcer=enforcer,
+                worker_label=f"auction-warm-setup-{warm_idx}",
+            )
+            if not pres["succeeded"]:
+                raise RuntimeError(f"warm setup failed: {pres}")
+            rec = read_json_strict(out_p)
+            _atomic_write_json(mpath, rec)
+            shard_recs[warm_idx] = rec
+
+        if fresh_indices:
+            pool_size = min(parallel, len(fresh_indices))
+            prover_pool = WarmWorkerPool(
+                executable=prover_bin,
+                role="prover",
+                size=pool_size,
+                cwd=run_dir,
+                logs_dir=run_dir / "logs",
+                memory_mib=memory_mib,
+                threads=threads,
+                enforcer=enforcer,
+                cancel_event=cancel,
+                backend=prover_backend,
+                vram_cap_mib=vram_cap_mib,
+            )
+
+            def prove_idx(idx: int) -> Tuple[int, Dict[str, Any]]:
+                assert prover_pool is not None
+                s_dir = run_dir / f"shard-{idx:04d}"
+                mkey = _memo_key(run_digest, shard_rel, {"idx": idx, "start": idx * chunk_size, "end": (idx + 1) * chunk_size})
+                mpath = memo_dir / f"{mkey}.json"
+                rec, _ = prover_pool.submit(
+                    {
+                        "op": "prove_auction_rel",
+                        "relation": shard_rel,
+                        "workload": str(wl_path),
+                        "start": idx * chunk_size,
+                        "end": (idx + 1) * chunk_size,
+                        "leaf_index": idx,
+                        "leaf_size": chunk_size,
+                        "out_dir": str(s_dir),
+                        "whir_profile": whir_profile,
+                        "key_cache": str(key_cache_dir),
+                    },
+                    wall_seconds=float(args.wall_seconds),
+                )
+                _atomic_write_json(mpath, rec)
+                return idx, rec
+
+            with ThreadPoolExecutor(max_workers=pool_size) as pool:
+                for idx, rec in pool.map(prove_idx, fresh_indices):
+                    shard_recs[idx] = rec
+
+            prover_pool.close()
+            prover_pool = None
+
+        # Optional Tier-2 Epoch aggregation proof for rel4_hierarchical (after leaf pool releases RAM!)
+        epoch_rec: Optional[Dict[str, Any]] = None
+        epoch_dir = run_dir / "epoch-agg"
+        if relation == "rel4_hierarchical":
+            emkey = _memo_key(run_digest, "rel4_epoch", {"leaf_size": chunk_size, "total_fills": total_fills})
+            empath = memo_dir / f"{emkey}.json"
+            if empath.is_file() and (epoch_dir / "spark_proof.bin").is_file():
+                epoch_rec = read_json_strict(empath)
+            else:
+                out_p = run_dir / "logs" / "rel4-epoch-prove.out"
+                err_p = run_dir / "logs" / "rel4-epoch-prove.err"
+                epoch_mem_mib = min(max(memory_mib, 4800), max(memory_mib, int(args.total_memory_mib) - 512))
+                pres = run_bounded_worker(
+                    prover_bin,
+                    [
+                        "prove-auction-rel",
+                        "--relation", "rel4_epoch",
+                        "--workload", str(wl_path),
+                        "--leaf-size", str(chunk_size),
+                        "--out-dir", str(epoch_dir),
+                        "--whir-profile", whir_profile,
+                        "--key-cache", str(key_cache_dir),
+                        *(["--backend", "gpu", "--vram-cap-mib", str(vram_cap_mib)] if prover_backend == "gpu" else []),
+                    ],
+                    cwd=run_dir,
+                    owned_root=run_dir,
+                    stdout_path=out_p,
+                    stderr_path=err_p,
+                    memory_mib=epoch_mem_mib,
+                    wall_seconds=float(args.wall_seconds),
+                    threads=threads,
+                    allow_gpu=(prover_backend == "gpu"),
+                    cancel_event=cancel,
+                    enforcer=enforcer,
+                    worker_label="rel4-epoch-prove",
+                )
+                if not pres["succeeded"]:
+                    raise RuntimeError(f"rel4_epoch prove failed: {pres}")
+                epoch_rec = read_json_strict(out_p)
+                _atomic_write_json(empath, epoch_rec)
+
+        # Isolated pure-CPU cold verification on EVERY shard + optional Tier-2 epoch proof!
+        verifier_pool = WarmWorkerPool(
+            executable=verifier_bin,
+            role="verifier",
+            size=verify_parallel,
+            cwd=run_dir,
+            logs_dir=run_dir / "logs",
+            memory_mib=memory_mib,
+            threads=threads,
+            enforcer=enforcer,
+            cancel_event=cancel,
+            backend="cpu",
+        )
+
+        def verify_shard(idx: int) -> Dict[str, Any]:
+            assert verifier_pool is not None
+            rec = shard_recs[idx]
+            assert rec is not None
+            s_dir = run_dir / f"shard-{idx:04d}"
+            cold, _ = verifier_pool.submit(
+                {
+                    "op": "cold_verify",
+                    "kind": shard_rel,
+                    "artifact_dir": str(s_dir),
+                    "vk_bin": rec["vk_bin_path"],
+                },
+                wall_seconds=float(args.wall_seconds),
+            )
+            _atomic_write_json(s_dir / "cold_verify.json", cold)
+            return cold
+
+        with ThreadPoolExecutor(max_workers=verify_parallel) as pool:
+            shard_colds = list(pool.map(verify_shard, range(num_shards)))
+
+        epoch_cold: Optional[Dict[str, Any]] = None
+        if epoch_rec is not None:
+            epoch_cold, _ = verifier_pool.submit(
+                {
+                    "op": "cold_verify",
+                    "kind": "rel4_epoch",
+                    "artifact_dir": str(epoch_dir),
+                    "vk_bin": epoch_rec["vk_bin_path"],
+                },
+                wall_seconds=float(args.wall_seconds),
+            )
+            _atomic_write_json(epoch_dir / "cold_verify.json", epoch_cold)
+
+        verifier_pool.close()
+        verifier_pool = None
+
+        continuity = validate_auction_shard_continuity(
+            relation=relation,
+            workload=workload,
+            chunk_size=chunk_size,
+            shard_colds=shard_colds,
+            epoch_cold=epoch_cold,
+        )
+        proc_tree_stats = enforcer.stop()
+        if proc_tree_stats.get("breach_reason"):
+            raise RuntimeError(f"process-tree memory breach: {proc_tree_stats['breach_reason']}")
+
+        wall_s = round(time.perf_counter() - started, 3)
+        total_prove_s = round(
+            sum(float(r["timing_seconds"]["prove"]) for r in shard_recs if r)
+            + (float(epoch_rec["timing_seconds"]["prove"]) if epoch_rec else 0.0),
+            3,
+        )
+        total_proof_bytes = sum(int(r["proof_bytes"]) for r in shard_recs if r) + (
+            int(epoch_rec["proof_bytes"]) if epoch_rec else 0
+        )
+        total_cons = sum(int(r["constraints"]) for r in shard_recs if r) + (
+            int(epoch_rec["constraints"]) if epoch_rec else 0
+        )
+        mean_verify_ms = round(
+            1000.0 * sum(float(c["verify_seconds"]) for c in shard_colds) / max(1, len(shard_colds)),
+            2,
+        )
+        report = {
+            "schema": "shz-auction-01/sharded-proving-verified/v1",
+            "passed": True,
+            "resumed_run": resumed,
+            "workload_id": workload["workload_id"],
+            "workload_sha256": wl_sha,
+            "relation": relation,
+            "whir_profile": whir_profile,
+            "prover_backend": prover_backend,
+            "verifier_backend": "cpu-strictly-isolated",
+            "chunk_size": chunk_size,
+            "total_fills": total_fills,
+            "num_shards": num_shards,
+            "parallel": parallel,
+            "threads": threads,
+            "memory_budget": budget,
+            "process_tree_memory": proc_tree_stats,
+            "total_constraints_proved": total_cons,
+            "constraints_per_fill": round(total_cons / total_fills, 2),
+            "total_proof_bytes": total_proof_bytes,
+            "proof_bytes_per_fill": round(total_proof_bytes / total_fills, 2),
+            "single_shard_proof_bytes": int(shard_recs[0]["proof_bytes"]) if shard_recs[0] else 0,
+            "epoch_proof_bytes": int(epoch_rec["proof_bytes"]) if epoch_rec else None,
+            "total_gpu_prove_seconds_sum": total_prove_s,
+            "wall_seconds": wall_s,
+            "effective_trades_per_sec": round(total_fills / max(wall_s, 1e-6), 3),
+            "mean_shard_cold_verify_ms": mean_verify_ms,
+            "epoch_cold_verify_ms": round(1000.0 * float(epoch_cold["verify_seconds"]), 2) if epoch_cold else None,
+            "all_shards_pure_cpu_cold_verified": all(bool(c.get("verified")) for c in shard_colds)
+            and (epoch_cold is None or bool(epoch_cold.get("verified"))),
+            "continuity": continuity,
+            "capabilities": {
+                "production_ready": False,
+                "funded_verdict_binding": False,
+                "recursively_merged_snark": False,
+            },
+        }
+        _atomic_write_json(run_dir / "verified.json", report)
+        if args.summary_out:
+            _atomic_write_json(Path(args.summary_out).resolve(), report)
+        print(json.dumps(report, indent=2))
+        return report
+    finally:
+        cancel.set()
+        if prover_pool is not None:
+            prover_pool.close()
+        if verifier_pool is not None:
+            verifier_pool.close()
+        enforcer.stop()
+
+
 # ---------------------------------------------------------------------------
 # Subcommand 3: `status` — Summarize a Resumable Run Directory
 # ---------------------------------------------------------------------------
@@ -2209,6 +2755,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     p_prv.add_argument("--total-memory-mib", type=int, default=16384)
     p_prv.add_argument("--reserve-memory-mib", type=int, default=2048)
     p_prv.add_argument("--gc-tuned", action="store_true", default=True)
+    p_prv.add_argument("--whir-profile", default=None)
     p_prv.add_argument("--worker-mode", choices=["warm", "cold"], default="warm")
     p_prv.add_argument("--prover-backend", choices=["cpu", "gpu"], default="cpu")
     p_prv.add_argument("--gpu-prover-bin", default=None)
@@ -2218,6 +2765,27 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     p_prv.add_argument("--summary-out", default=None)
     p_prv.add_argument("--wall-seconds", type=float, default=900)
 
+    p_auc = sub.add_parser("prove-auction", help="Execute GPU-sharded SHZ-AUCTION-01 workload proving (Relations 2/3/4)")
+    p_auc.add_argument("--prover-bin", required=True, help="Pure-CPU verifier/fallback binary")
+    p_auc.add_argument("--gpu-prover-bin", default=None, help="RTX 5080 CUDA prover binary")
+    p_auc.add_argument("--workload", required=True, help="Path to shz-auction-proof-workload/v1 JSON")
+    p_auc.add_argument("--relation", choices=["rel2_shared_oracle", "rel3_account_accum", "rel4_hierarchical"], required=True)
+    p_auc.add_argument("--chunk-size", type=int, default=8)
+    p_auc.add_argument("--whir-profile", default="r1_f6_4_p16")
+    p_auc.add_argument("--run-dir", required=True)
+    p_auc.add_argument("--key-cache", default=None)
+    p_auc.add_argument("--prover-backend", choices=["cpu", "gpu"], default="gpu")
+    p_auc.add_argument("--parallel", type=int, default=1)
+    p_auc.add_argument("--verify-parallel", type=int, default=None)
+    p_auc.add_argument("--threads", type=int, default=4)
+    p_auc.add_argument("--memory-mib", type=int, default=3072)
+    p_auc.add_argument("--total-memory-mib", type=int, default=6144)
+    p_auc.add_argument("--reserve-memory-mib", type=int, default=512)
+    p_auc.add_argument("--vram-cap-mib", type=int, default=12288)
+    p_auc.add_argument("--reserve-vram-mib", type=int, default=1024)
+    p_auc.add_argument("--summary-out", default=None)
+    p_auc.add_argument("--wall-seconds", type=float, default=900)
+
     p_st = sub.add_parser("status", help="Inspect a sharded proving run directory")
     p_st.add_argument("--run-dir", required=True)
 
@@ -2226,6 +2794,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         cmd_calibrate(ns)
     elif ns.cmd == "prove":
         cmd_prove(ns)
+    elif ns.cmd == "prove-auction":
+        cmd_prove_auction(ns)
     elif ns.cmd == "status":
         cmd_status(ns)
     return 0
