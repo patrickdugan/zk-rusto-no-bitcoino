@@ -23,6 +23,13 @@ def integer(value):
     return value
 
 
+def require_controlled_rejection(exit_code, stderr):
+    if type(exit_code) is not int or exit_code != 1:
+        raise ValueError("rejection must use controlled exit code 1")
+    if not isinstance(stderr, str) or not stderr.startswith("HF04 error:"):
+        raise ValueError("rejection must carry the adapter's controlled-error diagnostic")
+
+
 def validate_receipt(request_bytes, receipt):
     request = json.loads(request_bytes)
     if receipt.get("schema") != "heckefolds.hf04.circuit-receipt.v1":
@@ -31,6 +38,8 @@ def validate_receipt(request_bytes, receipt):
         raise ValueError("request digest mismatch")
     if receipt.get("label") != request["statement"]["label"]:
         raise ValueError("request label mismatch")
+    if receipt.get("fixture_kind") != request["fixture_kind"]:
+        raise ValueError("fixture kind mismatch")
     if receipt.get("compiler_pin") != COMPILER_PIN or receipt.get("whir_semantics_pin") != WHIR_PIN:
         raise ValueError("backend source pins differ")
     if receipt.get("native_reference_checked") is not True:
@@ -44,6 +53,18 @@ def validate_receipt(request_bytes, receipt):
         raise ValueError("public shape mismatch")
     if receipt.get("active_operator_count") != len(set(request["statement"]["schedule"])):
         raise ValueError("active operator count mismatch")
+    extension_inputs = 1 + 4*d + N.bit_length()-1
+    if receipt.get("dynamic_input_bits") != 192*extension_inputs+1600:
+        raise ValueError("dynamic input count mismatch")
+    if receipt.get("canonical_field_input_limbs") != 3*extension_inputs:
+        raise ValueError("canonical input coverage mismatch")
+    transcript = receipt.get("transcript", {})
+    expected_transcript = {"algorithm": "TurboSHAKE128", "rate_bytes": 168, "rounds": 12,
+                           "domain_byte": 31, "squeeze_bytes": 120, "state_input_bytes": 200,
+                           "incoming_cursor": request["binding"]["cursor"],
+                           "challenge_field_reduction_included": False}
+    if transcript != expected_transcript:
+        raise ValueError("transcript parameters or scope mismatch")
     for mode, arm in receipt["arms"].items():
         if (arm.get("claims_bytes") != request["expected"][f"{mode}_claims_bytes"]
                 or arm.get("claims_sha256") != request["expected"][f"{mode}_claims_sha256"]
@@ -61,6 +82,8 @@ def validate_receipt(request_bytes, receipt):
                 raise ValueError("bounded circuit execution or exact count comparison failed")
         elif execution.get("performed") is not False:
             raise ValueError("large fixture execution scope differs from the registered suite")
+        elif execution.get("output_matches") is not None or execution.get("gate_counts_match") is not None:
+            raise ValueError("unexecuted fixture cannot claim an execution comparison")
     return receipt
 
 
@@ -138,8 +161,7 @@ def main():
             path.write_bytes(json_bytes(request))
             run = subprocess.run([binary, "--compare", str(path), str(Path(temp)/"out.json")],
                                  capture_output=True, text=True, timeout=90)
-            if run.returncode == 0:
-                raise ValueError(f"malformed or stale component fixture accepted: {label}")
+            require_controlled_rejection(run.returncode, run.stderr.strip())
             negatives.append({"case": label, "exit_code": run.returncode,
                               "stderr": run.stderr.strip()[-2000:]})
     suite = {"schema": "heckefolds.hf04.circuit-suite.v1", "entries": entries,

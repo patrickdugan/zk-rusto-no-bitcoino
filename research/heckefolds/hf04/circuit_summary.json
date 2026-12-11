@@ -1,0 +1,3537 @@
+{
+  "artifact_sha256": "89e82ac4d99e7f9093031160d6bdc1a68454bf6001fc165c9c7d1644f7cf9347",
+  "component_scope": "input checks, adjoints, boundary claim, form construction, both MLEs, exact Claims absorption and raw120byte squeeze; fixture comparison gates excluded",
+  "counted_query_arms": 64,
+  "executed_query_arms": 10,
+  "fixture_rejections": 9,
+  "maximum_nonfree_ratio": 10.152427944090602,
+  "minimum_nonfree_ratio": 1.2403188149102327,
+  "paired_execution_fixtures": 5,
+  "paired_shapes": 27,
+  "rows": [
+    {
+      "claims_bytes": {
+        "dense": 906,
+        "structured": 644
+      },
+      "component_gates": {
+        "dense": {
+          "free": 3792424,
+          "nonfree": 1655213
+        },
+        "structured": {
+          "free": 4073752,
+          "nonfree": 1830045
+        }
+      },
+      "counter_seconds": {
+        "dense": 0.005826617,
+        "structured": 0.005714451
+      },
+      "dimension": 2,
+      "executed": true,
+      "fixture_kind": "execution_fixture",
+      "incoming_cursor": 167,
+      "keccak_permutations": {
+        "dense": {
+          "fixture_cursor": 7,
+          "maximum_any_cursor": 7,
+          "minimum_any_cursor": 6
+        },
+        "structured": {
+          "fixture_cursor": 5,
+          "maximum_any_cursor": 5,
+          "minimum_any_cursor": 4
+        }
+      },
+      "label": "fixture-general-b-d2-n3",
+      "nonfree_ratio_dense_over_structured": 0.9044657371813262,
+      "padded_words": 16,
+      "stages": {
+        "dense": {
+          "adjoints": {
+            "free": 12054,
+            "nonfree": 4014
+          },
+          "boundary_claim": {
+            "free": 20940,
+            "nonfree": 6435
+          },
+          "boundary_mle": {
+            "free": 960976,
+            "nonfree": 451783
+          },
+          "claims_absorption": {
+            "free": 552148,
+            "nonfree": 134400
+          },
+          "fixture_output_checks": {
+            "free": 2288,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 1045416,
+            "nonfree": 492501
+          },
+          "input_canonicality": {
+            "free": 2496,
+            "nonfree": 2495
+          },
+          "residual_mle": {
+            "free": 1198394,
+            "nonfree": 563585
+          }
+        },
+        "structured": {
+          "adjoints": {
+            "free": 12054,
+            "nonfree": 4014
+          },
+          "boundary_claim": {
+            "free": 20940,
+            "nonfree": 6435
+          },
+          "boundary_mle": {
+            "free": 1423229,
+            "nonfree": 672467
+          },
+          "claims_absorption": {
+            "free": 395274,
+            "nonfree": 96000
+          },
+          "fixture_output_checks": {
+            "free": 2295,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 0,
+            "nonfree": 0
+          },
+          "input_canonicality": {
+            "free": 2496,
+            "nonfree": 2495
+          },
+          "residual_mle": {
+            "free": 2219759,
+            "nonfree": 1048634
+          }
+        }
+      },
+      "transitions": 3
+    },
+    {
+      "claims_bytes": {
+        "dense": 330,
+        "structured": 436
+      },
+      "component_gates": {
+        "dense": {
+          "free": 969866,
+          "nonfree": 401774
+        },
+        "structured": {
+          "free": 1623826,
+          "nonfree": 695847
+        }
+      },
+      "counter_seconds": {
+        "dense": 0.002123373,
+        "structured": 0.002549171
+      },
+      "dimension": 1,
+      "executed": true,
+      "fixture_kind": "execution_fixture",
+      "incoming_cursor": 167,
+      "keccak_permutations": {
+        "dense": {
+          "fixture_cursor": 3,
+          "maximum_any_cursor": 3,
+          "minimum_any_cursor": 2
+        },
+        "structured": {
+          "fixture_cursor": 4,
+          "maximum_any_cursor": 4,
+          "minimum_any_cursor": 3
+        }
+      },
+      "label": "fixture-high-limbs-d1-n1",
+      "nonfree_ratio_dense_over_structured": 0.5773884201555802,
+      "padded_words": 4,
+      "stages": {
+        "dense": {
+          "adjoints": {
+            "free": 1434,
+            "nonfree": 567
+          },
+          "boundary_claim": {
+            "free": 6516,
+            "nonfree": 2292
+          },
+          "boundary_mle": {
+            "free": 360438,
+            "nonfree": 169419
+          },
+          "claims_absorption": {
+            "free": 236828,
+            "nonfree": 57600
+          },
+          "fixture_output_checks": {
+            "free": 2305,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 2868,
+            "nonfree": 1134
+          },
+          "input_canonicality": {
+            "free": 1344,
+            "nonfree": 1343
+          },
+          "residual_mle": {
+            "free": 360438,
+            "nonfree": 169419
+          }
+        },
+        "structured": {
+          "adjoints": {
+            "free": 1434,
+            "nonfree": 567
+          },
+          "boundary_claim": {
+            "free": 6516,
+            "nonfree": 2292
+          },
+          "boundary_mle": {
+            "free": 708404,
+            "nonfree": 335372
+          },
+          "claims_absorption": {
+            "free": 315474,
+            "nonfree": 76800
+          },
+          "fixture_output_checks": {
+            "free": 2323,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 0,
+            "nonfree": 0
+          },
+          "input_canonicality": {
+            "free": 1344,
+            "nonfree": 1343
+          },
+          "residual_mle": {
+            "free": 590654,
+            "nonfree": 279473
+          }
+        }
+      },
+      "transitions": 1
+    },
+    {
+      "claims_bytes": {
+        "dense": 906,
+        "structured": 644
+      },
+      "component_gates": {
+        "dense": {
+          "free": 3713978,
+          "nonfree": 1636013
+        },
+        "structured": {
+          "free": 4073752,
+          "nonfree": 1830045
+        }
+      },
+      "counter_seconds": {
+        "dense": 0.005815741,
+        "structured": 0.005802592
+      },
+      "dimension": 2,
+      "executed": true,
+      "fixture_kind": "execution_fixture",
+      "incoming_cursor": 47,
+      "keccak_permutations": {
+        "dense": {
+          "fixture_cursor": 6,
+          "maximum_any_cursor": 7,
+          "minimum_any_cursor": 6
+        },
+        "structured": {
+          "fixture_cursor": 5,
+          "maximum_any_cursor": 5,
+          "minimum_any_cursor": 4
+        }
+      },
+      "label": "fixture-padding-point-d2-n3",
+      "nonfree_ratio_dense_over_structured": 0.8939741918914562,
+      "padded_words": 16,
+      "stages": {
+        "dense": {
+          "adjoints": {
+            "free": 12054,
+            "nonfree": 4014
+          },
+          "boundary_claim": {
+            "free": 20940,
+            "nonfree": 6435
+          },
+          "boundary_mle": {
+            "free": 960976,
+            "nonfree": 451783
+          },
+          "claims_absorption": {
+            "free": 473702,
+            "nonfree": 115200
+          },
+          "fixture_output_checks": {
+            "free": 2115,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 1045416,
+            "nonfree": 492501
+          },
+          "input_canonicality": {
+            "free": 2496,
+            "nonfree": 2495
+          },
+          "residual_mle": {
+            "free": 1198394,
+            "nonfree": 563585
+          }
+        },
+        "structured": {
+          "adjoints": {
+            "free": 12054,
+            "nonfree": 4014
+          },
+          "boundary_claim": {
+            "free": 20940,
+            "nonfree": 6435
+          },
+          "boundary_mle": {
+            "free": 1423229,
+            "nonfree": 672467
+          },
+          "claims_absorption": {
+            "free": 395274,
+            "nonfree": 96000
+          },
+          "fixture_output_checks": {
+            "free": 2133,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 0,
+            "nonfree": 0
+          },
+          "input_canonicality": {
+            "free": 2496,
+            "nonfree": 2495
+          },
+          "residual_mle": {
+            "free": 2219759,
+            "nonfree": 1048634
+          }
+        }
+      },
+      "transitions": 3
+    },
+    {
+      "claims_bytes": {
+        "dense": 522,
+        "structured": 556
+      },
+      "component_gates": {
+        "dense": {
+          "free": 1668635,
+          "nonfree": 709218
+        },
+        "structured": {
+          "free": 2244889,
+          "nonfree": 984094
+        }
+      },
+      "counter_seconds": {
+        "dense": 0.003150229,
+        "structured": 0.003439455
+      },
+      "dimension": 2,
+      "executed": true,
+      "fixture_kind": "execution_fixture",
+      "incoming_cursor": 1,
+      "keccak_permutations": {
+        "dense": {
+          "fixture_cursor": 4,
+          "maximum_any_cursor": 5,
+          "minimum_any_cursor": 4
+        },
+        "structured": {
+          "fixture_cursor": 4,
+          "maximum_any_cursor": 5,
+          "minimum_any_cursor": 4
+        }
+      },
+      "label": "fixture-rho-one-d2-n1",
+      "nonfree_ratio_dense_over_structured": 0.7206811544425634,
+      "padded_words": 8,
+      "stages": {
+        "dense": {
+          "adjoints": {
+            "free": 7749,
+            "nonfree": 2487
+          },
+          "boundary_claim": {
+            "free": 20940,
+            "nonfree": 6435
+          },
+          "boundary_mle": {
+            "free": 721452,
+            "nonfree": 338841
+          },
+          "claims_absorption": {
+            "free": 316042,
+            "nonfree": 76800
+          },
+          "fixture_output_checks": {
+            "free": 2311,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 2868,
+            "nonfree": 1134
+          },
+          "input_canonicality": {
+            "free": 2304,
+            "nonfree": 2303
+          },
+          "residual_mle": {
+            "free": 597280,
+            "nonfree": 281218
+          }
+        },
+        "structured": {
+          "adjoints": {
+            "free": 7749,
+            "nonfree": 2487
+          },
+          "boundary_claim": {
+            "free": 20940,
+            "nonfree": 6435
+          },
+          "boundary_mle": {
+            "free": 1069418,
+            "nonfree": 504794
+          },
+          "claims_absorption": {
+            "free": 316406,
+            "nonfree": 76800
+          },
+          "fixture_output_checks": {
+            "free": 2292,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 0,
+            "nonfree": 0
+          },
+          "input_canonicality": {
+            "free": 2304,
+            "nonfree": 2303
+          },
+          "residual_mle": {
+            "free": 828072,
+            "nonfree": 391275
+          }
+        }
+      },
+      "transitions": 1
+    },
+    {
+      "claims_bytes": {
+        "dense": 522,
+        "structured": 628
+      },
+      "component_gates": {
+        "dense": {
+          "free": 2261016,
+          "nonfree": 988516
+        },
+        "structured": {
+          "free": 2838336,
+          "nonfree": 1263978
+        }
+      },
+      "counter_seconds": {
+        "dense": 0.003783953,
+        "structured": 0.004130544
+      },
+      "dimension": 2,
+      "executed": true,
+      "fixture_kind": "execution_fixture",
+      "incoming_cursor": 0,
+      "keccak_permutations": {
+        "dense": {
+          "fixture_cursor": 4,
+          "maximum_any_cursor": 5,
+          "minimum_any_cursor": 4
+        },
+        "structured": {
+          "fixture_cursor": 4,
+          "maximum_any_cursor": 5,
+          "minimum_any_cursor": 4
+        }
+      },
+      "label": "fixture-rho-zero-d2-n2",
+      "nonfree_ratio_dense_over_structured": 0.782067409401113,
+      "padded_words": 8,
+      "stages": {
+        "dense": {
+          "adjoints": {
+            "free": 12054,
+            "nonfree": 4014
+          },
+          "boundary_claim": {
+            "free": 20940,
+            "nonfree": 6435
+          },
+          "boundary_mle": {
+            "free": 718194,
+            "nonfree": 337695
+          },
+          "claims_absorption": {
+            "free": 316426,
+            "nonfree": 76800
+          },
+          "fixture_output_checks": {
+            "free": 2299,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 472904,
+            "nonfree": 223574
+          },
+          "input_canonicality": {
+            "free": 2304,
+            "nonfree": 2303
+          },
+          "residual_mle": {
+            "free": 718194,
+            "nonfree": 337695
+          }
+        },
+        "structured": {
+          "adjoints": {
+            "free": 12054,
+            "nonfree": 4014
+          },
+          "boundary_claim": {
+            "free": 20940,
+            "nonfree": 6435
+          },
+          "boundary_mle": {
+            "free": 1067985,
+            "nonfree": 504228
+          },
+          "claims_absorption": {
+            "free": 316793,
+            "nonfree": 76800
+          },
+          "fixture_output_checks": {
+            "free": 2314,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 0,
+            "nonfree": 0
+          },
+          "input_canonicality": {
+            "free": 2304,
+            "nonfree": 2303
+          },
+          "residual_mle": {
+            "free": 1418260,
+            "nonfree": 670198
+          }
+        }
+      },
+      "transitions": 2
+    },
+    {
+      "claims_bytes": {
+        "dense": 1573002,
+        "structured": 18996
+      },
+      "component_gates": {
+        "dense": {
+          "free": 6686981952,
+          "nonfree": 2987441203
+        },
+        "structured": {
+          "free": 625711558,
+          "nonfree": 294258794
+        }
+      },
+      "counter_seconds": {
+        "dense": 7.295364157,
+        "structured": 0.635325352
+      },
+      "dimension": 16,
+      "executed": false,
+      "fixture_kind": "hf03_shape",
+      "incoming_cursor": 108,
+      "keccak_permutations": {
+        "dense": {
+          "fixture_cursor": 9364,
+          "maximum_any_cursor": 9365,
+          "minimum_any_cursor": 9364
+        },
+        "structured": {
+          "fixture_cursor": 114,
+          "maximum_any_cursor": 115,
+          "minimum_any_cursor": 114
+        }
+      },
+      "label": "generic_commuting-d16-n1024",
+      "nonfree_ratio_dense_over_structured": 10.152427944090602,
+      "padded_words": 32768,
+      "stages": {
+        "dense": {
+          "adjoints": {
+            "free": 300924,
+            "nonfree": 87366
+          },
+          "boundary_claim": {
+            "free": 553176,
+            "nonfree": 155013
+          },
+          "boundary_mle": {
+            "free": 7928106,
+            "nonfree": 3726081
+          },
+          "claims_absorption": {
+            "free": 737726698,
+            "nonfree": 179788800
+          },
+          "fixture_output_checks": {
+            "free": 2301,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 3965840464,
+            "nonfree": 1876987894
+          },
+          "input_canonicality": {
+            "free": 15360,
+            "nonfree": 15359
+          },
+          "residual_mle": {
+            "free": 1974617224,
+            "nonfree": 926680690
+          }
+        },
+        "structured": {
+          "adjoints": {
+            "free": 300924,
+            "nonfree": 87366
+          },
+          "boundary_claim": {
+            "free": 553176,
+            "nonfree": 155013
+          },
+          "boundary_mle": {
+            "free": 9306480,
+            "nonfree": 4385193
+          },
+          "claims_absorption": {
+            "free": 8962225,
+            "nonfree": 2188800
+          },
+          "fixture_output_checks": {
+            "free": 2314,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 0,
+            "nonfree": 0
+          },
+          "input_canonicality": {
+            "free": 15360,
+            "nonfree": 15359
+          },
+          "residual_mle": {
+            "free": 606573393,
+            "nonfree": 287427063
+          }
+        }
+      },
+      "transitions": 1024
+    },
+    {
+      "claims_bytes": {
+        "dense": 196746,
+        "structured": 4660
+      },
+      "component_gates": {
+        "dense": {
+          "free": 841752610,
+          "nonfree": 376013982
+        },
+        "structured": {
+          "free": 92423522,
+          "nonfree": 43062336
+        }
+      },
+      "counter_seconds": {
+        "dense": 0.91790031,
+        "structured": 0.099797555
+      },
+      "dimension": 16,
+      "executed": false,
+      "fixture_kind": "hf03_shape",
+      "incoming_cursor": 101,
+      "keccak_permutations": {
+        "dense": {
+          "fixture_cursor": 1172,
+          "maximum_any_cursor": 1173,
+          "minimum_any_cursor": 1172
+        },
+        "structured": {
+          "fixture_cursor": 29,
+          "maximum_any_cursor": 29,
+          "minimum_any_cursor": 28
+        }
+      },
+      "label": "generic_commuting-d16-n128",
+      "nonfree_ratio_dense_over_structured": 8.73185286557608,
+      "padded_words": 4096,
+      "stages": {
+        "dense": {
+          "adjoints": {
+            "free": 300924,
+            "nonfree": 87366
+          },
+          "boundary_claim": {
+            "free": 555612,
+            "nonfree": 155391
+          },
+          "boundary_mle": {
+            "free": 7209534,
+            "nonfree": 3387255
+          },
+          "claims_absorption": {
+            "free": 92344554,
+            "nonfree": 22502400
+          },
+          "fixture_output_checks": {
+            "free": 2280,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 492234832,
+            "nonfree": 232966774
+          },
+          "input_canonicality": {
+            "free": 14784,
+            "nonfree": 14783
+          },
+          "residual_mle": {
+            "free": 249092370,
+            "nonfree": 116900013
+          }
+        },
+        "structured": {
+          "adjoints": {
+            "free": 300924,
+            "nonfree": 87366
+          },
+          "boundary_claim": {
+            "free": 555612,
+            "nonfree": 155391
+          },
+          "boundary_mle": {
+            "free": 8245047,
+            "nonfree": 3882174
+          },
+          "claims_absorption": {
+            "free": 2294101,
+            "nonfree": 556800
+          },
+          "fixture_output_checks": {
+            "free": 2308,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 0,
+            "nonfree": 0
+          },
+          "input_canonicality": {
+            "free": 14784,
+            "nonfree": 14783
+          },
+          "residual_mle": {
+            "free": 81013054,
+            "nonfree": 38365822
+          }
+        }
+      },
+      "transitions": 128
+    },
+    {
+      "claims_bytes": {
+        "dense": 24714,
+        "structured": 2868
+      },
+      "component_gates": {
+        "dense": {
+          "free": 110167368,
+          "nonfree": 49143226
+        },
+        "structured": {
+          "free": 24506313,
+          "nonfree": 11071079
+        }
+      },
+      "counter_seconds": {
+        "dense": 0.125767066,
+        "structured": 0.031365852
+      },
+      "dimension": 16,
+      "executed": false,
+      "fixture_kind": "hf03_shape",
+      "incoming_cursor": 107,
+      "keccak_permutations": {
+        "dense": {
+          "fixture_cursor": 148,
+          "maximum_any_cursor": 149,
+          "minimum_any_cursor": 148
+        },
+        "structured": {
+          "fixture_cursor": 18,
+          "maximum_any_cursor": 19,
+          "minimum_any_cursor": 18
+        }
+      },
+      "label": "generic_commuting-d16-n16",
+      "nonfree_ratio_dense_over_structured": 4.438883147704032,
+      "padded_words": 512,
+      "stages": {
+        "dense": {
+          "adjoints": {
+            "free": 300924,
+            "nonfree": 87366
+          },
+          "boundary_claim": {
+            "free": 567972,
+            "nonfree": 158298
+          },
+          "boundary_mle": {
+            "free": 6490962,
+            "nonfree": 3048429
+          },
+          "claims_absorption": {
+            "free": 11671786,
+            "nonfree": 2841600
+          },
+          "fixture_output_checks": {
+            "free": 2297,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 58034128,
+            "nonfree": 27464134
+          },
+          "input_canonicality": {
+            "free": 14208,
+            "nonfree": 14207
+          },
+          "residual_mle": {
+            "free": 33087388,
+            "nonfree": 15529192
+          }
+        },
+        "structured": {
+          "adjoints": {
+            "free": 300924,
+            "nonfree": 87366
+          },
+          "boundary_claim": {
+            "free": 567972,
+            "nonfree": 158298
+          },
+          "boundary_mle": {
+            "free": 7183614,
+            "nonfree": 3379155
+          },
+          "claims_absorption": {
+            "free": 1431168,
+            "nonfree": 345600
+          },
+          "fixture_output_checks": {
+            "free": 2308,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 0,
+            "nonfree": 0
+          },
+          "input_canonicality": {
+            "free": 14208,
+            "nonfree": 14207
+          },
+          "residual_mle": {
+            "free": 15008427,
+            "nonfree": 7086453
+          }
+        }
+      },
+      "transitions": 16
+    },
+    {
+      "claims_bytes": {
+        "dense": 196746,
+        "structured": 16980
+      },
+      "component_gates": {
+        "dense": {
+          "free": 942973101,
+          "nonfree": 424255265
+        },
+        "structured": {
+          "free": 613882098,
+          "nonfree": 289059626
+        }
+      },
+      "counter_seconds": {
+        "dense": 1.000367644,
+        "structured": 0.609203235
+      },
+      "dimension": 2,
+      "executed": false,
+      "fixture_kind": "hf03_shape",
+      "incoming_cursor": 102,
+      "keccak_permutations": {
+        "dense": {
+          "fixture_cursor": 1172,
+          "maximum_any_cursor": 1173,
+          "minimum_any_cursor": 1172
+        },
+        "structured": {
+          "fixture_cursor": 102,
+          "maximum_any_cursor": 103,
+          "minimum_any_cursor": 102
+        }
+      },
+      "label": "generic_commuting-d2-n1024",
+      "nonfree_ratio_dense_over_structured": 1.467708482401482,
+      "padded_words": 4096,
+      "stages": {
+        "dense": {
+          "adjoints": {
+            "free": 38256,
+            "nonfree": 11127
+          },
+          "boundary_claim": {
+            "free": 63585,
+            "nonfree": 17628
+          },
+          "boundary_mle": {
+            "free": 2873910,
+            "nonfree": 1354173
+          },
+          "claims_absorption": {
+            "free": 92333802,
+            "nonfree": 22502400
+          },
+          "fixture_output_checks": {
+            "free": 2300,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 599892592,
+            "nonfree": 284087116
+          },
+          "input_canonicality": {
+            "free": 4032,
+            "nonfree": 4031
+          },
+          "residual_mle": {
+            "free": 247766924,
+            "nonfree": 116278790
+          }
+        },
+        "structured": {
+          "adjoints": {
+            "free": 38256,
+            "nonfree": 11127
+          },
+          "boundary_claim": {
+            "free": 63585,
+            "nonfree": 17628
+          },
+          "boundary_mle": {
+            "free": 4252284,
+            "nonfree": 2013285
+          },
+          "claims_absorption": {
+            "free": 8004744,
+            "nonfree": 1958400
+          },
+          "fixture_output_checks": {
+            "free": 2304,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 0,
+            "nonfree": 0
+          },
+          "input_canonicality": {
+            "free": 4032,
+            "nonfree": 4031
+          },
+          "residual_mle": {
+            "free": 601519197,
+            "nonfree": 285055155
+          }
+        }
+      },
+      "transitions": 1024
+    },
+    {
+      "claims_bytes": {
+        "dense": 24714,
+        "structured": 2644
+      },
+      "component_gates": {
+        "dense": {
+          "free": 120033315,
+          "nonfree": 54006034
+        },
+        "structured": {
+          "free": 80588578,
+          "nonfree": 37862022
+        }
+      },
+      "counter_seconds": {
+        "dense": 0.130264566,
+        "structured": 0.083087627
+      },
+      "dimension": 2,
+      "executed": false,
+      "fixture_kind": "hf03_shape",
+      "incoming_cursor": 101,
+      "keccak_permutations": {
+        "dense": {
+          "fixture_cursor": 148,
+          "maximum_any_cursor": 149,
+          "minimum_any_cursor": 148
+        },
+        "structured": {
+          "fixture_cursor": 17,
+          "maximum_any_cursor": 17,
+          "minimum_any_cursor": 16
+        }
+      },
+      "label": "generic_commuting-d2-n128",
+      "nonfree_ratio_dense_over_structured": 1.4263906454863926,
+      "padded_words": 512,
+      "stages": {
+        "dense": {
+          "adjoints": {
+            "free": 38256,
+            "nonfree": 11127
+          },
+          "boundary_claim": {
+            "free": 60537,
+            "nonfree": 16860
+          },
+          "boundary_mle": {
+            "free": 2155338,
+            "nonfree": 1015347
+          },
+          "claims_absorption": {
+            "free": 11661034,
+            "nonfree": 2841600
+          },
+          "fixture_output_checks": {
+            "free": 2293,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 74352752,
+            "nonfree": 35209676
+          },
+          "input_canonicality": {
+            "free": 3456,
+            "nonfree": 3455
+          },
+          "residual_mle": {
+            "free": 31761942,
+            "nonfree": 14907969
+          }
+        },
+        "structured": {
+          "adjoints": {
+            "free": 38256,
+            "nonfree": 11127
+          },
+          "boundary_claim": {
+            "free": 60537,
+            "nonfree": 16860
+          },
+          "boundary_mle": {
+            "free": 3190851,
+            "nonfree": 1510266
+          },
+          "claims_absorption": {
+            "free": 1336620,
+            "nonfree": 326400
+          },
+          "fixture_output_checks": {
+            "free": 2314,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 0,
+            "nonfree": 0
+          },
+          "input_canonicality": {
+            "free": 3456,
+            "nonfree": 3455
+          },
+          "residual_mle": {
+            "free": 75958858,
+            "nonfree": 35993914
+          }
+        }
+      },
+      "transitions": 128
+    },
+    {
+      "claims_bytes": {
+        "dense": 3210,
+        "structured": 852
+      },
+      "component_gates": {
+        "dense": {
+          "free": 16221831,
+          "nonfree": 7279571
+        },
+        "structured": {
+          "free": 12658247,
+          "nonfree": 5867666
+        }
+      },
+      "counter_seconds": {
+        "dense": 0.019623685,
+        "structured": 0.014501645
+      },
+      "dimension": 2,
+      "executed": false,
+      "fixture_kind": "hf03_shape",
+      "incoming_cursor": 101,
+      "keccak_permutations": {
+        "dense": {
+          "fixture_cursor": 20,
+          "maximum_any_cursor": 21,
+          "minimum_any_cursor": 20
+        },
+        "structured": {
+          "fixture_cursor": 6,
+          "maximum_any_cursor": 7,
+          "minimum_any_cursor": 6
+        }
+      },
+      "label": "generic_commuting-d2-n16",
+      "nonfree_ratio_dense_over_structured": 1.240624636780621,
+      "padded_words": 64,
+      "stages": {
+        "dense": {
+          "adjoints": {
+            "free": 38256,
+            "nonfree": 11127
+          },
+          "boundary_claim": {
+            "free": 59775,
+            "nonfree": 16668
+          },
+          "boundary_mle": {
+            "free": 1436766,
+            "nonfree": 676521
+          },
+          "claims_absorption": {
+            "free": 1576938,
+            "nonfree": 384000
+          },
+          "fixture_output_checks": {
+            "free": 2358,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 8660272,
+            "nonfree": 4099996
+          },
+          "input_canonicality": {
+            "free": 2880,
+            "nonfree": 2879
+          },
+          "residual_mle": {
+            "free": 4446944,
+            "nonfree": 2088380
+          }
+        },
+        "structured": {
+          "adjoints": {
+            "free": 38256,
+            "nonfree": 11127
+          },
+          "boundary_claim": {
+            "free": 59775,
+            "nonfree": 16668
+          },
+          "boundary_mle": {
+            "free": 2129418,
+            "nonfree": 1007247
+          },
+          "claims_absorption": {
+            "free": 473687,
+            "nonfree": 115200
+          },
+          "fixture_output_checks": {
+            "free": 2333,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 0,
+            "nonfree": 0
+          },
+          "input_canonicality": {
+            "free": 2880,
+            "nonfree": 2879
+          },
+          "residual_mle": {
+            "free": 9954231,
+            "nonfree": 4714545
+          }
+        }
+      },
+      "transitions": 16
+    },
+    {
+      "claims_bytes": {
+        "dense": 786570,
+        "structured": 17844
+      },
+      "component_gates": {
+        "dense": {
+          "free": 3404709698,
+          "nonfree": 1522768778
+        },
+        "structured": {
+          "free": 618947972,
+          "nonfree": 291287609
+        }
+      },
+      "counter_seconds": {
+        "dense": 3.674363285,
+        "structured": 0.617842969
+      },
+      "dimension": 8,
+      "executed": false,
+      "fixture_kind": "hf03_shape",
+      "incoming_cursor": 114,
+      "keccak_permutations": {
+        "dense": {
+          "fixture_cursor": 4683,
+          "maximum_any_cursor": 4683,
+          "minimum_any_cursor": 4682
+        },
+        "structured": {
+          "fixture_cursor": 107,
+          "maximum_any_cursor": 108,
+          "minimum_any_cursor": 107
+        }
+      },
+      "label": "generic_commuting-d8-n1024",
+      "nonfree_ratio_dense_over_structured": 5.227715601180962,
+      "padded_words": 16384,
+      "stages": {
+        "dense": {
+          "adjoints": {
+            "free": 155196,
+            "nonfree": 45174
+          },
+          "boundary_claim": {
+            "free": 276216,
+            "nonfree": 77508
+          },
+          "boundary_mle": {
+            "free": 5039994,
+            "nonfree": 2370705
+          },
+          "claims_absorption": {
+            "free": 368941964,
+            "nonfree": 89913600
+          },
+          "fixture_output_checks": {
+            "free": 2274,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 2042441680,
+            "nonfree": 966758878
+          },
+          "input_canonicality": {
+            "free": 9024,
+            "nonfree": 9023
+          },
+          "residual_mle": {
+            "free": 987845624,
+            "nonfree": 463593890
+          }
+        },
+        "structured": {
+          "adjoints": {
+            "free": 155196,
+            "nonfree": 45174
+          },
+          "boundary_claim": {
+            "free": 276216,
+            "nonfree": 77508
+          },
+          "boundary_mle": {
+            "free": 6418368,
+            "nonfree": 3029817
+          },
+          "claims_absorption": {
+            "free": 8403887,
+            "nonfree": 2054400
+          },
+          "fixture_output_checks": {
+            "free": 2344,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 0,
+            "nonfree": 0
+          },
+          "input_canonicality": {
+            "free": 9024,
+            "nonfree": 9023
+          },
+          "residual_mle": {
+            "free": 603685281,
+            "nonfree": 286071687
+          }
+        }
+      },
+      "transitions": 1024
+    },
+    {
+      "claims_bytes": {
+        "dense": 98442,
+        "structured": 3508
+      },
+      "component_gates": {
+        "dense": {
+          "free": 429355730,
+          "nonfree": 192013072
+        },
+        "structured": {
+          "free": 85652430,
+          "nonfree": 40088874
+        }
+      },
+      "counter_seconds": {
+        "dense": 0.464876113,
+        "structured": 0.089049978
+      },
+      "dimension": 8,
+      "executed": false,
+      "fixture_kind": "hf03_shape",
+      "incoming_cursor": 112,
+      "keccak_permutations": {
+        "dense": {
+          "fixture_cursor": 587,
+          "maximum_any_cursor": 587,
+          "minimum_any_cursor": 586
+        },
+        "structured": {
+          "fixture_cursor": 22,
+          "maximum_any_cursor": 22,
+          "minimum_any_cursor": 21
+        }
+      },
+      "label": "generic_commuting-d8-n128",
+      "nonfree_ratio_dense_over_structured": 4.789684838741043,
+      "padded_words": 2048,
+      "stages": {
+        "dense": {
+          "adjoints": {
+            "free": 155196,
+            "nonfree": 45174
+          },
+          "boundary_claim": {
+            "free": 271146,
+            "nonfree": 75609
+          },
+          "boundary_mle": {
+            "free": 4321422,
+            "nonfree": 2031879
+          },
+          "claims_absorption": {
+            "free": 46250892,
+            "nonfree": 11270400
+          },
+          "fixture_output_checks": {
+            "free": 2298,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 253445072,
+            "nonfree": 119962718
+          },
+          "input_canonicality": {
+            "free": 8448,
+            "nonfree": 8447
+          },
+          "residual_mle": {
+            "free": 124903554,
+            "nonfree": 58618845
+          }
+        },
+        "structured": {
+          "adjoints": {
+            "free": 155196,
+            "nonfree": 45174
+          },
+          "boundary_claim": {
+            "free": 271146,
+            "nonfree": 75609
+          },
+          "boundary_mle": {
+            "free": 5356935,
+            "nonfree": 2526798
+          },
+          "claims_absorption": {
+            "free": 1735763,
+            "nonfree": 422400
+          },
+          "fixture_output_checks": {
+            "free": 2333,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 0,
+            "nonfree": 0
+          },
+          "input_canonicality": {
+            "free": 8448,
+            "nonfree": 8447
+          },
+          "residual_mle": {
+            "free": 78124942,
+            "nonfree": 37010446
+          }
+        }
+      },
+      "transitions": 128
+    },
+    {
+      "claims_bytes": {
+        "dense": 12426,
+        "structured": 1716
+      },
+      "component_gates": {
+        "dense": {
+          "free": 56500286,
+          "nonfree": 25225547
+        },
+        "structured": {
+          "free": 17729660,
+          "nonfree": 8096624
+        }
+      },
+      "counter_seconds": {
+        "dense": 0.064770361,
+        "structured": 0.021728591
+      },
+      "dimension": 8,
+      "executed": false,
+      "fixture_kind": "hf03_shape",
+      "incoming_cursor": 110,
+      "keccak_permutations": {
+        "dense": {
+          "fixture_cursor": 75,
+          "maximum_any_cursor": 75,
+          "minimum_any_cursor": 74
+        },
+        "structured": {
+          "fixture_cursor": 11,
+          "maximum_any_cursor": 12,
+          "minimum_any_cursor": 11
+        }
+      },
+      "label": "generic_commuting-d8-n16",
+      "nonfree_ratio_dense_over_structured": 3.1155635978649867,
+      "padded_words": 256,
+      "stages": {
+        "dense": {
+          "adjoints": {
+            "free": 155196,
+            "nonfree": 45174
+          },
+          "boundary_claim": {
+            "free": 277944,
+            "nonfree": 77523
+          },
+          "boundary_mle": {
+            "free": 3602850,
+            "nonfree": 1693053
+          },
+          "claims_absorption": {
+            "free": 5914508,
+            "nonfree": 1440000
+          },
+          "fixture_output_checks": {
+            "free": 2318,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 29820496,
+            "nonfree": 14113198
+          },
+          "input_canonicality": {
+            "free": 7872,
+            "nonfree": 7871
+          },
+          "residual_mle": {
+            "free": 16721420,
+            "nonfree": 7848728
+          }
+        },
+        "structured": {
+          "adjoints": {
+            "free": 155196,
+            "nonfree": 45174
+          },
+          "boundary_claim": {
+            "free": 277944,
+            "nonfree": 77523
+          },
+          "boundary_mle": {
+            "free": 4295502,
+            "nonfree": 2023779
+          },
+          "claims_absorption": {
+            "free": 872831,
+            "nonfree": 211200
+          },
+          "fixture_output_checks": {
+            "free": 2298,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 0,
+            "nonfree": 0
+          },
+          "input_canonicality": {
+            "free": 7872,
+            "nonfree": 7871
+          },
+          "residual_mle": {
+            "free": 12120315,
+            "nonfree": 5731077
+          }
+        }
+      },
+      "transitions": 16
+    },
+    {
+      "claims_bytes": {
+        "dense": 1573002,
+        "structured": 18996
+      },
+      "component_gates": {
+        "dense": {
+          "free": 6690685113,
+          "nonfree": 2988521347
+        },
+        "structured": {
+          "free": 629414719,
+          "nonfree": 295338938
+        }
+      },
+      "counter_seconds": {
+        "dense": 7.254030573,
+        "structured": 0.656221933
+      },
+      "dimension": 16,
+      "executed": false,
+      "fixture_kind": "hf03_shape",
+      "incoming_cursor": 80,
+      "keccak_permutations": {
+        "dense": {
+          "fixture_cursor": 9364,
+          "maximum_any_cursor": 9365,
+          "minimum_any_cursor": 9364
+        },
+        "structured": {
+          "fixture_cursor": 114,
+          "maximum_any_cursor": 115,
+          "minimum_any_cursor": 114
+        }
+      },
+      "label": "generic_noncommuting-d16-n1024",
+      "nonfree_ratio_dense_over_structured": 10.118954741416454,
+      "padded_words": 32768,
+      "stages": {
+        "dense": {
+          "adjoints": {
+            "free": 4006695,
+            "nonfree": 1167552
+          },
+          "boundary_claim": {
+            "free": 550566,
+            "nonfree": 154971
+          },
+          "boundary_mle": {
+            "free": 7928106,
+            "nonfree": 3726081
+          },
+          "claims_absorption": {
+            "free": 737726698,
+            "nonfree": 179788800
+          },
+          "fixture_output_checks": {
+            "free": 2287,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 3965840464,
+            "nonfree": 1876987894
+          },
+          "input_canonicality": {
+            "free": 15360,
+            "nonfree": 15359
+          },
+          "residual_mle": {
+            "free": 1974617224,
+            "nonfree": 926680690
+          }
+        },
+        "structured": {
+          "adjoints": {
+            "free": 4006695,
+            "nonfree": 1167552
+          },
+          "boundary_claim": {
+            "free": 550566,
+            "nonfree": 154971
+          },
+          "boundary_mle": {
+            "free": 9306480,
+            "nonfree": 4385193
+          },
+          "claims_absorption": {
+            "free": 8962225,
+            "nonfree": 2188800
+          },
+          "fixture_output_checks": {
+            "free": 2277,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 0,
+            "nonfree": 0
+          },
+          "input_canonicality": {
+            "free": 15360,
+            "nonfree": 15359
+          },
+          "residual_mle": {
+            "free": 606573393,
+            "nonfree": 287427063
+          }
+        }
+      },
+      "transitions": 1024
+    },
+    {
+      "claims_bytes": {
+        "dense": 196746,
+        "structured": 4660
+      },
+      "component_gates": {
+        "dense": {
+          "free": 845441377,
+          "nonfree": 377090136
+        },
+        "structured": {
+          "free": 96112289,
+          "nonfree": 44138490
+        }
+      },
+      "counter_seconds": {
+        "dense": 0.9335619,
+        "structured": 0.118242226
+      },
+      "dimension": 16,
+      "executed": false,
+      "fixture_kind": "hf03_shape",
+      "incoming_cursor": 72,
+      "keccak_permutations": {
+        "dense": {
+          "fixture_cursor": 1172,
+          "maximum_any_cursor": 1173,
+          "minimum_any_cursor": 1172
+        },
+        "structured": {
+          "fixture_cursor": 29,
+          "maximum_any_cursor": 29,
+          "minimum_any_cursor": 28
+        }
+      },
+      "label": "generic_noncommuting-d16-n128",
+      "nonfree_ratio_dense_over_structured": 8.543340200355743,
+      "padded_words": 4096,
+      "stages": {
+        "dense": {
+          "adjoints": {
+            "free": 4006695,
+            "nonfree": 1167552
+          },
+          "boundary_claim": {
+            "free": 538608,
+            "nonfree": 151359
+          },
+          "boundary_mle": {
+            "free": 7209534,
+            "nonfree": 3387255
+          },
+          "claims_absorption": {
+            "free": 92344554,
+            "nonfree": 22502400
+          },
+          "fixture_output_checks": {
+            "free": 2307,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 492234832,
+            "nonfree": 232966774
+          },
+          "input_canonicality": {
+            "free": 14784,
+            "nonfree": 14783
+          },
+          "residual_mle": {
+            "free": 249092370,
+            "nonfree": 116900013
+          }
+        },
+        "structured": {
+          "adjoints": {
+            "free": 4006695,
+            "nonfree": 1167552
+          },
+          "boundary_claim": {
+            "free": 538608,
+            "nonfree": 151359
+          },
+          "boundary_mle": {
+            "free": 8245047,
+            "nonfree": 3882174
+          },
+          "claims_absorption": {
+            "free": 2294101,
+            "nonfree": 556800
+          },
+          "fixture_output_checks": {
+            "free": 2327,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 0,
+            "nonfree": 0
+          },
+          "input_canonicality": {
+            "free": 14784,
+            "nonfree": 14783
+          },
+          "residual_mle": {
+            "free": 81013054,
+            "nonfree": 38365822
+          }
+        }
+      },
+      "transitions": 128
+    },
+    {
+      "claims_bytes": {
+        "dense": 24714,
+        "structured": 2868
+      },
+      "component_gates": {
+        "dense": {
+          "free": 113857605,
+          "nonfree": 50219932
+        },
+        "structured": {
+          "free": 28196550,
+          "nonfree": 12147785
+        }
+      },
+      "counter_seconds": {
+        "dense": 0.145414337,
+        "structured": 0.04990608
+      },
+      "dimension": 16,
+      "executed": false,
+      "fixture_kind": "hf03_shape",
+      "incoming_cursor": 73,
+      "keccak_permutations": {
+        "dense": {
+          "fixture_cursor": 148,
+          "maximum_any_cursor": 149,
+          "minimum_any_cursor": 148
+        },
+        "structured": {
+          "fixture_cursor": 18,
+          "maximum_any_cursor": 19,
+          "minimum_any_cursor": 18
+        }
+      },
+      "label": "generic_noncommuting-d16-n16",
+      "nonfree_ratio_dense_over_structured": 4.134081398378387,
+      "padded_words": 512,
+      "stages": {
+        "dense": {
+          "adjoints": {
+            "free": 4006695,
+            "nonfree": 1167552
+          },
+          "boundary_claim": {
+            "free": 552438,
+            "nonfree": 154818
+          },
+          "boundary_mle": {
+            "free": 6490962,
+            "nonfree": 3048429
+          },
+          "claims_absorption": {
+            "free": 11671786,
+            "nonfree": 2841600
+          },
+          "fixture_output_checks": {
+            "free": 2342,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 58034128,
+            "nonfree": 27464134
+          },
+          "input_canonicality": {
+            "free": 14208,
+            "nonfree": 14207
+          },
+          "residual_mle": {
+            "free": 33087388,
+            "nonfree": 15529192
+          }
+        },
+        "structured": {
+          "adjoints": {
+            "free": 4006695,
+            "nonfree": 1167552
+          },
+          "boundary_claim": {
+            "free": 552438,
+            "nonfree": 154818
+          },
+          "boundary_mle": {
+            "free": 7183614,
+            "nonfree": 3379155
+          },
+          "claims_absorption": {
+            "free": 1431168,
+            "nonfree": 345600
+          },
+          "fixture_output_checks": {
+            "free": 2314,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 0,
+            "nonfree": 0
+          },
+          "input_canonicality": {
+            "free": 14208,
+            "nonfree": 14207
+          },
+          "residual_mle": {
+            "free": 15008427,
+            "nonfree": 7086453
+          }
+        }
+      },
+      "transitions": 16
+    },
+    {
+      "claims_bytes": {
+        "dense": 196746,
+        "structured": 16980
+      },
+      "component_gates": {
+        "dense": {
+          "free": 942976017,
+          "nonfree": 424256090
+        },
+        "structured": {
+          "free": 613885014,
+          "nonfree": 289060451
+        }
+      },
+      "counter_seconds": {
+        "dense": 0.998598786,
+        "structured": 0.611336459
+      },
+      "dimension": 2,
+      "executed": false,
+      "fixture_kind": "hf03_shape",
+      "incoming_cursor": 62,
+      "keccak_permutations": {
+        "dense": {
+          "fixture_cursor": 1172,
+          "maximum_any_cursor": 1173,
+          "minimum_any_cursor": 1172
+        },
+        "structured": {
+          "fixture_cursor": 102,
+          "maximum_any_cursor": 103,
+          "minimum_any_cursor": 102
+        }
+      },
+      "label": "generic_noncommuting-d2-n1024",
+      "nonfree_ratio_dense_over_structured": 1.4677071475267296,
+      "padded_words": 4096,
+      "stages": {
+        "dense": {
+          "adjoints": {
+            "free": 44910,
+            "nonfree": 13095
+          },
+          "boundary_claim": {
+            "free": 59847,
+            "nonfree": 16485
+          },
+          "boundary_mle": {
+            "free": 2873910,
+            "nonfree": 1354173
+          },
+          "claims_absorption": {
+            "free": 92333802,
+            "nonfree": 22502400
+          },
+          "fixture_output_checks": {
+            "free": 2307,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 599892592,
+            "nonfree": 284087116
+          },
+          "input_canonicality": {
+            "free": 4032,
+            "nonfree": 4031
+          },
+          "residual_mle": {
+            "free": 247766924,
+            "nonfree": 116278790
+          }
+        },
+        "structured": {
+          "adjoints": {
+            "free": 44910,
+            "nonfree": 13095
+          },
+          "boundary_claim": {
+            "free": 59847,
+            "nonfree": 16485
+          },
+          "boundary_mle": {
+            "free": 4252284,
+            "nonfree": 2013285
+          },
+          "claims_absorption": {
+            "free": 8004744,
+            "nonfree": 1958400
+          },
+          "fixture_output_checks": {
+            "free": 2316,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 0,
+            "nonfree": 0
+          },
+          "input_canonicality": {
+            "free": 4032,
+            "nonfree": 4031
+          },
+          "residual_mle": {
+            "free": 601519197,
+            "nonfree": 285055155
+          }
+        }
+      },
+      "transitions": 1024
+    },
+    {
+      "claims_bytes": {
+        "dense": 24714,
+        "structured": 2644
+      },
+      "component_gates": {
+        "dense": {
+          "free": 120038523,
+          "nonfree": 54007432
+        },
+        "structured": {
+          "free": 80593786,
+          "nonfree": 37863420
+        }
+      },
+      "counter_seconds": {
+        "dense": 0.131188149,
+        "structured": 0.083223713
+      },
+      "dimension": 2,
+      "executed": false,
+      "fixture_kind": "hf03_shape",
+      "incoming_cursor": 60,
+      "keccak_permutations": {
+        "dense": {
+          "fixture_cursor": 148,
+          "maximum_any_cursor": 149,
+          "minimum_any_cursor": 148
+        },
+        "structured": {
+          "fixture_cursor": 17,
+          "maximum_any_cursor": 17,
+          "minimum_any_cursor": 16
+        }
+      },
+      "label": "generic_noncommuting-d2-n128",
+      "nonfree_ratio_dense_over_structured": 1.4263749022143273,
+      "padded_words": 512,
+      "stages": {
+        "dense": {
+          "adjoints": {
+            "free": 44910,
+            "nonfree": 13095
+          },
+          "boundary_claim": {
+            "free": 59091,
+            "nonfree": 16290
+          },
+          "boundary_mle": {
+            "free": 2155338,
+            "nonfree": 1015347
+          },
+          "claims_absorption": {
+            "free": 11661034,
+            "nonfree": 2841600
+          },
+          "fixture_output_checks": {
+            "free": 2296,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 74352752,
+            "nonfree": 35209676
+          },
+          "input_canonicality": {
+            "free": 3456,
+            "nonfree": 3455
+          },
+          "residual_mle": {
+            "free": 31761942,
+            "nonfree": 14907969
+          }
+        },
+        "structured": {
+          "adjoints": {
+            "free": 44910,
+            "nonfree": 13095
+          },
+          "boundary_claim": {
+            "free": 59091,
+            "nonfree": 16290
+          },
+          "boundary_mle": {
+            "free": 3190851,
+            "nonfree": 1510266
+          },
+          "claims_absorption": {
+            "free": 1336620,
+            "nonfree": 326400
+          },
+          "fixture_output_checks": {
+            "free": 2296,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 0,
+            "nonfree": 0
+          },
+          "input_canonicality": {
+            "free": 3456,
+            "nonfree": 3455
+          },
+          "residual_mle": {
+            "free": 75958858,
+            "nonfree": 35993914
+          }
+        }
+      },
+      "transitions": 128
+    },
+    {
+      "claims_bytes": {
+        "dense": 3210,
+        "structured": 852
+      },
+      "component_gates": {
+        "dense": {
+          "free": 16232187,
+          "nonfree": 7282679
+        },
+        "structured": {
+          "free": 12668603,
+          "nonfree": 5870774
+        }
+      },
+      "counter_seconds": {
+        "dense": 0.019593146,
+        "structured": 0.014467682
+      },
+      "dimension": 2,
+      "executed": false,
+      "fixture_kind": "hf03_shape",
+      "incoming_cursor": 58,
+      "keccak_permutations": {
+        "dense": {
+          "fixture_cursor": 20,
+          "maximum_any_cursor": 21,
+          "minimum_any_cursor": 20
+        },
+        "structured": {
+          "fixture_cursor": 6,
+          "maximum_any_cursor": 7,
+          "minimum_any_cursor": 6
+        }
+      },
+      "label": "generic_noncommuting-d2-n16",
+      "nonfree_ratio_dense_over_structured": 1.2404972495960498,
+      "padded_words": 64,
+      "stages": {
+        "dense": {
+          "adjoints": {
+            "free": 44910,
+            "nonfree": 13095
+          },
+          "boundary_claim": {
+            "free": 63477,
+            "nonfree": 17808
+          },
+          "boundary_mle": {
+            "free": 1436766,
+            "nonfree": 676521
+          },
+          "claims_absorption": {
+            "free": 1576938,
+            "nonfree": 384000
+          },
+          "fixture_output_checks": {
+            "free": 2286,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 8660272,
+            "nonfree": 4099996
+          },
+          "input_canonicality": {
+            "free": 2880,
+            "nonfree": 2879
+          },
+          "residual_mle": {
+            "free": 4446944,
+            "nonfree": 2088380
+          }
+        },
+        "structured": {
+          "adjoints": {
+            "free": 44910,
+            "nonfree": 13095
+          },
+          "boundary_claim": {
+            "free": 63477,
+            "nonfree": 17808
+          },
+          "boundary_mle": {
+            "free": 2129418,
+            "nonfree": 1007247
+          },
+          "claims_absorption": {
+            "free": 473687,
+            "nonfree": 115200
+          },
+          "fixture_output_checks": {
+            "free": 2310,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 0,
+            "nonfree": 0
+          },
+          "input_canonicality": {
+            "free": 2880,
+            "nonfree": 2879
+          },
+          "residual_mle": {
+            "free": 9954231,
+            "nonfree": 4714545
+          }
+        }
+      },
+      "transitions": 16
+    },
+    {
+      "claims_bytes": {
+        "dense": 786570,
+        "structured": 17844
+      },
+      "component_gates": {
+        "dense": {
+          "free": 3405461210,
+          "nonfree": 1522988915
+        },
+        "structured": {
+          "free": 619699484,
+          "nonfree": 291507746
+        }
+      },
+      "counter_seconds": {
+        "dense": 3.679639086,
+        "structured": 0.627711071
+      },
+      "dimension": 8,
+      "executed": false,
+      "fixture_kind": "hf03_shape",
+      "incoming_cursor": 57,
+      "keccak_permutations": {
+        "dense": {
+          "fixture_cursor": 4683,
+          "maximum_any_cursor": 4683,
+          "minimum_any_cursor": 4682
+        },
+        "structured": {
+          "fixture_cursor": 107,
+          "maximum_any_cursor": 108,
+          "minimum_any_cursor": 107
+        }
+      },
+      "label": "generic_noncommuting-d8-n1024",
+      "nonfree_ratio_dense_over_structured": 5.224522970308994,
+      "padded_words": 16384,
+      "stages": {
+        "dense": {
+          "adjoints": {
+            "free": 914106,
+            "nonfree": 267780
+          },
+          "boundary_claim": {
+            "free": 268818,
+            "nonfree": 75039
+          },
+          "boundary_mle": {
+            "free": 5039994,
+            "nonfree": 2370705
+          },
+          "claims_absorption": {
+            "free": 368941964,
+            "nonfree": 89913600
+          },
+          "fixture_output_checks": {
+            "free": 2310,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 2042441680,
+            "nonfree": 966758878
+          },
+          "input_canonicality": {
+            "free": 9024,
+            "nonfree": 9023
+          },
+          "residual_mle": {
+            "free": 987845624,
+            "nonfree": 463593890
+          }
+        },
+        "structured": {
+          "adjoints": {
+            "free": 914106,
+            "nonfree": 267780
+          },
+          "boundary_claim": {
+            "free": 268818,
+            "nonfree": 75039
+          },
+          "boundary_mle": {
+            "free": 6418368,
+            "nonfree": 3029817
+          },
+          "claims_absorption": {
+            "free": 8403887,
+            "nonfree": 2054400
+          },
+          "fixture_output_checks": {
+            "free": 2325,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 0,
+            "nonfree": 0
+          },
+          "input_canonicality": {
+            "free": 9024,
+            "nonfree": 9023
+          },
+          "residual_mle": {
+            "free": 603685281,
+            "nonfree": 286071687
+          }
+        }
+      },
+      "transitions": 1024
+    },
+    {
+      "claims_bytes": {
+        "dense": 98442,
+        "structured": 3508
+      },
+      "component_gates": {
+        "dense": {
+          "free": 430111736,
+          "nonfree": 192234739
+        },
+        "structured": {
+          "free": 86408436,
+          "nonfree": 40310541
+        }
+      },
+      "counter_seconds": {
+        "dense": 0.472325285,
+        "structured": 0.095053181
+      },
+      "dimension": 8,
+      "executed": false,
+      "fixture_kind": "hf03_shape",
+      "incoming_cursor": 53,
+      "keccak_permutations": {
+        "dense": {
+          "fixture_cursor": 587,
+          "maximum_any_cursor": 587,
+          "minimum_any_cursor": 586
+        },
+        "structured": {
+          "fixture_cursor": 22,
+          "maximum_any_cursor": 22,
+          "minimum_any_cursor": 21
+        }
+      },
+      "label": "generic_noncommuting-d8-n128",
+      "nonfree_ratio_dense_over_structured": 4.768845424327101,
+      "padded_words": 2048,
+      "stages": {
+        "dense": {
+          "adjoints": {
+            "free": 914106,
+            "nonfree": 267780
+          },
+          "boundary_claim": {
+            "free": 268242,
+            "nonfree": 74670
+          },
+          "boundary_mle": {
+            "free": 4321422,
+            "nonfree": 2031879
+          },
+          "claims_absorption": {
+            "free": 46250892,
+            "nonfree": 11270400
+          },
+          "fixture_output_checks": {
+            "free": 2297,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 253445072,
+            "nonfree": 119962718
+          },
+          "input_canonicality": {
+            "free": 8448,
+            "nonfree": 8447
+          },
+          "residual_mle": {
+            "free": 124903554,
+            "nonfree": 58618845
+          }
+        },
+        "structured": {
+          "adjoints": {
+            "free": 914106,
+            "nonfree": 267780
+          },
+          "boundary_claim": {
+            "free": 268242,
+            "nonfree": 74670
+          },
+          "boundary_mle": {
+            "free": 5356935,
+            "nonfree": 2526798
+          },
+          "claims_absorption": {
+            "free": 1735763,
+            "nonfree": 422400
+          },
+          "fixture_output_checks": {
+            "free": 2283,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 0,
+            "nonfree": 0
+          },
+          "input_canonicality": {
+            "free": 8448,
+            "nonfree": 8447
+          },
+          "residual_mle": {
+            "free": 78124942,
+            "nonfree": 37010446
+          }
+        }
+      },
+      "transitions": 128
+    },
+    {
+      "claims_bytes": {
+        "dense": 12426,
+        "structured": 1716
+      },
+      "component_gates": {
+        "dense": {
+          "free": 57252980,
+          "nonfree": 25446809
+        },
+        "structured": {
+          "free": 18482354,
+          "nonfree": 8317886
+        }
+      },
+      "counter_seconds": {
+        "dense": 0.069092808,
+        "structured": 0.026093109
+      },
+      "dimension": 8,
+      "executed": false,
+      "fixture_kind": "hf03_shape",
+      "incoming_cursor": 55,
+      "keccak_permutations": {
+        "dense": {
+          "fixture_cursor": 75,
+          "maximum_any_cursor": 75,
+          "minimum_any_cursor": 74
+        },
+        "structured": {
+          "fixture_cursor": 11,
+          "maximum_any_cursor": 12,
+          "minimum_any_cursor": 11
+        }
+      },
+      "label": "generic_noncommuting-d8-n16",
+      "nonfree_ratio_dense_over_structured": 3.0592880210188023,
+      "padded_words": 256,
+      "stages": {
+        "dense": {
+          "adjoints": {
+            "free": 914106,
+            "nonfree": 267780
+          },
+          "boundary_claim": {
+            "free": 271728,
+            "nonfree": 76179
+          },
+          "boundary_mle": {
+            "free": 3602850,
+            "nonfree": 1693053
+          },
+          "claims_absorption": {
+            "free": 5914508,
+            "nonfree": 1440000
+          },
+          "fixture_output_checks": {
+            "free": 2323,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 29820496,
+            "nonfree": 14113198
+          },
+          "input_canonicality": {
+            "free": 7872,
+            "nonfree": 7871
+          },
+          "residual_mle": {
+            "free": 16721420,
+            "nonfree": 7848728
+          }
+        },
+        "structured": {
+          "adjoints": {
+            "free": 914106,
+            "nonfree": 267780
+          },
+          "boundary_claim": {
+            "free": 271728,
+            "nonfree": 76179
+          },
+          "boundary_mle": {
+            "free": 4295502,
+            "nonfree": 2023779
+          },
+          "claims_absorption": {
+            "free": 872831,
+            "nonfree": 211200
+          },
+          "fixture_output_checks": {
+            "free": 2286,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 0,
+            "nonfree": 0
+          },
+          "input_canonicality": {
+            "free": 7872,
+            "nonfree": 7871
+          },
+          "residual_mle": {
+            "free": 12120315,
+            "nonfree": 5731077
+          }
+        }
+      },
+      "transitions": 16
+    },
+    {
+      "claims_bytes": {
+        "dense": 1573002,
+        "structured": 18996
+      },
+      "component_gates": {
+        "dense": {
+          "free": 6697219725,
+          "nonfree": 2990270788
+        },
+        "structured": {
+          "free": 635949331,
+          "nonfree": 297088379
+        }
+      },
+      "counter_seconds": {
+        "dense": 7.309503352,
+        "structured": 0.698626393
+      },
+      "dimension": 16,
+      "executed": false,
+      "fixture_kind": "hf03_shape",
+      "incoming_cursor": 67,
+      "keccak_permutations": {
+        "dense": {
+          "fixture_cursor": 9364,
+          "maximum_any_cursor": 9365,
+          "minimum_any_cursor": 9364
+        },
+        "structured": {
+          "fixture_cursor": 114,
+          "maximum_any_cursor": 115,
+          "minimum_any_cursor": 114
+        }
+      },
+      "label": "hecke-d16-n1024",
+      "nonfree_ratio_dense_over_structured": 10.065256668959105,
+      "padded_words": 32768,
+      "stages": {
+        "dense": {
+          "adjoints": {
+            "free": 10545333,
+            "nonfree": 2919045
+          },
+          "boundary_claim": {
+            "free": 546540,
+            "nonfree": 152919
+          },
+          "boundary_mle": {
+            "free": 7928106,
+            "nonfree": 3726081
+          },
+          "claims_absorption": {
+            "free": 737726698,
+            "nonfree": 179788800
+          },
+          "fixture_output_checks": {
+            "free": 2301,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 3965840464,
+            "nonfree": 1876987894
+          },
+          "input_canonicality": {
+            "free": 15360,
+            "nonfree": 15359
+          },
+          "residual_mle": {
+            "free": 1974617224,
+            "nonfree": 926680690
+          }
+        },
+        "structured": {
+          "adjoints": {
+            "free": 10545333,
+            "nonfree": 2919045
+          },
+          "boundary_claim": {
+            "free": 546540,
+            "nonfree": 152919
+          },
+          "boundary_mle": {
+            "free": 9306480,
+            "nonfree": 4385193
+          },
+          "claims_absorption": {
+            "free": 8962225,
+            "nonfree": 2188800
+          },
+          "fixture_output_checks": {
+            "free": 2335,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 0,
+            "nonfree": 0
+          },
+          "input_canonicality": {
+            "free": 15360,
+            "nonfree": 15359
+          },
+          "residual_mle": {
+            "free": 606573393,
+            "nonfree": 287427063
+          }
+        }
+      },
+      "transitions": 1024
+    },
+    {
+      "claims_bytes": {
+        "dense": 196746,
+        "structured": 4660
+      },
+      "component_gates": {
+        "dense": {
+          "free": 851988505,
+          "nonfree": 378843552
+        },
+        "structured": {
+          "free": 102659417,
+          "nonfree": 45891906
+        }
+      },
+      "counter_seconds": {
+        "dense": 0.973972673,
+        "structured": 0.155480268
+      },
+      "dimension": 16,
+      "executed": false,
+      "fixture_kind": "hf03_shape",
+      "incoming_cursor": 67,
+      "keccak_permutations": {
+        "dense": {
+          "fixture_cursor": 1172,
+          "maximum_any_cursor": 1173,
+          "minimum_any_cursor": 1172
+        },
+        "structured": {
+          "fixture_cursor": 29,
+          "maximum_any_cursor": 29,
+          "minimum_any_cursor": 28
+        }
+      },
+      "label": "hecke-d16-n128",
+      "nonfree_ratio_dense_over_structured": 8.255127865031364,
+      "padded_words": 4096,
+      "stages": {
+        "dense": {
+          "adjoints": {
+            "free": 10545333,
+            "nonfree": 2919045
+          },
+          "boundary_claim": {
+            "free": 547098,
+            "nonfree": 153282
+          },
+          "boundary_mle": {
+            "free": 7209534,
+            "nonfree": 3387255
+          },
+          "claims_absorption": {
+            "free": 92344554,
+            "nonfree": 22502400
+          },
+          "fixture_output_checks": {
+            "free": 2294,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 492234832,
+            "nonfree": 232966774
+          },
+          "input_canonicality": {
+            "free": 14784,
+            "nonfree": 14783
+          },
+          "residual_mle": {
+            "free": 249092370,
+            "nonfree": 116900013
+          }
+        },
+        "structured": {
+          "adjoints": {
+            "free": 10545333,
+            "nonfree": 2919045
+          },
+          "boundary_claim": {
+            "free": 547098,
+            "nonfree": 153282
+          },
+          "boundary_mle": {
+            "free": 8245047,
+            "nonfree": 3882174
+          },
+          "claims_absorption": {
+            "free": 2294101,
+            "nonfree": 556800
+          },
+          "fixture_output_checks": {
+            "free": 2320,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 0,
+            "nonfree": 0
+          },
+          "input_canonicality": {
+            "free": 14784,
+            "nonfree": 14783
+          },
+          "residual_mle": {
+            "free": 81013054,
+            "nonfree": 38365822
+          }
+        }
+      },
+      "transitions": 128
+    },
+    {
+      "claims_bytes": {
+        "dense": 24714,
+        "structured": 2868
+      },
+      "component_gates": {
+        "dense": {
+          "free": 120400203,
+          "nonfree": 51972220
+        },
+        "structured": {
+          "free": 34739148,
+          "nonfree": 13900073
+        }
+      },
+      "counter_seconds": {
+        "dense": 0.179754498,
+        "structured": 0.085097139
+      },
+      "dimension": 16,
+      "executed": false,
+      "fixture_kind": "hf03_shape",
+      "incoming_cursor": 71,
+      "keccak_permutations": {
+        "dense": {
+          "fixture_cursor": 148,
+          "maximum_any_cursor": 149,
+          "minimum_any_cursor": 148
+        },
+        "structured": {
+          "fixture_cursor": 18,
+          "maximum_any_cursor": 19,
+          "minimum_any_cursor": 18
+        }
+      },
+      "label": "hecke-d16-n16",
+      "nonfree_ratio_dense_over_structured": 3.7389889966764924,
+      "padded_words": 512,
+      "stages": {
+        "dense": {
+          "adjoints": {
+            "free": 10545333,
+            "nonfree": 2919045
+          },
+          "boundary_claim": {
+            "free": 556398,
+            "nonfree": 155613
+          },
+          "boundary_mle": {
+            "free": 6490962,
+            "nonfree": 3048429
+          },
+          "claims_absorption": {
+            "free": 11671786,
+            "nonfree": 2841600
+          },
+          "fixture_output_checks": {
+            "free": 2279,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 58034128,
+            "nonfree": 27464134
+          },
+          "input_canonicality": {
+            "free": 14208,
+            "nonfree": 14207
+          },
+          "residual_mle": {
+            "free": 33087388,
+            "nonfree": 15529192
+          }
+        },
+        "structured": {
+          "adjoints": {
+            "free": 10545333,
+            "nonfree": 2919045
+          },
+          "boundary_claim": {
+            "free": 556398,
+            "nonfree": 155613
+          },
+          "boundary_mle": {
+            "free": 7183614,
+            "nonfree": 3379155
+          },
+          "claims_absorption": {
+            "free": 1431168,
+            "nonfree": 345600
+          },
+          "fixture_output_checks": {
+            "free": 2262,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 0,
+            "nonfree": 0
+          },
+          "input_canonicality": {
+            "free": 14208,
+            "nonfree": 14207
+          },
+          "residual_mle": {
+            "free": 15008427,
+            "nonfree": 7086453
+          }
+        }
+      },
+      "transitions": 16
+    },
+    {
+      "claims_bytes": {
+        "dense": 196746,
+        "structured": 16980
+      },
+      "component_gates": {
+        "dense": {
+          "free": 942994323,
+          "nonfree": 424261394
+        },
+        "structured": {
+          "free": 613903320,
+          "nonfree": 289065755
+        }
+      },
+      "counter_seconds": {
+        "dense": 1.006399589,
+        "structured": 0.628225142
+      },
+      "dimension": 2,
+      "executed": false,
+      "fixture_kind": "hf03_shape",
+      "incoming_cursor": 101,
+      "keccak_permutations": {
+        "dense": {
+          "fixture_cursor": 1172,
+          "maximum_any_cursor": 1173,
+          "minimum_any_cursor": 1172
+        },
+        "structured": {
+          "fixture_cursor": 102,
+          "maximum_any_cursor": 103,
+          "minimum_any_cursor": 102
+        }
+      },
+      "label": "hecke-d2-n1024",
+      "nonfree_ratio_dense_over_structured": 1.4676985656775567,
+      "padded_words": 4096,
+      "stages": {
+        "dense": {
+          "adjoints": {
+            "free": 64848,
+            "nonfree": 18597
+          },
+          "boundary_claim": {
+            "free": 58215,
+            "nonfree": 16287
+          },
+          "boundary_mle": {
+            "free": 2873910,
+            "nonfree": 1354173
+          },
+          "claims_absorption": {
+            "free": 92333802,
+            "nonfree": 22502400
+          },
+          "fixture_output_checks": {
+            "free": 2309,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 599892592,
+            "nonfree": 284087116
+          },
+          "input_canonicality": {
+            "free": 4032,
+            "nonfree": 4031
+          },
+          "residual_mle": {
+            "free": 247766924,
+            "nonfree": 116278790
+          }
+        },
+        "structured": {
+          "adjoints": {
+            "free": 64848,
+            "nonfree": 18597
+          },
+          "boundary_claim": {
+            "free": 58215,
+            "nonfree": 16287
+          },
+          "boundary_mle": {
+            "free": 4252284,
+            "nonfree": 2013285
+          },
+          "claims_absorption": {
+            "free": 8004744,
+            "nonfree": 1958400
+          },
+          "fixture_output_checks": {
+            "free": 2325,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 0,
+            "nonfree": 0
+          },
+          "input_canonicality": {
+            "free": 4032,
+            "nonfree": 4031
+          },
+          "residual_mle": {
+            "free": 601519197,
+            "nonfree": 285055155
+          }
+        }
+      },
+      "transitions": 1024
+    },
+    {
+      "claims_bytes": {
+        "dense": 24714,
+        "structured": 2644
+      },
+      "component_gates": {
+        "dense": {
+          "free": 120061425,
+          "nonfree": 54013885
+        },
+        "structured": {
+          "free": 80616688,
+          "nonfree": 37869873
+        }
+      },
+      "counter_seconds": {
+        "dense": 0.131144977,
+        "structured": 0.083382442
+      },
+      "dimension": 2,
+      "executed": false,
+      "fixture_kind": "hf03_shape",
+      "incoming_cursor": 100,
+      "keccak_permutations": {
+        "dense": {
+          "fixture_cursor": 148,
+          "maximum_any_cursor": 149,
+          "minimum_any_cursor": 148
+        },
+        "structured": {
+          "fixture_cursor": 17,
+          "maximum_any_cursor": 17,
+          "minimum_any_cursor": 16
+        }
+      },
+      "label": "hecke-d2-n128",
+      "nonfree_ratio_dense_over_structured": 1.4263022482277667,
+      "padded_words": 512,
+      "stages": {
+        "dense": {
+          "adjoints": {
+            "free": 64848,
+            "nonfree": 18597
+          },
+          "boundary_claim": {
+            "free": 62055,
+            "nonfree": 17241
+          },
+          "boundary_mle": {
+            "free": 2155338,
+            "nonfree": 1015347
+          },
+          "claims_absorption": {
+            "free": 11661034,
+            "nonfree": 2841600
+          },
+          "fixture_output_checks": {
+            "free": 2322,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 74352752,
+            "nonfree": 35209676
+          },
+          "input_canonicality": {
+            "free": 3456,
+            "nonfree": 3455
+          },
+          "residual_mle": {
+            "free": 31761942,
+            "nonfree": 14907969
+          }
+        },
+        "structured": {
+          "adjoints": {
+            "free": 64848,
+            "nonfree": 18597
+          },
+          "boundary_claim": {
+            "free": 62055,
+            "nonfree": 17241
+          },
+          "boundary_mle": {
+            "free": 3190851,
+            "nonfree": 1510266
+          },
+          "claims_absorption": {
+            "free": 1336620,
+            "nonfree": 326400
+          },
+          "fixture_output_checks": {
+            "free": 2273,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 0,
+            "nonfree": 0
+          },
+          "input_canonicality": {
+            "free": 3456,
+            "nonfree": 3455
+          },
+          "residual_mle": {
+            "free": 75958858,
+            "nonfree": 35993914
+          }
+        }
+      },
+      "transitions": 128
+    },
+    {
+      "claims_bytes": {
+        "dense": 3210,
+        "structured": 852
+      },
+      "component_gates": {
+        "dense": {
+          "free": 16248387,
+          "nonfree": 7287038
+        },
+        "structured": {
+          "free": 12684803,
+          "nonfree": 5875133
+        }
+      },
+      "counter_seconds": {
+        "dense": 0.020122461,
+        "structured": 0.014901858
+      },
+      "dimension": 2,
+      "executed": false,
+      "fixture_kind": "hf03_shape",
+      "incoming_cursor": 98,
+      "keccak_permutations": {
+        "dense": {
+          "fixture_cursor": 20,
+          "maximum_any_cursor": 21,
+          "minimum_any_cursor": 20
+        },
+        "structured": {
+          "fixture_cursor": 6,
+          "maximum_any_cursor": 7,
+          "minimum_any_cursor": 6
+        }
+      },
+      "label": "hecke-d2-n16",
+      "nonfree_ratio_dense_over_structured": 1.2403188149102327,
+      "padded_words": 64,
+      "stages": {
+        "dense": {
+          "adjoints": {
+            "free": 64848,
+            "nonfree": 18597
+          },
+          "boundary_claim": {
+            "free": 59739,
+            "nonfree": 16665
+          },
+          "boundary_mle": {
+            "free": 1436766,
+            "nonfree": 676521
+          },
+          "claims_absorption": {
+            "free": 1576938,
+            "nonfree": 384000
+          },
+          "fixture_output_checks": {
+            "free": 2280,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 8660272,
+            "nonfree": 4099996
+          },
+          "input_canonicality": {
+            "free": 2880,
+            "nonfree": 2879
+          },
+          "residual_mle": {
+            "free": 4446944,
+            "nonfree": 2088380
+          }
+        },
+        "structured": {
+          "adjoints": {
+            "free": 64848,
+            "nonfree": 18597
+          },
+          "boundary_claim": {
+            "free": 59739,
+            "nonfree": 16665
+          },
+          "boundary_mle": {
+            "free": 2129418,
+            "nonfree": 1007247
+          },
+          "claims_absorption": {
+            "free": 473687,
+            "nonfree": 115200
+          },
+          "fixture_output_checks": {
+            "free": 2314,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 0,
+            "nonfree": 0
+          },
+          "input_canonicality": {
+            "free": 2880,
+            "nonfree": 2879
+          },
+          "residual_mle": {
+            "free": 9954231,
+            "nonfree": 4714545
+          }
+        }
+      },
+      "transitions": 16
+    },
+    {
+      "claims_bytes": {
+        "dense": 786570,
+        "structured": 17844
+      },
+      "component_gates": {
+        "dense": {
+          "free": 3406801073,
+          "nonfree": 1523349980
+        },
+        "structured": {
+          "free": 621039347,
+          "nonfree": 291868811
+        }
+      },
+      "counter_seconds": {
+        "dense": 3.684468943,
+        "structured": 0.631565569
+      },
+      "dimension": 8,
+      "executed": false,
+      "fixture_kind": "hf03_shape",
+      "incoming_cursor": 96,
+      "keccak_permutations": {
+        "dense": {
+          "fixture_cursor": 4683,
+          "maximum_any_cursor": 4683,
+          "minimum_any_cursor": 4682
+        },
+        "structured": {
+          "fixture_cursor": 107,
+          "maximum_any_cursor": 108,
+          "minimum_any_cursor": 107
+        }
+      },
+      "label": "hecke-d8-n1024",
+      "nonfree_ratio_dense_over_structured": 5.219296898427424,
+      "padded_words": 16384,
+      "stages": {
+        "dense": {
+          "adjoints": {
+            "free": 2245629,
+            "nonfree": 626550
+          },
+          "boundary_claim": {
+            "free": 277158,
+            "nonfree": 77334
+          },
+          "boundary_mle": {
+            "free": 5039994,
+            "nonfree": 2370705
+          },
+          "claims_absorption": {
+            "free": 368941964,
+            "nonfree": 89913600
+          },
+          "fixture_output_checks": {
+            "free": 2289,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 2042441680,
+            "nonfree": 966758878
+          },
+          "input_canonicality": {
+            "free": 9024,
+            "nonfree": 9023
+          },
+          "residual_mle": {
+            "free": 987845624,
+            "nonfree": 463593890
+          }
+        },
+        "structured": {
+          "adjoints": {
+            "free": 2245629,
+            "nonfree": 626550
+          },
+          "boundary_claim": {
+            "free": 277158,
+            "nonfree": 77334
+          },
+          "boundary_mle": {
+            "free": 6418368,
+            "nonfree": 3029817
+          },
+          "claims_absorption": {
+            "free": 8403887,
+            "nonfree": 2054400
+          },
+          "fixture_output_checks": {
+            "free": 2299,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 0,
+            "nonfree": 0
+          },
+          "input_canonicality": {
+            "free": 9024,
+            "nonfree": 9023
+          },
+          "residual_mle": {
+            "free": 603685281,
+            "nonfree": 286071687
+          }
+        }
+      },
+      "transitions": 1024
+    },
+    {
+      "claims_bytes": {
+        "dense": 98442,
+        "structured": 3508
+      },
+      "component_gates": {
+        "dense": {
+          "free": 431439263,
+          "nonfree": 192592726
+        },
+        "structured": {
+          "free": 87735963,
+          "nonfree": 40668528
+        }
+      },
+      "counter_seconds": {
+        "dense": 0.476030165,
+        "structured": 0.102237194
+      },
+      "dimension": 8,
+      "executed": false,
+      "fixture_kind": "hf03_shape",
+      "incoming_cursor": 93,
+      "keccak_permutations": {
+        "dense": {
+          "fixture_cursor": 587,
+          "maximum_any_cursor": 587,
+          "minimum_any_cursor": 586
+        },
+        "structured": {
+          "fixture_cursor": 22,
+          "maximum_any_cursor": 22,
+          "minimum_any_cursor": 21
+        }
+      },
+      "label": "hecke-d8-n128",
+      "nonfree_ratio_dense_over_structured": 4.735669950975359,
+      "padded_words": 2048,
+      "stages": {
+        "dense": {
+          "adjoints": {
+            "free": 2245629,
+            "nonfree": 626550
+          },
+          "boundary_claim": {
+            "free": 264246,
+            "nonfree": 73887
+          },
+          "boundary_mle": {
+            "free": 4321422,
+            "nonfree": 2031879
+          },
+          "claims_absorption": {
+            "free": 46250892,
+            "nonfree": 11270400
+          },
+          "fixture_output_checks": {
+            "free": 2293,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 253445072,
+            "nonfree": 119962718
+          },
+          "input_canonicality": {
+            "free": 8448,
+            "nonfree": 8447
+          },
+          "residual_mle": {
+            "free": 124903554,
+            "nonfree": 58618845
+          }
+        },
+        "structured": {
+          "adjoints": {
+            "free": 2245629,
+            "nonfree": 626550
+          },
+          "boundary_claim": {
+            "free": 264246,
+            "nonfree": 73887
+          },
+          "boundary_mle": {
+            "free": 5356935,
+            "nonfree": 2526798
+          },
+          "claims_absorption": {
+            "free": 1735763,
+            "nonfree": 422400
+          },
+          "fixture_output_checks": {
+            "free": 2332,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 0,
+            "nonfree": 0
+          },
+          "input_canonicality": {
+            "free": 8448,
+            "nonfree": 8447
+          },
+          "residual_mle": {
+            "free": 78124942,
+            "nonfree": 37010446
+          }
+        }
+      },
+      "transitions": 128
+    },
+    {
+      "claims_bytes": {
+        "dense": 12426,
+        "structured": 1716
+      },
+      "component_gates": {
+        "dense": {
+          "free": 58582901,
+          "nonfree": 25805180
+        },
+        "structured": {
+          "free": 19812275,
+          "nonfree": 8676257
+        }
+      },
+      "counter_seconds": {
+        "dense": 0.07741029,
+        "structured": 0.034281784
+      },
+      "dimension": 8,
+      "executed": false,
+      "fixture_kind": "hf03_shape",
+      "incoming_cursor": 94,
+      "keccak_permutations": {
+        "dense": {
+          "fixture_cursor": 75,
+          "maximum_any_cursor": 75,
+          "minimum_any_cursor": 74
+        },
+        "structured": {
+          "fixture_cursor": 11,
+          "maximum_any_cursor": 12,
+          "minimum_any_cursor": 11
+        }
+      },
+      "label": "hecke-d8-n16",
+      "nonfree_ratio_dense_over_structured": 2.974229555440785,
+      "padded_words": 256,
+      "stages": {
+        "dense": {
+          "adjoints": {
+            "free": 2245629,
+            "nonfree": 626550
+          },
+          "boundary_claim": {
+            "free": 270126,
+            "nonfree": 75780
+          },
+          "boundary_mle": {
+            "free": 3602850,
+            "nonfree": 1693053
+          },
+          "claims_absorption": {
+            "free": 5914508,
+            "nonfree": 1440000
+          },
+          "fixture_output_checks": {
+            "free": 2329,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 29820496,
+            "nonfree": 14113198
+          },
+          "input_canonicality": {
+            "free": 7872,
+            "nonfree": 7871
+          },
+          "residual_mle": {
+            "free": 16721420,
+            "nonfree": 7848728
+          }
+        },
+        "structured": {
+          "adjoints": {
+            "free": 2245629,
+            "nonfree": 626550
+          },
+          "boundary_claim": {
+            "free": 270126,
+            "nonfree": 75780
+          },
+          "boundary_mle": {
+            "free": 4295502,
+            "nonfree": 2023779
+          },
+          "claims_absorption": {
+            "free": 872831,
+            "nonfree": 211200
+          },
+          "fixture_output_checks": {
+            "free": 2339,
+            "nonfree": 1536
+          },
+          "form_construction": {
+            "free": 0,
+            "nonfree": 0
+          },
+          "input_canonicality": {
+            "free": 7872,
+            "nonfree": 7871
+          },
+          "residual_mle": {
+            "free": 12120315,
+            "nonfree": 5731077
+          }
+        }
+      },
+      "transitions": 16
+    }
+  ],
+  "schema": "heckefolds.hf04.circuit-summary.v1",
+  "source_commit": "dcd6606426675985fd5faeedbf8a4d298049cadc",
+  "structured_lower_nonfree_shapes": 27,
+  "workflow_run_id": 48689766704
+}

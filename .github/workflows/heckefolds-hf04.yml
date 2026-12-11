@@ -26,12 +26,15 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s research/heckefolds/hf04 -p 'test_*.py' -v
-      - name: Check recorded artifact and bundle when present
+      - name: Check recorded artifact and bundle
         run: |
-          if test -f research/heckefolds/hf04/recorded_run.json; then
-            python -m research.heckefolds.hf04.verify_recorded_run --check-summary research/heckefolds/hf04/circuit_summary.json
-            python -m research.heckefolds.hf04.package_bundle --check
-          fi
+          python -m research.heckefolds.hf04.verify_recorded_run --check-summary research/heckefolds/hf04/circuit_summary.json
+          python -m research.heckefolds.hf04.package_bundle --check
+      - name: Verify source and bundle digests
+        working-directory: research/heckefolds/hf04
+        run: |
+          sha256sum -c SHA256SUMS
+          sha256sum -c hf04-bundle.sha256
 
   circuit-components:
     runs-on: ubuntu-latest
@@ -63,12 +66,10 @@ jobs:
           python -m research.heckefolds.hf04.run_suite
           --binary research/heckefolds/hf04/circuit_adapter/target/release/heckefolds-circuit-hf04
           --requests /tmp/hf04-requests --output /tmp/hf04-results
-      - name: Reproduce recorded circuit counts when present
+      - name: Reproduce recorded circuit counts
         run: |
-          if test -f research/heckefolds/hf04/recorded_run.json; then
-            python -m research.heckefolds.hf04.verify_recorded_run --check-summary research/heckefolds/hf04/circuit_summary.json --extract /tmp/hf04-recorded
-            python -m research.heckefolds.hf04.verify_recorded_run --compare-results /tmp/hf04-results
-          fi
+          python -m research.heckefolds.hf04.verify_recorded_run --check-summary research/heckefolds/hf04/circuit_summary.json --extract /tmp/hf04-recorded
+          python -m research.heckefolds.hf04.verify_recorded_run --compare-results /tmp/hf04-results
       - uses: actions/upload-artifact@v4
         if: always()
         with:

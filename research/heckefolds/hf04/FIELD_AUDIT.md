@@ -157,9 +157,12 @@ arithmetic checks passed on 10,100 unsigned reductions and 2,000 random cubic
 products. The nonresidue check gave
 `2^((p-1)/3) mod p = 2^32-1`, which differs from one.
 
-The native Rust test and execution status belongs to the recorded CI receipt.
-The local analysis host has no Rust toolchain; this document does not certify
-those native results before the receipt exists.
+The measured [CI run 48689766704](https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48689766704)
+passed all 15 Rust tests, including the eight field groups, the output-alias
+regression, and the fixed-circuit malformed-input test. Its 32 paired fixtures
+include ten executed query circuits with exact output and count agreement.
+The local analysis host used the independent Python references; Rust execution
+ran in CI at source `dcd6606426675985fd5faeedbf8a4d298049cadc`.
 
 Dynamic transcript challenges retain their input wires even when a particular
 fixture supplies zero. Public matrices, the schedule, recurrence coefficients,

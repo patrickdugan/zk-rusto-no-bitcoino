@@ -3,7 +3,7 @@ from hashlib import sha256
 import unittest
 
 from research.heckefolds.hf04.prepare_requests import execution_requests, json_bytes
-from research.heckefolds.hf04.run_suite import COMPILER_PIN, WHIR_PIN, STAGES, validate_receipt
+from research.heckefolds.hf04.run_suite import COMPILER_PIN, WHIR_PIN, STAGES, require_controlled_rejection, validate_receipt
 
 
 class ReceiptContractTests(unittest.TestCase):
@@ -16,7 +16,11 @@ class ReceiptContractTests(unittest.TestCase):
             "label": self.request["statement"]["label"], "dimension": 2,
             "transitions": 3, "padded_words": 16, "active_operator_count": 2,
             "compiler_pin": COMPILER_PIN, "whir_semantics_pin": WHIR_PIN,
-            "native_reference_checked": True, "arms": {},
+            "native_reference_checked": True, "arms": {}, "fixture_kind": "execution_fixture",
+            "dynamic_input_bits": 4096, "canonical_field_input_limbs": 39,
+            "transcript": {"algorithm": "TurboSHAKE128", "rate_bytes": 168, "rounds": 12,
+                           "domain_byte": 31, "squeeze_bytes": 120, "state_input_bytes": 200,
+                           "incoming_cursor": 167, "challenge_field_reduction_included": False},
         }
         for mode in ("dense", "structured"):
             self.receipt["arms"][mode] = {
@@ -30,6 +34,13 @@ class ReceiptContractTests(unittest.TestCase):
 
     def test_valid_contract(self):
         self.assertIs(validate_receipt(self.payload, self.receipt), self.receipt)
+
+    def test_rejections_require_controlled_errors(self):
+        require_controlled_rejection(1, "HF04 error: rejected fixture")
+        for code, message in ((0, ""), (101, "panicked"), (-11, "segmentation fault"),
+                              (True, "HF04 error: rejected"), (1, "unrelated failure")):
+            with self.assertRaises(ValueError):
+                require_controlled_rejection(code, message)
 
     def test_modes_and_stage_counts_are_bound(self):
         for mutate in (
@@ -52,6 +63,9 @@ class ReceiptContractTests(unittest.TestCase):
             lambda x: x.__setitem__("request_sha256", "00"*32),
             lambda x: x.__setitem__("native_reference_checked", False),
             lambda x: x.__setitem__("padded_words", 32),
+            lambda x: x.__setitem__("dynamic_input_bits", 4095),
+            lambda x: x["transcript"].__setitem__("incoming_cursor", 0),
+            lambda x: x["transcript"].__setitem__("challenge_field_reduction_included", True),
         ):
             item = deepcopy(self.receipt)
             mutate(item)

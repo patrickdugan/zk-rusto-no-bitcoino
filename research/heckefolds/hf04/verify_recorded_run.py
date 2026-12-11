@@ -7,24 +7,38 @@ from pathlib import Path, PurePosixPath
 import zipfile
 
 from research.heckefolds.hf04.prepare_requests import json_bytes, requests
-from research.heckefolds.hf04.run_suite import semantic_receipt, validate_receipt
+from research.heckefolds.hf04.run_suite import require_controlled_rejection, semantic_receipt, validate_receipt
 
 
 LAB = Path(__file__).resolve().parent
+MAX_ARCHIVE_MEMBERS = 256
+MAX_UNCOMPRESSED_BYTES = 64*1024*1024
 
 
-def read_artifact(metadata):
+def read_artifact(metadata, lab=LAB):
     artifact = metadata["artifact"]
-    path = LAB / artifact["file"]
+    name = artifact["file"]
+    if not isinstance(name, str) or not name or Path(name).name != name or "\\" in name:
+        raise ValueError("artifact filename must be a basename")
+    path = lab / name
+    if path.stat().st_size > 16*1024*1024:
+        raise ValueError("compressed artifact exceeds the bounded format")
     raw = path.read_bytes()
     if len(raw) != artifact["bytes"] or sha256(raw).hexdigest() != artifact["sha256"]:
         raise ValueError("recorded Actions artifact length or SHA256 mismatch")
     files = {}
     with zipfile.ZipFile(path) as archive:
-        for info in archive.infolist():
+        infos = archive.infolist()
+        if len(infos) > MAX_ARCHIVE_MEMBERS or sum(info.file_size for info in infos) > MAX_UNCOMPRESSED_BYTES:
+            raise ValueError("artifact aggregate size or member count exceeds bound")
+        normalized_names = set()
+        for info in infos:
             member = PurePosixPath(info.filename)
-            if member.is_absolute() or ".." in member.parts or "\\" in info.filename:
+            spelling = info.filename.rstrip("/") if info.is_dir() else info.filename
+            if (not spelling or member.is_absolute() or ".." in member.parts or "\\" in info.filename
+                    or member.as_posix() != spelling or member.as_posix() in normalized_names):
                 raise ValueError("unsafe artifact member path")
+            normalized_names.add(member.as_posix())
             if info.is_dir():
                 continue
             if info.filename in files or info.file_size > 32*1024*1024:
@@ -33,9 +47,9 @@ def read_artifact(metadata):
     return files
 
 
-def summarize(metadata, files, regenerate=True):
+def summarize(metadata, files):
     expected_requests = {request["statement"]["label"]+".json": json_bytes(request)
-                         for request in requests()} if regenerate else None
+                         for request in requests()}
     request_prefix = metadata["paths"]["requests"].rstrip("/") + "/"
     receipt_prefix = metadata["paths"]["results"].rstrip("/") + "/"
     index = json.loads(files[request_prefix + "index.json"])
@@ -45,7 +59,7 @@ def summarize(metadata, files, regenerate=True):
     if len(index) != 32 or len(suite["entries"]) != 32:
         raise ValueError("expected 27 registered shapes and five execution fixtures")
     names = {entry["file"] for entry in index}
-    if len(names) != 32 or (expected_requests is not None and names != set(expected_requests)):
+    if len(names) != 32 or names != set(expected_requests):
         raise ValueError("registered request set differs")
     pairs = {entry["request"]: entry for entry in suite["entries"]}
     if set(pairs) != names:
@@ -58,7 +72,7 @@ def summarize(metadata, files, regenerate=True):
         payload = files[request_prefix + name]
         if sha256(payload).hexdigest() != entry["sha256"]:
             raise ValueError("request index checksum differs")
-        if expected_requests is not None and payload != expected_requests[name]:
+        if payload != expected_requests[name]:
             raise ValueError("recorded input differs from independently regenerated request")
         request = json.loads(payload)
         pair = pairs[name]
@@ -100,11 +114,13 @@ def summarize(metadata, files, regenerate=True):
                           "invalid_cursor", "noncanonical_challenge", "changed_retained_state"}
     if {case["case"] for case in negatives} != expected_negatives or len(negatives) != 9:
         raise ValueError("component harness rejection set differs")
-    if any(type(case["exit_code"]) is not int or case["exit_code"] == 0 for case in negatives):
-        raise ValueError("a registered harness rejection succeeded")
+    for case in negatives:
+        require_controlled_rejection(case["exit_code"], case["stderr"])
     lock = files[metadata["paths"]["cargo_lock"]]
     if sha256(lock).hexdigest() != metadata["cargo_lock_sha256"]:
         raise ValueError("pinned dependency lock differs")
+    if lock != (LAB/"circuit_adapter/Cargo.lock").read_bytes():
+        raise ValueError("published Cargo.lock differs from the measured dependency lock")
     grid = [row for row in rows if row["fixture_kind"] == "hf03_shape"]
     return {"schema": "heckefolds.hf04.circuit-summary.v1", "source_commit": metadata["source_commit"],
             "workflow_run_id": metadata["workflow_run_id"], "artifact_sha256": metadata["artifact"]["sha256"],
@@ -127,7 +143,7 @@ def main():
     args = parser.parse_args()
     metadata = json.loads((LAB/"recorded_run.json").read_text())
     files = read_artifact(metadata)
-    summary = summarize(metadata, files, regenerate=not bool(args.compare_results))
+    summary = summarize(metadata, files)
     if args.check_summary and args.check_summary.read_bytes() != json_bytes(summary):
         raise SystemExit("HF-04 recorded summary differs")
     if args.write_summary:
