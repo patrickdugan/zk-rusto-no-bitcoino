@@ -8,5 +8,5 @@
   "node_version": "v22.16.0",
   "rust_version": "1.100.1",
   "python_version": "3.12.3",
-  "execution_policy": "Single candidate executed uncontended at a time under RAYON_NUM_THREADS=4 with fresh OsRng seeds per trial."
+  "execution_policy": "Single candidate executed uncontended at a time under RAYON_NUM_THREADS=4 with fresh OsRng seeds per trial; temporary .ct files buffered in /dev/shm tmpfs and removed after each trial."
 }
