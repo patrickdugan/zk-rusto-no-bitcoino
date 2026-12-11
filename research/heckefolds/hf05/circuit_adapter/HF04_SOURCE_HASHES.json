@@ -1,0 +1,47 @@
+{
+  "files": [
+    {
+      "path": "research/heckefolds/hf04/circuit_adapter/src/field.rs",
+      "reuse": "path_module",
+      "sha256": "8900d40c4e9a2324e1a3701e79dd2e1e959ee22c6354c4acdc82f3754a359b3e"
+    },
+    {
+      "path": "research/heckefolds/hf04/circuit_adapter/src/gates.rs",
+      "reuse": "path_module",
+      "sha256": "de7f0ffeef84e99608c5bb447ef67044faf05973a9322c2a0f15b0056ead34c9"
+    },
+    {
+      "path": "research/heckefolds/hf04/circuit_adapter/src/harness.rs",
+      "reuse": "path_module",
+      "sha256": "377a319d4c266749c158a84423405de7012c1910e8fc2de3478141fa60dd1a12"
+    },
+    {
+      "path": "research/heckefolds/hf04/circuit_adapter/src/query.rs",
+      "reuse": "frozen_baseline_path_module_and_adapted_compact_copy",
+      "sha256": "af0e39d071879544f1bbbddf178587c83ec32e715bdf0ca2c12d62a00175c634"
+    },
+    {
+      "path": "research/heckefolds/hf04/circuit_adapter/src/transcript.rs",
+      "reuse": "path_module",
+      "sha256": "6cc361c034c117a927312c83780aa863265905fe8458e7404f7fb6441db2aff2"
+    },
+    {
+      "path": "research/heckefolds/hf04/circuit_adapter/src/model.rs",
+      "reuse": "bounded_parser_adapted_copy",
+      "sha256": "df9b63a1277967568a6129b0ac88132b4452e03629a460565551df3842f6739f"
+    },
+    {
+      "path": "research/heckefolds/hf04/circuit_adapter/Cargo.toml",
+      "reuse": "same_dependency_graph_with_new_package_name",
+      "sha256": "c0fdaabd9b5c9d7afe2e36175c629f2b3c0d325e3926ac5c2312995d724f2bbc"
+    },
+    {
+      "path": "research/heckefolds/hf04/circuit_adapter/Cargo.lock",
+      "reuse": "same_dependency_graph_with_new_package_name",
+      "sha256": "ca181ad0784eaa47e9bf70587f3bce3b011ff7f08075ef5b6238912151444f9d"
+    }
+  ],
+  "measured_hf04_commit": "dcd6606426675985fd5faeedbf8a4d298049cadc",
+  "schema": "heckefolds.hf05.frozen-sources.v1",
+  "source_commit": "3feb6e169a5d3d75642662e254ad9e8b30d4a442"
+}

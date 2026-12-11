@@ -1,0 +1,77 @@
+name: HeckeFolds HF-07
+
+on:
+  pull_request:
+    paths:
+      - 'research/heckefolds/**'
+      - '.github/workflows/heckefolds-hf07.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s research/heckefolds/hf07 -p 'test_*.py' -v
+      - name: Verify recorded artifact and deterministic bundle
+        run: |
+          python -m research.heckefolds.hf07.verify_recorded_run --check-summary research/heckefolds/hf07/circuit_summary.json
+          python -m research.heckefolds.hf07.package_bundle --check
+      - name: Verify source and bundle digests
+        working-directory: research/heckefolds/hf07
+        run: |
+          sha256sum -c SHA256SUMS
+          sha256sum -c hf07-bundle.sha256
+
+  circuit-components:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CARGO_TERM_COLOR: never
+      RAYON_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.100.1'
+      - name: Record environment
+        run: |
+          rustc -Vv > /tmp/hf07-environment.txt
+          uname -a >> /tmp/hf07-environment.txt
+          cat /etc/os-release >> /tmp/hf07-environment.txt
+      - name: Build independent-factor adapter
+        run: cargo build --locked --release --manifest-path research/heckefolds/hf07/circuit_adapter/Cargo.toml
+      - name: Execute primitive circuits and mixed-factor tests
+        run: cargo test --locked --release --manifest-path research/heckefolds/hf07/circuit_adapter/Cargo.toml
+      - name: Prepare registered component inputs
+        run: python -m research.heckefolds.hf07.prepare_requests --output-dir /tmp/hf07-requests
+      - name: Count eight arms, execute bounded circuits, and verify public planning
+        run: >-
+          python -m research.heckefolds.hf07.run_suite
+          --binary research/heckefolds/hf07/circuit_adapter/target/release/heckefolds-circuit-hf07
+          --requests /tmp/hf07-requests --output /tmp/hf07-results
+      - name: Reproduce every recorded circuit and public plan
+        run: >-
+          python -m research.heckefolds.hf07.verify_recorded_run
+          --check-summary research/heckefolds/hf07/circuit_summary.json
+          --compare-results /tmp/hf07-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hf07-circuit-components
+          path: |
+            /tmp/hf07-results
+            /tmp/hf07-requests
+            /tmp/hf07-environment.txt
+            research/heckefolds/hf07/circuit_adapter/Cargo.lock
+          if-no-files-found: warn

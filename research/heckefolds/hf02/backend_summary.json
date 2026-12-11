@@ -1,0 +1,1053 @@
+{
+  "artifact_bytes": 393289,
+  "artifact_id": 16470132448,
+  "artifact_sha256": "747b403f231d1cb11a18fc6e812116585a1cff349d8d65445dab37921b25dda4",
+  "environment": {
+    "LLVM": "23.1.5",
+    "RAYON_NUM_THREADS": 1,
+    "runner": "Ubuntu 26.04.1",
+    "rustc": "1.100.1 (20ddd0171 2026-11-25)",
+    "target": "x86_64-unknown-linux-gnu"
+  },
+  "honest_accepts": 12,
+  "native_replay_status": "requires the pinned Rust adapter; this script checks provenance and bytes",
+  "negative_rejections": 72,
+  "proof_payload_hash_checks": 24,
+  "receipts": [
+    {
+      "all_negative_tests_rejected": true,
+      "backend": {
+        "base_field_modulus": "18446744069414584321",
+        "challenge_extension_degree": 3,
+        "commit": "6f8c499e64d004a9cff98f25e904939f96842780",
+        "decoding_regime": "Johnson",
+        "folds": [
+          2,
+          2
+        ],
+        "hash": "BLAKE3",
+        "log_inverse_rate": 1,
+        "mode": "Standard",
+        "pow_bits": 0,
+        "repository": "https://github.com/worldfnd/whir",
+        "requested_bits_per_checked_step": 128,
+        "rounds": 3
+      },
+      "backend_hash_invocations": {
+        "prover": 1148,
+        "scope": "upstream HASH_COUNTER; excludes transcript sponge and statement SHA256",
+        "verifier": 1117
+      },
+      "honest": {
+        "boundary_matches": true,
+        "residual_is_zero": true,
+        "verifier_outcome": "accepted"
+      },
+      "invalid_trace_residual_is_zero": false,
+      "label": "generic_commuting-d2-n128",
+      "negative_tests": {
+        "changed_public_operator": "rejected",
+        "changed_public_terminal": "rejected",
+        "invalid_trace_actual_opening_verified_against_zero": "rejected",
+        "modified_commitment_byte": "rejected",
+        "trailing_hint_byte": "rejected",
+        "trailing_transcript_byte": "rejected"
+      },
+      "proof": {
+        "hint_bytes": 38344,
+        "hints_file": "generic_commuting-d2-n128.hints.bin",
+        "hints_sha256": "bbdb48e6155809bf4f8e98a1be21e5f08b0d5eaafe9081c10f07d9020d15c422",
+        "narg_bytes": 824,
+        "narg_file": "generic_commuting-d2-n128.narg.bin",
+        "narg_sha256": "c9aafc33f5d5b5227be0a3e6e708d4f19120605ad3d5ad663aef4907a98ac51d",
+        "total_bytes": 39168
+      },
+      "queries": {
+        "adjoint_matrix_vector_products": 2,
+        "boundary_claim_count": 1,
+        "dense_covector_entries": 1024,
+        "encoded_linear_form_bytes": 24634,
+        "linear_claim_count": 2,
+        "post_commitment_extension_challenges": 9,
+        "residual_claim_count": 1,
+        "verifier_form_processing": "dense O(N); final MLE and transcript form hashing included"
+      },
+      "schema": "heckefolds.hf02.whir-receipt.v1",
+      "scope": {
+        "authenticated_linear_claims": true,
+        "backend_target_is_per_checked_step": true,
+        "quantum_security_proved": false,
+        "recursive_accumulator": false,
+        "zero_knowledge": false
+      },
+      "statement": {
+        "dimension": 2,
+        "operator_count": 2,
+        "padded_field_words": 512,
+        "public_encoding_bytes": 1073,
+        "public_encoding_sha256": "b66fb5003fe0ec4b9f5f517ae39cd815978a2bf31e56d4283e040b148c333cb9",
+        "trace_field_words": 260,
+        "transitions": 128
+      },
+      "timings_seconds": {
+        "commit": 0.000198996,
+        "compile_queries": 3.6324e-05,
+        "configuration": 0.000101451,
+        "evaluate_claims": 5.098e-06,
+        "prove": 0.000710005,
+        "query_encoding_size_measurement": 1.3289e-05,
+        "total_prover_including_form_processing": 0.000984603,
+        "verify_including_forms_and_eof": 0.000601695
+      }
+    },
+    {
+      "all_negative_tests_rejected": true,
+      "backend": {
+        "base_field_modulus": "18446744069414584321",
+        "challenge_extension_degree": 3,
+        "commit": "6f8c499e64d004a9cff98f25e904939f96842780",
+        "decoding_regime": "Johnson",
+        "folds": [
+          2,
+          2
+        ],
+        "hash": "BLAKE3",
+        "log_inverse_rate": 1,
+        "mode": "Standard",
+        "pow_bits": 0,
+        "repository": "https://github.com/worldfnd/whir",
+        "requested_bits_per_checked_step": 128,
+        "rounds": 2
+      },
+      "backend_hash_invocations": {
+        "prover": 157,
+        "scope": "upstream HASH_COUNTER; excludes transcript sponge and statement SHA256",
+        "verifier": 603
+      },
+      "honest": {
+        "boundary_matches": true,
+        "residual_is_zero": true,
+        "verifier_outcome": "accepted"
+      },
+      "invalid_trace_residual_is_zero": false,
+      "label": "generic_commuting-d2-n16",
+      "negative_tests": {
+        "changed_public_operator": "rejected",
+        "changed_public_terminal": "rejected",
+        "invalid_trace_actual_opening_verified_against_zero": "rejected",
+        "modified_commitment_byte": "rejected",
+        "trailing_hint_byte": "rejected",
+        "trailing_transcript_byte": "rejected"
+      },
+      "proof": {
+        "hint_bytes": 25008,
+        "hints_file": "generic_commuting-d2-n16.hints.bin",
+        "hints_sha256": "a7ac2853b505809b70b24907b3c41341b435cb8a2e290bf85eb1726107d81cd8",
+        "narg_bytes": 528,
+        "narg_file": "generic_commuting-d2-n16.narg.bin",
+        "narg_sha256": "8072205aa9dca462c9c32de05122574555938e38a92ef393a0fca5450fd81968",
+        "total_bytes": 25536
+      },
+      "queries": {
+        "adjoint_matrix_vector_products": 2,
+        "boundary_claim_count": 1,
+        "dense_covector_entries": 128,
+        "encoded_linear_form_bytes": 3130,
+        "linear_claim_count": 2,
+        "post_commitment_extension_challenges": 9,
+        "residual_claim_count": 1,
+        "verifier_form_processing": "dense O(N); final MLE and transcript form hashing included"
+      },
+      "schema": "heckefolds.hf02.whir-receipt.v1",
+      "scope": {
+        "authenticated_linear_claims": true,
+        "backend_target_is_per_checked_step": true,
+        "quantum_security_proved": false,
+        "recursive_accumulator": false,
+        "zero_knowledge": false
+      },
+      "statement": {
+        "dimension": 2,
+        "operator_count": 2,
+        "padded_field_words": 64,
+        "public_encoding_bytes": 401,
+        "public_encoding_sha256": "d82604a6e0ed7f03fef989966e042fa1c169a9210fb5f108db7711e30107de24",
+        "trace_field_words": 36,
+        "transitions": 16
+      },
+      "timings_seconds": {
+        "commit": 0.00013501,
+        "compile_queries": 1.0546e-05,
+        "configuration": 8.7419e-05,
+        "evaluate_claims": 7.71e-07,
+        "prove": 0.000358133,
+        "query_encoding_size_measurement": 3.325e-06,
+        "total_prover_including_form_processing": 0.000523648,
+        "verify_including_forms_and_eof": 0.000411482
+      }
+    },
+    {
+      "all_negative_tests_rejected": true,
+      "backend": {
+        "base_field_modulus": "18446744069414584321",
+        "challenge_extension_degree": 3,
+        "commit": "6f8c499e64d004a9cff98f25e904939f96842780",
+        "decoding_regime": "Johnson",
+        "folds": [
+          2,
+          2
+        ],
+        "hash": "BLAKE3",
+        "log_inverse_rate": 1,
+        "mode": "Standard",
+        "pow_bits": 0,
+        "repository": "https://github.com/worldfnd/whir",
+        "requested_bits_per_checked_step": 128,
+        "rounds": 4
+      },
+      "backend_hash_invocations": {
+        "prover": 4347,
+        "scope": "upstream HASH_COUNTER; excludes transcript sponge and statement SHA256",
+        "verifier": 1972
+      },
+      "honest": {
+        "boundary_matches": true,
+        "residual_is_zero": true,
+        "verifier_outcome": "accepted"
+      },
+      "invalid_trace_residual_is_zero": false,
+      "label": "generic_commuting-d8-n128",
+      "negative_tests": {
+        "changed_public_operator": "rejected",
+        "changed_public_terminal": "rejected",
+        "invalid_trace_actual_opening_verified_against_zero": "rejected",
+        "modified_commitment_byte": "rejected",
+        "trailing_hint_byte": "rejected",
+        "trailing_transcript_byte": "rejected"
+      },
+      "proof": {
+        "hint_bytes": 64408,
+        "hints_file": "generic_commuting-d8-n128.hints.bin",
+        "hints_sha256": "ff7d4ba574eaac34f8078f5931575d3f3d735a400691e3b1997627f27556b91a",
+        "narg_bytes": 976,
+        "narg_file": "generic_commuting-d8-n128.narg.bin",
+        "narg_sha256": "21f93b6d76473bb2dbd1f2e1b878b95efe9e7a9fa2aca32dd338334715dc5326",
+        "total_bytes": 65384
+      },
+      "queries": {
+        "adjoint_matrix_vector_products": 2,
+        "boundary_claim_count": 1,
+        "dense_covector_entries": 4096,
+        "encoded_linear_form_bytes": 98362,
+        "linear_claim_count": 2,
+        "post_commitment_extension_challenges": 33,
+        "residual_claim_count": 1,
+        "verifier_form_processing": "dense O(N); final MLE and transcript form hashing included"
+      },
+      "schema": "heckefolds.hf02.whir-receipt.v1",
+      "scope": {
+        "authenticated_linear_claims": true,
+        "backend_target_is_per_checked_step": true,
+        "quantum_security_proved": false,
+        "recursive_accumulator": false,
+        "zero_knowledge": false
+      },
+      "statement": {
+        "dimension": 8,
+        "operator_count": 2,
+        "padded_field_words": 2048,
+        "public_encoding_bytes": 1924,
+        "public_encoding_sha256": "80834f8ca9a3709ed4829ddcfcedc8f2d6edd25a9710ce4a9db3094673e48c7e",
+        "trace_field_words": 1040,
+        "transitions": 128
+      },
+      "timings_seconds": {
+        "commit": 0.000466434,
+        "compile_queries": 0.000126177,
+        "configuration": 8.5376e-05,
+        "evaluate_claims": 4.8913e-05,
+        "prove": 0.002066421,
+        "query_encoding_size_measurement": 4.3345e-05,
+        "total_prover_including_form_processing": 0.002767703,
+        "verify_including_forms_and_eof": 0.000987407
+      }
+    },
+    {
+      "all_negative_tests_rejected": true,
+      "backend": {
+        "base_field_modulus": "18446744069414584321",
+        "challenge_extension_degree": 3,
+        "commit": "6f8c499e64d004a9cff98f25e904939f96842780",
+        "decoding_regime": "Johnson",
+        "folds": [
+          2,
+          2
+        ],
+        "hash": "BLAKE3",
+        "log_inverse_rate": 1,
+        "mode": "Standard",
+        "pow_bits": 0,
+        "repository": "https://github.com/worldfnd/whir",
+        "requested_bits_per_checked_step": 128,
+        "rounds": 3
+      },
+      "backend_hash_invocations": {
+        "prover": 572,
+        "scope": "upstream HASH_COUNTER; excludes transcript sponge and statement SHA256",
+        "verifier": 871
+      },
+      "honest": {
+        "boundary_matches": true,
+        "residual_is_zero": true,
+        "verifier_outcome": "accepted"
+      },
+      "invalid_trace_residual_is_zero": false,
+      "label": "generic_commuting-d8-n16",
+      "negative_tests": {
+        "changed_public_operator": "rejected",
+        "changed_public_terminal": "rejected",
+        "invalid_trace_actual_opening_verified_against_zero": "rejected",
+        "modified_commitment_byte": "rejected",
+        "trailing_hint_byte": "rejected",
+        "trailing_transcript_byte": "rejected"
+      },
+      "proof": {
+        "hint_bytes": 34344,
+        "hints_file": "generic_commuting-d8-n16.hints.bin",
+        "hints_sha256": "dff32578b1a276cbb63ceee3ea1552f2faeda83c7d9ce4e26c7c14a08a0c26a5",
+        "narg_bytes": 680,
+        "narg_file": "generic_commuting-d8-n16.narg.bin",
+        "narg_sha256": "4f4077d340ee291dfa1696bf66eb02856db787d085fc7c5d777ea625d6417004",
+        "total_bytes": 35024
+      },
+      "queries": {
+        "adjoint_matrix_vector_products": 2,
+        "boundary_claim_count": 1,
+        "dense_covector_entries": 512,
+        "encoded_linear_form_bytes": 12346,
+        "linear_claim_count": 2,
+        "post_commitment_extension_challenges": 33,
+        "residual_claim_count": 1,
+        "verifier_form_processing": "dense O(N); final MLE and transcript form hashing included"
+      },
+      "schema": "heckefolds.hf02.whir-receipt.v1",
+      "scope": {
+        "authenticated_linear_claims": true,
+        "backend_target_is_per_checked_step": true,
+        "quantum_security_proved": false,
+        "recursive_accumulator": false,
+        "zero_knowledge": false
+      },
+      "statement": {
+        "dimension": 8,
+        "operator_count": 2,
+        "padded_field_words": 256,
+        "public_encoding_bytes": 1250,
+        "public_encoding_sha256": "c62951f24e1d8fbe5c890a76ce90167199d54fab65415eee8f4ca903f726620a",
+        "trace_field_words": 144,
+        "transitions": 16
+      },
+      "timings_seconds": {
+        "commit": 0.000167369,
+        "compile_queries": 3.1637e-05,
+        "configuration": 9.2798e-05,
+        "evaluate_claims": 2.494e-06,
+        "prove": 0.000543598,
+        "query_encoding_size_measurement": 4.877e-06,
+        "total_prover_including_form_processing": 0.000768022,
+        "verify_including_forms_and_eof": 0.000597999
+      }
+    },
+    {
+      "all_negative_tests_rejected": true,
+      "backend": {
+        "base_field_modulus": "18446744069414584321",
+        "challenge_extension_degree": 3,
+        "commit": "6f8c499e64d004a9cff98f25e904939f96842780",
+        "decoding_regime": "Johnson",
+        "folds": [
+          2,
+          2
+        ],
+        "hash": "BLAKE3",
+        "log_inverse_rate": 1,
+        "mode": "Standard",
+        "pow_bits": 0,
+        "repository": "https://github.com/worldfnd/whir",
+        "requested_bits_per_checked_step": 128,
+        "rounds": 3
+      },
+      "backend_hash_invocations": {
+        "prover": 1148,
+        "scope": "upstream HASH_COUNTER; excludes transcript sponge and statement SHA256",
+        "verifier": 1121
+      },
+      "honest": {
+        "boundary_matches": true,
+        "residual_is_zero": true,
+        "verifier_outcome": "accepted"
+      },
+      "invalid_trace_residual_is_zero": false,
+      "label": "generic_noncommuting-d2-n128",
+      "negative_tests": {
+        "changed_public_operator": "rejected",
+        "changed_public_terminal": "rejected",
+        "invalid_trace_actual_opening_verified_against_zero": "rejected",
+        "modified_commitment_byte": "rejected",
+        "trailing_hint_byte": "rejected",
+        "trailing_transcript_byte": "rejected"
+      },
+      "proof": {
+        "hint_bytes": 38504,
+        "hints_file": "generic_noncommuting-d2-n128.hints.bin",
+        "hints_sha256": "2c7a2ec3f03e687e2b7ac740ea740216b5d1f87b3c199e68aeba04efcdf5d5e1",
+        "narg_bytes": 824,
+        "narg_file": "generic_noncommuting-d2-n128.narg.bin",
+        "narg_sha256": "fd160265577cf1d62eeac223977c1ba10c59704b28894533547b9fcfe1840dba",
+        "total_bytes": 39328
+      },
+      "queries": {
+        "adjoint_matrix_vector_products": 2,
+        "boundary_claim_count": 1,
+        "dense_covector_entries": 1024,
+        "encoded_linear_form_bytes": 24634,
+        "linear_claim_count": 2,
+        "post_commitment_extension_challenges": 9,
+        "residual_claim_count": 1,
+        "verifier_form_processing": "dense O(N); final MLE and transcript form hashing included"
+      },
+      "schema": "heckefolds.hf02.whir-receipt.v1",
+      "scope": {
+        "authenticated_linear_claims": true,
+        "backend_target_is_per_checked_step": true,
+        "quantum_security_proved": false,
+        "recursive_accumulator": false,
+        "zero_knowledge": false
+      },
+      "statement": {
+        "dimension": 2,
+        "operator_count": 2,
+        "padded_field_words": 512,
+        "public_encoding_bytes": 1032,
+        "public_encoding_sha256": "4582e41b28b87fda8f6e7265e8c1f4b328353b89a3e17fa0c8db71bede4ef3ef",
+        "trace_field_words": 260,
+        "transitions": 128
+      },
+      "timings_seconds": {
+        "commit": 0.000187148,
+        "compile_queries": 3.371e-05,
+        "configuration": 9.1096e-05,
+        "evaluate_claims": 4.818e-06,
+        "prove": 0.000689725,
+        "query_encoding_size_measurement": 1.9168e-05,
+        "total_prover_including_form_processing": 0.000949842,
+        "verify_including_forms_and_eof": 0.000593322
+      }
+    },
+    {
+      "all_negative_tests_rejected": true,
+      "backend": {
+        "base_field_modulus": "18446744069414584321",
+        "challenge_extension_degree": 3,
+        "commit": "6f8c499e64d004a9cff98f25e904939f96842780",
+        "decoding_regime": "Johnson",
+        "folds": [
+          2,
+          2
+        ],
+        "hash": "BLAKE3",
+        "log_inverse_rate": 1,
+        "mode": "Standard",
+        "pow_bits": 0,
+        "repository": "https://github.com/worldfnd/whir",
+        "requested_bits_per_checked_step": 128,
+        "rounds": 2
+      },
+      "backend_hash_invocations": {
+        "prover": 157,
+        "scope": "upstream HASH_COUNTER; excludes transcript sponge and statement SHA256",
+        "verifier": 603
+      },
+      "honest": {
+        "boundary_matches": true,
+        "residual_is_zero": true,
+        "verifier_outcome": "accepted"
+      },
+      "invalid_trace_residual_is_zero": false,
+      "label": "generic_noncommuting-d2-n16",
+      "negative_tests": {
+        "changed_public_operator": "rejected",
+        "changed_public_terminal": "rejected",
+        "invalid_trace_actual_opening_verified_against_zero": "rejected",
+        "modified_commitment_byte": "rejected",
+        "trailing_hint_byte": "rejected",
+        "trailing_transcript_byte": "rejected"
+      },
+      "proof": {
+        "hint_bytes": 24944,
+        "hints_file": "generic_noncommuting-d2-n16.hints.bin",
+        "hints_sha256": "833d1bede3dc4c0146be38b4f0439ba9789b9f81cd5d83c1f5bb35b5729bc58f",
+        "narg_bytes": 528,
+        "narg_file": "generic_noncommuting-d2-n16.narg.bin",
+        "narg_sha256": "fc56421cfac20c9ed9575f17d6cddd655984dcd987e984f8c29fbcfac4ccbcb0",
+        "total_bytes": 25472
+      },
+      "queries": {
+        "adjoint_matrix_vector_products": 2,
+        "boundary_claim_count": 1,
+        "dense_covector_entries": 128,
+        "encoded_linear_form_bytes": 3130,
+        "linear_claim_count": 2,
+        "post_commitment_extension_challenges": 9,
+        "residual_claim_count": 1,
+        "verifier_form_processing": "dense O(N); final MLE and transcript form hashing included"
+      },
+      "schema": "heckefolds.hf02.whir-receipt.v1",
+      "scope": {
+        "authenticated_linear_claims": true,
+        "backend_target_is_per_checked_step": true,
+        "quantum_security_proved": false,
+        "recursive_accumulator": false,
+        "zero_knowledge": false
+      },
+      "statement": {
+        "dimension": 2,
+        "operator_count": 2,
+        "padded_field_words": 64,
+        "public_encoding_bytes": 358,
+        "public_encoding_sha256": "d397830cf33d762d32423a78c4f1338c8f4f6c9c9439bce0f2fe2c8fccc73d09",
+        "trace_field_words": 36,
+        "transitions": 16
+      },
+      "timings_seconds": {
+        "commit": 0.00012108,
+        "compile_queries": 1.1948e-05,
+        "configuration": 0.000114791,
+        "evaluate_claims": 9.02e-07,
+        "prove": 0.000352624,
+        "query_encoding_size_measurement": 1.222e-06,
+        "total_prover_including_form_processing": 0.000502577,
+        "verify_including_forms_and_eof": 0.000391092
+      }
+    },
+    {
+      "all_negative_tests_rejected": true,
+      "backend": {
+        "base_field_modulus": "18446744069414584321",
+        "challenge_extension_degree": 3,
+        "commit": "6f8c499e64d004a9cff98f25e904939f96842780",
+        "decoding_regime": "Johnson",
+        "folds": [
+          2,
+          2
+        ],
+        "hash": "BLAKE3",
+        "log_inverse_rate": 1,
+        "mode": "Standard",
+        "pow_bits": 0,
+        "repository": "https://github.com/worldfnd/whir",
+        "requested_bits_per_checked_step": 128,
+        "rounds": 4
+      },
+      "backend_hash_invocations": {
+        "prover": 4347,
+        "scope": "upstream HASH_COUNTER; excludes transcript sponge and statement SHA256",
+        "verifier": 2008
+      },
+      "honest": {
+        "boundary_matches": true,
+        "residual_is_zero": true,
+        "verifier_outcome": "accepted"
+      },
+      "invalid_trace_residual_is_zero": false,
+      "label": "generic_noncommuting-d8-n128",
+      "negative_tests": {
+        "changed_public_operator": "rejected",
+        "changed_public_terminal": "rejected",
+        "invalid_trace_actual_opening_verified_against_zero": "rejected",
+        "modified_commitment_byte": "rejected",
+        "trailing_hint_byte": "rejected",
+        "trailing_transcript_byte": "rejected"
+      },
+      "proof": {
+        "hint_bytes": 64984,
+        "hints_file": "generic_noncommuting-d8-n128.hints.bin",
+        "hints_sha256": "e78d52a31f6e71fcc90efa2dd4f2a22e4ea0c1bbbf5f70cb7447162382499d78",
+        "narg_bytes": 976,
+        "narg_file": "generic_noncommuting-d8-n128.narg.bin",
+        "narg_sha256": "8f3a1ee25b11c6e2005ebc1b9e7074e3ec82c4d3f8ce79022c3f5b8d991bd5c1",
+        "total_bytes": 65960
+      },
+      "queries": {
+        "adjoint_matrix_vector_products": 2,
+        "boundary_claim_count": 1,
+        "dense_covector_entries": 4096,
+        "encoded_linear_form_bytes": 98362,
+        "linear_claim_count": 2,
+        "post_commitment_extension_challenges": 33,
+        "residual_claim_count": 1,
+        "verifier_form_processing": "dense O(N); final MLE and transcript form hashing included"
+      },
+      "schema": "heckefolds.hf02.whir-receipt.v1",
+      "scope": {
+        "authenticated_linear_claims": true,
+        "backend_target_is_per_checked_step": true,
+        "quantum_security_proved": false,
+        "recursive_accumulator": false,
+        "zero_knowledge": false
+      },
+      "statement": {
+        "dimension": 8,
+        "operator_count": 2,
+        "padded_field_words": 2048,
+        "public_encoding_bytes": 1865,
+        "public_encoding_sha256": "0d132ee4d82e74a272f09d28f36de08d910031789cb6cb5996567dfb691aa684",
+        "trace_field_words": 1040,
+        "transitions": 128
+      },
+      "timings_seconds": {
+        "commit": 0.000492432,
+        "compile_queries": 0.000132507,
+        "configuration": 0.000105377,
+        "evaluate_claims": 5.9298e-05,
+        "prove": 0.002037459,
+        "query_encoding_size_measurement": 3.5773e-05,
+        "total_prover_including_form_processing": 0.002779211,
+        "verify_including_forms_and_eof": 0.000991053
+      }
+    },
+    {
+      "all_negative_tests_rejected": true,
+      "backend": {
+        "base_field_modulus": "18446744069414584321",
+        "challenge_extension_degree": 3,
+        "commit": "6f8c499e64d004a9cff98f25e904939f96842780",
+        "decoding_regime": "Johnson",
+        "folds": [
+          2,
+          2
+        ],
+        "hash": "BLAKE3",
+        "log_inverse_rate": 1,
+        "mode": "Standard",
+        "pow_bits": 0,
+        "repository": "https://github.com/worldfnd/whir",
+        "requested_bits_per_checked_step": 128,
+        "rounds": 3
+      },
+      "backend_hash_invocations": {
+        "prover": 572,
+        "scope": "upstream HASH_COUNTER; excludes transcript sponge and statement SHA256",
+        "verifier": 870
+      },
+      "honest": {
+        "boundary_matches": true,
+        "residual_is_zero": true,
+        "verifier_outcome": "accepted"
+      },
+      "invalid_trace_residual_is_zero": false,
+      "label": "generic_noncommuting-d8-n16",
+      "negative_tests": {
+        "changed_public_operator": "rejected",
+        "changed_public_terminal": "rejected",
+        "invalid_trace_actual_opening_verified_against_zero": "rejected",
+        "modified_commitment_byte": "rejected",
+        "trailing_hint_byte": "rejected",
+        "trailing_transcript_byte": "rejected"
+      },
+      "proof": {
+        "hint_bytes": 34408,
+        "hints_file": "generic_noncommuting-d8-n16.hints.bin",
+        "hints_sha256": "70a8539957db6bc55192a3cbb2c1054e462c308d8d87614a033a25ef47fb6c50",
+        "narg_bytes": 680,
+        "narg_file": "generic_noncommuting-d8-n16.narg.bin",
+        "narg_sha256": "49de9cde5119e58fc27c7ea1fb7923b6ed87bb47a6ecaa3191dc76ec8bec550c",
+        "total_bytes": 35088
+      },
+      "queries": {
+        "adjoint_matrix_vector_products": 2,
+        "boundary_claim_count": 1,
+        "dense_covector_entries": 512,
+        "encoded_linear_form_bytes": 12346,
+        "linear_claim_count": 2,
+        "post_commitment_extension_challenges": 33,
+        "residual_claim_count": 1,
+        "verifier_form_processing": "dense O(N); final MLE and transcript form hashing included"
+      },
+      "schema": "heckefolds.hf02.whir-receipt.v1",
+      "scope": {
+        "authenticated_linear_claims": true,
+        "backend_target_is_per_checked_step": true,
+        "quantum_security_proved": false,
+        "recursive_accumulator": false,
+        "zero_knowledge": false
+      },
+      "statement": {
+        "dimension": 8,
+        "operator_count": 2,
+        "padded_field_words": 256,
+        "public_encoding_bytes": 1195,
+        "public_encoding_sha256": "18202e2cfbc6c5243b1e406512df635f58f301a612f3c2d2972f30c410924695",
+        "trace_field_words": 144,
+        "transitions": 16
+      },
+      "timings_seconds": {
+        "commit": 0.000192266,
+        "compile_queries": 3.6975e-05,
+        "configuration": 0.000105357,
+        "evaluate_claims": 2.714e-06,
+        "prove": 0.000513073,
+        "query_encoding_size_measurement": 3.926e-06,
+        "total_prover_including_form_processing": 0.000768973,
+        "verify_including_forms_and_eof": 0.000579882
+      }
+    },
+    {
+      "all_negative_tests_rejected": true,
+      "backend": {
+        "base_field_modulus": "18446744069414584321",
+        "challenge_extension_degree": 3,
+        "commit": "6f8c499e64d004a9cff98f25e904939f96842780",
+        "decoding_regime": "Johnson",
+        "folds": [
+          2,
+          2
+        ],
+        "hash": "BLAKE3",
+        "log_inverse_rate": 1,
+        "mode": "Standard",
+        "pow_bits": 0,
+        "repository": "https://github.com/worldfnd/whir",
+        "requested_bits_per_checked_step": 128,
+        "rounds": 3
+      },
+      "backend_hash_invocations": {
+        "prover": 1148,
+        "scope": "upstream HASH_COUNTER; excludes transcript sponge and statement SHA256",
+        "verifier": 1112
+      },
+      "honest": {
+        "boundary_matches": true,
+        "residual_is_zero": true,
+        "verifier_outcome": "accepted"
+      },
+      "invalid_trace_residual_is_zero": false,
+      "label": "hecke-d2-n128",
+      "negative_tests": {
+        "changed_public_operator": "rejected",
+        "changed_public_terminal": "rejected",
+        "invalid_trace_actual_opening_verified_against_zero": "rejected",
+        "modified_commitment_byte": "rejected",
+        "trailing_hint_byte": "rejected",
+        "trailing_transcript_byte": "rejected"
+      },
+      "proof": {
+        "hint_bytes": 38216,
+        "hints_file": "hecke-d2-n128.hints.bin",
+        "hints_sha256": "ab386b2df56b79e5d3c278e9fb93d478a17faa4ee31ad1850fa0eb2afb2313b0",
+        "narg_bytes": 824,
+        "narg_file": "hecke-d2-n128.narg.bin",
+        "narg_sha256": "8cf4ea13b1b505e6f8237e3bde5489b3383a98a115a5211fe8c74adca4d8c91e",
+        "total_bytes": 39040
+      },
+      "queries": {
+        "adjoint_matrix_vector_products": 2,
+        "boundary_claim_count": 1,
+        "dense_covector_entries": 1024,
+        "encoded_linear_form_bytes": 24634,
+        "linear_claim_count": 2,
+        "post_commitment_extension_challenges": 9,
+        "residual_claim_count": 1,
+        "verifier_form_processing": "dense O(N); final MLE and transcript form hashing included"
+      },
+      "schema": "heckefolds.hf02.whir-receipt.v1",
+      "scope": {
+        "authenticated_linear_claims": true,
+        "backend_target_is_per_checked_step": true,
+        "quantum_security_proved": false,
+        "recursive_accumulator": false,
+        "zero_knowledge": false
+      },
+      "statement": {
+        "dimension": 2,
+        "operator_count": 2,
+        "padded_field_words": 512,
+        "public_encoding_bytes": 1072,
+        "public_encoding_sha256": "48cd6241d4e3879f629fc3cb3b58dcb7456a7d2f71eabd0dd3a1c93c49ec7914",
+        "trace_field_words": 260,
+        "transitions": 128
+      },
+      "timings_seconds": {
+        "commit": 0.000195581,
+        "compile_queries": 3.4682e-05,
+        "configuration": 8.9633e-05,
+        "evaluate_claims": 4.827e-06,
+        "prove": 0.0007398,
+        "query_encoding_size_measurement": 1.3029e-05,
+        "total_prover_including_form_processing": 0.001004904,
+        "verify_including_forms_and_eof": 0.000641704
+      }
+    },
+    {
+      "all_negative_tests_rejected": true,
+      "backend": {
+        "base_field_modulus": "18446744069414584321",
+        "challenge_extension_degree": 3,
+        "commit": "6f8c499e64d004a9cff98f25e904939f96842780",
+        "decoding_regime": "Johnson",
+        "folds": [
+          2,
+          2
+        ],
+        "hash": "BLAKE3",
+        "log_inverse_rate": 1,
+        "mode": "Standard",
+        "pow_bits": 0,
+        "repository": "https://github.com/worldfnd/whir",
+        "requested_bits_per_checked_step": 128,
+        "rounds": 2
+      },
+      "backend_hash_invocations": {
+        "prover": 157,
+        "scope": "upstream HASH_COUNTER; excludes transcript sponge and statement SHA256",
+        "verifier": 603
+      },
+      "honest": {
+        "boundary_matches": true,
+        "residual_is_zero": true,
+        "verifier_outcome": "accepted"
+      },
+      "invalid_trace_residual_is_zero": false,
+      "label": "hecke-d2-n16",
+      "negative_tests": {
+        "changed_public_operator": "rejected",
+        "changed_public_terminal": "rejected",
+        "invalid_trace_actual_opening_verified_against_zero": "rejected",
+        "modified_commitment_byte": "rejected",
+        "trailing_hint_byte": "rejected",
+        "trailing_transcript_byte": "rejected"
+      },
+      "proof": {
+        "hint_bytes": 24944,
+        "hints_file": "hecke-d2-n16.hints.bin",
+        "hints_sha256": "7f9a90e84e1d8e9a956216ff0a06f78014b7adf8da61928c0fd0ab8599bed2aa",
+        "narg_bytes": 528,
+        "narg_file": "hecke-d2-n16.narg.bin",
+        "narg_sha256": "2de902cd0aa3b3c1d61645a63fc3c02f79a214372fe5d6d9f12d507ac4c123db",
+        "total_bytes": 25472
+      },
+      "queries": {
+        "adjoint_matrix_vector_products": 2,
+        "boundary_claim_count": 1,
+        "dense_covector_entries": 128,
+        "encoded_linear_form_bytes": 3130,
+        "linear_claim_count": 2,
+        "post_commitment_extension_challenges": 9,
+        "residual_claim_count": 1,
+        "verifier_form_processing": "dense O(N); final MLE and transcript form hashing included"
+      },
+      "schema": "heckefolds.hf02.whir-receipt.v1",
+      "scope": {
+        "authenticated_linear_claims": true,
+        "backend_target_is_per_checked_step": true,
+        "quantum_security_proved": false,
+        "recursive_accumulator": false,
+        "zero_knowledge": false
+      },
+      "statement": {
+        "dimension": 2,
+        "operator_count": 2,
+        "padded_field_words": 64,
+        "public_encoding_bytes": 398,
+        "public_encoding_sha256": "0dfb11f7957934f0518d59f78d0ee5e0fe84879295dab70be2d2f9ccb8ef2283",
+        "trace_field_words": 36,
+        "transitions": 16
+      },
+      "timings_seconds": {
+        "commit": 0.00016091,
+        "compile_queries": 1.0125e-05,
+        "configuration": 9.6663e-05,
+        "evaluate_claims": 8.31e-07,
+        "prove": 0.00035685,
+        "query_encoding_size_measurement": 3.225e-06,
+        "total_prover_including_form_processing": 0.000549066,
+        "verify_including_forms_and_eof": 0.000390791
+      }
+    },
+    {
+      "all_negative_tests_rejected": true,
+      "backend": {
+        "base_field_modulus": "18446744069414584321",
+        "challenge_extension_degree": 3,
+        "commit": "6f8c499e64d004a9cff98f25e904939f96842780",
+        "decoding_regime": "Johnson",
+        "folds": [
+          2,
+          2
+        ],
+        "hash": "BLAKE3",
+        "log_inverse_rate": 1,
+        "mode": "Standard",
+        "pow_bits": 0,
+        "repository": "https://github.com/worldfnd/whir",
+        "requested_bits_per_checked_step": 128,
+        "rounds": 4
+      },
+      "backend_hash_invocations": {
+        "prover": 4347,
+        "scope": "upstream HASH_COUNTER; excludes transcript sponge and statement SHA256",
+        "verifier": 2022
+      },
+      "honest": {
+        "boundary_matches": true,
+        "residual_is_zero": true,
+        "verifier_outcome": "accepted"
+      },
+      "invalid_trace_residual_is_zero": false,
+      "label": "hecke-d8-n128",
+      "negative_tests": {
+        "changed_public_operator": "rejected",
+        "changed_public_terminal": "rejected",
+        "invalid_trace_actual_opening_verified_against_zero": "rejected",
+        "modified_commitment_byte": "rejected",
+        "trailing_hint_byte": "rejected",
+        "trailing_transcript_byte": "rejected"
+      },
+      "proof": {
+        "hint_bytes": 65400,
+        "hints_file": "hecke-d8-n128.hints.bin",
+        "hints_sha256": "4a12956cbbb4364c96cc7808a1aca6c2c3e599dad3f7abe18c2679a68678708a",
+        "narg_bytes": 976,
+        "narg_file": "hecke-d8-n128.narg.bin",
+        "narg_sha256": "4d042e52a876c2cb6cd086cce288cf3d6a4c543460bf748a8945a486fdb9e7f4",
+        "total_bytes": 66376
+      },
+      "queries": {
+        "adjoint_matrix_vector_products": 2,
+        "boundary_claim_count": 1,
+        "dense_covector_entries": 4096,
+        "encoded_linear_form_bytes": 98362,
+        "linear_claim_count": 2,
+        "post_commitment_extension_challenges": 33,
+        "residual_claim_count": 1,
+        "verifier_form_processing": "dense O(N); final MLE and transcript form hashing included"
+      },
+      "schema": "heckefolds.hf02.whir-receipt.v1",
+      "scope": {
+        "authenticated_linear_claims": true,
+        "backend_target_is_per_checked_step": true,
+        "quantum_security_proved": false,
+        "recursive_accumulator": false,
+        "zero_knowledge": false
+      },
+      "statement": {
+        "dimension": 8,
+        "operator_count": 2,
+        "padded_field_words": 2048,
+        "public_encoding_bytes": 3249,
+        "public_encoding_sha256": "ba9970a22e0ac2041fc9d5a5bf9fbe204dc63c0feb982db789c865afb1a495a3",
+        "trace_field_words": 1040,
+        "transitions": 128
+      },
+      "timings_seconds": {
+        "commit": 0.000454155,
+        "compile_queries": 0.000128821,
+        "configuration": 8.9413e-05,
+        "evaluate_claims": 4.4857e-05,
+        "prove": 0.001990559,
+        "query_encoding_size_measurement": 3.1677e-05,
+        "total_prover_including_form_processing": 0.002668907,
+        "verify_including_forms_and_eof": 0.000961799
+      }
+    },
+    {
+      "all_negative_tests_rejected": true,
+      "backend": {
+        "base_field_modulus": "18446744069414584321",
+        "challenge_extension_degree": 3,
+        "commit": "6f8c499e64d004a9cff98f25e904939f96842780",
+        "decoding_regime": "Johnson",
+        "folds": [
+          2,
+          2
+        ],
+        "hash": "BLAKE3",
+        "log_inverse_rate": 1,
+        "mode": "Standard",
+        "pow_bits": 0,
+        "repository": "https://github.com/worldfnd/whir",
+        "requested_bits_per_checked_step": 128,
+        "rounds": 3
+      },
+      "backend_hash_invocations": {
+        "prover": 572,
+        "scope": "upstream HASH_COUNTER; excludes transcript sponge and statement SHA256",
+        "verifier": 874
+      },
+      "honest": {
+        "boundary_matches": true,
+        "residual_is_zero": true,
+        "verifier_outcome": "accepted"
+      },
+      "invalid_trace_residual_is_zero": false,
+      "label": "hecke-d8-n16",
+      "negative_tests": {
+        "changed_public_operator": "rejected",
+        "changed_public_terminal": "rejected",
+        "invalid_trace_actual_opening_verified_against_zero": "rejected",
+        "modified_commitment_byte": "rejected",
+        "trailing_hint_byte": "rejected",
+        "trailing_transcript_byte": "rejected"
+      },
+      "proof": {
+        "hint_bytes": 34216,
+        "hints_file": "hecke-d8-n16.hints.bin",
+        "hints_sha256": "c68a6555a67b4fcdddd64227d3a9dcd475d335903ab87ccde5214933f139aed5",
+        "narg_bytes": 680,
+        "narg_file": "hecke-d8-n16.narg.bin",
+        "narg_sha256": "f08530ebad4e0adc218efb08be6b27562d646e83bf3b898c82bc61e6188ca3b7",
+        "total_bytes": 34896
+      },
+      "queries": {
+        "adjoint_matrix_vector_products": 2,
+        "boundary_claim_count": 1,
+        "dense_covector_entries": 512,
+        "encoded_linear_form_bytes": 12346,
+        "linear_claim_count": 2,
+        "post_commitment_extension_challenges": 33,
+        "residual_claim_count": 1,
+        "verifier_form_processing": "dense O(N); final MLE and transcript form hashing included"
+      },
+      "schema": "heckefolds.hf02.whir-receipt.v1",
+      "scope": {
+        "authenticated_linear_claims": true,
+        "backend_target_is_per_checked_step": true,
+        "quantum_security_proved": false,
+        "recursive_accumulator": false,
+        "zero_knowledge": false
+      },
+      "statement": {
+        "dimension": 8,
+        "operator_count": 2,
+        "padded_field_words": 256,
+        "public_encoding_bytes": 2578,
+        "public_encoding_sha256": "86ffc3784d0c0c47673af5b7cd6918275c666a1fd62745f8d2678da92b7a699d",
+        "trace_field_words": 144,
+        "transitions": 16
+      },
+      "timings_seconds": {
+        "commit": 0.000155531,
+        "compile_queries": 3.2298e-05,
+        "configuration": 9.1316e-05,
+        "evaluate_claims": 2.473e-06,
+        "prove": 0.000539863,
+        "query_encoding_size_measurement": 5.268e-06,
+        "total_prover_including_form_processing": 0.000756434,
+        "verify_including_forms_and_eof": 0.000581745
+      }
+    }
+  ],
+  "run_url": "https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48676940206",
+  "schema": "heckefolds.hf02.recorded-backend-run.v1",
+  "source_commit": "04688a454af15cb76035f82ad32252224ffdf319"
+}

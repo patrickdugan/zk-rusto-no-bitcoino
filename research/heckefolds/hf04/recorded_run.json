@@ -1,0 +1,29 @@
+{
+  "artifact": {
+    "bytes": 204336,
+    "file": "hf04-circuits-recorded.zip",
+    "id": 16475453524,
+    "sha256": "89e82ac4d99e7f9093031160d6bdc1a68454bf6001fc165c9c7d1644f7cf9347"
+  },
+  "cargo_lock_sha256": "ca181ad0784eaa47e9bf70587f3bce3b011ff7f08075ef5b6238912151444f9d",
+  "paths": {
+    "cargo_lock": "home/runner/work/zk-rusto-no-bitcoino/zk-rusto-no-bitcoino/research/heckefolds/hf04/circuit_adapter/Cargo.lock",
+    "environment": "tmp/hf04-environment.txt",
+    "requests": "tmp/hf04-requests",
+    "results": "tmp/hf04-results"
+  },
+  "schema": "heckefolds.hf04.recorded-run.v1",
+  "scope": "Exact emitted-gate component counts plus bounded Boolean execution. Full WHIR verifier, prefix authentication, challenge consistency, ciphertext materialization and post-liveness counts remain outside this study.",
+  "source_commit": "dcd6606426675985fd5faeedbf8a4d298049cadc",
+  "validation": {
+    "counted_query_arms": 64,
+    "executed_query_arms": 10,
+    "harness_rejections": 9,
+    "paired_fixtures": 32,
+    "python_tests_passed": 12,
+    "rust_tests_passed": 15
+  },
+  "workflow_job_id": 149661835392,
+  "workflow_run_id": 48689766704,
+  "workflow_url": "https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48689766704"
+}

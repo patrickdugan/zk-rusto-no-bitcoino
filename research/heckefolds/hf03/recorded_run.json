@@ -1,0 +1,12 @@
+{
+  "schema": "heckefolds.hf03.recorded-native-run.v1",
+  "archive_name": "hf03-whir-recorded.zip",
+  "archive_sha256": "ccd66bf53d2933b9a0da62a195a47773eae08156a1bacc38be9b963a5b188bcb",
+  "archive_bytes": 4625703,
+  "source_commit": "245ec84645ee7f9a6488e3f44c71ba1cf92dd4d3",
+  "run_id": 48681490555,
+  "run_url": "https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48681490555",
+  "artifact_id": 16471134351,
+  "upstream_whir_commit": "6f8c499e64d004a9cff98f25e904939f96842780",
+  "scope": "Exact Actions artifact for the paired dense and structured CPU experiment"
+}

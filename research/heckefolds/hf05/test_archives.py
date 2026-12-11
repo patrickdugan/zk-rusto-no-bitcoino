@@ -1,0 +1,185 @@
+from copy import deepcopy
+from hashlib import sha256
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+import zipfile
+
+from research.heckefolds.hf04.prepare_requests import json_bytes
+from research.heckefolds.hf05 import verify_recorded_run as v
+
+
+class ArchiveBoundaryTests(unittest.TestCase):
+    def archive(self, root, entries):
+        path = root / "artifact.zip"
+        with zipfile.ZipFile(path, "w") as archive:
+            for name, data in entries:
+                archive.writestr(name, data)
+        raw = path.read_bytes()
+        return {"artifact": {"file": "artifact.zip", "bytes": len(raw),
+                             "sha256": sha256(raw).hexdigest()}}
+
+    def test_canonical_paths_and_alias_rejection(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            meta = self.archive(root, [("tmp/results/a.json", b"original")])
+            self.assertEqual(v.read_artifact(meta, root), {"tmp/results/a.json": b"original"})
+            for name in ("tmp/results/./a.json", "tmp/results//a.json", "../a.json",
+                         "/a.json", "tmp\\a.json", "."):
+                meta = self.archive(root, [("tmp/results/a.json", b"original"), (name, b"replacement")])
+                with self.subTest(name=name), self.assertRaises(ValueError):
+                    v.read_artifact(meta, root)
+            meta = self.archive(root, [("same/", b""), ("same", b"replacement")])
+            with self.assertRaises(ValueError):
+                v.read_artifact(meta, root)
+
+    def test_compressed_aggregate_and_member_limits(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            meta = self.archive(root, [("a", b"0123456789"), ("b", b"abcdefghij")])
+            for constant, limit in (("MAX_ARCHIVE_MEMBERS", 1), ("MAX_UNCOMPRESSED_BYTES", 19),
+                                    ("MAX_MEMBER_BYTES", 9), ("MAX_COMPRESSED_BYTES", 1)):
+                with self.subTest(constant=constant), patch.object(v, constant, limit):
+                    with self.assertRaises(ValueError):
+                        v.read_artifact(meta, root)
+
+    def test_filename_length_and_digest_are_bound(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ("../artifact.zip", "/tmp/artifact.zip", "", ".", "..", "dir\\artifact.zip"):
+                with self.subTest(name=name), self.assertRaises(ValueError):
+                    v.read_artifact({"artifact": {"file": name}}, root)
+            meta = self.archive(root, [("a", b"fixture")])
+            for key, value in (("sha256", "00" * 32), ("bytes", True), ("bytes", 0)):
+                changed = deepcopy(meta)
+                changed["artifact"][key] = value
+                with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                    v.read_artifact(changed, root)
+
+    def test_existing_symlink_cannot_escape_extraction_root(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            destination, outside = root / "destination", root / "outside"
+            (destination / "tmp").mkdir(parents=True)
+            outside.mkdir()
+            (destination / "tmp/link").symlink_to(outside, target_is_directory=True)
+            with self.assertRaises(ValueError):
+                v._extract({"tmp/link/a.json": b"replacement"}, destination)
+            self.assertFalse((outside / "a.json").exists())
+
+
+class EvidenceManifestTests(unittest.TestCase):
+    def fixture(self):
+        request = {
+            "schema": "heckefolds.hf05.circuit-request.v1", "execute": False,
+            "fixture_kind": "execution_fixture", "statement": {"label": "fixture"},
+            "binding": {"cursor": 7, "incoming_state_hex": "00" * 200},
+            "challenges": {"rho": [2, 3, 4]},
+        }
+        records = [{"file": "fixture.json", "request": request,
+                    "category": "fixture", "twin_of": None}]
+        entry = {"request": "fixture.json", "receipt": "fixture.receipt.json",
+                 "public_request": "fixture.public.json", "plan": "fixture.plan.json",
+                 "execute": False, "category": "fixture", "twin_of": None}
+        suite = {"schema": "heckefolds.hf05.circuit-suite.v1", "entries": [entry]}
+        payload = json_bytes(request)
+        index = [{"file": "fixture.json", "sha256": sha256(payload).hexdigest(),
+                  "execute": False, "category": "fixture", "twin_of": None}]
+        files = {
+            "requests/index.json": json_bytes(index), "requests/fixture.json": payload,
+            "results/suite.json": json_bytes(suite), "results/fixture.receipt.json": b"{}\n",
+            "results/fixture.plan.json": b"{}\n",
+            "results/fixture.public.json": json_bytes(v.public_request(request)),
+            "environment.txt": b"bounded fixture\n", "source/Cargo.lock": b"locked\n",
+        }
+        metadata = {"schema": "heckefolds.hf05.recorded-run.v1",
+                    "paths": {"requests": "requests", "results": "results",
+                              "environment": "environment.txt", "cargo_lock": "source/Cargo.lock"}}
+        return records, metadata, files
+
+    def test_manifest_requires_every_file_and_rejects_extra_members(self):
+        records, metadata, files = self.fixture()
+        with patch.object(v, "registry", return_value=records):
+            self.assertEqual(v._registered_archive(metadata, files)[0], records)
+            missing = dict(files)
+            del missing["results/fixture.plan.json"]
+            with self.assertRaises(ValueError):
+                v._registered_archive(metadata, missing)
+            extra = {**files, "results/unregistered.json": b"unregistered"}
+            with self.assertRaises(ValueError):
+                v._registered_archive(metadata, extra)
+
+    def test_coherently_rewritten_inputs_cannot_replace_the_fixed_registry(self):
+        records, metadata, files = self.fixture()
+        changed = json.loads(files["requests/fixture.json"])
+        changed["execute"] = True
+        files["requests/fixture.json"] = json_bytes(changed)
+        index = json.loads(files["requests/index.json"])
+        index[0]["execute"] = True
+        index[0]["sha256"] = sha256(files["requests/fixture.json"]).hexdigest()
+        files["requests/index.json"] = json_bytes(index)
+        suite = json.loads(files["results/suite.json"])
+        suite["entries"][0]["execute"] = True
+        files["results/suite.json"] = json_bytes(suite)
+        with patch.object(v, "registry", return_value=records):
+            with self.assertRaises(ValueError):
+                v._registered_archive(metadata, files)
+            with TemporaryDirectory() as tmp, self.assertRaises(ValueError):
+                v.compare_results(metadata, files, Path(tmp))
+
+    def test_suite_filenames_and_execution_types_are_exact(self):
+        records, metadata, files = self.fixture()
+        with patch.object(v, "registry", return_value=records):
+            for key, value in (("receipt", "other.receipt.json"), ("plan", "../fixture.plan.json"),
+                               ("execute", 0), ("twin_of", "fixture.json")):
+                changed = dict(files)
+                suite = json.loads(files["results/suite.json"])
+                suite["entries"][0][key] = value
+                changed["results/suite.json"] = json_bytes(suite)
+                with self.subTest(key=key), self.assertRaises(ValueError):
+                    v._registered_archive(metadata, changed)
+
+    def test_public_input_bytes_must_match_registered_statement_and_cursor(self):
+        records, metadata, files = self.fixture()
+        with patch.object(v, "registry", return_value=records):
+            for key, value in (("challenges", {}), ("incoming_cursor", 8)):
+                changed = dict(files)
+                public = json.loads(files["results/fixture.public.json"])
+                public[key] = value
+                changed["results/fixture.public.json"] = json_bytes(public)
+                with self.subTest(key=key), self.assertRaises(ValueError):
+                    v._registered_archive(metadata, changed)
+
+    def test_archived_lock_must_match_published_bytes_after_digest_updates(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "circuit_adapter").mkdir()
+            published = b"published lock\n"
+            (root / "circuit_adapter/Cargo.lock").write_bytes(published)
+            changed = b"different archived lock\n"
+            metadata = {"cargo_lock_sha256": sha256(changed).hexdigest()}
+            with patch.object(v, "LAB", root):
+                with self.assertRaises(ValueError):
+                    v._check_lock(metadata, {"lock": changed}, {"cargo_lock": "lock"})
+                metadata["cargo_lock_sha256"] = sha256(published).hexdigest()
+                v._check_lock(metadata, {"lock": published}, {"cargo_lock": "lock"})
+
+    def test_complete_rejection_set_requires_controlled_errors(self):
+        cases = [{"case": name, "exit_code": 1, "stderr": "HF05 error: fixture rejected"}
+                 for name in sorted(v.NEGATIVE_CASES)]
+        self.assertEqual(len(v._check_rejections({"fixture_rejections": cases})), 12)
+        with self.assertRaises(ValueError):
+            v._check_rejections({"fixture_rejections": cases[:-1]})
+        for exit_code, stderr in ((-11, "HF05 error: signal"), (134, "HF05 error: abort"),
+                                  (0, "HF05 error: success"), (1, "thread panicked"),
+                                  (True, "HF05 error: boolean code")):
+            changed = deepcopy(cases)
+            changed[0].update(exit_code=exit_code, stderr=stderr)
+            with self.subTest(exit_code=exit_code, stderr=stderr), self.assertRaises(ValueError):
+                v._check_rejections({"fixture_rejections": changed})
+
+
+if __name__ == "__main__":
+    unittest.main()

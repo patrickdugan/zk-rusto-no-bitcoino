@@ -1,0 +1,83 @@
+name: HeckeFolds HF-06
+
+on:
+  pull_request:
+    paths:
+      - 'research/heckefolds/**'
+      - '.github/workflows/heckefolds-hf06.yml'
+  push:
+    branches:
+      - 'research/heckefolds-*'
+    paths:
+      - 'research/heckefolds/hf06/**'
+      - '.github/workflows/heckefolds-hf06.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s research/heckefolds/hf06 -p 'test_*.py' -v
+      - name: Verify recorded artifact and deterministic bundle
+        run: |
+          python -m research.heckefolds.hf06.verify_recorded_run --check-summary research/heckefolds/hf06/circuit_summary.json
+          python -m research.heckefolds.hf06.package_bundle --check
+      - name: Verify source and bundle digests
+        working-directory: research/heckefolds/hf06
+        run: |
+          sha256sum -c SHA256SUMS
+          sha256sum -c hf06-bundle.sha256
+
+  circuit-components:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CARGO_TERM_COLOR: never
+      RAYON_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.100.1'
+      - name: Record environment
+        run: |
+          rustc -Vv > /tmp/hf06-environment.txt
+          uname -a >> /tmp/hf06-environment.txt
+          cat /etc/os-release >> /tmp/hf06-environment.txt
+      - name: Build temporal scheduling adapter
+        run: cargo build --locked --release --manifest-path research/heckefolds/hf06/circuit_adapter/Cargo.toml
+      - name: Execute primitive circuits and temporal tests
+        run: cargo test --locked --release --manifest-path research/heckefolds/hf06/circuit_adapter/Cargo.toml
+      - name: Prepare registered component inputs
+        run: python -m research.heckefolds.hf06.prepare_requests --output-dir /tmp/hf06-requests
+      - name: Count six arms, execute bounded circuits, and verify public planning
+        run: >-
+          python -m research.heckefolds.hf06.run_suite
+          --binary research/heckefolds/hf06/circuit_adapter/target/release/heckefolds-circuit-hf06
+          --requests /tmp/hf06-requests --output /tmp/hf06-results
+      - name: Reproduce every recorded circuit and public plan
+        run: >-
+          python -m research.heckefolds.hf06.verify_recorded_run
+          --check-summary research/heckefolds/hf06/circuit_summary.json
+          --compare-results /tmp/hf06-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hf06-circuit-components
+          path: |
+            /tmp/hf06-results
+            /tmp/hf06-requests
+            /tmp/hf06-environment.txt
+            research/heckefolds/hf06/circuit_adapter/Cargo.lock
+          if-no-files-found: warn
