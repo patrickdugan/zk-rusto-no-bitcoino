@@ -1,0 +1,86 @@
+name: HeckeFolds HF-04
+
+on:
+  pull_request:
+    paths:
+      - 'research/heckefolds/hf04/**'
+      - '.github/workflows/heckefolds-hf04.yml'
+  push:
+    branches:
+      - 'research/heckefolds-*'
+    paths:
+      - 'research/heckefolds/hf04/**'
+      - '.github/workflows/heckefolds-hf04.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s research/heckefolds/hf04 -p 'test_*.py' -v
+      - name: Check recorded artifact and bundle when present
+        run: |
+          if test -f research/heckefolds/hf04/recorded_run.json; then
+            python -m research.heckefolds.hf04.verify_recorded_run --check-summary research/heckefolds/hf04/circuit_summary.json
+            python -m research.heckefolds.hf04.package_bundle --check
+          fi
+
+  circuit-components:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      CARGO_TERM_COLOR: never
+      RAYON_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.100.1'
+      - name: Record environment
+        run: |
+          rustc -Vv > /tmp/hf04-environment.txt
+          uname -a >> /tmp/hf04-environment.txt
+          cat /etc/os-release >> /tmp/hf04-environment.txt
+      - name: Build component adapter
+        run: |
+          if test -f research/heckefolds/hf04/circuit_adapter/Cargo.lock; then
+            cargo build --locked --release --manifest-path research/heckefolds/hf04/circuit_adapter/Cargo.toml
+          else
+            cargo build --release --manifest-path research/heckefolds/hf04/circuit_adapter/Cargo.toml
+          fi
+      - name: Execute primitive circuits and conformance tests
+        run: cargo test --locked --release --manifest-path research/heckefolds/hf04/circuit_adapter/Cargo.toml
+      - name: Prepare independent component inputs
+        run: python -m research.heckefolds.hf04.prepare_requests --output-dir /tmp/hf04-requests
+      - name: Count both arms and execute bounded circuits
+        run: >-
+          python -m research.heckefolds.hf04.run_suite
+          --binary research/heckefolds/hf04/circuit_adapter/target/release/heckefolds-circuit-hf04
+          --requests /tmp/hf04-requests --output /tmp/hf04-results
+      - name: Reproduce recorded circuit counts when present
+        run: |
+          if test -f research/heckefolds/hf04/recorded_run.json; then
+            python -m research.heckefolds.hf04.verify_recorded_run --check-summary research/heckefolds/hf04/circuit_summary.json --extract /tmp/hf04-recorded
+            python -m research.heckefolds.hf04.verify_recorded_run --compare-results /tmp/hf04-results
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hf04-circuit-components
+          path: |
+            /tmp/hf04-results
+            /tmp/hf04-requests
+            /tmp/hf04-environment.txt
+            research/heckefolds/hf04/circuit_adapter/Cargo.lock
+          if-no-files-found: warn
