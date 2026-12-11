@@ -85,15 +85,25 @@ V44's parent circuit digest is `ff14b66736a474dd32c893af95383d798930bc375ceb0214
 
 Each case has `id`, `category`, `input_sha256`, `output_sha256`, `prior_acceptance`, `predicate_values`, `acceptance`, `transcript_acceptance` and `repaired`. IDs contain lowercase letters, digits and underscores. Boolean fields require JSON booleans. `predicate_values` covers exactly the names in `predicate_bits`.
 
-The checker computes:
+The checker partitions each stage's predicates using `inherited_predicates` and `new_predicates` from `stages.json`:
+
+- For `ring_switch` and `merged_assist`, `inherited_predicates` is empty and every named predicate is a new predicate; the checker computes:
 
 ```text
-acceptance = prior_acceptance AND every named predicate value
+acceptance = prior_acceptance AND every new predicate value
+```
+
+- For `full_composition`, the ten required predicates partition into six inherited predicates (`transcript`, `zerocheck`, `matrix`, `ring_switch`, `merged`, `assist`), whose conjunction physically equals Stage 2's combined acceptance wire (`prior_acceptance`), and four newly introduced predicates (`public_binding`, `inner_sum`, `merkle`, `parser`). For every `full_composition` case, the checker enforces:
+
+```text
+prior_acceptance      = transcript AND zerocheck AND matrix AND ring_switch AND merged AND assist
+transcript_acceptance = predicate_values["transcript"]
+acceptance            = prior_acceptance AND public_binding AND inner_sum AND merkle AND parser
 ```
 
 All four channel files must contain identical case records keyed by ID. Hash `input_sha256` over the actual bound input. Each case requires a distinct bound input hash. Define a canonical semantic output packet during stage registration and hash it for `output_sha256`, using the same encoding in each producer. Keep intermediate diagnostic values in separate captured records with their own hashes.
 
-An `honest` case must accept. Every rejection category from `stages.json` must reject through its named endpoint predicate; the lincheck endpoint is discharged by matrix equality. An invalid-grinding case must fail transcript acceptance. An `inherited_reject` case sets the inherited flag false while the new predicates remain true, checking that the conjunction consumes its predecessor. At least one repaired endpoint mutation must retain true transcript and inherited acceptance while a new predicate rejects it. Record `repaired: true` only after the real challenge/grinding repair runs.
+An `honest` case must accept. Every rejection category from `stages.json` must reject through its named endpoint predicate; the lincheck endpoint is discharged by matrix equality. An invalid-grinding case must fail transcript acceptance. An `inherited_reject` case sets `prior_acceptance` false while every new predicate remains true, checking that the conjunction consumes its predecessor (for `full_composition`, at least one inherited predicate is false while `public_binding`, `inner_sum`, `merkle` and `parser` are all true). At least one repaired endpoint mutation must retain true transcript and inherited acceptance while a new predicate rejects it. Record `repaired: true` only after the real challenge/grinding repair runs.
 
 For `full_composition`, the garbled report also includes `parser_controls`, mapping `truncated`, `trailing_bytes`, `wrong_shape` and `wrong_public_policy` to successful rejection booleans. These cases exercise the complete public input and proof decoding boundary; their rejected byte streams remain in the private run directory.
 
@@ -136,4 +146,4 @@ Preserve the fetched artifact metadata, downloaded ZIP, complete file checksum m
 python3 -m unittest discover -s integrations/flock-gym/neon -p test_evidence.py -v
 ```
 
-Tests construct explicitly synthetic producer records to exercise the join logic. They reject missing stage coverage, wrong parentage, source/file substitutions, traversal, false conjunctions, mismatched channel hashes, incorrect ciphertext counts, omitted trials, estimated mode, reused sessions and failed provenance. Parser controls reject duplicate keys and trailing or non-finite JSON. Synthetic complete fixtures still return `execution_authenticated: false`.
+Tests construct explicitly synthetic producer records respecting physical predicate dependencies to exercise the join logic, plus exhaustive 1,024-combination truth-table tests across all ten `full_composition` predicates (covering fabricated predecessor flags, inherited failures, newly introduced failures, causal rejections and incorrect final acceptance values). They reject missing stage coverage, wrong parentage, source/file substitutions, traversal, false conjunctions, mismatched channel hashes, incorrect ciphertext counts, omitted trials, estimated mode, reused sessions and failed provenance. Parser controls reject duplicate keys and trailing or non-finite JSON. Synthetic complete fixtures still return `execution_authenticated: false`.

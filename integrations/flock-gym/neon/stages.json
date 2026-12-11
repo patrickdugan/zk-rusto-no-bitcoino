@@ -206,6 +206,10 @@
       "required_predicates": [
         "ring_switch"
       ],
+      "inherited_predicates": [],
+      "new_predicates": [
+        "ring_switch"
+      ],
       "required_rejections": [
         "inherited_reject",
         "claim_mismatch",
@@ -260,6 +264,11 @@
       "predecessor": "ring_switch",
       "implementation_status_at_handoff": "PENDING",
       "required_predicates": [
+        "merged",
+        "assist"
+      ],
+      "inherited_predicates": [],
+      "new_predicates": [
         "merged",
         "assist"
       ],
@@ -350,6 +359,20 @@
         "merkle",
         "parser"
       ],
+      "inherited_predicates": [
+        "transcript",
+        "zerocheck",
+        "matrix",
+        "ring_switch",
+        "merged",
+        "assist"
+      ],
+      "new_predicates": [
+        "public_binding",
+        "inner_sum",
+        "merkle",
+        "parser"
+      ],
       "required_rejections": [
         "inherited_reject",
         "public_binding",
@@ -434,6 +457,8 @@
       "predecessor": "full_composition",
       "implementation_status_at_handoff": "PENDING",
       "required_predicates": [],
+      "inherited_predicates": [],
+      "new_predicates": [],
       "required_rejections": [
         "ciphertext_flip",
         "ciphertext_truncate",

@@ -13,6 +13,8 @@ CHANNELS = ("native", "independent", "physical", "garbled")
 MAX_JSON = 4 * 1024 * 1024
 MAX_TOTAL = 64 * 1024 * 1024
 FULL_PARSER = {"truncated", "trailing_bytes", "wrong_shape", "wrong_public_policy"}
+FULL_INHERITED = ("transcript", "zerocheck", "matrix", "ring_switch", "merged", "assist")
+FULL_NEW = ("public_binding", "inner_sum", "merkle", "parser")
 REJECT_PREDICATE = {"claim_mismatch": "ring_switch", "merged_endpoint": "merged",
     "multipoint_endpoint": "assist", "frobenius_endpoint": "assist", "public_binding": "public_binding",
     "matrix_endpoint": "matrix", "zerocheck_endpoint": "zerocheck", "lincheck_endpoint": "matrix",
@@ -98,6 +100,57 @@ def ci_report(files, path, commit):
     return run_id
 
 
+def predicate_partition(spec):
+    required = spec["required_predicates"]
+    need(isinstance(required, list) and all(isinstance(x, str) for x in required)
+         and len(required) == len(set(required)), "required predicate encoding")
+    inherited = spec.get("inherited_predicates", [])
+    need(isinstance(inherited, list) and all(isinstance(x, str) for x in inherited)
+         and len(inherited) == len(set(inherited)), "inherited predicate encoding")
+    inherited_set = set(inherited)
+    need(inherited_set <= set(required), "inherited predicate partition")
+    if "new_predicates" in spec:
+        new_spec = spec["new_predicates"]
+        need(isinstance(new_spec, list) and all(isinstance(x, str) for x in new_spec)
+             and len(new_spec) == len(set(new_spec)), "new predicate encoding")
+        new_set = set(new_spec)
+        need(new_set.isdisjoint(inherited_set) and (inherited_set | new_set) == set(required),
+             "new predicate partition")
+    else:
+        new_spec = [x for x in required if x not in inherited_set]
+        new_set = set(new_spec)
+    if spec.get("id") == "full_composition":
+        need(inherited_set == set(FULL_INHERITED) and new_set == set(FULL_NEW),
+             "full_composition predicate partition")
+    return inherited, new_spec
+
+
+def check_case_predicates(row, bits, inherited_predicates, new_keys):
+    category = row.get("category"); need(isinstance(category, str), "case category")
+    values = row.get("predicate_values")
+    need(isinstance(values, dict) and set(values) == set(bits), "case predicate coverage")
+    checked = {k: flag(v) for k, v in values.items()}
+    prior, accepted, transcript = (flag(row.get(k)) for k in ("prior_acceptance", "acceptance", "transcript_acceptance"))
+    if inherited_predicates:
+        need(prior == all(checked[k] for k in inherited_predicates), "prior acceptance mismatch with inherited predicates")
+    if "transcript" in checked:
+        need(transcript == checked["transcript"], "transcript predicate mismatch")
+    new_flags = [checked[k] for k in new_keys]
+    need(accepted == (prior and all(new_flags)), "false full conjunction")
+    flag(row.get("repaired"))
+    if category == "honest":
+        need(accepted and transcript, "honest proof rejected")
+    else:
+        need(not accepted, "hostile fixture accepted")
+    if category == "inherited_reject":
+        need(not prior and all(new_flags), "inherited predicate bypass")
+    if category in REJECT_PREDICATE:
+        need(checked.get(REJECT_PREDICATE[category]) is False, "rejection misses required predicate")
+    if category == "invalid_grinding":
+        need(not transcript, "invalid grinding accepted")
+    return category, prior, accepted, transcript
+
+
 def common(report, record, spec, parent_bit, parent_netlist):
     need(report.get("schema") == "pqgc01b-neon-channel/v1", "channel schema")
     need(report.get("stage") == record["id"] and report.get("code_commit") == record["code_commit"], "channel stage/commit")
@@ -108,8 +161,12 @@ def common(report, record, spec, parent_bit, parent_netlist):
     obligations = report.get("obligations")
     need(isinstance(obligations, list) and all(isinstance(x, str) for x in obligations), "obligation encoding")
     need(len(obligations) == len(set(obligations)) and set(spec["obligations"]) <= set(obligations), "missing obligation")
+    inherited_predicates, _ = predicate_partition(spec)
+    inherited_set = set(inherited_predicates)
     bits, width = report.get("predicate_bits"), integer(report.get("output_bits"), 1)
     need(isinstance(bits, dict) and bits and set(spec["required_predicates"]) <= set(bits), "missing predicate outputs")
+    new_keys = [name for name in bits if name not in inherited_set]
+    need(bool(new_keys), "missing new predicate outputs")
     for bit in bits.values():
         need(integer(bit) < width, "predicate bit range")
     need(integer(report.get("acceptance_bit")) < width, "acceptance bit range")
@@ -121,25 +178,9 @@ def common(report, record, spec, parent_bit, parent_netlist):
         need(isinstance(row, dict), "case record")
         case_id = row.get("id")
         need(isinstance(case_id, str) and re.fullmatch(r"[a-z0-9_]{1,80}", case_id) and case_id not in by_id, "case ID")
-        category = row.get("category"); need(isinstance(category, str), "case category")
-        values = row.get("predicate_values")
-        need(isinstance(values, dict) and set(values) == set(bits), "case predicate coverage")
-        flags = [flag(v) for v in values.values()]
-        prior, accepted, transcript = (flag(row.get(k)) for k in ("prior_acceptance", "acceptance", "transcript_acceptance"))
-        need(accepted == (prior and all(flags)), "false full conjunction")
+        category, prior, accepted, transcript = check_case_predicates(row, bits, inherited_predicates, new_keys)
         digest(row.get("input_sha256")); digest(row.get("output_sha256"))
         need(row["input_sha256"] not in inputs, "aliased case input"); inputs.add(row["input_sha256"])
-        flag(row.get("repaired"))
-        if category == "honest":
-            need(accepted and transcript, "honest proof rejected")
-        else:
-            need(not accepted, "hostile fixture accepted")
-        if category == "inherited_reject":
-            need(not prior and all(flags), "inherited predicate bypass")
-        if category in REJECT_PREDICATE:
-            need(values.get(REJECT_PREDICATE[category]) is False, "rejection misses required predicate")
-        if category == "invalid_grinding":
-            need(not transcript, "invalid grinding accepted")
         repaired |= row["repaired"] and prior and transcript and not accepted
         by_id[case_id] = row; categories.add(category)
     need({"honest", "inherited_reject", *spec["required_rejections"]} <= categories, "missing rejection category")

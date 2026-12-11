@@ -1,6 +1,7 @@
 """Adversarial tests for the evidence join, using explicitly synthetic reports."""
 import copy
 import hashlib
+import itertools
 import json
 import tempfile
 import unittest
@@ -77,16 +78,24 @@ class EvidenceTests(unittest.TestCase):
                 record["reports"] = {"measurement": self.write(stage + "/measurement.json", report)}
             else:
                 bits = {name: i + 1 for i, name in enumerate(spec["required_predicates"])}
+                inherited = spec.get("inherited_predicates", [])
+                inherited_set = set(inherited)
+                new_keys = [name for name in bits if name not in inherited_set]
                 rows = []
                 for i, category in enumerate(["honest", *spec["required_rejections"]]):
                     flags = {name: True for name in bits}
-                    if category not in ("honest", "inherited_reject"):
+                    if category == "inherited_reject" and inherited:
+                        flags["zerocheck"] = False
+                    elif category not in ("honest", "inherited_reject"):
                         flags[E.REJECT_PREDICATE.get(category, next(iter(flags)))] = False
+                    prior = all(flags[k] for k in inherited) if inherited else (category != "inherited_reject")
+                    transcript = flags["transcript"] if "transcript" in flags else (category != "invalid_grinding")
+                    accepted = prior and all(flags[k] for k in new_keys)
                     rows.append({"id": category, "category": category,
                         "input_sha256": h(stage + " input " + category), "output_sha256": h(stage + " output " + category),
-                        "prior_acceptance": category != "inherited_reject", "acceptance": category == "honest",
-                        "transcript_acceptance": category != "invalid_grinding", "predicate_values": flags,
-                        "repaired": category not in ("honest", "inherited_reject", "invalid_grinding")})
+                        "prior_acceptance": prior, "acceptance": accepted,
+                        "transcript_acceptance": transcript, "predicate_values": flags,
+                        "repaired": category not in ("honest", "inherited_reject", "invalid_grinding", "transcript_binding")})
                 common = {"schema": "pqgc01b-neon-channel/v1", "stage": stage, "code_commit": commit,
                     "parent_commit": parent_commit, "parent_acceptance_bit": parent_bit,
                     "parent_expanded_netlist_sha256": netlist, "parent_acceptance_consumed": True,
@@ -197,6 +206,212 @@ class EvidenceTests(unittest.TestCase):
             self.path.write_text(raw)
             with self.assertRaises(ValueError):
                 E.assess(self.path, self.root)
+
+    def test_full_composition_truth_table_all_1024_combinations(self):
+        spec = next(s for s in self.specs if s["id"] == "full_composition")
+        inherited, new_keys = E.predicate_partition(spec)
+        self.assertEqual(tuple(inherited), E.FULL_INHERITED)
+        self.assertEqual(tuple(new_keys), E.FULL_NEW)
+        order = [*inherited, *new_keys]
+        bits = {name: i + 1 for i, name in enumerate(order)}
+        full_causal = [(cat, E.REJECT_PREDICATE[cat]) for cat in spec["required_rejections"] if cat in E.REJECT_PREDICATE]
+
+        counts = {"honest": 0, "inherited_only": 0, "new_only": 0, "mixed": 0}
+        for mask, combo in enumerate(itertools.product((False, True), repeat=len(order))):
+            values = dict(zip(order, combo, strict=True))
+            expected_prior = all(values[k] for k in inherited)
+            expected_new = all(values[k] for k in new_keys)
+            expected_accept = expected_prior and expected_new
+            expected_tx = values["transcript"]
+            if expected_accept:
+                counts["honest"] += 1
+            elif not expected_prior and expected_new:
+                counts["inherited_only"] += 1
+            elif expected_prior and not expected_new:
+                counts["new_only"] += 1
+            else:
+                counts["mixed"] += 1
+
+            base_row = {
+                "id": f"tt_{mask}",
+                "prior_acceptance": expected_prior,
+                "acceptance": expected_accept,
+                "transcript_acceptance": expected_tx,
+                "predicate_values": values,
+                "repaired": False,
+            }
+
+            # 1. Honest category accepts iff all 10 predicates are true.
+            honest_row = dict(base_row, category="honest")
+            if expected_accept:
+                self.assertEqual(
+                    E.check_case_predicates(honest_row, bits, inherited, new_keys),
+                    ("honest", True, True, True),
+                )
+            else:
+                with self.assertRaisesRegex(ValueError, "honest proof rejected"):
+                    E.check_case_predicates(honest_row, bits, inherited, new_keys)
+
+            # 2. inherited_reject accepts iff prior is false AND every new predicate is true (63 cases).
+            inh_row = dict(base_row, category="inherited_reject")
+            if expected_accept:
+                with self.assertRaisesRegex(ValueError, "hostile fixture accepted"):
+                    E.check_case_predicates(inh_row, bits, inherited, new_keys)
+            elif not expected_prior and expected_new:
+                self.assertEqual(
+                    E.check_case_predicates(inh_row, bits, inherited, new_keys),
+                    ("inherited_reject", False, False, expected_tx),
+                )
+            else:
+                with self.assertRaisesRegex(ValueError, "inherited predicate bypass"):
+                    E.check_case_predicates(inh_row, bits, inherited, new_keys)
+
+            # 3. Every registered full_composition causal rejection category enforces its predicate.
+            for cat, pred in full_causal:
+                cat_row = dict(base_row, category=cat)
+                if expected_accept:
+                    with self.assertRaisesRegex(ValueError, "hostile fixture accepted"):
+                        E.check_case_predicates(cat_row, bits, inherited, new_keys)
+                elif values[pred] is False:
+                    E.check_case_predicates(cat_row, bits, inherited, new_keys)
+                else:
+                    with self.assertRaisesRegex(ValueError, "rejection misses required predicate"):
+                        E.check_case_predicates(cat_row, bits, inherited, new_keys)
+
+            # Pick a valid category for this combination to isolate flag fabrication failures.
+            valid_cat = "honest" if expected_accept else (
+                "inherited_reject" if (not expected_prior and expected_new) else
+                next((cat for cat, pred in full_causal if values[pred] is False), "parser_reject")
+            )
+            valid_row = dict(base_row, category=valid_cat)
+            E.check_case_predicates(valid_row, bits, inherited, new_keys)
+
+            # 4. Fabricated prior_acceptance fails for all 1,024 combinations (both with original and recomputed acceptance).
+            for fake_accept in (expected_accept, (not expected_prior) and expected_new):
+                bad_prior = dict(valid_row, prior_acceptance=not expected_prior, acceptance=fake_accept)
+                with self.assertRaisesRegex(ValueError, "prior acceptance mismatch"):
+                    E.check_case_predicates(bad_prior, bits, inherited, new_keys)
+
+            # 5. Fabricated transcript_acceptance fails for all 1,024 combinations.
+            bad_tx = dict(valid_row, transcript_acceptance=not expected_tx)
+            with self.assertRaisesRegex(ValueError, "transcript predicate mismatch"):
+                E.check_case_predicates(bad_tx, bits, inherited, new_keys)
+
+            # 6. Incorrect final acceptance fails for all 1,024 combinations.
+            bad_accept = dict(valid_row, acceptance=not expected_accept)
+            with self.assertRaisesRegex(ValueError, "false full conjunction"):
+                E.check_case_predicates(bad_accept, bits, inherited, new_keys)
+
+        self.assertEqual(counts, {"honest": 1, "inherited_only": 63, "new_only": 15, "mixed": 945})
+        self.assertEqual(sum(counts.values()), 1024)
+
+    def test_full_composition_truth_table_end_to_end_assess(self):
+        spec = next(s for s in self.specs if s["id"] == "full_composition")
+        inherited, new_keys = E.predicate_partition(spec)
+        order = [*inherited, *new_keys]
+        full_causal = [(cat, E.REJECT_PREDICATE[cat]) for cat in spec["required_rejections"] if cat in E.REJECT_PREDICATE]
+        all_combos = list(itertools.product((False, True), repeat=len(order)))
+        self.assertEqual(len(all_combos), 1024)
+
+        for batch in range(8):
+            self.complete_fixture()
+            extra_rows = []
+            for offset in range(128):
+                mask = batch * 128 + offset
+                values = dict(zip(order, all_combos[mask], strict=True))
+                prior = all(values[k] for k in inherited)
+                new_ok = all(values[k] for k in new_keys)
+                accepted = prior and new_ok
+                cat = "honest" if accepted else (
+                    "inherited_reject" if (not prior and new_ok) else
+                    next((c for c, p in full_causal if values[p] is False), "parser_reject")
+                )
+                extra_rows.append({
+                    "id": f"tt_{mask}",
+                    "category": cat,
+                    "input_sha256": h(f"tt_in_{mask}"),
+                    "output_sha256": h(f"tt_out_{mask}"),
+                    "prior_acceptance": prior,
+                    "acceptance": accepted,
+                    "transcript_acceptance": values["transcript"],
+                    "predicate_values": values,
+                    "repaired": False,
+                })
+            for channel in E.CHANNELS:
+                def extend(report, ch=channel, add=extra_rows):
+                    report["cases"].extend(copy.deepcopy(add))
+                    if ch == "physical":
+                        report["physical_output_bit_checks"] = len(report["cases"]) * report["output_bits"]
+                    elif ch == "garbled":
+                        tmpl = report["trials"][0]
+                        for row in add:
+                            t = copy.deepcopy(tmpl)
+                            t.update(
+                                case_id=row["id"],
+                                input_sha256=row["input_sha256"],
+                                output_sha256=row["output_sha256"],
+                                acceptance=row["acceptance"],
+                                session_id_sha256=h("tt_sess_" + row["id"]),
+                                ciphertext_sha256=h("tt_ct_" + row["id"]),
+                            )
+                            report["trials"].append(t)
+                self.mutate(f"full_composition/{channel}.json", extend)
+            result = self.assess()
+            self.assertEqual(result["status"], "EVIDENCE_COMPLETE")
+            self.assertFalse(result["execution_authenticated"])
+
+    def test_full_composition_fabricated_predecessor_and_new_failures_end_to_end(self):
+        # 1. Old synthetic bug: inherited_reject with all 10 predicates true and prior=False must be rejected.
+        self.complete_fixture()
+        for ch in E.CHANNELS:
+            self.mutate(f"full_composition/{ch}.json", lambda r: r["cases"][1]["predicate_values"].update(zerocheck=True))
+        with self.assertRaisesRegex(ValueError, "prior acceptance mismatch"):
+            self.assess()
+
+        # 2. inherited_reject fails if any of the 4 newly introduced predicates is false.
+        for new_pred in E.FULL_NEW:
+            with self.subTest(new_pred=new_pred):
+                self.complete_fixture()
+                for ch in E.CHANNELS:
+                    self.mutate(f"full_composition/{ch}.json", lambda r, p=new_pred: r["cases"][1]["predicate_values"].update({p: False}))
+                with self.assertRaisesRegex(ValueError, "inherited predicate bypass"):
+                    self.assess()
+
+        # 3. Fabricated prior_acceptance=True on an inherited failure (e.g. assist_endpoint) must fail.
+        self.complete_fixture()
+        for ch in E.CHANNELS:
+            self.mutate(f"full_composition/{ch}.json", lambda r: next(c for c in r["cases"] if c["category"] == "assist_endpoint").update(prior_acceptance=True))
+        with self.assertRaisesRegex(ValueError, "prior acceptance mismatch"):
+            self.assess()
+
+        # 4. Fabricated acceptance=True on a newly introduced predicate failure (e.g. merkle_path) must fail.
+        self.complete_fixture()
+        for ch in E.CHANNELS:
+            self.mutate(f"full_composition/{ch}.json", lambda r: next(c for c in r["cases"] if c["category"] == "merkle_path").update(acceptance=True))
+        with self.assertRaisesRegex(ValueError, "false full conjunction"):
+            self.assess()
+
+        # 5. Fabricated transcript_acceptance=True on transcript_binding must fail.
+        self.complete_fixture()
+        for ch in E.CHANNELS:
+            self.mutate(f"full_composition/{ch}.json", lambda r: next(c for c in r["cases"] if c["category"] == "transcript_binding").update(transcript_acceptance=True))
+        with self.assertRaisesRegex(ValueError, "transcript predicate mismatch"):
+            self.assess()
+
+        # 6. Stage 1 and Stage 2 inherited_reject semantics remain unchanged.
+        for stage, pred in (("ring_switch", "ring_switch"), ("merged_assist", "merged")):
+            with self.subTest(stage=stage):
+                self.complete_fixture()
+                for ch in E.CHANNELS:
+                    self.mutate(f"{stage}/{ch}.json", lambda r, p=pred: r["cases"][1]["predicate_values"].update({p: False}))
+                with self.assertRaisesRegex(ValueError, "inherited predicate bypass"):
+                    self.assess()
+
+        # 7. Tampered predicate partition in stage spec is rejected.
+        bad_spec = copy.deepcopy(next(s for s in self.specs if s["id"] == "full_composition"))
+        bad_spec["inherited_predicates"].remove("assist")
+        with self.assertRaisesRegex(ValueError, "partition"):
+            E.predicate_partition(bad_spec)
 
 
 if __name__ == "__main__":
