@@ -1,0 +1,46 @@
+name: PQGC-03 production integration
+on:
+  push:
+    branches: ['research/pqgc03-*']
+    paths: ['integrations/flock-gym/pqgc03/**', '.github/workflows/pqgc03-production.yml']
+  pull_request:
+    paths: ['integrations/flock-gym/pqgc03/**', '.github/workflows/pqgc03-production.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transport-and-export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Check frozen receipts and independent transport controls
+        run: |
+          set -euo pipefail
+          d=integrations/flock-gym/pqgc03
+          node integrations/flock-gym/pqgc02/tournament.mjs audit
+          python3 integrations/flock-gym/pqgc02/verify_bundle.py
+          node integrations/flock-gym/pqgc02/entrants/verify_entrants.mjs
+          node integrations/flock-gym/pqgc02/results/verify_results.mjs
+          python3 -m unittest discover -s "$d" -p 'test_*.py' -v
+          python3 "$d/prepare_export_runner.py" --check
+          if [ -f "$d/bundle.json" ]; then python3 "$d/verify_bundle.py"; fi
+      - name: Materialize, interrupt and resume a complete F6-sized transport
+        run: |
+          python3 integrations/flock-gym/pqgc03/benchmark_transport.py \
+            --profile F6 --out "$RUNNER_TEMP/pqgc03-transport-f6.json" \
+            --workdir "$RUNNER_TEMP"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pqgc03-transport-measurement
+          path: ${{ runner.temp }}/pqgc03-transport-f6.json
+          if-no-files-found: error
