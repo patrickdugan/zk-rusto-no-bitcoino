@@ -1,0 +1,36 @@
+{
+  "schema": "pqgc02-security-target/v1",
+  "track": "security",
+  "scope": "Fixed V48 10-predicate relation executed under 256-bit Privacy-Free Half-Gates SHA-256-CCR (32 B/AND) with measured explicit input-label commitment & delivery (130,725,888 B per session); all qualification flags remain false pending independent QROM/cryptographic review.",
+  "backend": {
+    "id": "PQGC02-PFHG-SHA256-256-CCR",
+    "bytes_per_and": 32,
+    "label_bits": 256,
+    "gate_hasher": "Keyed SHA-256-CCR (full 256-bit session salt 64-byte prefix + [label_32 || gid_8])"
+  },
+  "label_acquisition_protocol": {
+    "status": "measured",
+    "commitments_bytes_per_input": 64,
+    "active_label_bytes_per_input": 32,
+    "total_input_bits": 1361728,
+    "total_label_acquisition_bytes": 130725888,
+    "negative_controls": [
+      "wrong_input_bit",
+      "wrong_input_label",
+      "wrong_input_wire",
+      "cross_session_label"
+    ]
+  },
+  "toy_collision_qualification": {
+    "truncated_bits": 16,
+    "independent_cap_accept": true,
+    "shared_top_accept": false,
+    "statement": "Shared-top acceptance implies ordinary independent cap equalities; converse requires absence of differing colliding BLAKE3 preimages."
+  },
+  "security_flags": {
+    "post_quantum": false,
+    "malicious_garbling": false,
+    "evaluator_label_acquisition": false,
+    "production": false
+  }
+}

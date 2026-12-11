@@ -1,0 +1,27 @@
+{
+  "schema": "pqgc02-security-target/v1",
+  "track": "fixed",
+  "scope": "Fixed V48 mixed-boolean-256 Slim/chain m=22 n_log=8 k_skip=6 Split/F256 conditional shared-top Merkle relation, GSV Half-Gates AES-CCR 16 B/AND; no PQ, malicious-garbling or label-acquisition qualification",
+  "backend": {
+    "id": "GSV-Half-Gates-AES-CCR",
+    "bytes_per_and": 16,
+    "label_bits": 128
+  },
+  "toy_collision_qualification": {
+    "truncated_bits": 16,
+    "independent_cap_accept": true,
+    "shared_top_accept": false,
+    "statement": "Shared-top acceptance implies ordinary independent cap equalities; converse requires absence of differing colliding BLAKE3 preimages."
+  },
+  "security_flags": {
+    "post_quantum": false,
+    "malicious_garbling": false,
+    "evaluator_label_acquisition": false,
+    "production": false
+  },
+  "unqualified_obstacles": [
+    "128-bit wire labels are NOT post-quantum qualified (Grover search bound ~2^64 without formal QROM-CCR proof).",
+    "Semi-honest / privacy-free garbler model; malicious garbling requires cut-and-choose or authenticated garbling.",
+    "Evaluator input-label acquisition (OT / Bitcoin script adapter) is out_of_scope on fixed track."
+  ]
+}

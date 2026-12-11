@@ -1,0 +1,26 @@
+{
+  "schema": "pqgc02-ci-metadata/v1",
+  "code_commit": "d878c63dbcb466d0f6d5885502a76219645554a6",
+  "reveal_commit": "a48293917f8080a776edd856e1327e01177a3be6",
+  "workflow_runs": [
+    {
+      "id": 48790084903,
+      "name": "PQGC-02 tournament gym",
+      "commit": "d878c63dbcb466d0f6d5885502a76219645554a6",
+      "conclusion": "success"
+    },
+    {
+      "id": 48790085256,
+      "name": "PQGC-02 neon results verification",
+      "commit": "d878c63dbcb466d0f6d5885502a76219645554a6",
+      "conclusion": "success"
+    },
+    {
+      "id": 48790084986,
+      "name": "Rust CI",
+      "commit": "d878c63dbcb466d0f6d5885502a76219645554a6",
+      "conclusion": "success"
+    }
+  ],
+  "primary_ci_run_id": 48790085256
+}
