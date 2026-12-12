@@ -100,9 +100,15 @@ fn hash(salt:S,i:usize,bit:bool,label:S)->[u8;32]{
         .chain_update(label.to_le_bytes()).finalize().into()
 }
 
+mod wiring;
 fn main(){
     use std::io::IsTerminal;
     assert!(!stdout().is_terminal() && !stdin().is_terminal());
+    if let Some(mode @ ("garble"|"evaluate"))=std::env::args().nth(1).as_deref(){
+        wiring::run(mode=="garble");
+        assert_eq!(stdin().read(&mut [0]).unwrap(),0);
+        return;
+    }
     let n:usize=std::env::args().nth(2).unwrap().parse().unwrap();
     assert!(matches!(n,2|128));
     let count=3usize.pow(n.ilog2());

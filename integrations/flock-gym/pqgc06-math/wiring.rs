@@ -1,0 +1,213 @@
+//! Fixed 12-layer Product GKR with externally supplied Fiat-Shamir words.
+//! All choices of gates depend only on the public geometry.
+use super::*;
+use garbled_snark_verifier::circuit::{TRUE_WIRE as T, FALSE_WIRE as F};
+
+const WORDS:usize=92+2+66*3+48+2+19+158;
+const LIVE:usize=262144;
+type Word=[WireId;128];
+const ZERO:Word=[F;128];
+
+struct Circuit<'a,C>(&'a mut C,WireId);
+impl<C:CircuitContext> Circuit<'_,C>{
+    fn plus(&mut self,a:Word,b:Word)->Word{
+        std::array::from_fn(|i|xor(self.0,a[i],b[i]))
+    }
+    fn toggle(&mut self,mut a:Word)->Word{
+        a[0]=xor(self.0,a[0],T);
+        a
+    }
+    fn times(&mut self,a:Word,b:Word)->Word{
+        field(self.0,&[a,b].concat()).try_into().unwrap()
+    }
+    fn line(&mut self,a:Word,b:Word,r:Word)->Word{
+        let delta=self.plus(a,b);
+        let d=self.times(delta,r);
+        self.plus(a,d)
+    }
+    fn require(&mut self,a:Word,zero:bool){
+        let mut any=a[0];
+        for bit in &a[1..]{
+            let out=self.0.issue_wire();
+            self.0.add_gate(Gate::or(any,*bit,out));
+            any=out;
+        }
+        let bit=if zero {xor(self.0,T,any)} else {any};
+        let out=self.0.issue_wire();
+        self.0.add_gate(Gate::and(self.1,bit,out));
+        self.1=out;
+    }
+    fn same(&mut self,a:Word,b:Word){
+        let delta=self.plus(a,b);
+        self.require(delta,true);
+    }
+    fn eq(&mut self,r:&[Word])->Vec<Word>{
+        let first=self.toggle(r[0]);
+        let mut e=vec![first,r[0]];
+        for &x in &r[1..]{
+            for i in 0..e.len(){
+                let t=self.times(e[i],x);
+                e[i]=self.plus(e[i],t);
+                e.push(t);
+            }
+        }
+        e
+    }
+    // Horner in the field generator. One shift and four reductions per bit.
+    fn linear(&mut self,rows:&[Word],coeff:&[u16])->Word{
+        let mut sum=ZERO;
+        for bit in (0..12).rev(){
+            sum.rotate_right(1);
+            for j in [1,2,7]{sum[j]=xor(self.0,sum[j],sum[0]);}
+            for (&r,&k) in rows.iter().zip(coeff){
+                if k>>bit&1==1 {sum=self.plus(sum,r);}
+            }
+        }
+        sum
+    }
+    fn compile(&mut self,w:&[WireId],table:&[u16]){
+        let words:Vec<Word>=w.chunks_exact(128).map(|x|x.try_into().unwrap()).collect();
+        assert_eq!(words.len(),WORDS);
+        let mut challenge=words[..92].iter().copied();
+        let mut data=words[92..].iter().copied();
+        let mut next=||data.next().unwrap();
+        let (alpha,beta)=(challenge.next().unwrap(),challenge.next().unwrap());
+        let (mut l,mut r)=(next(),next());
+        self.same(l,r);
+        self.require(l,false);
+        let mut point=Vec::new();
+        for _ in 0..12 {
+            let lambda=challenge.next().unwrap();
+            let lr=self.times(lambda,r);
+            let mut claim=self.plus(l,lr);
+            for old in &mut point {
+                let (one,inf,zero)=(next(),next(),next());
+                // Check g0 as an auxiliary input, avoiding exponentiation.
+                let denom=self.toggle(*old);
+                self.require(denom,false);
+                let bound=self.line(zero,one,*old);
+                self.same(claim,bound);
+                let x=challenge.next().unwrap();
+                *old=x;
+                let linear=self.line(zero,one,x);
+                let y=self.toggle(x);
+                let curve=self.times(x,y);
+                let term=self.times(inf,curve);
+                claim=self.plus(linear,term);
+            }
+            let (a,b,d,e)=(next(),next(),next(),next());
+            let ab=self.times(a,b);
+            let de=self.times(d,e);
+            let weighted=self.times(lambda,de);
+            let gate=self.plus(ab,weighted);
+            self.same(claim,gate);
+            let close=challenge.next().unwrap();
+            l=self.line(a,b,close);
+            r=self.line(d,e,close);
+            point.push(close);
+        }
+        assert!(challenge.next().is_none());
+        let (f,g)=(next(),next());
+        self.same(f,g);
+        let rows=self.eq(&point[..7]);
+        let slots=self.eq(&point[7..]);
+        let (mut live,mut id,mut sigma)=(ZERO,ZERO,ZERO);
+        for (i,col) in table.chunks_exact(128).enumerate(){
+            if col.iter().all(|&v|v==65535){continue}
+            let mut m=ZERO;
+            let mut ids=[0;128];
+            let mut sig=[0;128];
+            for (j,&v) in col.iter().enumerate(){
+                if v!=65535 {
+                    assert!(v<4096);
+                    m=self.plus(m,rows[j]);
+                    ids[j]=(i*128+j) as u16;
+                    sig[j]=v;
+                }
+            }
+            let a=self.linear(&rows,&ids);
+            let b=self.linear(&rows,&sig);
+            for (sum,part) in [(&mut live,m),(&mut id,a),(&mut sigma,b)]{
+                let t=self.times(slots[i],part);
+                *sum=self.plus(*sum,t);
+            }
+        }
+        let beta1=self.toggle(beta);
+        let masked=self.times(beta1,live);
+        let tail=self.toggle(masked);
+        let base=self.plus(f,tail);
+        for (value,expected) in [(id,l),(sigma,r)]{
+            let term=self.times(alpha,value);
+            let value=self.plus(base,term);
+            self.same(value,expected);
+        }
+        let mut acc=ZERO;
+        for &slot in &slots[..19]{
+            let v=self.times(slot,next());
+            acc=self.plus(acc,v);
+        }
+        for (i,count) in [128,30].into_iter().enumerate(){
+            let mut col=ZERO;
+            for &row in &rows[..count]{
+                let t=self.times(row,next());
+                col=self.plus(col,t);
+            }
+            let t=self.times(slots[19+i],col);
+            acc=self.plus(acc,t);
+        }
+        self.same(f,acc);
+        assert!(data.next().is_none());
+    }
+}
+
+fn build(c:&mut impl CircuitContext,w:&[WireId],table:&[u16])->Vec<WireId>{
+    let mut circuit=Circuit(c,T);
+    circuit.compile(w,table);
+    vec![circuit.1]
+}
+
+pub(super) fn run(produce:bool){
+    let table:Vec<_>=(0..4096).map(|_|u16::from_le_bytes(take())).collect();
+    let bits:Vec<_>=(0..WORDS*128).map(|_|{
+        let b=take::<1>()[0];
+        assert!(b<2);
+        b==1
+    }).collect();
+    if produce {
+        let mode=G::new_with_seed(LIVE,take(),Table::default());
+        let salt=*mode.gate_hasher_seed();
+        let g:StreamingResult<G,_,Vec<GarbledWire>>=CircuitBuilder::run_streaming(
+            Inputs(bits.len(),vec![]),mode,|c,w|build(c,w,&table));
+        let blocks=g.ciphertext_handler_result;
+        eprintln!("wiring logical={} nonfree={} physical={} bytes={} selected={} setup=120",
+            g.gate_count.total_gate_count(),g.gate_count.nonfree_gate_count(),
+            blocks.len(),16*blocks.len(),bits.len()*16);
+        for v in [salt,g.true_wire_constant.select(true),g.false_wire_constant.select(false)]{
+            send(&v.to_le_bytes());
+        }
+        for b in [false,true]{send(&hash(salt,0,b,g.output_value[0].select(b)));}
+        send(&(blocks.len() as u64).to_le_bytes());
+        let mut buf=std::io::BufWriter::new(stdout().lock());
+        for block in blocks {buf.write_all(&block.to_le_bytes()).unwrap();}
+        for (w,b) in g.input_wire_values.iter().zip(bits){
+            buf.write_all(&w.select(b).to_le_bytes()).unwrap();
+        }
+        buf.flush().unwrap();
+    } else {
+        let salt=S::from_le_bytes(take());
+        let t=u128::from_le_bytes(take());
+        let f=u128::from_le_bytes(take());
+        let hashes:[[u8;32];2]=[take(),take()];
+        let n=u64::from_le_bytes(take());
+        assert!(n<=3000000);
+        let mut blocks:Vec<_>=(0..n).map(|_|S::from_le_bytes(take())).collect();
+        blocks.reverse();
+        let active=bits.iter().map(|&b|EvaluatedWire::new(S::from_le_bytes(take()),b)).collect();
+        assert_eq!(stdin().read(&mut [0]).unwrap(),0);
+        let e:StreamingResult<E,_,Vec<EvaluatedWire>>=CircuitBuilder::streaming_evaluation(
+            Inputs(bits.len(),active),LIVE,t,f,AesCcrGateHasher::new(salt),Table(blocks),|c,w|build(c,w,&table));
+        let [a,b]=[false,true].map(|x|hash(salt,0,x,e.output_value[0].active_label)==hashes[x as usize]);
+        assert!(a^b);
+        send(&[b as u8]);
+    }
+}
