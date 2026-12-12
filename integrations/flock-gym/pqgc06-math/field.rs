@@ -104,8 +104,8 @@ mod wiring;
 fn main(){
     use std::io::IsTerminal;
     assert!(!stdout().is_terminal() && !stdin().is_terminal());
-    if let Some(mode @ ("garble"|"evaluate"))=std::env::args().nth(1).as_deref(){
-        wiring::run(mode=="garble");
+    if let Some(mode @ ("garble"|"evaluate"|"path-produce"|"path-eval"))=std::env::args().nth(1).as_deref(){
+        wiring::run(mode);
         assert_eq!(stdin().read(&mut [0]).unwrap(),0);
         return;
     }

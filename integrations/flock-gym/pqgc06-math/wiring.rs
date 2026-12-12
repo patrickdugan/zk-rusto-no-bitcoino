@@ -164,15 +164,40 @@ impl<C:CircuitContext> Circuit<'_,C>{
     }
 }
 
-fn build(c:&mut impl CircuitContext,w:&[WireId],table:&[u16])->Vec<WireId>{
+enum Shape {
+    Wiring(Vec<u16>),
+    Path { words:usize, depth:usize, selectors:usize },
+}
+
+impl Shape {
+    fn size(&self)->usize{
+        match *self {
+            Self::Wiring(_)=>WORDS*128,
+            Self::Path{words,depth,selectors}=>
+                words*128 + 256*(depth+(1usize<<selectors)) + depth + selectors,
+        }
+    }
+}
+
+fn build(c:&mut impl CircuitContext,w:&[WireId],shape:&Shape)->Vec<WireId>{
     let mut circuit=Circuit(c,T);
-    circuit.compile(w,table);
+    match shape {
+        Shape::Wiring(table)=>circuit.compile(w,table),
+        Shape::Path{words,depth,selectors}=>circuit.path(w,*words,*depth,*selectors),
+    }
     vec![circuit.1]
 }
 
-pub(super) fn run(produce:bool){
-    let table:Vec<_>=(0..4096).map(|_|u16::from_le_bytes(take())).collect();
-    let bits:Vec<_>=(0..WORDS*128).map(|_|{
+pub(super) fn run(mode:&str){
+    let produce=matches!(mode,"garble"|"path-produce");
+    let shape=if mode.starts_with("path-"){
+        let [words,depth,selectors]=take::<3>().map(usize::from);
+        assert!((1..=64).contains(&words) && depth<=15 && selectors<=7);
+        Shape::Path{words,depth,selectors}
+    } else {
+        Shape::Wiring((0..4096).map(|_|u16::from_le_bytes(take())).collect())
+    };
+    let bits:Vec<_>=(0..shape.size()).map(|_|{
         let b=take::<1>()[0];
         assert!(b<2);
         b==1
@@ -181,9 +206,10 @@ pub(super) fn run(produce:bool){
         let mode=G::new_with_seed(LIVE,take(),Table::default());
         let salt=*mode.gate_hasher_seed();
         let g:StreamingResult<G,_,Vec<GarbledWire>>=CircuitBuilder::run_streaming(
-            Inputs(bits.len(),vec![]),mode,|c,w|build(c,w,&table));
+            Inputs(bits.len(),vec![]),mode,|c,w|build(c,w,&shape));
         let blocks=g.ciphertext_handler_result;
-        eprintln!("wiring logical={} nonfree={} physical={} bytes={} selected={} setup=120",
+        eprintln!("{} logical={} nonfree={} physical={} bytes={} selected={} setup=120",
+            if mode=="garble" {"wiring"} else {"path"},
             g.gate_count.total_gate_count(),g.gate_count.nonfree_gate_count(),
             blocks.len(),16*blocks.len(),bits.len()*16);
         for v in [salt,g.true_wire_constant.select(true),g.false_wire_constant.select(false)]{
@@ -209,7 +235,7 @@ pub(super) fn run(produce:bool){
         let active=bits.iter().map(|&b|EvaluatedWire::new(S::from_le_bytes(take()),b)).collect();
         assert_eq!(stdin().read(&mut [0]).unwrap(),0);
         let e:StreamingResult<E,_,Vec<EvaluatedWire>>=CircuitBuilder::streaming_evaluation(
-            Inputs(bits.len(),active),LIVE,t,f,AesCcrGateHasher::new(salt),Table(blocks),|c,w|build(c,w,&table));
+            Inputs(bits.len(),active),LIVE,t,f,AesCcrGateHasher::new(salt),Table(blocks),|c,w|build(c,w,&shape));
         let [a,b]=[false,true].map(|x|hash(salt,0,x,e.output_value[0].active_label)==hashes[x as usize]);
         assert!(a^b);
         send(&[b as u8]);
@@ -265,7 +291,7 @@ impl<C:CircuitContext> Circuit<'_,C>{
         std::array::from_fn(|i|self.xor32(v[i],v[i+8]))
     }
     fn public_digest(&mut self,public:&[WireId])->Cv{
-        assert_eq!(public.len(),158*128);
+        assert!(!public.is_empty() && public.len()<=158*128);
         let iv=IV.map(constant);
         let mut parent:Option<Cv>=None;
         for chunk in public.chunks(8192){
@@ -285,5 +311,50 @@ impl<C:CircuitContext> Circuit<'_,C>{
             });
         }
         parent.unwrap()
+    }
+}
+
+impl<C:CircuitContext> Circuit<'_,C> {
+    fn select_delta(&mut self, a:WireId, b:WireId, bit:WireId)->WireId {
+        let x=xor(self.0,a,b);
+        let out=self.0.issue_wire();
+        self.0.add_gate(Gate::and(x,bit,out));
+        out
+    }
+
+    // Sibling directions and cap selection are wires. Only the public
+    // stratum prefix (constant for this slot) is removed by the adapter.
+    fn path(&mut self, w:&[WireId], words:usize, depth:usize, selectors:usize) {
+        let (row,rest)=w.split_at(words*128);
+        let (siblings,rest)=rest.split_at(depth*256);
+        let (cap,bits)=rest.split_at(256<<selectors);
+        assert_eq!(bits.len(),depth+selectors);
+        let mut h=self.public_digest(row); // one non-root chunk, counter 0
+        for (i,other) in siblings.chunks_exact(256).enumerate(){
+            let mut m=[[F;32];16];
+            let flat=m.as_flattened_mut();
+            for j in 0..256 {
+                let a=h.as_flattened()[j];
+                let swap=self.select_delta(a,other[j],bits[i]);
+                flat[j]=xor(self.0,a,swap);
+                flat[256+j]=xor(self.0,other[j],swap);
+            }
+            h=self.compress(IV.map(constant),m,64,4);
+        }
+        let mut layer=cap.to_vec();
+        for &bit in &bits[depth..] {
+            let mut next=Vec::with_capacity(layer.len()/2);
+            for pair in layer.chunks_exact(512) {
+                for j in 0..256 {
+                    let delta=self.select_delta(pair[j],pair[256+j],bit);
+                    next.push(xor(self.0,pair[j],delta));
+                }
+            }
+            layer=next;
+        }
+        assert_eq!(layer.len(),256);
+        for (a,b) in h.as_flattened().chunks_exact(128).zip(layer.chunks_exact(128)){
+            self.same(a.try_into().unwrap(),b.try_into().unwrap());
+        }
     }
 }

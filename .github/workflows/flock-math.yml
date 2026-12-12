@@ -46,3 +46,4 @@ jobs:
           python3 "$check" "$RUNNER_TEMP"
           /usr/bin/time -f 'field_test wall=%e peak_kib=%M' python3 "$d/test_field.py" "$RUNNER_TEMP/target/release/examples/pqgc06"
           /usr/bin/time -f 'wiring_test wall=%e peak_kib=%M' python3 "$d/test_wiring.py" "$RUNNER_TEMP/target/release/examples/pqgc06"
+          python3 "$d/test_paths.py" "$RUNNER_TEMP/target/release/examples/pqgc06"
