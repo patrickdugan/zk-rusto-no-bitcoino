@@ -1,0 +1,47 @@
+name: PQGC06 tiny GSV
+on:
+  push:
+    branches: [research/pqgc06-authority]
+    paths: ['integrations/flock-gym/pqgc06/**', '.github/workflows/pqgc06-tiny.yml']
+permissions:
+  contents: read
+jobs:
+  tiny:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: c206024010dd04d505f89e2802d5b4b87a0e8574
+          path: _whir
+          sparse-checkout: integrations/bitvm3-nova
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: patrickdugan/EspressoVM
+          ref: 582468b399af8a601521f95ebd0e2d5071442bb4
+          path: _prep
+          sparse-checkout: |
+            research/pqgc06
+            research/pqgc05
+            tests
+            src
+            .github
+            docs
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          ulimit -c 0
+          python3 _prep/research/pqgc05/bundle.py
+          python3 _prep/research/pqgc06/verify_prep.py
+          d=integrations/flock-gym/pqgc06
+          check=_prep/research/pqgc06/resource_preflight.py
+          python3 "$check" "$RUNNER_TEMP"
+          rustc --edition 2024 --test "$d/boolean.rs" -o "$RUNNER_TEMP/boolean-test"
+          "$RUNNER_TEMP/boolean-test"
+          bash "$d/build.sh" _whir "$check" "$RUNNER_TEMP"
+          python3 "$check" "$RUNNER_TEMP"
+          python3 "$d/test_tiny.py" "$RUNNER_TEMP/target/release/examples/pqgc06"
