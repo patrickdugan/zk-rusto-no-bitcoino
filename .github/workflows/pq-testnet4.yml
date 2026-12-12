@@ -22,11 +22,5 @@ jobs:
           persist-credentials: false
       - run: python3 _vm/research/pqgc06/resource_preflight.py "$RUNNER_TEMP"
       - run: bash integrations/pq-testnet4/setup.sh "$RUNNER_TEMP"
-      - working-directory: integrations/pq-testnet4
-        run: |
-          mkdir -p host/src guest/src
-          touch host/src/lib.rs guest/src/lib.rs
-          cargo generate-lockfile
-          sha256sum Cargo.lock
-          gzip -nc Cargo.lock | base64 -w 3000 | sed 's/^/LOCK4 /'
-          cargo build -p pq-testnet4 --release --locked
+      - run: python3 _vm/research/pqgc06/resource_preflight.py "$RUNNER_TEMP"
+      - run: bash integrations/pq-testnet4/run.sh "$RUNNER_TEMP"
