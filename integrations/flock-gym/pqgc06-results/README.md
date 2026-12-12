@@ -1,6 +1,6 @@
 # PQGC-06 binary field and wiring experiments
 
-**STAGING_ONLY · UNVERIFIED**. All release and settlement flags remain false.
+**STAGING_ONLY Â· UNVERIFIED**. All release and settlement flags remain false.
 Use only disposable Linux workers and synthetic public inputs. No protocol
 authority or malicious-producer consistency is asserted.
 
@@ -16,7 +16,7 @@ with GSV `af374b4a5bb5a805ecaea749c61ff446986e8f10`.
 [Hosted measurements](hosted.txt) include all 16 GF(4) products, 16 GF(2^128)
 cases, six malformed evaluator inputs and six clear backend tests. The oracle
 uses carryless convolution and long division. Recursive Karatsuba issues three
-subproducts per split. Reduction uses x² + x + 1 or x^128 + x^7 + x² + x + 1.
+subproducts per split. Reduction uses xÂ² + x + 1 or x^128 + x^7 + xÂ² + x + 1.
 GSV emitted 2,187 16-byte blocks for the full-width multiplier. The zero-product
 smoke case uses a dense artificial table. Its count is specific to that table.
 [Root Rust CI](https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48954243506)
@@ -31,13 +31,13 @@ receive the same topology and clear input bits for this differential.
 
 | Word offsets | Meaning |
 |---|---|
-| 0–91 | Externally replayed wiring challenges |
-| 92–93 | Nonzero matching top products |
-| 94–339 | Each layer's (one, infinity, zero) triples then four child values |
-| 340–341 | f and g input evaluations |
-| 342–360 | Gathered values |
-| 361–518 | Public words |
-| 519–520 | Expected v2 digest |
+| 0â€“91 | Externally replayed wiring challenges |
+| 92â€“93 | Nonzero matching top products |
+| 94â€“339 | Each layer's (one, infinity, zero) triples then four child values |
+| 340â€“341 | f and g input evaluations |
+| 342â€“360 | Gathered values |
+| 361â€“518 | Public words |
+| 519â€“520 | Expected v2 digest |
 
 The circuit checks each supplied zero by interpolation at the previous point
 and excludes a zero denominator. It computes row and slot equality weights,
