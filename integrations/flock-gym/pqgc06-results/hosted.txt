@@ -1,0 +1,22 @@
+STAGING_ONLY UNVERIFIED settlement_authorized=false release_qualified=false
+source 473a63d4f69320e7b4009b876659f00438e72fb7
+https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48954243514/job/150568376795
+PQGC05 bundle 28d73d8da31a97d102ef4838cec2ef3637397b391ea9b2d505a0485db4f014d3
+{"files": 10, "member_bytes": 43105, "probe_runs": 2, "probe_scope": "DECODER_PROTOCOL_MODEL", "release_qualified": false, "schema": "pqgc06-preparation-bundle/v1", "settlement_authorized": false, "verified": true}
+  "capacity_plan_satisfied": true,
+  "filesystem_free_bytes": 93074210816,
+  "required_free_bytes": 21450256330,
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+rustc 1.100.1 (20ddd0171 2026-11-25)
+  "capacity_plan_satisfied": true,
+  "filesystem_free_bytes": 93066838016,
+  "required_free_bytes": 21450256330,
+tiny_build wall=80.10 peak_kib=673752
+  "capacity_plan_satisfied": true,
+  "filesystem_free_bytes": 92457570304,
+  "required_free_bytes": 21450256330,
+n=2 logical=9 nonfree=3 physical=3 bytes=48 passed 16 malformed 3 packet 288 truth [0, 0, 0, 0, 0, 1, 2, 3, 0, 2, 3, 1, 0, 3, 1, 2]
+n=128 logical=14795 nonfree=2187 physical=2187 bytes=34992 passed 16 malformed 3 packet 47328 truth sampled
+field_test wall=0.11 peak_kib=18328
+zero_product wiring logical=17729427 nonfree=2140918 physical=2140918 bytes=34254688 selected=1067008 setup=120 packet 35321816 result 0 garble_s 1.099 eval_s 0.898
+wiring_test wall=2.03 peak_kib=114580
