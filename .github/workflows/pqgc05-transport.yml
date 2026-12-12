@@ -1,0 +1,21 @@
+name: PQGC05 W5 transport
+on:
+  push:
+    branches: [research/pqgc05-statement-circuit]
+  pull_request:
+    paths: ['integrations/flock-gym/pqgc05/**']
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          cd integrations/flock-gym/pqgc05
+          python3 prepare_transport.py "$RUNNER_TEMP/w5.py"
+          echo "5ad94293294fb26b886867eb8dc195712ca5c6299c9d2b354a57d7e06dbec239  $RUNNER_TEMP/w5.py" | sha256sum -c -
+          python3 "$RUNNER_TEMP/w5.py" release-status | python3 -c 'import json,sys; s=json.load(sys.stdin); assert s["state"]=="STAGING_ONLY" and not any(s["security_flags"].values()) and s["core_ciphertext_bytes"]==5347382976'
+          if python3 "$RUNNER_TEMP/w5.py" release-status --profile F6; then exit 1; fi
