@@ -16,6 +16,6 @@ jobs:
       - run: |
           cd integrations/flock-gym/pqgc05
           python3 prepare_transport.py "$RUNNER_TEMP/w5.py"
-          echo "71f8f61c23b8d7d931cf7c6eb7a85650026f4e3ec3ffb410e0682cc1bc9225d5  $RUNNER_TEMP/w5.py" | sha256sum -c -
-          python3 "$RUNNER_TEMP/w5.py" release-status | python3 -c 'import json,sys; s=json.load(sys.stdin); assert s["state"]=="STAGING_ONLY" and not any(s["security_flags"].values()) and s["core_ciphertext_bytes"]==5347386944'
+          echo "5ad94293294fb26b886867eb8dc195712ca5c6299c9d2b354a57d7e06dbec239  $RUNNER_TEMP/w5.py" | sha256sum -c -
+          python3 "$RUNNER_TEMP/w5.py" release-status | python3 -c 'import json,sys; s=json.load(sys.stdin); assert s["state"]=="STAGING_ONLY" and not any(s["security_flags"].values()) and s["core_ciphertext_bytes"]==5347382976'
           if python3 "$RUNNER_TEMP/w5.py" release-status --profile F6; then exit 1; fi

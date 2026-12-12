@@ -10,8 +10,8 @@ PROFILE = """PROFILES = {
         "source_commit": "7dfe7b49ec86da49ca4d88652937998d251cbb2a",
         "verifier_base": "c206024010dd04d505f89e2802d5b4b87a0e8574",
         "spec_sha256": "a7ded230f71d21671acd425da3018fd1f295950671cccbe11f30919a2332d181",
-        "gates": 1203420965, "ands": 334211684, "bytes_per_and": 16,
-        "ciphertext_bytes": 5347386944, "input_bits": 112358,
+        "gates": 1203420965, "ands": 334211684, "emitted_blocks": 334211436, "bytes_per_block": 16,
+        "ciphertext_bytes": 5347382976, "input_bits": 112358,
         "output_bits": 1, "acceptance_bit": 0,
     },
 }
@@ -27,9 +27,9 @@ def generate():
     for old, new in (
         ('receipt["source_commit"] == SOURCE_COMMIT', 'receipt["source_commit"] == profile["source_commit"]'),
         ('receipt["mode"] == "full-composition"', 'receipt["mode"] == "direct-sparse-w5"'),
-        ('2**31, "ciphertext size"', '5347386944, "ciphertext size"'),
+        ('2**31, "ciphertext size"', '5347382976, "ciphertext size"'),
         ('"proof_payload_bytes": p["input_bytes"]', '"proof_payload_bytes": 11764'),
-        ('max_session_bytes: int = 2 * 1024**3', 'max_session_bytes: int = 5347386944'),
+        ('max_session_bytes: int = 2 * 1024**3', 'max_session_bytes: int = 5347382976'),
         ('max_spool_bytes: int = 4 * 1024**3', 'max_spool_bytes: int = 6 * 1024**3'),
         ('("F6", "F2")', '("W5",)'),
         ('= "F6"', '= "W5"'), ('default="F6"', 'default="W5"'),
