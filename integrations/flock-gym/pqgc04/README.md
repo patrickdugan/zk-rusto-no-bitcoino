@@ -6,6 +6,12 @@ receiver resumes an interrupted transfer, rehashes the artifact when claiming
 it, and hands its own saved ciphertext to the evaluator. The producer's retained
 ciphertext is removed before evaluation starts.
 
+**The hosted run passed.** Both fresh sessions went through the real EspressoVM
+admission client and the separate evaluator. Computed acceptance was `true` for
+the honest fixture and `false` for the rejecting fixture; all 13 negative
+evaluator controls passed. See [HANDOFF.md](HANDOFF.md) for the measurements,
+source pins and complete test status.
+
 The F6 circuit has 1,230,788,482 gates, including 63,356,851 physical AND gates.
 It emits 1,013,709,616 bytes of ciphertext. Its expanded netlist SHA-256 remains
 `ec49545782dc56e12ff034da70475c7c476f5de6d46ef33c422c6aa4675e48fa`.
@@ -101,7 +107,7 @@ keeps `settlement_authorized: false`, and the qualification flags for
 post-quantum security, malicious garbling, evaluator label acquisition and
 production remain false.
 
-Fresh run results are recorded in `receipts/` after the hosted run completes.
+Fresh run results are recorded in `receipts/hosted/`.
 `bundle.json` hashes each source, document and published receipt. Verify it with:
 
 ```sh

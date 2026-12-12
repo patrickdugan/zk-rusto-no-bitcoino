@@ -1,0 +1,56 @@
+{
+  "fresh_garbling_completed": false,
+  "phase": "programs",
+  "schema": "pqgc04-f6-phase/v1",
+  "source_commit": "7b517378b0bb5632031796f0b957f57e54a5acc9",
+  "steps": [
+    {
+      "elapsed_seconds": 0.838,
+      "log_bytes": 511,
+      "log_truncated": false,
+      "step": "matrix-balanced"
+    },
+    {
+      "elapsed_seconds": 48.392,
+      "log_bytes": 3278,
+      "log_truncated": false,
+      "step": "matrix-rank"
+    },
+    {
+      "elapsed_seconds": 2.521,
+      "log_bytes": 1195,
+      "log_truncated": false,
+      "step": "ag-primitives"
+    },
+    {
+      "elapsed_seconds": 17.373,
+      "log_bytes": 566,
+      "log_truncated": false,
+      "step": "matrix-f6"
+    },
+    {
+      "elapsed_seconds": 3.033,
+      "log_bytes": 650,
+      "log_truncated": false,
+      "step": "merged-f5"
+    },
+    {
+      "elapsed_seconds": 0.342,
+      "log_bytes": 2477,
+      "log_truncated": false,
+      "step": "reference-matrix"
+    },
+    {
+      "elapsed_seconds": 0.168,
+      "log_bytes": 1286,
+      "log_truncated": false,
+      "step": "reference-ring"
+    },
+    {
+      "elapsed_seconds": 0.301,
+      "log_bytes": 1194,
+      "log_truncated": false,
+      "step": "reference-merged"
+    }
+  ]
+}

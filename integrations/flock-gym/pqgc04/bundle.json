@@ -12,9 +12,14 @@
       "sha256": "a37e720ccdd117a238937bf8c5a65fe76d9255e2b80061b7e1ea8c5d56dda921"
     },
     {
-      "bytes": 5161,
+      "bytes": 8163,
+      "path": "integrations/flock-gym/pqgc04/HANDOFF.md",
+      "sha256": "b8716571244feb88a2d0ebac1f4d25a6f3a2419ec1941145965f800637fad841"
+    },
+    {
+      "bytes": 5488,
       "path": "integrations/flock-gym/pqgc04/README.md",
-      "sha256": "ef96dc28b801c3f884be1dd25ed5d1d501d1cd6be490ba2c968870f08cf9c17e"
+      "sha256": "9240f6c26b78093c10c691724193bb7b4a56a108358ff65a0ca0223e9a8c2533"
     },
     {
       "bytes": 9223,
@@ -45,6 +50,66 @@
       "bytes": 3913,
       "path": "integrations/flock-gym/pqgc04/evaluator/test_codegen.py",
       "sha256": "fe5603aa9dc497d0095a9b362b718412931027d86523e841214b3da03c21bcaf"
+    },
+    {
+      "bytes": 3454,
+      "path": "integrations/flock-gym/pqgc04/receipts/hosted/fixture-parity.json",
+      "sha256": "3334e06e33e78e137019ba1b63dd48eba753d3de73b98459ef6f1c121afa6970"
+    },
+    {
+      "bytes": 19861,
+      "path": "integrations/flock-gym/pqgc04/receipts/hosted/fresh-f6-sessions.json",
+      "sha256": "33fa4cf360b73bf9d5022041898986f9fd119043181374db1784e64d023af2a0"
+    },
+    {
+      "bytes": 4570,
+      "path": "integrations/flock-gym/pqgc04/receipts/hosted/netlist-ledger.json",
+      "sha256": "1ce70a9308dbd417b6cfccb8a5e5cc411aa9d182b67ca55c447ca4d38de901c6"
+    },
+    {
+      "bytes": 449,
+      "path": "integrations/flock-gym/pqgc04/receipts/hosted/phase-fixtures.json",
+      "sha256": "e822579daa8c26114309182c67c6c772dfcf17d850dc689d97b921faef24147e"
+    },
+    {
+      "bytes": 440,
+      "path": "integrations/flock-gym/pqgc04/receipts/hosted/phase-native.json",
+      "sha256": "064c60ca806353b89734764033d4c50f148b84c9c3a23ae25b4f5ae1ae799ebf"
+    },
+    {
+      "bytes": 2758,
+      "path": "integrations/flock-gym/pqgc04/receipts/hosted/phase-netlists.json",
+      "sha256": "f5ce31a552d737e92d1cad603dd15d4c87e32a77b5057696145fd7805ac2367e"
+    },
+    {
+      "bytes": 1215,
+      "path": "integrations/flock-gym/pqgc04/receipts/hosted/phase-programs.json",
+      "sha256": "e7fba13acf6e3026943a584e73a3d01cdfebd60e43c86a48133df5d9004d53b0"
+    },
+    {
+      "bytes": 434,
+      "path": "integrations/flock-gym/pqgc04/receipts/hosted/phase-runner.json",
+      "sha256": "6be32972ed708d5e5204b3db04a7b828df897e59b19014533efb0179a7cab585"
+    },
+    {
+      "bytes": 136014,
+      "path": "integrations/flock-gym/pqgc04/receipts/hosted/source-manifest.json",
+      "sha256": "e8616e4fbf8c9c6e1afd77471988417cf7460e9c06d9dfd5cc27bee7ffa2ce7b"
+    },
+    {
+      "bytes": 396,
+      "path": "integrations/flock-gym/pqgc04/receipts/hosted/split-runner-build.json",
+      "sha256": "c2cfdf57f7c9a4e93eba2b72909ecb28840c29d221da8a597c9b371dd028bb02"
+    },
+    {
+      "bytes": 5237,
+      "path": "integrations/flock-gym/pqgc04/receipts/hosted-ci.json",
+      "sha256": "2383ed90eeda8f2f98fa96a601698d8679755d00f7c28b167be16d0bc9041d7d"
+    },
+    {
+      "bytes": 3576,
+      "path": "integrations/flock-gym/pqgc04/receipts/independent-audit.json",
+      "sha256": "3bd012694d02ac91c082e789ef3e85496bb419d42dc1596a4a08633eff8d0904"
     },
     {
       "bytes": 2285,
@@ -98,6 +163,6 @@
     }
   ],
   "frozen_garbler_sha256": "f628615a3fbea8b03b5b4c0c68e6b0ec9bef445b09db64caa9cdc5ce914bae84",
-  "member_count": 19,
+  "member_count": 32,
   "schema": "pqgc04-public-bundle/v1"
 }

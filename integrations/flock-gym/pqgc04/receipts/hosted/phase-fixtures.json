@@ -1,0 +1,20 @@
+{
+  "fresh_garbling_completed": false,
+  "phase": "fixtures",
+  "schema": "pqgc04-f6-phase/v1",
+  "source_commit": "7b517378b0bb5632031796f0b957f57e54a5acc9",
+  "steps": [
+    {
+      "elapsed_seconds": 17.075,
+      "log_bytes": 235,
+      "log_truncated": false,
+      "step": "native-reference-replay"
+    },
+    {
+      "elapsed_seconds": 0.059,
+      "log_bytes": 0,
+      "log_truncated": false,
+      "step": "check-fixture-lock"
+    }
+  ]
+}

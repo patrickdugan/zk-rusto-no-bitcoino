@@ -1,0 +1,20 @@
+{
+  "fresh_garbling_completed": false,
+  "phase": "native",
+  "schema": "pqgc04-f6-phase/v1",
+  "source_commit": "7b517378b0bb5632031796f0b957f57e54a5acc9",
+  "steps": [
+    {
+      "elapsed_seconds": 0.452,
+      "log_bytes": 908,
+      "log_truncated": false,
+      "step": "instrument-flock"
+    },
+    {
+      "elapsed_seconds": 145.453,
+      "log_bytes": 7420,
+      "log_truncated": false,
+      "step": "capture-native"
+    }
+  ]
+}

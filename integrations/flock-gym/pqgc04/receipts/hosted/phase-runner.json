@@ -1,0 +1,20 @@
+{
+  "fresh_garbling_completed": false,
+  "phase": "runner",
+  "schema": "pqgc04-f6-phase/v1",
+  "source_commit": "7b517378b0bb5632031796f0b957f57e54a5acc9",
+  "steps": [
+    {
+      "elapsed_seconds": 0.045,
+      "log_bytes": 0,
+      "log_truncated": false,
+      "step": "install-runner"
+    },
+    {
+      "elapsed_seconds": 61.481,
+      "log_bytes": 12993,
+      "log_truncated": false,
+      "step": "build-runner"
+    }
+  ]
+}

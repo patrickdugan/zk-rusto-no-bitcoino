@@ -1,0 +1,105 @@
+{
+  "schema": "pqgc04-hosted-evidence/v1",
+  "executed_commit": "a3a29f0c660ea6d6b97d14729555e77e233e76cf",
+  "repository": "patrickdugan/zk-rusto-no-bitcoino",
+  "observed_at_utc": "2026-12-12T00:45:36.114Z",
+  "run_urls": [
+    {
+      "id": 48905921874,
+      "name": "Rust CI",
+      "event": "push",
+      "conclusion": "success",
+      "url": "https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48905921874"
+    },
+    {
+      "id": 48905922086,
+      "name": "PQGC-04 fresh F6 split evaluation",
+      "event": "push",
+      "conclusion": "success",
+      "url": "https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48905922086"
+    },
+    {
+      "id": 48905965638,
+      "name": "Rust CI",
+      "event": "pull_request",
+      "conclusion": "success",
+      "url": "https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48905965638"
+    },
+    {
+      "id": 48905965281,
+      "name": "PQGC-04 fresh F6 split evaluation",
+      "event": "pull_request",
+      "conclusion": "success",
+      "url": "https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48905965281"
+    }
+  ],
+  "tests": {
+    "pqgc03_python": {
+      "passed": 49,
+      "skipped": 0
+    },
+    "pqgc04_python": {
+      "passed": 26,
+      "skipped": 0
+    },
+    "generated_native_binary": {
+      "passed": 15,
+      "failed": 0,
+      "new_split_tests": 9,
+      "prior_export_tests": 6
+    }
+  },
+  "toolchain": {
+    "rust": "1.100.1 (20ddd0171 2026-11-25)",
+    "node": "22.23.5",
+    "python": "3.12"
+  },
+  "artifact": {
+    "id": 16585854616,
+    "name": "pqgc04-fresh-f6-public-receipts",
+    "zip_bytes": 63756,
+    "zip_sha256": "ed625c24c094456ed8e14ab356c5c4deb84f0742021fdcb705397365b0580154",
+    "members": 10
+  },
+  "fresh_receipt_sha256": "33fa4cf360b73bf9d5022041898986f9fd119043181374db1784e64d023af2a0",
+  "tested_bundle_sha256": "786dc858c4b604e7956ca951b02e5d492ae3f7182a2f2b91a073f7e456b75714",
+  "test_evidence": [
+    "2026-12-12T00:28:06.5132282Z Ran 49 tests in 1.636s",
+    "2026-12-12T00:28:06.5132490Z OK",
+    "2026-12-12T00:28:06.8420603Z Ran 26 tests in 0.245s",
+    "2026-12-12T00:28:06.8420908Z OK"
+  ],
+  "native_evidence": [
+    "2026-12-12T00:34:53.6508973Z test pqgc03_export::tests::closed_schema_rejects_injection_and_bad_geometry ... ok",
+    "2026-12-12T00:34:53.6525011Z test pqgc03_export::tests::incomplete_session_is_never_reused ... ok",
+    "2026-12-12T00:34:53.6529843Z test pqgc03_export::tests::wrong_size_never_publishes_a_receipt ... ok",
+    "2026-12-12T00:34:53.6531146Z test pqgc04_split::tests::binding_rejects_unknown_duplicate_types_and_unfrozen_geometry ... ok",
+    "2026-12-12T00:34:53.6532350Z test pqgc04_split::tests::digest_encoding_rejects_case_unicode_lengths ... ok",
+    "2026-12-12T00:34:53.6533394Z test pqgc04_split::tests::fixed_geometry_and_overflow_bounds ... ok",
+    "2026-12-12T00:34:53.6535654Z test pqgc04_split::tests::output_commitment_order_and_value_are_bound ... ok",
+    "2026-12-12T00:34:53.6536408Z test pqgc04_split::tests::packet_header_rejects_each_field_mutation_and_truncation ... ok",
+    "2026-12-12T00:34:53.6537199Z test pqgc04_split::tests::packet_parser_checks_selected_labels_padding_roots_and_eof ... ok",
+    "2026-12-12T00:34:53.6539691Z test pqgc03_export::tests::duplicate_session_cannot_overwrite_existing_artifact ... ok",
+    "2026-12-12T00:34:53.6540362Z test pqgc04_split::tests::public_receipt_rejects_duplicate_unknown_and_boolean_counts ... ok",
+    "2026-12-12T00:34:53.6540868Z test pqgc04_split::tests::raw_public_receipt_fields_and_session_commitment_are_bound ... ok",
+    "2026-12-12T00:34:53.6543234Z test pqgc03_export::tests::rejects_symlinks_and_shared_directories_and_keeps_private_modes ... ok",
+    "2026-12-12T00:34:53.6545192Z test pqgc03_export::tests::copies_multiple_buffers_and_publishes_public_receipt_last ... ok",
+    "2026-12-12T00:34:53.6546026Z test pqgc04_split::tests::private_files_require_exact_length_permissions_and_regular_inode ... ok",
+    "2026-12-12T00:34:53.6546685Z test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+    "2026-12-12T00:34:54.1193211Z PQGC04 case=honest phase=fresh-garble",
+    "2026-12-12T00:38:21.3482959Z PQGC04 case=honest phase=separate-evaluate",
+    "2026-12-12T00:39:16.7180246Z PQGC04 case=honest status=PASS acceptance=true",
+    "2026-12-12T00:39:16.7237946Z PQGC04 case=inherited_reject_final_c phase=fresh-garble",
+    "2026-12-12T00:42:38.7802131Z PQGC04 case=inherited_reject_final_c phase=separate-evaluate",
+    "2026-12-12T00:43:34.5141949Z PQGC04 case=inherited_reject_final_c status=PASS acceptance=false",
+    "2026-12-12T00:43:34.5351828Z {\"ciphertext_bytes_per_session\": 1013709616, \"computed_acceptance\": [true, false], \"fresh_sessions\": 2, \"private_packet_bytes_per_session\": 117658680, \"settlement_authorized\": false, \"status\": \"PASS\"}"
+  ],
+  "scope": "trusted local producer/control plane; separate evaluator process shares the frozen circuit implementation",
+  "security_flags": {
+    "post_quantum": false,
+    "malicious_garbling": false,
+    "evaluator_label_acquisition": false,
+    "production": false
+  },
+  "settlement_authorized": false
+}
