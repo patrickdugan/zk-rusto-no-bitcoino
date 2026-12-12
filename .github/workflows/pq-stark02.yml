@@ -1,0 +1,20 @@
+name: PQ-STARK-02 reference
+on:
+  push:
+    branches: [research/pq-stark02-header-continuity]
+  pull_request:
+    branches: [research/pq-testnet4]
+permissions:
+  contents: read
+jobs:
+  header-reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          sha256sum -c integrations/pq-stark02/SHA256SUMS
+          python3 -m unittest discover -s integrations/pq-stark02 -p 'test_*.py' -v
+          python3 integrations/pq-stark02/headers.py integrations/bitvm3-nova/m12/fixtures/testnet4-headers-0-80.bin
