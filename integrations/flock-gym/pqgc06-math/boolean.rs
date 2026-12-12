@@ -5,6 +5,8 @@ use std::array::from_fn;
 
 #[path = "assist.rs"]
 pub mod assist;
+#[path = "split.rs"]
+pub mod split;
 
 pub fn mul(mut x: u128, mut y: u128) -> u128 {
     let mut z = 0;
