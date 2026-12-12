@@ -1,0 +1,12 @@
+[package]
+name = "pq-testnet4"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+risc0-zkvm = { version = "=3.1.0", default-features = false, features = ["client", "disable-dev-mode"] }
+risc0-binfmt = "=3.0.6"
+risc0-zkos-v1compat = "=2.2.3"
+serde_json = "1"
+hex = "0.4"

@@ -1,0 +1,32 @@
+name: Testnet4 STARK
+on:
+  push:
+    branches: [research/pq-testnet4]
+    paths: ['integrations/pq-testnet4/**', '.github/workflows/pq-testnet4.yml']
+permissions:
+  contents: read
+jobs:
+  cpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: patrickdugan/EspressoVM
+          ref: fe88902815fcd1a5ec331a6fe98c4ad64af20b87
+          path: _vm
+          sparse-checkout: research/pqgc06
+          persist-credentials: false
+      - run: python3 _vm/research/pqgc06/resource_preflight.py "$RUNNER_TEMP"
+      - run: bash integrations/pq-testnet4/setup.sh "$RUNNER_TEMP"
+      - working-directory: integrations/pq-testnet4
+        run: |
+          mkdir -p host/src guest/src
+          touch host/src/lib.rs guest/src/lib.rs
+          cargo generate-lockfile
+          sha256sum Cargo.lock
+          gzip -nc Cargo.lock | base64 -w 3000 | sed 's/^/LOCK4 /'
+          cargo build -p pq-testnet4 --release --locked
