@@ -1,0 +1,42 @@
+STAGING_ONLY UNVERIFIED
+https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48957563930/job/150579019617
+76c5cb1fca2c0d05863472b39fd0850a74887345
+PQGC05 bundle 28d73d8da31a97d102ef4838cec2ef3637397b391ea9b2d505a0485db4f014d3
+{"files": 10, "member_bytes": 43105, "probe_runs": 2, "probe_scope": "DECODER_PROTOCOL_MODEL", "release_qualified": false, "schema": "pqgc06-preparation-bundle/v1", "settlement_authorized": false, "verified": true}
+  "capacity_plan_satisfied": true,
+  "filesystem_free_bytes": 93074202624,
+  "required_free_bytes": 21450256330,
+test split::tests::capped_tree ... ok
+test assist::tests::prefix_and_empty_columns ... ok
+test split::tests::extension ... ok
+test tests::abc ... ok
+test tests::coordinates ... ok
+test tests::field ... ok
+test tests::interpolation ... ok
+test tests::prefix ... ok
+test tests::sparse ... ok
+test assist::tests::carry_borrow_truth_table ... ok
+test split::tests::subspaces ... ok
+test assist::tests::all_basis_images ... ok
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.26s
+rustc 1.100.1 (20ddd0171 2026-11-25)
+  "capacity_plan_satisfied": true,
+  "filesystem_free_bytes": 93066690560,
+  "required_free_bytes": 21450256330,
+tiny_build wall=83.14 peak_kib=670420
+  "capacity_plan_satisfied": true,
+  "filesystem_free_bytes": 92457390080,
+  "required_free_bytes": 21450256330,
+n=2 logical=9 nonfree=3 physical=3 bytes=48 passed 16 malformed 3 packet 288 truth [0, 0, 0, 0, 0, 1, 2, 3, 0, 2, 3, 1, 0, 3, 1, 2]
+n=128 logical=14795 nonfree=2187 physical=2187 bytes=34992 passed 16 malformed 3 packet 47328 truth sampled
+field_test wall=0.14 peak_kib=18444
+zero_product wiring logical=17729427 nonfree=2140918 physical=2140918 bytes=34254688 selected=1067008 setup=120 packet 35321816 result 0 garble_s 1.185 eval_s 1.019
+wiring_test wall=2.24 peak_kib=114596
+GSV synthetic path rejected
+
+https://github.com/patrickdugan/EspressoVM/actions/runs/48957593984/job/150579116224
+6d77bb69de2aba6ba6e34d3a39843f6b9d57f95a
+Fast ephemeral_path_bytes=170435
+valid0 wiring logical=14504016 nonfree=2068747 physical=2068747 bytes=33099952 selected=1067008 setup=120 packet 34167080 result 1 garble_s 0.746 eval_s 0.62
+GSV paths=423 shapes=12 rejected=48 logical=169303086 nonfree=29551264 physical=29551264 bytes=472820224 selected=21567776 setup=50760 packets=494438760 garble_s=7.589 evaluate_s=6.069
+path_test wall=15.34 user=13.63 peak_kib=26312
