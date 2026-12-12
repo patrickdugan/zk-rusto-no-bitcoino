@@ -3,7 +3,7 @@
 use super::*;
 use garbled_snark_verifier::circuit::{TRUE_WIRE as T, FALSE_WIRE as F};
 
-const WORDS:usize=92+2+66*3+48+2+19+158;
+const WORDS:usize=92+2+66*3+48+2+19+158+2;
 const LIVE:usize=262144;
 type Word=[WireId;128];
 const ZERO:Word=[F;128];
@@ -156,6 +156,10 @@ impl<C:CircuitContext> Circuit<'_,C>{
             acc=self.plus(acc,t);
         }
         self.same(f,acc);
+        let digest=self.public_digest(&w[361*128..519*128]);
+        for half in digest.as_flattened().chunks_exact(128){
+            self.same(half.try_into().unwrap(),next());
+        }
         assert!(data.next().is_none());
     }
 }
@@ -209,5 +213,77 @@ pub(super) fn run(produce:bool){
         let [a,b]=[false,true].map(|x|hash(salt,0,x,e.output_value[0].active_label)==hashes[x as usize]);
         assert!(a^b);
         send(&[b as u8]);
+    }
+}
+
+type U32=[WireId;32];
+type Cv=[U32;8];
+const IV:[u32;8]=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,
+                  0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+fn constant(x:u32)->U32{std::array::from_fn(|i|if x>>i&1==1{T}else{F})}
+
+impl<C:CircuitContext> Circuit<'_,C>{
+    fn xor32(&mut self,a:U32,b:U32)->U32{
+        std::array::from_fn(|i|xor(self.0,a[i],b[i]))
+    }
+    // Ripple carry: majority(a,b,k) = k XOR ((a XOR k) AND (b XOR k)).
+    fn add32(&mut self,a:U32,b:U32)->U32{
+        let mut k=F;
+        std::array::from_fn(|i|{
+            let ak=xor(self.0,a[i],k);
+            let sum=xor(self.0,ak,b[i]);
+            if i<31 {
+                let bk=xor(self.0,b[i],k);
+                let t=self.0.issue_wire();
+                self.0.add_gate(Gate::and(ak,bk,t));
+                k=xor(self.0,k,t);
+            }
+            sum
+        })
+    }
+    fn compress(&mut self,cv:Cv,mut m:[U32;16],len:u32,flags:u32)->Cv{
+        let mut v=[[F;32];16];
+        v[..8].copy_from_slice(&cv);
+        v[8..12].copy_from_slice(&IV.map(constant)[..4]);
+        v[14]=constant(len);
+        v[15]=constant(flags);
+        for _ in 0..7{
+            for (i,[a,b,c,d]) in [[0,4,8,12],[1,5,9,13],[2,6,10,14],[3,7,11,15],
+                [0,5,10,15],[1,6,11,12],[2,7,8,13],[3,4,9,14]].into_iter().enumerate(){
+                for (msg,s,t) in [(m[2*i],16,12),(m[2*i+1],8,7)]{
+                    let x=self.add32(v[a],v[b]);
+                    v[a]=self.add32(x,msg);
+                    v[d]=self.xor32(v[d],v[a]);
+                    v[d].rotate_left(s); // Little-endian bit array, integer ROTR.
+                    v[c]=self.add32(v[c],v[d]);
+                    v[b]=self.xor32(v[b],v[c]);
+                    v[b].rotate_left(t);
+                }
+            }
+            m=[2,6,3,10,7,0,4,13,1,11,12,5,9,14,15,8].map(|i|m[i]);
+        }
+        std::array::from_fn(|i|self.xor32(v[i],v[i+8]))
+    }
+    fn public_digest(&mut self,public:&[WireId])->Cv{
+        assert_eq!(public.len(),158*128);
+        let iv=IV.map(constant);
+        let mut parent:Option<Cv>=None;
+        for chunk in public.chunks(8192){
+            let mut cv=iv;
+            for (i,b) in chunk.chunks(512).enumerate(){
+                let mut m=[[F;32];16];
+                m.as_flattened_mut()[..b.len()].copy_from_slice(b);
+                let flags=(i==0) as u32 + 2*((i+1)*512>=chunk.len()) as u32;
+                cv=self.compress(cv,m,(b.len()/8) as u32,flags);
+            }
+            parent=Some(match parent {
+                None=>cv,
+                Some(left)=>{
+                    let m=[left,cv];
+                    self.compress(iv,m.as_flattened().try_into().unwrap(),64,4)
+                }
+            });
+        }
+        parent.unwrap()
     }
 }
