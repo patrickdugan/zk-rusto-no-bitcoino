@@ -1,0 +1,150 @@
+name: PQGC-04 fresh F6 split evaluation
+
+on:
+  push:
+    branches: ['research/pqgc04-*']
+    paths:
+      - 'integrations/flock-gym/pqgc04/**/*.py'
+      - 'integrations/flock-gym/pqgc04/**/*.rs'
+      - '.github/workflows/pqgc04-split-evaluation.yml'
+  pull_request:
+    paths:
+      - 'integrations/flock-gym/pqgc04/**'
+      - '.github/workflows/pqgc04-split-evaluation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  RAYON_NUM_THREADS: '4'
+  CARGO_BUILD_JOBS: '4'
+  CUDA_VISIBLE_DEVICES: ''
+  CARGO_TERM_COLOR: never
+
+jobs:
+  boundary-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: patrickdugan/EspressoVM
+          ref: bbc98a0f323f506fc5b92e372a4530a66bbab9f1
+          path: espressovm-adapter
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Check transport and split evaluator boundaries
+        env:
+          PQGC04_ESPRESSOVM_REPOSITORY: ${{ github.workspace }}/espressovm-adapter
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s integrations/flock-gym/pqgc03 -p 'test_*.py' -v
+          python3 -m unittest discover -s integrations/flock-gym/pqgc04 -p 'test_*.py' -v
+          python3 integrations/flock-gym/pqgc03/verify_bundle.py
+          python3 integrations/flock-gym/pqgc04/verify_bundle.py
+          python3 integrations/flock-gym/pqgc04/evaluator/prepare_split_runner.py --check
+
+  fresh-f6:
+    if: github.event_name != 'pull_request'
+    needs: boundary-checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: sidecar
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: succinctlabs/flock
+          ref: d5050a6baaccec3270c0609dd74c9f8d75dd5f24
+          path: flock
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 795666a6ab0912b876aad3ef35b7f9dc187574dc
+          path: trace05b
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: patrickdugan/EspressoVM
+          ref: bbc98a0f323f506fc5b92e372a4530a66bbab9f1
+          path: espressovm
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: '1.100.1'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: pqgc04-cargo-795666a6-d5050a6-v1
+      - name: Rebuild frozen F6 programs and streamed netlists
+        run: |
+          set -euo pipefail
+          umask 077
+          d=sidecar/integrations/flock-gym/pqgc04
+          python3 "$d/reproduce/f6_reproduce.py" prepare --workspace "$PWD/f6-work" --repository "$PWD/sidecar"
+          for phase in programs netlists; do
+            python3 "$d/reproduce/f6_reproduce.py" run --workspace "$PWD/f6-work" --repository "$PWD/sidecar" --trace-root "$PWD/trace05b" --flock-root "$PWD/flock" --phase "$phase"
+          done
+      - name: Capture fresh native proof fixtures
+        run: |
+          set -euo pipefail
+          umask 077
+          d=sidecar/integrations/flock-gym/pqgc04
+          for phase in native fixtures; do
+            python3 "$d/reproduce/f6_reproduce.py" run --workspace "$PWD/f6-work" --repository "$PWD/sidecar" --trace-root "$PWD/trace05b" --flock-root "$PWD/flock" --phase "$phase"
+          done
+      - name: Build exporter and separate evaluator from frozen source
+        run: |
+          set -euo pipefail
+          umask 077
+          d=sidecar/integrations/flock-gym/pqgc04
+          python3 "$d/evaluator/prepare_split_runner.py" --output "$PWD/f6-work/pqgc04_split_garble.rs" > "$PWD/f6-work/public/split-runner-build.json"
+          python3 "$d/reproduce/f6_reproduce.py" run --workspace "$PWD/f6-work" --repository "$PWD/sidecar" --trace-root "$PWD/trace05b" --flock-root "$PWD/flock" --phase runner --runner-source "$PWD/f6-work/pqgc04_split_garble.rs" --runner-name pqgc04_split_garble
+          CARGO_TARGET_DIR="$PWD/f6-work/target-garbler" cargo test --release --locked \
+            --manifest-path trace05b/integrations/bitvm3-nova/whir-bitvm/Cargo.toml \
+            --bin pqgc04_split_garble
+      - name: Garble, receive and separately evaluate honest and rejecting F6 sessions
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 sidecar/integrations/flock-gym/pqgc04/run_fresh_sessions.py \
+            --runner "$PWD/f6-work/target-garbler/release/pqgc04_split_garble" \
+            --config "$PWD/f6-work/configs/full-composition-config.json" \
+            --fixtures "$PWD/f6-work/fixtures/full-composition-fixtures.json" \
+            --espressovm-repository "$PWD/espressovm" \
+            --workdir "$PWD/f6-work/sessions" \
+            --out "$PWD/f6-work/public/fresh-f6-sessions.json"
+      - name: Publish bounded receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pqgc04-fresh-f6-public-receipts
+          path: f6-work/public/*.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Remove temporary proof and evaluator material
+        if: always()
+        run: |
+          rm -rf -- "$GITHUB_WORKSPACE/f6-work/sessions" "$GITHUB_WORKSPACE/f6-work/native-capture" "$GITHUB_WORKSPACE/f6-work/fixtures"

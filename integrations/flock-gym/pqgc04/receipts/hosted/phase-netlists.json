@@ -1,0 +1,134 @@
+{
+  "fresh_garbling_completed": false,
+  "phase": "netlists",
+  "schema": "pqgc04-f6-phase/v1",
+  "source_commit": "7b517378b0bb5632031796f0b957f57e54a5acc9",
+  "steps": [
+    {
+      "elapsed_seconds": 0.046,
+      "log_bytes": 0,
+      "log_truncated": false,
+      "step": "install-f6-programs"
+    },
+    {
+      "elapsed_seconds": 2.856,
+      "log_bytes": 4019,
+      "log_truncated": false,
+      "step": "v39"
+    },
+    {
+      "elapsed_seconds": 2.656,
+      "log_bytes": 2464,
+      "log_truncated": false,
+      "step": "v40"
+    },
+    {
+      "elapsed_seconds": 4.15,
+      "log_bytes": 2711,
+      "log_truncated": false,
+      "step": "v41"
+    },
+    {
+      "elapsed_seconds": 1.079,
+      "log_bytes": 2307,
+      "log_truncated": false,
+      "step": "inverse"
+    },
+    {
+      "elapsed_seconds": 1.164,
+      "log_bytes": 3118,
+      "log_truncated": false,
+      "step": "v42"
+    },
+    {
+      "elapsed_seconds": 6.84,
+      "log_bytes": 853,
+      "log_truncated": false,
+      "step": "v42-connect"
+    },
+    {
+      "elapsed_seconds": 0.346,
+      "log_bytes": 1404,
+      "log_truncated": false,
+      "step": "v43"
+    },
+    {
+      "elapsed_seconds": 9.888,
+      "log_bytes": 988,
+      "log_truncated": false,
+      "step": "v43-connect"
+    },
+    {
+      "elapsed_seconds": 0.171,
+      "log_bytes": 1284,
+      "log_truncated": false,
+      "step": "ring-f5"
+    },
+    {
+      "elapsed_seconds": 6.92,
+      "log_bytes": 2343,
+      "log_truncated": false,
+      "step": "v37"
+    },
+    {
+      "elapsed_seconds": 2.414,
+      "log_bytes": 442,
+      "log_truncated": false,
+      "step": "v36"
+    },
+    {
+      "elapsed_seconds": 0.177,
+      "log_bytes": 566,
+      "log_truncated": false,
+      "step": "v34"
+    },
+    {
+      "elapsed_seconds": 8.877,
+      "log_bytes": 1421,
+      "log_truncated": false,
+      "step": "v32-l0"
+    },
+    {
+      "elapsed_seconds": 2.467,
+      "log_bytes": 1408,
+      "log_truncated": false,
+      "step": "v32-l1"
+    },
+    {
+      "elapsed_seconds": 1.153,
+      "log_bytes": 1182,
+      "log_truncated": false,
+      "step": "v32-l2"
+    },
+    {
+      "elapsed_seconds": 0.48,
+      "log_bytes": 1629,
+      "log_truncated": false,
+      "step": "v33"
+    },
+    {
+      "elapsed_seconds": 7.172,
+      "log_bytes": 2439,
+      "log_truncated": false,
+      "step": "v38"
+    },
+    {
+      "elapsed_seconds": 2.265,
+      "log_bytes": 1990,
+      "log_truncated": false,
+      "step": "v47-plan"
+    },
+    {
+      "elapsed_seconds": 0.659,
+      "log_bytes": 97,
+      "log_truncated": false,
+      "step": "runner-configs"
+    },
+    {
+      "elapsed_seconds": 1.655,
+      "log_bytes": 0,
+      "log_truncated": false,
+      "step": "check-f6-ledger"
+    }
+  ]
+}

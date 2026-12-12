@@ -1,0 +1,60 @@
+{
+  "base_commit": "a45f6e8b151a7c4fc48ff48e9ba8f73ee3dda046",
+  "native_split_tests": "awaiting hosted Rust toolchain",
+  "recorded_at_utc": "2026-12-12T00:27:35.558011+00:00",
+  "schema": "pqgc04-local-checks/v1",
+  "sources": {
+    "application_adapter.py": "3d8c94ec6da7c681f8142e02debed63015ff98914ab0409faac7a713908a44a9",
+    "evaluator/__init__.py": "66d801a242b6e8ce8b8cb9004970f58351393ee6a90c9372f6a6cf68d7eee583",
+    "evaluator/prepare_split_runner.py": "5f81d49d36d115b6c1749d96c6e94d4c80eee57ce684c8eac733350bfb17c69f",
+    "evaluator/split_bridge.rs": "022d88402dc00bd8ff0e8149c5daa09affb03dc8a788e139a4d530cd817480f3",
+    "evaluator/test_codegen.py": "fe5603aa9dc497d0095a9b362b718412931027d86523e841214b3da03c21bcaf",
+    "reproduce/__init__.py": "7f8f3f398dd38cd4c28328636c1dd0b8a01abdf3a8344244182f3921a8af83c9",
+    "reproduce/f6_reproduce.py": "ca69f2695f5495fc37c17b14b627dd2e78a0625d547f325549378ec649294a9c",
+    "reproduce/test_reproduce.py": "c6541b04055884e653e98b1fa7acecc9a35f0299c67f0d61ca3a8aaef6575711",
+    "run_fresh_sessions.py": "3f9281b38421b51c697aeb7bf0ab62b877bf6c1261c9bb9a16ed6cd1481d34da",
+    "test_application_adapter.py": "da396532eea41513f8d50b46895d0893b92890fa33bf018932a7558891b9211d",
+    "test_fresh_sessions.py": "1756d143e26915f2cb16ae14bfe637b7f5dca7d38038bfcd86523f08ead0509f",
+    "verify_bundle.py": "9c982b20656134b63efc09e80c97f79fdd2ca89e343728604b22bccb11bc870a"
+  },
+  "suites": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "integrations/flock-gym/pqgc03",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "passed": 48,
+      "skipped": 1,
+      "suite": "pqgc03",
+      "tests": 49,
+      "transcript_sha256": "77df170d1dfcebf094b2091c1746a7054ec8f7b7abf9f0fdf4547ef5c13ac802"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "integrations/flock-gym/pqgc04",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "passed": 26,
+      "skipped": 0,
+      "suite": "pqgc04",
+      "tests": 26,
+      "transcript_sha256": "79fea4c17b3d11472a781eb98f297deb4bd78aacf88f8c6c3c8df614e73c377b"
+    }
+  ]
+}

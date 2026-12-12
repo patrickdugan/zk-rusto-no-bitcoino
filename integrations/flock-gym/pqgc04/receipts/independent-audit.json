@@ -1,0 +1,68 @@
+{
+  "schema": "pqgc04-independent-receipt-audit/v1",
+  "status": "PASS",
+  "executed_commit": "a3a29f0c660ea6d6b97d14729555e77e233e76cf",
+  "fresh_sessions_receipt_sha256": "33fa4cf360b73bf9d5022041898986f9fd119043181374db1784e64d023af2a0",
+  "scope": "Independent inspection of published receipts and local source consistency for the trusted local producer integration run.",
+  "checks": {
+    "canonical_context_sha256_derivations": {"passed": 2, "total": 2},
+    "rust_field_order_public_binding_bytes_and_sha256_reconstructions": {"passed": 2, "total": 2},
+    "public_producer_receipt_bytes_and_sha256_reconstructions": {"passed": 2, "total": 2},
+    "producer_session_id_derivations": {"passed": 2, "total": 2},
+    "handoff_request_id_derivations": {"passed": 2, "total": 2},
+    "separate_evaluator_binding_and_output_parity": {"passed": 2, "total": 2},
+    "clean_rejection_exit_codes_and_expected_error_codes": {"passed": 13, "total": 13},
+    "espressovm_receive_inspect_claim_receipt_identity_and_scope": {"passed": 6, "total": 6},
+    "historical_fixture_input_and_output_hash_pairs": {"passed": 12, "total": 12},
+    "baseline_source_file_sha256": {"passed": 584, "total": 584},
+    "seven_component_gate_and_and_sums": true,
+    "generated_runner_build_record_matches_local_generation": true,
+    "orchestrator_source_sha256_matches_receipt": true,
+    "transport_source_sha256_matches_receipt": true,
+    "all_reported_security_flags_false": true,
+    "all_reported_settlement_authorizations_false": true
+  },
+  "observations": {
+    "fresh_sessions": 2,
+    "distinct_published_producer_session_ids": 2,
+    "distinct_published_ciphertext_sha256_values": 2,
+    "distinct_published_private_packet_sha256_values": 2,
+    "computed_acceptance": [true, false],
+    "gates": 1230788482,
+    "ands": 63356851,
+    "compiled_artifact_records": 21,
+    "ciphertext_bytes_per_session": 1013709616,
+    "private_packet_bytes_per_session": 117658680,
+    "ciphertext_plus_private_packet_bytes_per_session": 1131368296,
+    "maximum_rejection_control_seconds": 1.267062,
+    "fresh_session_flow_seconds": 520.425551,
+    "maximum_reported_producer_peak_rss_bytes": 1821986816,
+    "generated_runner_source_sha256": "ec040dad0617486e79dadae85c1bebf80bc1d59b7823d25f516f0f0044e8ec94",
+    "public_json_files_inspected": 10,
+    "forbidden_raw_seed_label_or_preimage_fields_found": 0,
+    "raw_16_byte_lowercase_hex_values_found": 0
+  },
+  "payload_availability": {
+    "ciphertext_bytes_in_public_artifact": false,
+    "private_packet_bytes_in_public_artifact": false,
+    "ciphertext_digest_recomputed_by_this_audit": false,
+    "private_packet_digest_recomputed_by_this_audit": false,
+    "reviewed_evidence": "Published commitment digests, receipt cross-bindings and source-enforced runtime checks."
+  },
+  "qualification": {
+    "application_statement": "Owned public placeholder statement with zero payout.",
+    "context_binding": "external-context-only",
+    "application_admission_security_qualification": "UNVERIFIED",
+    "authenticated_label_acquisition_bytes": null,
+    "production_total_bytes": null,
+    "independent_cryptographic_security_review_completed": false,
+    "security_flags": {
+      "post_quantum": false,
+      "malicious_garbling": false,
+      "evaluator_label_acquisition": false,
+      "production": false
+    },
+    "settlement_authorized": false
+  },
+  "preparation_receipt_scope": "Preparation-phase false completion flags describe their own stages. The later fresh-f6-sessions receipt records completion of the native session flow."
+}
