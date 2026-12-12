@@ -111,6 +111,8 @@ fn evaluate(wrong:bool){
         assert!(hash(salt,i,value,label)==pairs[i][value as usize],"input commitment");
         EvaluatedWire::new(label,value)
     });
+    // Consume the complete private request before emitting a decision.
+    assert_eq!(stdin().read(&mut [0]).unwrap(),0);
     let e:StreamingResult<E,_,Vec<EvaluatedWire>>=CircuitBuilder::streaming_evaluation(
         Inputs(Some(active)),CAP,t,f,AesCcrGateHasher::new(salt),ct,|c,w|gate(c,w,wrong));
     let out=e.output_value[0].active_label;

@@ -17,5 +17,6 @@ for mode in ("and", "or", "swap"):
         assert len(result) == 17
         assert result[0] == ((any(bits) if mode == "or" else all(bits)) ^ (mode == "swap"))
         for bad in (request[:-1], request+b"\0", request[:256]+bytes([bits[0]^1])+request[257:]):
-            assert subprocess.run(cmd, input=bad, capture_output=True, timeout=10).returncode != 0
+            failed = subprocess.run(cmd, input=bad, capture_output=True, timeout=10)
+            assert failed.returncode != 0 and not failed.stdout
 print("tiny roundtrips=12 malformed=36 security=UNVERIFIED settlement_authorized=false")

@@ -17,4 +17,11 @@ seed. Never expose that operation as a peer interface. The evaluator takes
 the setup and table, the two bits and the selected labels. It emits one
 decision byte and a 16-byte active output on success. Code 2 denotes a failed
 output mapping. AND is the intended circuit. Swap and OR are quarantined
-controls. Never log the pipes, preserve seeds or reuse a session.
+controls. Close evaluator stdin after the fixed request. Each malformed
+request must fail with empty stdout. Never log the pipes, preserve seeds
+or reuse a session.
+
+The six clear tests include interpolation at and away from public nodes,
+low-coordinate tensor order and a sparse binary bilinear form with empty
+and duplicate supports. The application supplies locally derived matrices.
+These functions consume no peer-provided dimensions or indices.

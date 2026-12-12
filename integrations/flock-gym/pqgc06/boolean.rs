@@ -132,9 +132,71 @@ pub fn public_digest(input:&[u8]) -> Vec<u8> {
         .flat_map(u32::to_le_bytes).collect()
 }
 
+/// Public, distinct interpolation nodes. Direct products also work when
+/// the challenge equals a node. There is no inversion of a secret input.
+pub fn lagrange(nodes: &[u128], z: u128) -> Vec<u128> {
+    assert!(!nodes.is_empty() && nodes.len() <= 256);
+    nodes.iter().enumerate().map(|(i, &x)| {
+        let (mut num, mut den) = (1, 1);
+        for (j, &y) in nodes.iter().enumerate() {
+            if i != j {
+                num = mul(num, z ^ y);
+                den = mul(den, x ^ y);
+            }
+        }
+        assert_ne!(den, 0);
+        mul(num, inv(den))
+    }).collect()
+}
+
+/// low[i] * eq(high, j) at i + low.len() * j, little-endian coordinates.
+pub fn tensor(low: &[u128], high: &[u128]) -> Vec<u128> {
+    assert!(low.len().is_power_of_two() && low.len().ilog2() as usize + high.len() <= 16);
+    let mut out = low.to_vec();
+    for &r in high {
+        let n = out.len();
+        for i in 0..n {
+            let t = mul(r, out[i]);
+            out[i] ^= t;
+            out.push(t);
+        }
+    }
+    out
+}
+
+/// Public binary row supports from the local relation. Fold by row,
+/// independently of the verifier's compressed-column implementation.
+pub fn bilinear(rows: &[Vec<usize>], left: &[u128], right: &[u128]) -> u128 {
+    assert_eq!(rows.len(), left.len());
+    rows.iter().zip(left).fold(0, |acc, (cols, &w)| {
+        let sum = cols.iter().fold(0, |v, &j| v ^ right[j]);
+        acc ^ mul(w, sum)
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn interpolation() {
+        let nodes = [0, 1, 7, 6];
+        for z in [0, 1, 7, 6, u128::MAX] {
+            let weights = lagrange(&nodes, z);
+            let poly = |x| mul(mul(x, x), x) ^ x ^ 9;
+            assert_eq!(nodes.iter().zip(weights).fold(0, |v, (&x, w)| v ^ mul(poly(x), w)), poly(z));
+        }
+    }
+    #[test]
+    fn coordinates() {
+        assert_eq!(tensor(&[7, 9], &[1, 0]), [0, 0, 7, 9, 0, 0, 0, 0]);
+        let w = tensor(&[3], &[2, 4]);
+        assert_eq!(w, [mul(3, mul(3, 5)), mul(3, mul(2, 5)), mul(3, mul(3, 4)), mul(3, mul(2, 4))]);
+    }
+    #[test]
+    fn sparse() {
+        let rows = [vec![0, 2], vec![], vec![1, 1, 2]];
+        assert_eq!(bilinear(&rows, &[9, 3, 7], &[2, 4, 1]), mul(9, 3) ^ 7);
+    }
     #[test]
     fn field() {
         assert_eq!(mul(1<<127,2),0x87);
