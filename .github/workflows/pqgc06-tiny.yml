@@ -39,6 +39,9 @@ jobs:
           python3 _prep/research/pqgc06/verify_prep.py
           d=integrations/flock-gym/pqgc06
           check=_prep/research/pqgc06/resource_preflight.py
+          python3 "$check" "$RUNNER_TEMP"
+          rustc --edition 2024 --test "$d/boolean.rs" -o "$RUNNER_TEMP/boolean-test"
+          "$RUNNER_TEMP/boolean-test"
           bash "$d/build.sh" _whir "$check" "$RUNNER_TEMP"
           python3 "$check" "$RUNNER_TEMP"
           python3 "$d/test_tiny.py" "$RUNNER_TEMP/target/release/examples/pqgc06"
