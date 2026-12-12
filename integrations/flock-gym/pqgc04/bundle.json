@@ -1,0 +1,103 @@
+{
+  "base_commit": "a45f6e8b151a7c4fc48ff48e9ba8f73ee3dda046",
+  "files": [
+    {
+      "bytes": 5928,
+      "path": ".github/workflows/pqgc04-split-evaluation.yml",
+      "sha256": "bca716d0b6152f5992ba7ccea87d8a5f34719a2c42bb7894aa49534755a60b0f"
+    },
+    {
+      "bytes": 89,
+      "path": "integrations/flock-gym/pqgc04/.gitignore",
+      "sha256": "a37e720ccdd117a238937bf8c5a65fe76d9255e2b80061b7e1ea8c5d56dda921"
+    },
+    {
+      "bytes": 5161,
+      "path": "integrations/flock-gym/pqgc04/README.md",
+      "sha256": "ef96dc28b801c3f884be1dd25ed5d1d501d1cd6be490ba2c968870f08cf9c17e"
+    },
+    {
+      "bytes": 9223,
+      "path": "integrations/flock-gym/pqgc04/application_adapter.py",
+      "sha256": "3d8c94ec6da7c681f8142e02debed63015ff98914ab0409faac7a713908a44a9"
+    },
+    {
+      "bytes": 8214,
+      "path": "integrations/flock-gym/pqgc04/evaluator/README.md",
+      "sha256": "cefe4b159e58760c6d52662ec481ae22d4e6e2f69bbf1a5733c203490d72410b"
+    },
+    {
+      "bytes": 64,
+      "path": "integrations/flock-gym/pqgc04/evaluator/__init__.py",
+      "sha256": "66d801a242b6e8ce8b8cb9004970f58351393ee6a90c9372f6a6cf68d7eee583"
+    },
+    {
+      "bytes": 4374,
+      "path": "integrations/flock-gym/pqgc04/evaluator/prepare_split_runner.py",
+      "sha256": "5f81d49d36d115b6c1749d96c6e94d4c80eee57ce684c8eac733350bfb17c69f"
+    },
+    {
+      "bytes": 35138,
+      "path": "integrations/flock-gym/pqgc04/evaluator/split_bridge.rs",
+      "sha256": "022d88402dc00bd8ff0e8149c5daa09affb03dc8a788e139a4d530cd817480f3"
+    },
+    {
+      "bytes": 3913,
+      "path": "integrations/flock-gym/pqgc04/evaluator/test_codegen.py",
+      "sha256": "fe5603aa9dc497d0095a9b362b718412931027d86523e841214b3da03c21bcaf"
+    },
+    {
+      "bytes": 2285,
+      "path": "integrations/flock-gym/pqgc04/receipts/local-checks.json",
+      "sha256": "5afe783eb60ceb547534653b87fa4012244589dc326f6e17efb3738aa13ee431"
+    },
+    {
+      "bytes": 10567,
+      "path": "integrations/flock-gym/pqgc04/receipts/local-reconstruction.json",
+      "sha256": "9d7104ad938ed275f777e02fdc89ba37d032f4484e87d85f5b32b0d51acb1ff8"
+    },
+    {
+      "bytes": 6138,
+      "path": "integrations/flock-gym/pqgc04/reproduce/README.md",
+      "sha256": "5d18cfbed2889bcfa1fc4c872614ab8a958f026073914be65090aab32408a974"
+    },
+    {
+      "bytes": 40,
+      "path": "integrations/flock-gym/pqgc04/reproduce/__init__.py",
+      "sha256": "7f8f3f398dd38cd4c28328636c1dd0b8a01abdf3a8344244182f3921a8af83c9"
+    },
+    {
+      "bytes": 30559,
+      "path": "integrations/flock-gym/pqgc04/reproduce/f6_reproduce.py",
+      "sha256": "ca69f2695f5495fc37c17b14b627dd2e78a0625d547f325549378ec649294a9c"
+    },
+    {
+      "bytes": 2570,
+      "path": "integrations/flock-gym/pqgc04/reproduce/test_reproduce.py",
+      "sha256": "c6541b04055884e653e98b1fa7acecc9a35f0299c67f0d61ca3a8aaef6575711"
+    },
+    {
+      "bytes": 27135,
+      "path": "integrations/flock-gym/pqgc04/run_fresh_sessions.py",
+      "sha256": "3f9281b38421b51c697aeb7bf0ab62b877bf6c1261c9bb9a16ed6cd1481d34da"
+    },
+    {
+      "bytes": 4919,
+      "path": "integrations/flock-gym/pqgc04/test_application_adapter.py",
+      "sha256": "da396532eea41513f8d50b46895d0893b92890fa33bf018932a7558891b9211d"
+    },
+    {
+      "bytes": 9256,
+      "path": "integrations/flock-gym/pqgc04/test_fresh_sessions.py",
+      "sha256": "1756d143e26915f2cb16ae14bfe637b7f5dca7d38038bfcd86523f08ead0509f"
+    },
+    {
+      "bytes": 2171,
+      "path": "integrations/flock-gym/pqgc04/verify_bundle.py",
+      "sha256": "9c982b20656134b63efc09e80c97f79fdd2ca89e343728604b22bccb11bc870a"
+    }
+  ],
+  "frozen_garbler_sha256": "f628615a3fbea8b03b5b4c0c68e6b0ec9bef445b09db64caa9cdc5ce914bae84",
+  "member_count": 19,
+  "schema": "pqgc04-public-bundle/v1"
+}

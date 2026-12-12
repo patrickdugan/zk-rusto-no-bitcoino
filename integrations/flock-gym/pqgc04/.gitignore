@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.ct
+*.bin
+*.log
+*.part
+/work/
+/sessions/
+/native-capture/
+/fixtures/
