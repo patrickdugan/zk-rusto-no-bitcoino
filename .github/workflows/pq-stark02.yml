@@ -15,5 +15,6 @@ jobs:
         with:
           persist-credentials: false
       - run: |
+          sha256sum -c integrations/pq-stark02/SHA256SUMS
           python3 -m unittest discover -s integrations/pq-stark02 -p 'test_*.py' -v
           python3 integrations/pq-stark02/headers.py integrations/bitvm3-nova/m12/fixtures/testnet4-headers-0-80.bin

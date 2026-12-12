@@ -1,0 +1,35 @@
+{
+  "schema": "pq-stark02-header-reference-receipt/v1",
+  "executed_commit": "37e473a9623a862a96abc31876ff146ef70e9b54",
+  "ci_run": 48992923434,
+  "job": 150691379509,
+  "tests_passed": 9,
+  "tests_failed": 0,
+  "scope": "HISTORICAL_HEADER_RULE_REFERENCE",
+  "headers": 81,
+  "height": 80,
+  "tip": "00000000f2d5675990f22987f0fa75cebcf1ae9d18cdc16b817fce54c390ebc2",
+  "chainwork_hex": "0x5100510051",
+  "checkpoint_bytes": 161,
+  "checkpoint_sha256": "720f5358a6d2c7ae7adf492a9b4ae51dbfa3a6daae724a79fae65a1ed7dfa9c6",
+  "partition_sizes": [
+    1,
+    16,
+    64,
+    256,
+    1024
+  ],
+  "partition_agreement": true,
+  "fixture_blob_sha1": "005c3230d1a4ea800f26366acef91407fd18d542",
+  "historical_retarget_executed": false,
+  "arithmetic_retarget_controls": "PASS",
+  "missing_heights": [
+    81,
+    3979
+  ],
+  "stark_verified": false,
+  "full_consensus": false,
+  "canonical_chain_selection": false,
+  "settlement_authorized": false,
+  "security_qualification": "UNVERIFIED"
+}
