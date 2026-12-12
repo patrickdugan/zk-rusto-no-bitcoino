@@ -3,6 +3,9 @@
 //! No garbling and no physical table estimates.
 use std::array::from_fn;
 
+#[path = "assist.rs"]
+pub mod assist;
+
 pub fn mul(mut x: u128, mut y: u128) -> u128 {
     let mut z = 0;
     for _ in 0..128 {
