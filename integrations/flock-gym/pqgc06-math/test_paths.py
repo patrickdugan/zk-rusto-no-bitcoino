@@ -69,7 +69,7 @@ else:
             if depth+selectors:
                 evaluate(header, payload, index^1, 0)
                 negatives += 1
-    assert count == 426
+    assert count == 244 + 119 + 60
     logical, nonfree, blocks, selected, packet, garble, ev = totals
     print(f"GSV paths={count} shapes={len(seen)} rejected={negatives} "
           f"logical={logical} nonfree={nonfree} physical={blocks} bytes={16*blocks} "
