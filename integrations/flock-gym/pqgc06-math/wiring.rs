@@ -209,7 +209,7 @@ pub(super) fn run(mode:&str){
             Inputs(bits.len(),vec![]),mode,|c,w|build(c,w,&shape));
         let blocks=g.ciphertext_handler_result;
         eprintln!("{} logical={} nonfree={} physical={} bytes={} selected={} setup=120",
-            if mode=="garble" {"wiring"} else {"path"},
+            if matches!(shape, Shape::Wiring(_)) {"wiring"} else {"path"},
             g.gate_count.total_gate_count(),g.gate_count.nonfree_gate_count(),
             blocks.len(),16*blocks.len(),bits.len()*16);
         for v in [salt,g.true_wire_constant.select(true),g.false_wire_constant.select(false)]{
