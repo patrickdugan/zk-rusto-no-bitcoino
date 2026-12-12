@@ -72,3 +72,42 @@ fn main() {
         _ => panic!("expected prove or verify"),
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::relation::evaluate;
+
+    fn rejects(v: &[u8]) {
+        assert!(std::panic::catch_unwind(|| evaluate(v)).is_err());
+    }
+
+    fn exercise(v: Vec<u8>, offsets: &[usize]) {
+        let journal = evaluate(&v);
+        assert_eq!(journal[5], v[0]);
+        rejects(&v[..v.len()-1]);
+        for &offset in offsets {
+            let mut bad = v.clone();
+            bad[offset] ^= 1;
+            rejects(&bad);
+        }
+        let mut extra = v;
+        extra.push(0);
+        rejects(&extra);
+    }
+
+    #[test]
+    fn state_mutations() {
+        let mut v = vec![0];
+        v.extend(&include_bytes!("../../../bitvm3-nova/m12/fixtures/testnet4-headers-0-80.bin")[..400]);
+        v.extend(hex::decode(include_str!("../../fixtures/coinbases.hex").trim()).unwrap());
+        exercise(v, &[0, 1, 85, 153, 397, 443, 457, 501, 953]);
+    }
+
+    #[test]
+    fn payment_mutations() {
+        let mut v = vec![1];
+        v.extend(hex::decode(include_str!("../../fixtures/window.hex").trim()).unwrap());
+        v.extend(hex::decode(include_str!("../../fixtures/payment.hex").trim()).unwrap());
+        exercise(v, &[0, 1, 85, 885, 953, 965, 1037, 1046, 1119, 1130, 1154]);
+    }
+}
