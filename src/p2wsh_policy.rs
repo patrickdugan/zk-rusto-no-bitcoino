@@ -24,8 +24,11 @@ pub const MAX_WITNESS_SCRIPT_BYTES: usize = 10_000;
 pub const MAX_STANDARD_P2WSH_SCRIPT_BYTES: usize = 3_600;
 pub const MAX_SCRIPT_OPS_CONSENSUS: usize = 201;
 pub const MAX_STANDARD_P2WSH_STACK_ITEMS: usize = 100;
+pub const MAX_CONSENSUS_STACK_ITEMS: usize = 1_000;
 pub const MAX_STANDARD_P2WSH_STACK_ITEM_BYTES: usize = 80;
+pub const MAX_CONSENSUS_STACK_ITEM_BYTES: usize = 520;
 pub const MAX_STANDARD_TX_WEIGHT: u64 = 400_000;
+pub const MAX_CONSENSUS_BLOCK_WEIGHT: u64 = 4_000_000;
 pub const MAX_MONEY_SATS: u64 = 2_100_000_000_000_000;
 pub const MIN_STANDARD_DUST_SATS: u64 = 330;
 
@@ -113,6 +116,7 @@ pub struct InputWitnessMetrics {
     pub witness_script_bytes: usize,
     pub witness_script_ops: usize,
     pub fits_standard_p2wsh_witness: bool,
+    pub fits_consensus_p2wsh_witness: bool,
     pub p2wsh_hash_matches_expected: Option<bool>,
 }
 
@@ -137,6 +141,7 @@ pub struct SettlementProposalCheck {
     pub weight_units: u64,
     pub vsize: u64,
     pub fits_standard_weight: bool,
+    pub fits_consensus_weight: bool,
     pub funding_total_sats: u64,
     pub outputs_total_sats: u64,
     pub fee_sats: u64,
@@ -144,6 +149,7 @@ pub struct SettlementProposalCheck {
     pub native_receipt_sha256: [u8; 32],
     pub input_metrics: Vec<InputWitnessMetrics>,
     pub all_witnesses_standard_p2wsh: bool,
+    pub all_witnesses_consensus_p2wsh: bool,
     /// Explicitly false: this native structural check is never a ZK proof or custody certificate.
     pub is_zk_proof: bool,
     pub custody_qualified: bool,
@@ -381,6 +387,7 @@ pub fn verify_p2wsh_settlement_proposal(
     // Inspect witnesses on every input.
     let mut input_metrics = Vec::with_capacity(tx.input.len());
     let mut all_witnesses_standard_p2wsh = true;
+    let mut all_witnesses_consensus_p2wsh = true;
     for (idx, inp) in tx.input.iter().enumerate() {
         let wit_len = inp.witness.len();
         if wit_len == 0 {
@@ -392,6 +399,7 @@ pub fn verify_p2wsh_settlement_proposal(
                 witness_script_bytes: 0,
                 witness_script_ops: 0,
                 fits_standard_p2wsh_witness: true,
+                fits_consensus_p2wsh_witness: true,
                 p2wsh_hash_matches_expected: None,
             });
             continue;
@@ -417,12 +425,19 @@ pub fn verify_p2wsh_settlement_proposal(
         } else {
             None
         };
-        let fits = sm.fits_standard_p2wsh_size
+        let fits_std = sm.fits_standard_p2wsh_size
             && sm.fits_consensus_ops
             && stack_items <= MAX_STANDARD_P2WSH_STACK_ITEMS
             && max_item <= MAX_STANDARD_P2WSH_STACK_ITEM_BYTES;
-        if !fits {
+        let fits_cons = sm.script_bytes <= MAX_WITNESS_SCRIPT_BYTES
+            && sm.fits_consensus_ops
+            && stack_items <= MAX_CONSENSUS_STACK_ITEMS
+            && max_item <= MAX_CONSENSUS_STACK_ITEM_BYTES;
+        if !fits_std {
             all_witnesses_standard_p2wsh = false;
+        }
+        if !fits_cons {
+            all_witnesses_consensus_p2wsh = false;
         }
         input_metrics.push(InputWitnessMetrics {
             input_index: idx,
@@ -431,7 +446,8 @@ pub fn verify_p2wsh_settlement_proposal(
             max_stack_item_bytes: max_item,
             witness_script_bytes: sm.script_bytes,
             witness_script_ops: sm.counted_ops,
-            fits_standard_p2wsh_witness: fits,
+            fits_standard_p2wsh_witness: fits_std,
+            fits_consensus_p2wsh_witness: fits_cons,
             p2wsh_hash_matches_expected,
         });
     }
@@ -442,6 +458,7 @@ pub fn verify_p2wsh_settlement_proposal(
     let weight_units = tx.weight().to_wu();
     let vsize = tx.vsize() as u64;
     let fits_standard_weight = weight_units <= MAX_STANDARD_TX_WEIGHT;
+    let fits_consensus_weight = weight_units <= MAX_CONSENSUS_BLOCK_WEIGHT;
     let outputs_hash = compute_output_vector_hash_v2(&tx.output);
 
     let mut receipt_preimage = Vec::from(&b"RUST-BITCOIN-P2WSH-SETTLEMENT-RECEIPT-V1\0"[..]);
@@ -460,6 +477,7 @@ pub fn verify_p2wsh_settlement_proposal(
         weight_units,
         vsize,
         fits_standard_weight,
+        fits_consensus_weight,
         funding_total_sats,
         outputs_total_sats,
         fee_sats,
@@ -467,6 +485,7 @@ pub fn verify_p2wsh_settlement_proposal(
         native_receipt_sha256,
         input_metrics,
         all_witnesses_standard_p2wsh,
+        all_witnesses_consensus_p2wsh,
         is_zk_proof: false,
         custody_qualified: false,
     })

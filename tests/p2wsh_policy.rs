@@ -174,3 +174,66 @@ fn verifies_valid_p2wsh_settlement_and_rejects_mutations() {
         Err(PolicyVerifyError::WitnessScriptHashMismatch { index: 0 })
     );
 }
+
+#[test]
+fn miner_direct_nonstandard_3679b_200ops_passes_consensus_bounds_but_flags_nonstandard() {
+    // Models Construction M1: 3,679-byte, 200-op Dual-Pool PQSB + inline 2-of-3 guardian script
+    // plus a 256-byte (>80 B standard, <=520 B consensus) witness stack item.
+    let mut script = Vec::new();
+    // 174 pushes of 20 bytes (174 * 21 = 3,654 B, 0 ops) + 25 OP_NOP (25 B, 25 ops) => 3,679 B, 25 ops
+    for _ in 0..174 {
+        script.push(20u8);
+        script.extend_from_slice(&[0xab; 20]);
+    }
+    script.extend(std::iter::repeat_n(0x61u8, 25)); // OP_NOP
+    assert_eq!(script.len(), 3_679);
+
+    let spk = make_p2wsh_spk(&script);
+    let funding_txid = Txid::all_zeros();
+    let funding_op = OutPoint::new(funding_txid, 0);
+    let payout_spk = vec![
+        0x00, 0x14, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77,
+        0x88, 0x99, 0x00, 0x12, 0x34, 0x56, 0x78,
+    ];
+
+    let mut wit = Witness::new();
+    wit.push(vec![0x42u8; 256]); // > 80 B standard, <= 520 B consensus
+    wit.push(&script);
+
+    let tx = Transaction {
+        version: Version::TWO,
+        lock_time: LockTime::ZERO,
+        input: vec![TxIn {
+            previous_output: funding_op,
+            script_sig: ScriptBuf::new(),
+            sequence: Sequence(0x8000_0000),
+            witness: wit,
+        }],
+        output: vec![TxOut {
+            value: Amount::from_sat(997_500),
+            script_pubkey: ScriptBuf::from_bytes(payout_spk.clone()),
+        }],
+    };
+    let raw = serialize(&tx);
+    let funding = vec![FundingSpec {
+        outpoint: funding_op,
+        amount_sats: 1_000_000,
+        script_pubkey: spk,
+    }];
+    let expected = vec![ExpectedOutputSpec {
+        amount_sats: 997_500,
+        script_pubkey: payout_spk,
+    }];
+
+    let check = verify_p2wsh_settlement_proposal(&raw, &funding, &expected, 5_000, true)
+        .expect("consensus-valid nonstandard P2WSH should pass structural verification");
+    assert!(!check.all_witnesses_standard_p2wsh);
+    assert!(check.all_witnesses_consensus_p2wsh);
+    assert!(check.fits_consensus_weight);
+    assert!(!check.input_metrics[0].fits_standard_p2wsh_witness);
+    assert!(check.input_metrics[0].fits_consensus_p2wsh_witness);
+    assert_eq!(check.input_metrics[0].witness_script_bytes, 3_679);
+    assert_eq!(check.input_metrics[0].max_stack_item_bytes, 256);
+    assert!(!check.is_zk_proof);
+    assert!(!check.custody_qualified);
+}

@@ -111,7 +111,7 @@ fn main() -> Result<(), Box<dyn Error>> {
             None => "null",
         };
         inputs_json.push_str(&format!(
-            "{{\"input_index\":{},\"has_witness\":{},\"stack_items_excluding_script\":{},\"max_stack_item_bytes\":{},\"witness_script_bytes\":{},\"witness_script_ops\":{},\"fits_standard_p2wsh_witness\":{},\"p2wsh_hash_matches_expected\":{}}}",
+            "{{\"input_index\":{},\"has_witness\":{},\"stack_items_excluding_script\":{},\"max_stack_item_bytes\":{},\"witness_script_bytes\":{},\"witness_script_ops\":{},\"fits_standard_p2wsh_witness\":{},\"fits_consensus_p2wsh_witness\":{},\"p2wsh_hash_matches_expected\":{}}}",
             m.input_index,
             m.has_witness,
             m.stack_items_excluding_script,
@@ -119,25 +119,28 @@ fn main() -> Result<(), Box<dyn Error>> {
             m.witness_script_bytes,
             m.witness_script_ops,
             m.fits_standard_p2wsh_witness,
+            m.fits_consensus_p2wsh_witness,
             hash_match
         ));
     }
     inputs_json.push(']');
 
     println!(
-        "{{\"schema\":\"rust-bitcoin-p2wsh-settlement-check/v1\",\"ok\":true,\"txid\":\"{}\",\"wtxid\":\"{}\",\"raw_tx_sha256\":\"{}\",\"weight_units\":{},\"vsize\":{},\"fits_standard_weight\":{},\"funding_total_sats\":{},\"outputs_total_sats\":{},\"fee_sats\":{},\"outputs_hash\":\"{}\",\"native_receipt_sha256\":\"{}\",\"all_witnesses_standard_p2wsh\":{},\"is_zk_proof\":{},\"custody_qualified\":{},\"input_metrics\":{}}}",
+        "{{\"schema\":\"rust-bitcoin-p2wsh-settlement-check/v1\",\"ok\":true,\"txid\":\"{}\",\"wtxid\":\"{}\",\"raw_tx_sha256\":\"{}\",\"weight_units\":{},\"vsize\":{},\"fits_standard_weight\":{},\"fits_consensus_weight\":{},\"funding_total_sats\":{},\"outputs_total_sats\":{},\"fee_sats\":{},\"outputs_hash\":\"{}\",\"native_receipt_sha256\":\"{}\",\"all_witnesses_standard_p2wsh\":{},\"all_witnesses_consensus_p2wsh\":{},\"is_zk_proof\":{},\"custody_qualified\":{},\"input_metrics\":{}}}",
         check.txid,
         encode_hex_lower(&check.wtxid),
         encode_hex_lower(&check.raw_tx_sha256),
         check.weight_units,
         check.vsize,
         check.fits_standard_weight,
+        check.fits_consensus_weight,
         check.funding_total_sats,
         check.outputs_total_sats,
         check.fee_sats,
         encode_hex_lower(&check.outputs_hash),
         encode_hex_lower(&check.native_receipt_sha256),
         check.all_witnesses_standard_p2wsh,
+        check.all_witnesses_consensus_p2wsh,
         check.is_zk_proof,
         check.custody_qualified,
         inputs_json
