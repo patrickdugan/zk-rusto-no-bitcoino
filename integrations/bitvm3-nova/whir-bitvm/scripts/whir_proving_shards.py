@@ -2193,6 +2193,14 @@ def _whir_profile_cache_suffix(whir_profile: Optional[str], gc_tuned: bool) -> s
         "r1-f6-4-p16-unique": "r1_f6_4_p16_unique",
         "r2_f6_4_p24_unique": "r2_f6_4_p24_unique",
         "r2-f6-4-p24-unique": "r2_f6_4_p24_unique",
+        "r3_f6_4_p24": "r3_f6_4_p24",
+        "r3-f6-4-p24": "r3_f6_4_p24",
+        "r4_f6_4_p24": "r4_f6_4_p24",
+        "r4-f6-4-p24": "r4_f6_4_p24",
+        "r4_f6_4_p26": "r4_f6_4_p26",
+        "r4-f6-4-p26": "r4_f6_4_p26",
+        "r3_f6_4_p24_unique": "r3_f6_4_p24_unique",
+        "r3-f6-4-p24-unique": "r3_f6_4_p24_unique",
         "recommended": "gc0",
     }
     if whir_profile:
@@ -2718,6 +2726,9 @@ LEDGER_V2_VARIANTS = (
     "v3_p2state_direct",
     "v4_p2_sorted",
     "v5_p2_sorted_btc",
+    "v5_p2_sorted_btc_v3",
+    "v6_p2_sorted_btc_bip340",
+    "v5_lnmjnl01_bridge",
 )
 
 
@@ -2818,7 +2829,7 @@ def validate_ledger_v2_continuity(
         acc_fee += t_fee
 
         btc_hex = st.get("btc_sha256_settlement_commit_hex")
-        if variant in ("v1_sha256_repaired", "v2_p2fills_shastate", "v5_p2_sorted_btc"):
+        if variant in ("v1_sha256_repaired", "v2_p2fills_shastate", "v5_p2_sorted_btc", "v5_p2_sorted_btc_v3", "v6_p2_sorted_btc_bip340", "v5_lnmjnl01_bridge"):
             if not isinstance(btc_hex, str) or len(btc_hex) != 64:
                 raise ValueError(f"ledger-v2 shard {idx} missing 32-byte btc_sha256_settlement_commit_hex")
             terminal_btc_commit = btc_hex
