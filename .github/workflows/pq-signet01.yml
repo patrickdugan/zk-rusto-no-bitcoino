@@ -1,0 +1,27 @@
+name: PQ-SIGNET-01 Bitcoin Signet STARK proofs
+
+on:
+  push:
+    branches: ["research/shz-espresso-01", "research/**"]
+    paths:
+      - "integrations/pq-signet01/**"
+      - ".github/workflows/pq-signet01.yml"
+  pull_request:
+    paths:
+      - "integrations/pq-signet01/**"
+      - ".github/workflows/pq-signet01.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  signet-stark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup checksum-pinned RISC Zero 3.1.0 toolchain
+        run: bash integrations/pq-signet01/setup.sh "$RUNNER_TEMP"
+      - name: Prove and verify Bitcoin Signet Poseidon2 composite STARKs
+        run: bash integrations/pq-signet01/run.sh "$RUNNER_TEMP"
