@@ -1,0 +1,56 @@
+{
+  "coinbase_inclusion": {
+    "block_hash": "000000062e0a59675fcf3779bea4681c00fed7f3e7cd91530104a578d8753df4",
+    "block_height": 335008,
+    "block_tx_count": 202,
+    "coinbase_raw_hex": "020000000001010000000000000000000000000000000000000000000000000000000000000000ffffffff0f03a01c050a2f7369676e65743a332ffeffffff02a9540d95000000001600141ebfbc64c4d28f44c7afac95df51b1281986e6de0000000000000000776a24aa21a9ed137454bff555ad84c4132e36533fc96457f569d17932d2752c7421a20bc0d0bb4c4fecc7daa24900473044022039b2248e3ca917f88d97ec2bb74f9f5e213dcdf236a5233dc24553886ead83f602200e760be50dfb18c7373e311c220eed88f963c7c7bf8c9e04d91ff5f7d8bfe2c80100012000000000000000000000000000000000000000000000000000000000000000009f1c0500",
+    "coinbase_txid": "ebe1c55786494ff1bd996070472ba91f688dfce6431cff930d2b4a62e4461fa8",
+    "merkle_pos": 0,
+    "merkle_siblings": [
+      "b9d2177ce922cf6ee9d9b53b1525abde04ef316e8788cc407c39ed89029fc52e",
+      "84fa75bd1667456aed8b38a5bcd048a23fb4aa0cb9f1aaffa250033122f18e86",
+      "43e7288beb5e6df50deaa7b538c1464b685203a9a08708d1615844f210ab4cae",
+      "c5d145c60bc0ec979d6ce302c20fe27f4b3ce3877f2f600f517b0f3890fb6ad1",
+      "bb690ca2c0df7c9c4de7132471ec33a32c7b7da26afdb58a1dfa2184c7345fc8",
+      "64c989ec6bb9bbbacde739a0295158570f4b36b033618b4f61d07b5a02dd901f",
+      "0c34779ea750e7a49f37c94d2038b0dbc15d82e5e5536b15369ccd995a541f19",
+      "08aafc891e67149428fbe3babbc7f8d91fdcfdaf5b49a47061b9a8b70ac522f2"
+    ]
+  },
+  "genesis_bits_hex": [
+    "1e0377ae",
+    "1e0377ae",
+    "1e0377ae",
+    "1e0377ae",
+    "1e0377ae"
+  ],
+  "genesis_hash": "00000008819873e925422c1ff0f99f7cc9bbb232af63a077a480a3633bee1ef6",
+  "genesis_prefix_range": [
+    0,
+    4
+  ],
+  "genesis_prefix_sha256": "1df6e5c9518c2a0090ddb29b82bb68a1b4332e91ec25dc81393a7870c4e83d34",
+  "network": "signet",
+  "schema": "pq-signet01-public-fixtures/v1",
+  "source": "https://mempool.space/signet/api",
+  "tip_window_bits_hex": [
+    "1d1493b8",
+    "1d1493b8",
+    "1d1493b8",
+    "1d1493b8",
+    "1d1493b8",
+    "1d1493b8",
+    "1d1493b8",
+    "1d1493b8",
+    "1d1493b8",
+    "1d1493b8",
+    "1d1493b8",
+    "1d1493b8",
+    "1d1493b8"
+  ],
+  "tip_window_range": [
+    334997,
+    335009
+  ],
+  "tip_window_sha256": "65882eb6796ffb240b1037d2bd20397fd1f4aefb4f7011247096c37d3391ad45"
+}
