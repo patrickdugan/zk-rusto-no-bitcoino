@@ -1684,3 +1684,401 @@ fn shz_auction_01_trace_and_garbling_audit() {
         })
     );
 }
+
+#[test]
+#[ignore = "SHZ-AUCTION-02 Gate E/F Trace-VM V2 + ZOO-03 bound Fused-64 streaming garbling audit"]
+fn shz_auction_02_trace_and_garbling_audit() {
+    let t_all = Instant::now();
+    let spec_path = PathBuf::from(
+        std::env::var("SHZ_AUCTION_02_AUDIT_SPEC").expect("SHZ_AUCTION_02_AUDIT_SPEC"),
+    );
+    let out_path = PathBuf::from(
+        std::env::var("SHZ_AUCTION_02_AUDIT_OUT").expect("SHZ_AUCTION_02_AUDIT_OUT"),
+    );
+    let scratch = PathBuf::from(
+        std::env::var("SHZ_AUCTION_02_AUDIT_SCRATCH").expect("SHZ_AUCTION_02_AUDIT_SCRATCH"),
+    );
+    fs::create_dir_all(out_path.parent().unwrap()).unwrap();
+    fs::create_dir_all(&scratch).unwrap();
+
+    let spec_json: serde_json::Value =
+        serde_json::from_slice(&fs::read(&spec_path).expect("read audit spec")).unwrap();
+    let items = spec_json["entries"].as_array().expect("entries array");
+
+    let mut rows = Vec::new();
+    for item in items {
+        let label = item["label"].as_str().unwrap();
+        let relation_id = item["relation_id"].as_str().unwrap();
+        let profile = item["whir_profile"].as_str().unwrap();
+        let soundness = item["soundness_assumption"].as_str().unwrap();
+        let dir = PathBuf::from(item["artifact_dir"].as_str().unwrap());
+        let run_garble = item["run_garbled_leaf"].as_bool().unwrap_or(false);
+        let fills_in_shard = item["fills_in_shard"].as_u64().unwrap_or(1);
+        let shards_1024 = item["shards_for_1024_epoch"].as_u64().unwrap_or(1);
+        let shards_8192 = item["shards_for_8192_epoch"].as_u64().unwrap_or(1);
+
+        let mut base = eval_security_profile_dir(
+            profile,
+            soundness,
+            relation_id,
+            &dir,
+            false,
+            false,
+            &scratch,
+        );
+
+        if run_garble {
+            let vk: CompactSparkVkJson = serde_json::from_slice(
+                &fs::read(dir.join("spark_vk_compact.json")).unwrap(),
+            )
+            .unwrap();
+            let vk_id = vk.vk_sha256_bytes().unwrap();
+            let vspec = vk.to_verifier_spec(false);
+            let profile_id = format!("{relation_id}/{profile}/v2");
+            let prog = compile_spark_verifier_program_v2(&vspec, vk_id, relation_id, &profile_id);
+            let proof = fs::read(dir.join("spark_proof.bin")).unwrap();
+            let pi = fs::read(dir.join("public_inputs.bin")).unwrap();
+
+            let st_late = find_late_w64_mem_window(&prog, &vspec, &proof, &pi);
+            let (tape_w, cap) =
+                capture_windows_with_memory(&prog, &vspec, &proof, &pi, &[(st_late, 64)]);
+            let ws = &cap[0].witnesses;
+            let pcs: Vec<u32> = ws.iter().map(|w| w.prev.pc).collect();
+            let path =
+                FusedMemPathV2::checked(&prog, prog.program_id, st_late, &pcs, ws[63].next.pc)
+                    .unwrap();
+            let plan = CompiledMacroPlan::compile(&path, MacroOptConfig::FULL);
+            plan.verify_bound_to(&path)
+                .expect("ZOO-03 path/plan binding must verify on honest trace window");
+
+            // Live negative control on real trace: shifted start_step path MUST fail binding!
+            let mut shifted_path = path.clone();
+            shifted_path.start_step = shifted_path.start_step.wrapping_add(1);
+            let mismatched_plan_rejected = plan.verify_bound_to(&shifted_path).is_err()
+                && encode_fused_macro_witness_bits(&shifted_path, &plan, ws, &cap[0].mem_before, &tape_w)
+                    .is_err();
+            assert!(
+                mismatched_plan_rejected,
+                "ZOO-03 negative control: mismatched start_step must fail binding"
+            );
+
+            let bits =
+                encode_fused_macro_witness_bits(&path, &plan, ws, &cap[0].mem_before, &tape_w)
+                    .unwrap();
+            let mut bad = bits.clone();
+            bad[256] ^= true;
+            let g_ok = run_streaming_garble_and_eval!(&bits, true, &scratch, |c, w| {
+                step_circuit_v2_fused_macro(&path, &plan, c, w)
+            });
+            let g_bad = run_streaming_garble_and_eval!(&bad, false, &scratch, |c, w| {
+                step_circuit_v2_fused_macro(&path, &plan, c, w)
+            });
+            base["actual_garbled_w64_leaf"] = json!({
+                "window_start_step": st_late,
+                "width": 64,
+                "measured_ciphertext_bytes": g_ok["measured_ciphertext_bytes"],
+                "honest_verdict": g_ok["verdict"],
+                "exit_tamper_verdict": g_bad["verdict"],
+                "honest_ciphertext_sha256": g_ok["ciphertext_sha256"],
+                "garble_seconds": g_ok["garble_seconds"],
+                "eval_seconds": g_ok["eval_seconds"],
+                "zoo03_path_descriptor_id_hex": plan.path_descriptor_id.iter().map(|b| format!("{b:02x}")).collect::<String>(),
+                "zoo03_plan_digest_hex": plan.plan_digest.iter().map(|b| format!("{b:02x}")).collect::<String>(),
+                "zoo03_path_plan_binding_verified": true,
+                "zoo03_mismatched_plan_rejected": mismatched_plan_rejected,
+            });
+        }
+
+        let fused64_single_shard = base["extrapolated_fused64_whole_trace_bytes"]
+            .as_u64()
+            .unwrap_or(0);
+        let naive_single_shard = base["extrapolated_naive_generic_whole_trace_bytes"]
+            .as_u64()
+            .unwrap_or(0);
+        let total_steps = base["trace_vm_steps"].as_u64().unwrap_or(0);
+        // Checkpoint & dispute-graph authentication overhead per shard:
+        // Use exact `fused64_total_dispute_leaves` computed by the Fused-64 macro partitioner!
+        // Each dispute leaf commits a 32-byte state hash + 32-byte frontier/descriptor digest (64B/leaf).
+        let num_macro_leaves = base["fused64_total_dispute_leaves"]
+            .as_u64()
+            .unwrap_or((total_steps + 63) / 64);
+        let auth_commit_bytes_per_shard = num_macro_leaves * 64;
+        let dispute_rounds_per_shard = if num_macro_leaves > 1 {
+            (num_macro_leaves as f64).log2().ceil() as u64
+        } else {
+            1
+        };
+
+        base["label"] = json!(label);
+        base["fills_in_shard"] = json!(fills_in_shard);
+        base["shards_for_1024_epoch"] = json!(shards_1024);
+        base["shards_for_8192_epoch"] = json!(shards_8192);
+        base["cost_separation"] = json!({
+            "sampled_w64_leaf_measured_bytes": base["actual_garbled_w64_leaf"]["measured_ciphertext_bytes"],
+            "single_shard_extrapolated_fused64_bytes": fused64_single_shard,
+            "single_shard_extrapolated_fused64_gib": ((fused64_single_shard as f64 / (1024.0_f64.powi(3))) * 100.0).round() / 100.0,
+            "single_shard_extrapolated_naive_bytes": naive_single_shard,
+            "single_shard_auth_commitment_bytes": auth_commit_bytes_per_shard,
+            "single_shard_macro_leaves_w64": num_macro_leaves,
+            "single_shard_bisection_rounds": dispute_rounds_per_shard,
+            "per_fill_extrapolated_fused64_gib": (((fused64_single_shard as f64 / fills_in_shard.max(1) as f64) / (1024.0_f64.powi(3))) * 1000.0).round() / 1000.0,
+            "epoch_1024_extrapolated_fused64_1copy_tib": (((fused64_single_shard as f64 * shards_1024 as f64) / (1024.0_f64.powi(4))) * 1000.0).round() / 1000.0,
+            "epoch_1024_extrapolated_fused64_3copy_tib": (((fused64_single_shard as f64 * shards_1024 as f64 * 3.0) / (1024.0_f64.powi(4))) * 1000.0).round() / 1000.0,
+            "epoch_8192_extrapolated_fused64_1copy_tib": (((fused64_single_shard as f64 * shards_8192 as f64) / (1024.0_f64.powi(4))) * 1000.0).round() / 1000.0,
+            "epoch_8192_extrapolated_fused64_3copy_tib": (((fused64_single_shard as f64 * shards_8192 as f64 * 3.0) / (1024.0_f64.powi(4))) * 1000.0).round() / 1000.0,
+            "epoch_1024_auth_material_bytes": auth_commit_bytes_per_shard * shards_1024,
+            "epoch_8192_auth_material_bytes": auth_commit_bytes_per_shard * shards_8192,
+            "epoch_1024_dispute_graph_rounds": dispute_rounds_per_shard + if shards_1024 > 1 { (shards_1024 as f64).log2().ceil() as u64 } else { 0 },
+            "epoch_8192_dispute_graph_rounds": dispute_rounds_per_shard + if shards_8192 > 1 { (shards_8192 as f64).log2().ceil() as u64 } else { 0 },
+        });
+        rows.push(base);
+    }
+
+    assert_eq!(fs::read_dir(&scratch).unwrap().count(), 0);
+    let report = json!({
+        "schema": "shz-auction-02/bitvm-trace-and-garbling-audit/v1",
+        "zoo03_macro_path_plan_binding_reconciled": true,
+        "entries": rows,
+        "elapsed_seconds": t_all.elapsed().as_secs_f64(),
+        "production_ready": false,
+        "funded_verdict_binding": false,
+    });
+    fs::write(&out_path, serde_json::to_string_pretty(&report).unwrap()).unwrap();
+    println!(
+        "SHZ_AUCTION_02_AUDIT_SUMMARY {}",
+        json!({
+            "entries_verified": report["entries"].as_array().unwrap().len(),
+            "elapsed_seconds": report["elapsed_seconds"],
+            "out_path": out_path.to_string_lossy(),
+        })
+    );
+}
+
+
+/// SHZ-AUCTION-03 Blocker 4 Upgrade: Real ZOO-03 Bound W=64 Garbled Wire-Label Extractor for Stock Bitcoin Core Regtest.
+///
+/// Garbles ONE real ZOO-03 bound `W=64` Fused-Macro circuit over a real RTX 5080-proved proof,
+/// evaluates BOTH honest and fraudulent witness inputs against the EXACT SAME garbled ciphertext,
+/// verifies `XOR(eq_label_0, eq_label_1) == XOR(accept_label, reject_label) == Delta`, and exports
+/// the ACTUAL 16-byte cryptographic `reject_label` and equivocation `(eq_label_0, eq_label_1)`
+/// preimages + SHA-256 commitments so stock Bitcoin Core regtest Taproot dispute scripts lock to
+/// real `garbled-snark-verifier` wire labels (zero synthetic dummy preimages!).
+#[test]
+#[ignore = "SHZ-AUCTION-03 live cryptographic garbled wire-label bundle for stock Bitcoin Core regtest"]
+fn shz_auction_03_live_garbled_regtest_bundle() {
+    let t_all = Instant::now();
+    let target_dir = PathBuf::from(
+        std::env::var("SHZ03_GARBLE_TARGET_DIR").expect("SHZ03_GARBLE_TARGET_DIR"),
+    );
+    let relation_id =
+        std::env::var("SHZ03_GARBLE_RELATION_ID").expect("SHZ03_GARBLE_RELATION_ID");
+    let profile = std::env::var("SHZ03_GARBLE_PROFILE").expect("SHZ03_GARBLE_PROFILE");
+    let out_path = PathBuf::from(
+        std::env::var("SHZ03_GARBLE_OUT_JSON").expect("SHZ03_GARBLE_OUT_JSON"),
+    );
+    let scratch = out_path.parent().unwrap().join("scratch_live_garble_03");
+    let _ = fs::remove_dir_all(&scratch);
+    fs::create_dir_all(&scratch).unwrap();
+
+    let vk: CompactSparkVkJson =
+        serde_json::from_slice(&fs::read(target_dir.join("spark_vk_compact.json")).unwrap())
+            .unwrap();
+    let vk_id = vk.vk_sha256_bytes().unwrap();
+    let vspec = vk.to_verifier_spec(false);
+    let profile_id = format!("{relation_id}/{profile}/v2");
+    let prog = compile_spark_verifier_program_v2(&vspec, vk_id, &relation_id, &profile_id);
+    let proof = fs::read(target_dir.join("spark_proof.bin")).unwrap();
+    let pi = fs::read(target_dir.join("public_inputs.bin")).unwrap();
+
+    // Run full native Trace-VM V2 trace to pin the exact trace_root
+    let trace_run =
+        crate::spark_program_v2::verify_pinned_spark_proof_v2(&prog, &vspec, &proof, &pi, CapturePolicyV2::None).unwrap();
+    assert!(trace_run.summary.accepted, "Trace-VM V2 native verification must accept proof");
+    let trace_root_hex = hex(&trace_run.summary.checkpoint_merkle_root);
+
+    let st_late = find_late_w64_mem_window(&prog, &vspec, &proof, &pi);
+    let (tape_w, cap) =
+        capture_windows_with_memory(&prog, &vspec, &proof, &pi, &[(st_late, 64)]);
+    let ws = &cap[0].witnesses;
+    let pcs: Vec<u32> = ws.iter().map(|w| w.prev.pc).collect();
+    let path =
+        FusedMemPathV2::checked(&prog, prog.program_id, st_late, &pcs, ws[63].next.pc).unwrap();
+    let plan = CompiledMacroPlan::compile(&path, MacroOptConfig::FULL);
+    plan.verify_bound_to(&path)
+        .expect("ZOO-03 path/plan binding must verify");
+
+    let bits =
+        encode_fused_macro_witness_bits(&path, &plan, ws, &cap[0].mem_before, &tape_w).unwrap();
+    let eq_wire_idx: usize = 256;
+    let mut bad_bits = bits.clone();
+    bad_bits[eq_wire_idx] ^= true;
+
+    // 1. Garble ONCE with fresh OsRng seed into a single disk ciphertext file
+    let t_g = Instant::now();
+    let mut seed = [0u8; 32];
+    OsRng.fill_bytes(&mut seed);
+    let ct_file = scratch.join(format!("live_ct_{}.bin", rand::random::<u64>()));
+    let mode = GarbleMode::<AesCcrGateHasher, StreamGarbleHandler>::new_with_seed(
+        CAP,
+        seed,
+        StreamGarbleHandler {
+            writer: BufWriter::with_capacity(
+                1 << 20,
+                OpenOptions::new()
+                    .write(true)
+                    .create_new(true)
+                    .open(&ct_file)
+                    .expect("create live ciphertext file"),
+            ),
+            hash: Sha256::new(),
+            inner: StreamingCiphertextCommitter::new(&[], None),
+            bytes: 0,
+        },
+    );
+    let salt = *mode.gate_hasher_seed();
+    let tc = mode.true_value().label1;
+    let fc = mode.false_value().label0;
+    let result: StreamingResult<_, _, GarbledWire> = CircuitBuilder::run_streaming(
+        BitLenInput {
+            num_bits: bits.len(),
+        },
+        mode,
+        |c, w| step_circuit_v2_fused_macro(&path, &plan, c, w),
+    );
+    let garble_s = t_g.elapsed().as_secs_f64();
+
+    let ser = &result.ciphertext_handler_result;
+    let ct_bytes = ser.bytes;
+    let ct_count = ser.commitments.count;
+    let ct_sha256 = ser.sha256;
+    let ct_merkle_root = ser.commitments.sha256_merkle_root;
+    let ct_blake3 = ser.commitments.blake3_hash;
+
+    let out_label1_expected = result.output_value.label1;
+    let out_label0_expected = result.output_value.label0;
+    let out_commit_true: [u8; 32] = Sha256::digest(out_label1_expected.to_bytes()).into();
+    let out_commit_false: [u8; 32] = Sha256::digest(out_label0_expected.to_bytes()).into();
+    assert_ne!(out_commit_true, out_commit_false);
+
+    // Extract ACTUAL equivocation wire pair at eq_wire_idx = 256
+    let eq_gw = &result.input_wire_values[eq_wire_idx];
+    let eq_label_0 = eq_gw.label0;
+    let eq_label_1 = eq_gw.label1;
+    let eq_commit_0: [u8; 32] = Sha256::digest(eq_label_0.to_bytes()).into();
+    let eq_commit_1: [u8; 32] = Sha256::digest(eq_label_1.to_bytes()).into();
+    assert_ne!(eq_commit_0, eq_commit_1);
+
+    let active_ok = ActiveWireInput::from_garbled_and_bits(&result.input_wire_values, &bits);
+    let active_bad = ActiveWireInput::from_garbled_and_bits(&result.input_wire_values, &bad_bits);
+    drop(result);
+
+    // Helper to stream ciphertext from disk into GateTraceEvaluateMode
+    let eval_once = |active: ActiveWireInput| -> (TracedEvaluatedOutput, f64) {
+        let te = Instant::now();
+        let (tx, rx) = channel::bounded::<S>(16384);
+        let f_clone = ct_file.clone();
+        let prod = std::thread::spawn(move || {
+            let mut rdr = BufReader::with_capacity(1 << 20, File::open(&f_clone).unwrap());
+            let mut buf = vec![0u8; 1 << 20];
+            loop {
+                let n = rdr.read(&mut buf).unwrap();
+                if n == 0 {
+                    break;
+                }
+                for raw in buf[..n].chunks_exact(16) {
+                    tx.send(S::from_bytes(raw.try_into().unwrap())).unwrap();
+                }
+            }
+        });
+        let ev: StreamingResult<_, _, TracedEvaluatedOutput> = CircuitBuilder::run_streaming(
+            active,
+            GateTraceEvaluateMode::new(AesCcrGateHasher::new(salt), CAP, tc, fc, rx, &[]),
+            |c, w| step_circuit_v2_fused_macro(&path, &plan, c, w),
+        );
+        prod.join().unwrap();
+        (ev.output_value, te.elapsed().as_secs_f64())
+    };
+
+    // 2. Evaluate HONEST input -> recovers ACTUAL accept_label
+    let (ev_ok, eval_ok_s) = eval_once(active_ok);
+    assert!(ev_ok.0.value, "honest input MUST evaluate to true");
+    assert_eq!(ev_ok.0.active_label.to_bytes(), out_label1_expected.to_bytes());
+    let eval_ok_commit: [u8; 32] = Sha256::digest(ev_ok.0.active_label.to_bytes()).into();
+    assert_eq!(eval_ok_commit, out_commit_true);
+
+    // 3. Evaluate FRAUDULENT input -> recovers ACTUAL 16-byte cryptographic reject_label!
+    let (ev_bad, eval_bad_s) = eval_once(active_bad);
+    assert!(!ev_bad.0.value, "tampered input MUST evaluate to false");
+    assert_eq!(ev_bad.0.active_label.to_bytes(), out_label0_expected.to_bytes());
+    let eval_bad_commit: [u8; 32] = Sha256::digest(ev_bad.0.active_label.to_bytes()).into();
+    assert_eq!(eval_bad_commit, out_commit_false);
+
+    // 4. Verify Free-XOR Delta identity: XOR(eq_label_0, eq_label_1) == XOR(accept_label, reject_label) != 0
+    let delta_from_eq = S::xor(eq_label_0, eq_label_1);
+    let delta_from_out = S::xor(ev_ok.0.active_label, ev_bad.0.active_label);
+    assert_ne!(delta_from_eq, S::ZERO);
+    assert_eq!(
+        delta_from_eq.to_bytes(),
+        delta_from_out.to_bytes(),
+        "Free-XOR Delta recovered from equivocation wire pair MUST equal output wire Delta!"
+    );
+    let delta_sha256: [u8; 32] = Sha256::digest(delta_from_eq.to_bytes()).into();
+
+    fs::remove_file(&ct_file).unwrap();
+    let _ = fs::remove_dir_all(&scratch);
+
+    let bundle = json!({
+        "schema": "shz-auction-03/live-garbled-wire-label-regtest-bundle/v1",
+        "relation_id": relation_id,
+        "whir_profile": profile,
+        "vk_sha256": hex(&vk_id),
+        "proof_sha256": sha256_hex(&proof),
+        "trace_root_hex": trace_root_hex,
+        "trace_vm_steps": trace_run.summary.total_steps,
+        "window_start_step": st_late,
+        "window_width": 64,
+        "zoo03_path_descriptor_id_hex": hex(&plan.path_descriptor_id),
+        "zoo03_plan_digest_hex": hex(&plan.plan_digest),
+        "ciphertext_bytes": ct_bytes,
+        "ciphertext_gate_rows": ct_count,
+        "ciphertext_sha256_hex": hex(&ct_sha256),
+        "ciphertext_merkle_root_hex": hex(&ct_merkle_root),
+        "ciphertext_blake3_hex": hex(&ct_blake3),
+        "garble_seconds": garble_s,
+        "eval_honest_seconds": eval_ok_s,
+        "eval_fraud_seconds": eval_bad_s,
+        "honest_verdict": ev_ok.0.value,
+        "fraud_verdict": ev_bad.0.value,
+        "real_garbled_wire_labels": {
+            "source": "garbled-snark-verifier GateTraceEvaluateMode over real ZOO-03 bound W=64 circuit (ZERO synthetic dummy preimages)",
+            "output_accept_commit_sha256_hex": hex(&out_commit_true),
+            "output_reject_commit_sha256_hex": hex(&out_commit_false),
+            "output_reject_label_16b_hex": hex(&ev_bad.0.active_label.to_bytes()),
+            "equivocation_wire_index": eq_wire_idx,
+            "eq_commit_0_sha256_hex": hex(&eq_commit_0),
+            "eq_commit_1_sha256_hex": hex(&eq_commit_1),
+            "eq_label_0_16b_hex": hex(&eq_label_0.to_bytes()),
+            "eq_label_1_16b_hex": hex(&eq_label_1.to_bytes()),
+            "free_xor_delta_match_verified": true,
+            "free_xor_delta_sha256_hex": hex(&delta_sha256),
+        },
+        "elapsed_seconds": t_all.elapsed().as_secs_f64(),
+        "capabilities": {
+            "sampled_leaf_garbled_label_binding_verified": true,
+            "full_epoch_funded_verdict_binding": false,
+            "production_ready": false,
+        }
+    });
+    fs::write(&out_path, serde_json::to_string_pretty(&bundle).unwrap()).unwrap();
+    println!(
+        "SHZ03_LIVE_GARBLED_BUNDLE_OK {}",
+        json!({
+            "ciphertext_bytes": ct_bytes,
+            "reject_commit": hex(&out_commit_false),
+            "eq_commit_0": hex(&eq_commit_0),
+            "eq_commit_1": hex(&eq_commit_1),
+            "delta_match": true,
+            "out_path": out_path.to_string_lossy(),
+        })
+    );
+}

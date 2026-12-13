@@ -415,6 +415,125 @@ class WhirProvingShardsTests(unittest.TestCase):
                 epoch_cold=rel4_epoch,
             )
 
+    def test_ledger_v2_continuity_and_negative_controls(self) -> None:
+        h = lambda tag: wps.sha256(tag.encode()).hexdigest()
+        fills = [
+            {
+                "fill_id": i + 1,
+                "long_margin_sats": 1_000,
+                "short_margin_sats": 1_000,
+                "long_payout_sats": 990,
+                "short_payout_sats": 990,
+                "fee_sats": 20,
+            }
+            for i in range(16)
+        ]
+        workload = {"workload_id": "test_v2_16", "total_fills": 16, "fills": fills}
+        hdr = [11, 22, 33, 44, 55, 66, 77, 88]
+        r0 = [1] * 8
+        r1 = [2] * 8
+        r2 = [3] * 8
+        colds = [
+            {
+                "verified": True,
+                "vk_sha256": h("vk-v5"),
+                "decoded_public_state": {
+                    "epoch_id": 7,
+                    "shard_index": 0,
+                    "start_fill_id": 1,
+                    "end_fill_id": 8,
+                    "oracle_hdr_felts": list(hdr),
+                    "fee_account_id": 999_000,
+                    "pre_acct_root_felts": r0,
+                    "post_acct_root_felts": r1,
+                    "totals_sats": [16_000, 15_840, 160],
+                    "btc_sha256_settlement_commit_hex": h("btc0"),
+                },
+            },
+            {
+                "verified": True,
+                "vk_sha256": h("vk-v5"),
+                "decoded_public_state": {
+                    "epoch_id": 7,
+                    "shard_index": 1,
+                    "start_fill_id": 9,
+                    "end_fill_id": 16,
+                    "oracle_hdr_felts": list(hdr),
+                    "fee_account_id": 999_000,
+                    "pre_acct_root_felts": list(r1),
+                    "post_acct_root_felts": list(r2),
+                    "totals_sats": [16_000, 15_840, 160],
+                    "btc_sha256_settlement_commit_hex": h("btc1"),
+                },
+            },
+        ]
+        res = wps.validate_ledger_v2_continuity(
+            variant="v5_p2_sorted_btc",
+            workload=workload,
+            total_fills=16,
+            chunk_size=8,
+            epoch_id=7,
+            shard_colds=colds,
+            require_chained_state=True,
+        )
+        self.assertTrue(res["continuity_verified"])
+        self.assertTrue(res["all_state_links_chained"])
+        self.assertEqual(res["chained_state_links_verified"], 1)
+        self.assertEqual(res["terminal_btc_sha256_settlement_commit_hex"], h("btc1"))
+
+        # Negative 1: broken account-state chaining (pre_acct_root != prev post_acct_root)
+        bad_state = copy.deepcopy(colds)
+        bad_state[1]["decoded_public_state"]["pre_acct_root_felts"][0] += 1
+        with self.assertRaisesRegex(ValueError, "account-state continuity break"):
+            wps.validate_ledger_v2_continuity(
+                variant="v5_p2_sorted_btc",
+                workload=workload,
+                total_fills=16,
+                chunk_size=8,
+                epoch_id=7,
+                shard_colds=bad_state,
+                require_chained_state=True,
+            )
+
+        # Negative 2: diverged oracle header across shards
+        bad_hdr = copy.deepcopy(colds)
+        bad_hdr[1]["decoded_public_state"]["oracle_hdr_felts"][0] += 1
+        with self.assertRaisesRegex(ValueError, "oracle_hdr_felts diverged"):
+            wps.validate_ledger_v2_continuity(
+                variant="v5_p2_sorted_btc",
+                workload=workload,
+                total_fills=16,
+                chunk_size=8,
+                epoch_id=7,
+                shard_colds=bad_hdr,
+            )
+
+        # Negative 3: swapped/mismatched VK across shards
+        bad_vk = copy.deepcopy(colds)
+        bad_vk[1]["vk_sha256"] = h("wrong-vk")
+        with self.assertRaisesRegex(ValueError, "VK mismatch"):
+            wps.validate_ledger_v2_continuity(
+                variant="v5_p2_sorted_btc",
+                workload=workload,
+                total_fills=16,
+                chunk_size=8,
+                epoch_id=7,
+                shard_colds=bad_vk,
+            )
+
+        # Negative 4: non-contiguous fill_id boundary
+        bad_fid = copy.deepcopy(colds)
+        bad_fid[1]["decoded_public_state"]["start_fill_id"] = 10
+        with self.assertRaisesRegex(ValueError, "fill_id span"):
+            wps.validate_ledger_v2_continuity(
+                variant="v5_p2_sorted_btc",
+                workload=workload,
+                total_fills=16,
+                chunk_size=8,
+                epoch_id=7,
+                shard_colds=bad_fid,
+            )
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
