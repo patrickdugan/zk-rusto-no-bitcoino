@@ -9,6 +9,7 @@ use bitcoin::{Block, Transaction, Txid};
 
 pub mod merkle;
 pub mod op_return;
+pub mod p2wsh_policy;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Candidate {
