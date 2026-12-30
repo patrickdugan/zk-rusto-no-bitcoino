@@ -16,7 +16,9 @@ use tao::{
 };
 use wry::{WebContext, WebViewBuilder};
 
-use crate::server::{start_server, ProverUIApp};
+use crate::server::{
+    is_allowed_local_navigation, is_safe_external_url, start_server, ProverUIApp,
+};
 
 #[derive(Debug, Clone)]
 pub struct DesktopLaunchOptions {
@@ -59,7 +61,7 @@ fn webview_data_dir() -> PathBuf {
 }
 
 fn open_external_url(url: &str) {
-    if !(url.starts_with("https://") || url.starts_with("http://")) {
+    if !is_safe_external_url(url) {
         return;
     }
     #[cfg(windows)]
@@ -99,8 +101,7 @@ pub fn run_desktop(opts: DesktopLaunchOptions) -> Result<()> {
         Ok("compute") => format!("{}/?view=compute", server.url()),
         _ => server.url(),
     };
-    let allowed_prefix_ip = format!("http://127.0.0.1:{}", server.addr.port());
-    let allowed_prefix_lh = format!("http://localhost:{}", server.addr.port());
+    let app_port = server.addr.port();
 
     let event_loop = EventLoop::new();
     let window = WindowBuilder::new()
@@ -116,14 +117,12 @@ pub fn run_desktop(opts: DesktopLaunchOptions) -> Result<()> {
     let _ = std::fs::create_dir_all(&data_dir);
     let mut web_context = WebContext::new(Some(data_dir));
 
-    let nav_ip = allowed_prefix_ip.clone();
-    let nav_lh = allowed_prefix_lh.clone();
     let _webview = WebViewBuilder::with_web_context(&mut web_context)
         .with_url(&app_url)
         .with_background_color((3, 3, 4, 255))
         .with_devtools(true)
         .with_navigation_handler(move |uri: String| {
-            if uri.starts_with(&nav_ip) || uri.starts_with(&nav_lh) || uri == "about:blank" {
+            if is_allowed_local_navigation(&uri, app_port) {
                 true
             } else {
                 open_external_url(&uri);

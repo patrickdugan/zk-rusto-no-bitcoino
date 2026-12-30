@@ -90,8 +90,40 @@ def make_handler(app: ProverUIApp) -> type[BaseHTTPRequestHandler]:
             return
 
         def _check_loopback_host(self) -> bool:
-            host = (self.headers.get("Host") or "").split(":")[0].lower()
-            return host in ("127.0.0.1", "localhost", "[::1]", "")
+            hosts = self.headers.get_all("Host") or []
+            if len(hosts) != 1:
+                return False
+            raw = hosts[0].strip()
+            if not raw or any(ord(ch) <= 0x20 or ord(ch) == 0x7F for ch in raw):
+                return False
+            if raw.startswith("["):
+                end = raw.find("]")
+                if end == -1:
+                    return False
+                host_part = raw[: end + 1].lower()
+                rest = raw[end + 1 :]
+                if rest:
+                    if not rest.startswith(":"):
+                        return False
+                    port_str = rest[1:]
+                    if not (
+                        port_str.isascii()
+                        and port_str.isdigit()
+                        and 0 <= int(port_str) <= 65535
+                    ):
+                        return False
+                return host_part == "[::1]"
+            if ":" in raw:
+                host_part, port_str = raw.split(":", 1)
+                if not (
+                    port_str.isascii()
+                    and port_str.isdigit()
+                    and 0 <= int(port_str) <= 65535
+                ):
+                    return False
+            else:
+                host_part = raw
+            return host_part.lower() in ("127.0.0.1", "localhost")
 
         def _send_json(self, payload: Any, status: int = HTTPStatus.OK) -> None:
             body = (json.dumps(payload, separators=(",", ":")) + "\n").encode("utf-8")

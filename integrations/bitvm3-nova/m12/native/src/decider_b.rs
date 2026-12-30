@@ -168,6 +168,9 @@ pub fn prove(U: &RelaxedInstance<E1>, W: &[F1], Ev: &[F1], num_vars_w: usize, nu
 /// The hash-PCS checks alone. Accepting here says only that the roots commit
 /// to SOME vectors with these evaluations, not that they are Nova's W and E.
 pub fn verify_pcs_only(U: &RelaxedInstance<E1>, p: &ProofB) -> Result<Transcript, String> {
+  if p.num_vars_w > pcs::MAX_NUM_VARS || p.num_vars_e > pcs::MAX_NUM_VARS {
+    return Err("proof num_vars exceeds maximum supported dimension".into());
+  }
   let mut tr = instance_transcript(U);
   tr.absorb(b"root_W", &p.root_w);
   tr.absorb(b"root_E", &p.root_e);
@@ -193,6 +196,11 @@ pub fn verify_with_binding(
   r_E: F1,
 ) -> Result<(), String> {
   let mut tr = verify_pcs_only(U, p)?;
+  let max_w = 1usize.checked_shl(p.num_vars_w as u32).ok_or("num_vars_w overflow")?;
+  let max_e = 1usize.checked_shl(p.num_vars_e as u32).ok_or("num_vars_e overflow")?;
+  if W.len() > max_w || Ev.len() > max_e {
+    return Err("witness vector exceeds committed proof dimension".into());
+  }
   if pcs::commit(W, p.num_vars_w).root != p.root_w {
     return Err("W is not the vector under root_W".into());
   }

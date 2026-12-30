@@ -281,6 +281,10 @@ impl StepCircuit<F> for ScriptStep {
     let a0 = cx.bit(w.aux & 1 != 0);
     let a1 = cx.bit(w.aux & 2 != 0);
     let arest = cx.alloc(fu(w.aux >> 2));
+    // Range-check `arest` to 16 bits so `a0 + 2*a1 + 4*arest < 2^18 << p` cannot wrap mod p;
+    // otherwise a malicious prover could forge `a0 = 0` or `a1 = 0` with `arest = (auxv - a0 - 2*a1)/4`
+    // and bypass MINIMALDATA enforcement on PUSH and numeric opcodes.
+    cx.bits(&arest, 16);
     cx.eq(&auxv, &a0.add(&a1.scale(fu(2))).add(&arest.scale(fu(4))));
 
     // Dispatch code and its one-hot row selector.
@@ -997,4 +1001,216 @@ pub fn compress_case(cases: &[Case], id: &str) {
     bytes.len(),
     t.elapsed().as_secs_f64()
   );
+}
+
+#[cfg(test)]
+mod tests {
+  use super::*;
+  use crate::compile::{self, aux};
+  use crate::elem::{enc, hash};
+  use crate::engine::{verify_claims, Claim, Ctx};
+  use crate::isa::iop;
+  use crate::sigcheck::{flags, Tx, TxIn, TxOut};
+
+  struct RecordingCS {
+    inputs: Vec<F>,
+    aux: Vec<F>,
+    constraints: Vec<(LinearCombination<F>, LinearCombination<F>, LinearCombination<F>)>,
+  }
+
+  impl RecordingCS {
+    fn new() -> Self {
+      Self { inputs: vec![F::ONE], aux: vec![], constraints: vec![] }
+    }
+    fn is_satisfied(&self) -> bool {
+      self.constraints.iter().all(|(a, b, c)| {
+        a.eval(&self.inputs, &self.aux) * b.eval(&self.inputs, &self.aux) == c.eval(&self.inputs, &self.aux)
+      })
+    }
+    fn aux_idx(v: Variable) -> usize {
+      match v.get_unchecked() {
+        Index::Aux(i) => i,
+        Index::Input(_) => panic!("expected aux variable"),
+      }
+    }
+  }
+
+  impl ConstraintSystem<F> for RecordingCS {
+    type Root = Self;
+    fn new() -> Self {
+      Self::new()
+    }
+    fn alloc<Fn_, A, AR>(&mut self, _a: A, f: Fn_) -> Result<Variable, SynthesisError>
+    where
+      Fn_: FnOnce() -> Result<F, SynthesisError>,
+      A: FnOnce() -> AR,
+      AR: Into<String>,
+    {
+      self.aux.push(f()?);
+      Ok(Variable::new_unchecked(Index::Aux(self.aux.len() - 1)))
+    }
+    fn alloc_input<Fn_, A, AR>(&mut self, _a: A, f: Fn_) -> Result<Variable, SynthesisError>
+    where
+      Fn_: FnOnce() -> Result<F, SynthesisError>,
+      A: FnOnce() -> AR,
+      AR: Into<String>,
+    {
+      self.inputs.push(f()?);
+      Ok(Variable::new_unchecked(Index::Input(self.inputs.len() - 1)))
+    }
+    fn enforce<A, AR, LA, LB, LC>(&mut self, _a: A, a: LA, b: LB, c: LC)
+    where
+      A: FnOnce() -> AR,
+      AR: Into<String>,
+      LA: FnOnce(LinearCombination<F>) -> LinearCombination<F>,
+      LB: FnOnce(LinearCombination<F>) -> LinearCombination<F>,
+      LC: FnOnce(LinearCombination<F>) -> LinearCombination<F>,
+    {
+      self.constraints.push((
+        a(LinearCombination::zero()),
+        b(LinearCombination::zero()),
+        c(LinearCombination::zero()),
+      ));
+    }
+    fn push_namespace<NR, N>(&mut self, _n: N)
+    where
+      NR: Into<String>,
+      N: FnOnce() -> NR,
+    {
+    }
+    fn pop_namespace(&mut self) {}
+    fn get_root(&mut self) -> &mut Self {
+      self
+    }
+  }
+
+  fn dummy_tx() -> Tx {
+    Tx {
+      version: 2,
+      inputs: vec![TxIn {
+        prev_txid: [1u8; 32],
+        prev_vout: 0,
+        script_sig: vec![],
+        sequence: 0,
+        witness: vec![],
+      }],
+      outputs: vec![TxOut { value: 1000, script_pubkey: vec![0x51] }],
+      locktime: 0,
+    }
+  }
+
+  /// Verify that a malicious prover cannot bypass MINIMALDATA (`a0` on PUSH or `a1` on numeric ops)
+  /// by setting `a0 = a1 = 0` and wrapping `arest = auxv / 4 (mod p)`.
+  fn assert_aux_wraparound_unsatisfiable(zin: &State, w: &Wit) {
+    let mut cs = RecordingCS::new();
+    let zs: Vec<AllocatedNum<F>> = zin
+      .iter()
+      .enumerate()
+      .map(|(i, v)| AllocatedNum::alloc_infallible(cs.namespace(|| format!("z{i}")), || *v))
+      .collect();
+    ScriptStep { w: w.clone() }.synthesize(&mut cs, &zs).unwrap();
+    assert!(!cs.is_satisfied(), "honest invalid step must not satisfy");
+
+    // Locate the `auxv - a0 - 2*a1 - 4*arest == 0` decomposition constraint.
+    let (v_aux, v_a0, v_a1, v_arest) = cs
+      .constraints
+      .iter()
+      .find_map(|(a, _, _)| {
+        let terms: Vec<(Variable, F)> = a.iter().map(|(v, c)| (v, *c)).collect();
+        if terms.len() == 4 {
+          let find_c = |want: F| terms.iter().find(|(_, c)| *c == want).map(|(v, _)| *v);
+          if let (Some(va), Some(v0), Some(v1), Some(vr)) =
+            (find_c(F::ONE), find_c(-F::ONE), find_c(-fu(2)), find_c(-fu(4)))
+          {
+            return Some((va, v0, v1, vr));
+          }
+        }
+        None
+      })
+      .expect("aux decomposition constraint present");
+
+    // Attempt modular-wraparound forgery: clear both flags and absorb auxv into arest = auxv / 4.
+    let aux_val = cs.aux[RecordingCS::aux_idx(v_aux)];
+    let inv4 = fu(4).invert().unwrap();
+    let forged_arest = aux_val * inv4;
+    cs.aux[RecordingCS::aux_idx(v_a0)] = F::ZERO;
+    cs.aux[RecordingCS::aux_idx(v_a1)] = F::ZERO;
+    cs.aux[RecordingCS::aux_idx(v_arest)] = forged_arest;
+    // Even if the prover also updates arest's 16 bit witnesses to the low 16 bits of forged_arest,
+    // forged_arest >= 2^16 so the 16-bit recomposition constraint must remain unsatisfied.
+    assert!(
+      !cs.is_satisfied(),
+      "modular-wraparound forgery of aux bits satisfied the step circuit"
+    );
+  }
+
+  #[test]
+  fn minimaldata_push_cannot_be_bypassed_by_aux_wraparound() {
+    let data = enc(&[1u8]);
+    let a = aux(true, false, 0); // non-minimal PUSH under MINIMALDATA
+    let next = F::ZERO;
+    let mut zin = [F::ZERO; ARITY];
+    zin[z::P] = hash(&[fu(iop::PUSH), data, fu(a), next]);
+    zin[z::FF] = fu(isa::NO_FALSE);
+    let w = Wit { iop: iop::PUSH, data, aux: a, next, ..Default::default() };
+    assert_aux_wraparound_unsatisfiable(&zin, &w);
+  }
+
+  #[test]
+  fn minimaldata_numeric_cannot_be_bypassed_by_aux_wraparound() {
+    let bad_num = enc(&[0x00]); // non-minimal encoding of 0
+    let a = aux(false, true, 0); // req_min = true on OP_1ADD
+    let next = F::ZERO;
+    let mut zin = [F::ZERO; ARITY];
+    zin[z::P] = hash(&[fu(iop::ADD1), F::ZERO, fu(a), next]);
+    zin[z::S] = hash(&[F::ZERO, bad_num]);
+    zin[z::D] = fu(1);
+    zin[z::FF] = fu(isa::NO_FALSE);
+    let mut w = Wit { iop: iop::ADD1, data: F::ZERO, aux: a, next, ..Default::default() };
+    w.p[0] = bad_num;
+    w.s = [F::ZERO; 6];
+    assert_aux_wraparound_unsatisfiable(&zin, &w);
+  }
+
+  #[test]
+  fn valid_codesep_at_max_script_size_satisfies_16bit_arest_bound() {
+    let a = aux(false, false, compile::MAX_SCRIPT_SIZE as u64);
+    let next = F::ZERO;
+    let mut zin = [F::ZERO; ARITY];
+    zin[z::P] = hash(&[fu(iop::CODESEP), F::ZERO, fu(a), next]);
+    zin[z::FF] = fu(isa::NO_FALSE);
+    let w = Wit { iop: iop::CODESEP, data: F::ZERO, aux: a, next, ..Default::default() };
+    let (ok, zo, why) = run_step(&zin, &w);
+    assert!(ok, "valid CODESEP at MAX_SCRIPT_SIZE failed: {why:?}");
+    assert_eq!(zo[z::CSP], fu(compile::MAX_SCRIPT_SIZE as u64));
+  }
+
+  #[test]
+  fn verify_claims_rejects_untrusted_malformed_claims_without_panic() {
+    let tx = dummy_tx();
+    let prog = compile::compile(&tx, 0, &[0x51], flags::CHECKLOCKTIMEVERIFY | flags::CHECKSEQUENCEVERIFY).unwrap();
+    let ctx = Ctx { tx: &tx, n_in: 0, amount: 0, flags: flags::CHECKLOCKTIMEVERIFY | flags::CHECKSEQUENCEVERIFY };
+
+    assert_eq!(
+      verify_claims(&[Claim::CheckSig { sig: vec![], key: vec![], sid: 99, csp: 0 }], &prog, &ctx, F::ZERO),
+      Err("INVALID_SCRIPT_ID")
+    );
+    assert_eq!(
+      verify_claims(&[Claim::Hash { op: 999, input: vec![1] }], &prog, &ctx, F::ZERO),
+      Err("INVALID_HASH_OP")
+    );
+    assert_eq!(
+      verify_claims(&[Claim::LockTime { op: iop::NOP, operand: vec![] }], &prog, &ctx, F::ZERO),
+      Err("INVALID_LOCKTIME_OP")
+    );
+    assert_eq!(
+      verify_claims(
+        &[Claim::Cms { keys: vec![vec![2; 33]; 21], sigs: vec![], dummy: vec![], sid: 0, csp: 0 }],
+        &prog,
+        &ctx,
+        F::ZERO
+      ),
+      Err("PUBKEY_COUNT")
+    );
+  }
 }

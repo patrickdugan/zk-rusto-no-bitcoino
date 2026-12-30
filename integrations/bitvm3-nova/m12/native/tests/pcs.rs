@@ -102,3 +102,13 @@ fn altered_openings_are_refused() {
   check(&cw.root, nv, &pw, vw, &ow, b"seed").unwrap();
   assert!(check(&c.root, nv, &pw, vw, &ow, b"seed").is_err(), "opening of w against v's root");
 }
+
+#[test]
+fn oversized_num_vars_is_rejected_without_panic() {
+  let mut tr = Transcript::new(b"pcs-bounds");
+  let bad_nv = pcs::MAX_NUM_VARS + 1;
+  let pt = vec![<F as ff::Field>::ZERO; bad_nv];
+  let empty = pcs::Opening { u: vec![], t: vec![], columns: vec![] };
+  assert!(pcs::verify(&[0u8; 32], bad_nv, &pt, <F as ff::Field>::ZERO, &empty, &mut tr).is_err());
+  assert!(pcs::verify(&[0u8; 32], 1024, &[], <F as ff::Field>::ZERO, &empty, &mut tr).is_err());
+}

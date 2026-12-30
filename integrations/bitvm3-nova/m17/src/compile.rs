@@ -50,8 +50,9 @@ impl Program {
 }
 
 /// aux layout: bit 0 fail-if-executed (non-minimal push), bit 1 require minimal numbers, rest
-/// (aux >> 2) the CODESEPARATOR offset or the BEGIN script id.
+/// (aux >> 2) the CODESEPARATOR offset or the BEGIN script id (< 2^16).
 pub fn aux(fail: bool, req_min: bool, rest: u64) -> u64 {
+  assert!(rest < (1 << 16), "aux rest exceeds 16-bit circuit range");
   fail as u64 | (req_min as u64) << 1 | rest << 2
 }
 

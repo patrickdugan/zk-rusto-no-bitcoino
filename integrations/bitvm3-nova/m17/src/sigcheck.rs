@@ -781,6 +781,9 @@ fn script_num(v: &[u8], require_minimal: bool, max_size: usize) -> SResult<i64> 
 }
 
 fn check_lock_time_value(n: i64, tx: &Tx, n_in: usize) -> bool {
+    let Some(inp) = tx.inputs.get(n_in) else {
+        return false;
+    };
     let tl = tx.locktime as i64;
     if !((tl < LOCKTIME_THRESHOLD && n < LOCKTIME_THRESHOLD) || (tl >= LOCKTIME_THRESHOLD && n >= LOCKTIME_THRESHOLD)) {
         return false;
@@ -788,14 +791,17 @@ fn check_lock_time_value(n: i64, tx: &Tx, n_in: usize) -> bool {
     if n > tl {
         return false;
     }
-    if tx.inputs[n_in].sequence == SEQUENCE_FINAL {
+    if inp.sequence == SEQUENCE_FINAL {
         return false;
     }
     true
 }
 
 fn check_sequence_value(n: i64, tx: &Tx, n_in: usize) -> bool {
-    let tx_seq = tx.inputs[n_in].sequence as i64;
+    let Some(inp) = tx.inputs.get(n_in) else {
+        return false;
+    };
+    let tx_seq = inp.sequence as i64;
     if (tx.version as u32) < 2 {
         return false;
     }
@@ -1320,6 +1326,9 @@ mod tests {
         assert_eq!(check_sequence(&[10, 0, 0, 0x01], fl, &txh, 0), Ok(())); // 0x01000000 masked to 0
         // flag unset: NOP
         assert_eq!(check_sequence(&[0x81], 0, &tx, 0), Ok(()));
+        // out-of-bounds input index returns error instead of panicking
+        assert_eq!(check_locktime(&[1], f::CHECKLOCKTIMEVERIFY, &tx, 99), Err("UNSATISFIED_LOCKTIME"));
+        assert_eq!(check_sequence(&[10], fl, &tx, 99), Err("UNSATISFIED_LOCKTIME"));
     }
 
     #[test]

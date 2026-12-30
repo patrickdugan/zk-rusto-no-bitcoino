@@ -238,11 +238,26 @@ class ProverUITestSuite(unittest.TestCase):
                 self.assertEqual(res.status, 200)
                 self.assertGreater(corr["sp1"]["core_shards"], 13000)
 
-                # Non-loopback Host header must be rejected
-                conn.request("GET", "/api/live", headers={"Host": "evil.example.com"})
+                # Non-loopback and malformed Host headers must be rejected
+                for bad_host in (
+                    "evil.example.com",
+                    "",
+                    ":evil.example.com",
+                    "127.0.0.1:evil.com",
+                    "127.0.0.1:99999",
+                    "[::1]evil.com",
+                    "[::1]:evil",
+                ):
+                    conn.request("GET", "/api/live", headers={"Host": bad_host})
+                    res = conn.getresponse()
+                    res.read()
+                    self.assertEqual(res.status, 403, f"expected 403 for Host={bad_host!r}")
+
+                # Valid IPv6 loopback Host header must succeed
+                conn.request("GET", "/api/health", headers={"Host": f"[::1]:{port}"})
                 res = conn.getresponse()
                 res.read()
-                self.assertEqual(res.status, 403)
+                self.assertEqual(res.status, 200)
                 conn.close()
             finally:
                 srv.shutdown()

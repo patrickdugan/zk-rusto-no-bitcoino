@@ -15,7 +15,10 @@ use rbzk_prover_ui::{
         circuit_basis_points, estimate_ark_live_completion, estimate_workload,
         ArkLiveCompletionArgs,
     },
-    server::{start_server, ProverUIApp},
+    server::{
+        is_allowed_local_navigation, is_loopback_host, is_safe_external_url, start_server,
+        ProverUIApp,
+    },
     telemetry::{parse_progress_log_line, strip_ansi, unix_now_f64, ProgressTailCache},
 };
 use serde_json::{json, Value};
@@ -306,13 +309,81 @@ fn http_sse_endpoints_and_host_guard_work_end_to_end() {
     let corr: Value = serde_json::from_str(&corr_str).unwrap();
     assert!(corr["sp1"]["core_shards"].as_u64().unwrap() > 13_000);
 
-    // Non-loopback Host header must be rejected with 403
-    let (st_evil, _) = raw_http_request(
+    // Non-loopback, malformed, missing, and duplicate Host headers must be rejected
+    for bad_host in [
+        "evil.example.com",
+        "",
+        ":evil.example.com",
+        "127.0.0.1:evil.com",
+        "127.0.0.1:99999",
+        "[::1]evil.com",
+        "[::1]:evil",
+    ] {
+        let (st_evil, _) = raw_http_request(
+            port,
+            &format!("GET /api/live HTTP/1.1\r\nHost: {bad_host}\r\n\r\n"),
+        );
+        assert_eq!(st_evil, 403, "expected 403 for Host: {bad_host:?}");
+    }
+
+    // Missing Host header must be rejected with 403
+    let (st_missing, _) = raw_http_request(port, "GET /api/live HTTP/1.1\r\n\r\n");
+    assert_eq!(st_missing, 403);
+
+    // Duplicate Host header must be rejected with 400
+    let (st_dup, _) = raw_http_request(
         port,
-        "GET /api/live HTTP/1.1\r\nHost: evil.example.com\r\n\r\n",
+        &format!("GET /api/live HTTP/1.1\r\nHost: evil.com\r\nHost: 127.0.0.1:{port}\r\n\r\n"),
     );
-    assert_eq!(st_evil, 403);
+    assert_eq!(st_dup, 400);
+
+    // Valid IPv6 loopback Host header must succeed
+    let (st_v6, _) = raw_http_request(
+        port,
+        &format!("GET /api/health HTTP/1.1\r\nHost: [::1]:{port}\r\n\r\n"),
+    );
+    assert_eq!(st_v6, 200);
+
+    // Oversized header line must be rejected with 431 rather than allocating unbounded memory
+    let big_val = "A".repeat(10_000);
+    let (st_big, _) = raw_http_request(
+        port,
+        &format!("GET /api/health HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nX-Pad: {big_val}\r\n\r\n"),
+    );
+    assert_eq!(st_big, 431);
 
     srv.shutdown();
     let _ = fs::remove_dir_all(&root);
+}
+
+#[test]
+fn host_origin_and_external_url_validators_block_bypass_attempts() {
+    assert!(is_loopback_host(Some("127.0.0.1:8788")));
+    assert!(is_loopback_host(Some("LOCALHOST:8788")));
+    assert!(is_loopback_host(Some("[::1]:8788")));
+    assert!(is_loopback_host(Some("[::1]")));
+    assert!(!is_loopback_host(None));
+    assert!(!is_loopback_host(Some("")));
+    assert!(!is_loopback_host(Some(":evil.com")));
+    assert!(!is_loopback_host(Some("127.0.0.1:evil.com")));
+    assert!(!is_loopback_host(Some("[::1]evil.com")));
+
+    assert!(is_allowed_local_navigation("http://127.0.0.1:8788", 8788));
+    assert!(is_allowed_local_navigation("http://127.0.0.1:8788/?view=compute", 8788));
+    assert!(is_allowed_local_navigation("http://localhost:8788/index.html#s", 8788));
+    assert!(is_allowed_local_navigation("http://[::1]:8788/", 8788));
+    assert!(is_allowed_local_navigation("about:blank", 8788));
+    assert!(!is_allowed_local_navigation("http://localhost:8788@evil.com/", 8788));
+    assert!(!is_allowed_local_navigation("http://127.0.0.1:8788.evil.com/", 8788));
+    assert!(!is_allowed_local_navigation("http://127.0.0.1:87880/", 8788));
+    assert!(!is_allowed_local_navigation("javascript:alert(1)", 8788));
+
+    assert!(is_safe_external_url("https://github.com/org/repo?a=1&b=2#sec"));
+    assert!(is_safe_external_url("http://example.com:8080/path"));
+    assert!(!is_safe_external_url("file:///C:/Windows/win.ini"));
+    assert!(!is_safe_external_url("http:///C:/Windows/System32/calc.exe"));
+    assert!(!is_safe_external_url("https://user@evil.com/phish"));
+    assert!(!is_safe_external_url("https://example.com/a b"));
+    assert!(!is_safe_external_url("https://example.com/\"--arg"));
+    assert!(!is_safe_external_url("https://example.com\\evil"));
 }

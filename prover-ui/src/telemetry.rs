@@ -310,8 +310,11 @@ mod win_mem {
                 let buf_start = buf.as_ptr() as usize;
                 let buf_end = buf_start + buf.len();
                 let str_addr = ustr.buffer as usize;
-                if str_addr >= buf_start && str_addr.saturating_add(char_len * 2) <= buf_end {
-                    // SAFETY: Verified `ustr.buffer` points within our owned `buf` allocation.
+                if str_addr >= buf_start
+                    && str_addr.saturating_add(char_len * 2) <= buf_end
+                    && (str_addr % std::mem::align_of::<u16>()) == 0
+                {
+                    // SAFETY: Verified `ustr.buffer` is u16-aligned and points within our owned `buf` allocation.
                     let slice = unsafe { std::slice::from_raw_parts(ustr.buffer, char_len) };
                     let name = String::from_utf16_lossy(slice);
                     let low = name.to_ascii_lowercase();
