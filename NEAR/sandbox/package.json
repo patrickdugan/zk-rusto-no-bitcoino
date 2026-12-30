@@ -1,0 +1,11 @@
+{
+  "name": "near-whir-01-sandbox",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Real near-sandbox@0.3.5 qualification harness for NEAR-WHIR-01 native Keccak-WHIR verifier and mock NEP-141 USDC vault",
+  "dependencies": {
+    "near-api-js": "^7.5.3",
+    "near-sandbox": "^0.3.5"
+  }
+}

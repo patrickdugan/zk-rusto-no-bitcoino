@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "slot_id": 1,
+  "chain_id": "REGT",
+  "vault_id": "1111111111111111111111111111111111111111111111111111111111111111",
+  "nonce": 1,
+  "vk_hash": "c2a34477e95872b59f9fe1197f8fac5da62442f167b30abb9f739a8e1d9dc95d",
+  "payouts": [
+    {
+      "address": "alice.sandbox",
+      "property_id": 1,
+      "amount": 250000000
+    }
+  ],
+  "payout_commitment": "bd45be05112459b9d908b50b0a3ca186d18c0ceb354821ccdb1ab4fc36f0e69d",
+  "claimed_eval": [
+    5422821,
+    1,
+    0
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "slot_id": 1,
+  "chain_id": "REGT",
+  "vault_id": "7777777777777777777777777777777777777777777777777777777777777777",
+  "nonce": 103,
+  "vk_hash": "9788ace7baeefce8d7fffc33ef6647c232283ba03cb80177a3d966362e205824",
+  "payouts": null,
+  "payout_commitment": "64cdb9370acb29f3ac035133c55ee579b35b49d3bbf293048eea202036d70aed",
+  "claimed_eval": "e5be52000000000000000000000000000000000000000000"
+}
