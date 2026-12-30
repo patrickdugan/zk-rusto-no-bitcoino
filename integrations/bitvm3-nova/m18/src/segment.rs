@@ -113,9 +113,14 @@ pub fn window_result(z0: &State, zn: &[F]) -> Result<WindowResult, String> {
   if s.h0 != z0.h0 || s.r_s != z0.r_s || s.r != z0.r {
     return Err("window constants changed".into());
   }
+  let last_height = s
+    .height
+    .checked_sub(1)
+    .filter(|&last| last >= z0.height)
+    .ok_or_else(|| "invalid final height".to_string())?;
   Ok(WindowResult {
     first_height: z0.height,
-    last_height: s.height - 1,
+    last_height,
     prev_hash: s.h0,
     tip_hash: s.prev,
     root: s.root,
@@ -203,5 +208,21 @@ mod tests {
     bad[NZ - 14] += fu(1); // the map root
     assert!(check_initial(&bad, &prev, 500).is_err());
     assert_eq!(z_from_bytes(&z_to_bytes(&z)).unwrap(), z);
+  }
+
+  #[test]
+  fn window_result_rejects_underflowing_or_regressed_height() {
+    let prev = [9u8; 32];
+    let r_s = fu(11);
+    let z0 = State::initial(&prev, 0, r_s, fu(13), UtxoMap::with_rs(r_s).root());
+    let mut zn = z0.clone();
+    zn.sealed = true;
+    // height == 0 would underflow `s.height - 1`
+    assert!(window_result(&z0, &zn.to_vec()).is_err());
+    // height == z0.height (no blocks processed) must also fail
+    let z0_hi = State::initial(&prev, 500, r_s, fu(13), UtxoMap::with_rs(r_s).root());
+    let mut zn_same = z0_hi.clone();
+    zn_same.sealed = true;
+    assert!(window_result(&z0_hi, &zn_same.to_vec()).is_err());
   }
 }

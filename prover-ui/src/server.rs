@@ -9,7 +9,7 @@ use std::{
     net::{SocketAddr, TcpListener, TcpStream},
     path::{Path, PathBuf},
     sync::{
-        atomic::{AtomicBool, Ordering},
+        atomic::{AtomicBool, AtomicUsize, Ordering},
         Arc, Condvar, Mutex,
     },
     thread::{self, JoinHandle},
@@ -548,11 +548,16 @@ impl Drop for RunningServer {
     }
 }
 
+const MAX_HEADER_LINE_BYTES: usize = 8192;
+const MAX_HEADERS: usize = 64;
+const MAX_CONCURRENT_CONNECTIONS: usize = 64;
+
 pub fn start_server(host: &str, port: u16, app: Arc<ProverUIApp>) -> Result<RunningServer> {
     let listener =
         TcpListener::bind((host, port)).with_context(|| format!("bind {host}:{port}"))?;
     let addr = listener.local_addr()?;
     let app_clone = Arc::clone(&app);
+    let active_conns = Arc::new(AtomicUsize::new(0));
 
     let accept_handle = thread::Builder::new()
         .name("rbzk-http-accept".into())
@@ -561,13 +566,38 @@ pub fn start_server(host: &str, port: u16, app: Arc<ProverUIApp>) -> Result<Runn
                 if app_clone.is_stopped() {
                     break;
                 }
-                if let Ok(stream) = incoming {
+                if let Ok(mut stream) = incoming {
+                    if active_conns
+                        .fetch_update(Ordering::AcqRel, Ordering::Acquire, |n| {
+                            (n < MAX_CONCURRENT_CONNECTIONS).then_some(n + 1)
+                        })
+                        .is_err()
+                    {
+                        let _ = send_json(
+                            &mut stream,
+                            503,
+                            "Service Unavailable",
+                            &json!({ "error": "too_many_connections" }),
+                        );
+                        continue;
+                    }
                     let conn_app = Arc::clone(&app_clone);
-                    let _ = thread::Builder::new()
+                    let conn_counter = Arc::clone(&active_conns);
+                    let spawned = thread::Builder::new()
                         .name("rbzk-http-conn".into())
                         .spawn(move || {
+                            struct ConnGuard(Arc<AtomicUsize>);
+                            impl Drop for ConnGuard {
+                                fn drop(&mut self) {
+                                    self.0.fetch_sub(1, Ordering::AcqRel);
+                                }
+                            }
+                            let _guard = ConnGuard(conn_counter);
                             let _ = handle_connection(stream, conn_app);
                         });
+                    if spawned.is_err() {
+                        active_conns.fetch_sub(1, Ordering::AcqRel);
+                    }
                 }
             }
         })?;
@@ -579,23 +609,128 @@ pub fn start_server(host: &str, port: u16, app: Arc<ProverUIApp>) -> Result<Runn
     })
 }
 
-fn is_loopback_host(host_header: Option<&str>) -> bool {
+fn is_valid_port(port_str: &str) -> bool {
+    !port_str.is_empty()
+        && port_str.bytes().all(|b| b.is_ascii_digit())
+        && port_str.parse::<u16>().is_ok()
+}
+
+pub fn is_loopback_host(host_header: Option<&str>) -> bool {
     let Some(raw) = host_header else {
-        return true;
+        return false;
     };
-    let trimmed = raw.trim().to_ascii_lowercase();
-    if trimmed.is_empty() {
+    let trimmed = raw.trim();
+    if trimmed.is_empty()
+        || trimmed
+            .bytes()
+            .any(|b| b.is_ascii_whitespace() || b.is_ascii_control())
+    {
+        return false;
+    }
+    if trimmed.starts_with('[') {
+        let Some(end) = trimmed.find(']') else {
+            return false;
+        };
+        let host_part = &trimmed[..=end];
+        let rest = &trimmed[end + 1..];
+        if !rest.is_empty() {
+            let Some(port_str) = rest.strip_prefix(':') else {
+                return false;
+            };
+            if !is_valid_port(port_str) {
+                return false;
+            }
+        }
+        return host_part.eq_ignore_ascii_case("[::1]");
+    }
+    let host_part = match trimmed.split_once(':') {
+        Some((h, port_str)) => {
+            if !is_valid_port(port_str) {
+                return false;
+            }
+            h
+        }
+        None => trimmed,
+    };
+    host_part.eq_ignore_ascii_case("127.0.0.1") || host_part.eq_ignore_ascii_case("localhost")
+}
+
+/// Strict WebView navigation allowlist for the local loopback HTTP server.
+pub fn is_allowed_local_navigation(uri: &str, port: u16) -> bool {
+    if uri == "about:blank" {
         return true;
     }
-    let host_only = if trimmed.starts_with('[') {
-        trimmed
-            .find(']')
-            .map(|idx| &trimmed[..=idx])
-            .unwrap_or(trimmed.as_str())
-    } else {
-        trimmed.split(':').next().unwrap_or("")
+    let lower = uri.to_ascii_lowercase();
+    for origin in [
+        format!("http://127.0.0.1:{port}"),
+        format!("http://localhost:{port}"),
+        format!("http://[::1]:{port}"),
+    ] {
+        if let Some(rest) = lower.strip_prefix(&origin) {
+            return rest.is_empty()
+                || rest.starts_with('/')
+                || rest.starts_with('?')
+                || rest.starts_with('#');
+        }
+    }
+    false
+}
+
+/// Validates an external HTTP(S) URL before handing it to the OS URL opener.
+pub fn is_safe_external_url(url: &str) -> bool {
+    if url.len() > 2048 {
+        return false;
+    }
+    if !url.bytes().all(|b| {
+        (0x21..=0x7e).contains(&b) && !matches!(b, b'"' | b'\'' | b'\\' | b'<' | b'>' | b'`')
+    }) {
+        return false;
+    }
+    let Some(after_scheme) = url
+        .strip_prefix("https://")
+        .or_else(|| url.strip_prefix("http://"))
+    else {
+        return false;
     };
-    matches!(host_only, "127.0.0.1" | "localhost" | "[::1]" | "::1" | "")
+    let authority = after_scheme
+        .split(['/', '?', '#'])
+        .next()
+        .unwrap_or("");
+    if authority.is_empty() || authority.contains('@') {
+        return false;
+    }
+    if authority.starts_with('[') {
+        let Some(end) = authority.find(']') else {
+            return false;
+        };
+        let ip6 = &authority[1..end];
+        if ip6.is_empty() || !ip6.bytes().all(|b| b.is_ascii_hexdigit() || b == b':' || b == b'.') {
+            return false;
+        }
+        let rest = &authority[end + 1..];
+        if !rest.is_empty() {
+            let Some(port_str) = rest.strip_prefix(':') else {
+                return false;
+            };
+            if !is_valid_port(port_str) {
+                return false;
+            }
+        }
+        return true;
+    }
+    let host = match authority.split_once(':') {
+        Some((h, port_str)) => {
+            if !is_valid_port(port_str) {
+                return false;
+            }
+            h
+        }
+        None => authority,
+    };
+    !host.is_empty()
+        && host
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b == b'.' || b == b'-')
 }
 
 fn percent_decode(input: &str) -> String {
@@ -715,14 +850,57 @@ fn serve_sse(mut stream: TcpStream, app: Arc<ProverUIApp>) -> Result<()> {
     Ok(())
 }
 
+enum LineRead {
+    Eof,
+    Line(String),
+    TooLong,
+}
+
+fn read_line_bounded<R: BufRead>(reader: &mut R, max_bytes: usize) -> std::io::Result<LineRead> {
+    let mut buf = Vec::new();
+    loop {
+        let available = reader.fill_buf()?;
+        if available.is_empty() {
+            if buf.is_empty() {
+                return Ok(LineRead::Eof);
+            }
+            break;
+        }
+        if let Some(nl) = available.iter().position(|&b| b == b'\n') {
+            let take = nl + 1;
+            if buf.len() + take > max_bytes {
+                return Ok(LineRead::TooLong);
+            }
+            buf.extend_from_slice(&available[..take]);
+            reader.consume(take);
+            break;
+        }
+        let take = available.len();
+        if buf.len() + take > max_bytes {
+            return Ok(LineRead::TooLong);
+        }
+        buf.extend_from_slice(available);
+        reader.consume(take);
+    }
+    Ok(LineRead::Line(String::from_utf8_lossy(&buf).into_owned()))
+}
+
 fn handle_connection(mut stream: TcpStream, app: Arc<ProverUIApp>) -> Result<()> {
     let _ = stream.set_read_timeout(Some(Duration::from_secs(5)));
     let mut reader = BufReader::new(stream.try_clone()?);
 
-    let mut request_line = String::new();
-    if reader.read_line(&mut request_line)? == 0 {
-        return Ok(());
-    }
+    let request_line = match read_line_bounded(&mut reader, MAX_HEADER_LINE_BYTES)? {
+        LineRead::Eof => return Ok(()),
+        LineRead::TooLong => {
+            return send_json(
+                &mut stream,
+                431,
+                "Request Header Fields Too Large",
+                &json!({ "error": "header_too_large" }),
+            );
+        }
+        LineRead::Line(l) => l,
+    };
     let parts: Vec<&str> = request_line.split_whitespace().collect();
     if parts.len() < 2 {
         return Ok(());
@@ -731,20 +909,45 @@ fn handle_connection(mut stream: TcpStream, app: Arc<ProverUIApp>) -> Result<()>
     let full_target = parts[1];
 
     let mut headers: HashMap<String, String> = HashMap::new();
+    let mut header_count: usize = 0;
     loop {
-        let mut line = String::new();
-        if reader.read_line(&mut line)? == 0 {
-            break;
-        }
+        let line = match read_line_bounded(&mut reader, MAX_HEADER_LINE_BYTES)? {
+            LineRead::Eof => break,
+            LineRead::TooLong => {
+                return send_json(
+                    &mut stream,
+                    431,
+                    "Request Header Fields Too Large",
+                    &json!({ "error": "header_too_large" }),
+                );
+            }
+            LineRead::Line(l) => l,
+        };
         let trimmed = line.trim_end_matches(['\r', '\n']);
         if trimmed.is_empty() {
             break;
         }
-        if let Some((k, v)) = trimmed.split_once(':') {
-            headers.insert(k.trim().to_ascii_lowercase(), v.trim().to_string());
+        header_count += 1;
+        if header_count > MAX_HEADERS {
+            return send_json(
+                &mut stream,
+                431,
+                "Request Header Fields Too Large",
+                &json!({ "error": "too_many_headers" }),
+            );
         }
-        if headers.len() > 64 {
-            break;
+        if let Some((k, v)) = trimmed.split_once(':') {
+            let key = k.trim().to_ascii_lowercase();
+            let val = v.trim().to_string();
+            if (key == "host" || key == "content-length") && headers.contains_key(&key) {
+                return send_json(
+                    &mut stream,
+                    400,
+                    "Bad Request",
+                    &json!({ "error": "duplicate_header" }),
+                );
+            }
+            headers.insert(key, val);
         }
     }
 

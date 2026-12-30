@@ -21,6 +21,9 @@ use ff::{Field, FromUniformBytes, PrimeField};
 use sha2::{Digest, Sha256};
 
 pub const BLOWUP_LOG: usize = 2;
+/// Maximum supported multilinear variable count (`2^32` entries; `lc + BLOWUP_LOG <= 18 <= F::S`),
+/// preventing shift-overflow panics and unbounded allocations on untrusted proofs.
+pub const MAX_NUM_VARS: usize = 32;
 /// Unique-decoding parameterization for rate 1/4 (relative distance 3/4):
 /// a word farther than 3/8 from the code survives a query with probability
 /// below 5/8, and (5/8)^148 < 2^-100.
@@ -262,10 +265,16 @@ pub fn open(c: &Committed, point: &[F], tr: &mut Transcript) -> (F, Opening) {
 /// Check an opening of the commitment `root` to a 2^num_vars vector at
 /// `point` with claimed `value`. The caller has absorbed `root` into `tr`.
 pub fn verify(root: &[u8; 32], num_vars: usize, point: &[F], value: F, op: &Opening, tr: &mut Transcript) -> Result<(), String> {
+  if num_vars > MAX_NUM_VARS {
+    return Err("num_vars exceeds maximum supported dimension".into());
+  }
   if point.len() != num_vars {
     return Err("point dimension".into());
   }
   let (lr, lc) = shape(num_vars);
+  if (lc + BLOWUP_LOG) as u32 > F::S || lc + BLOWUP_LOG >= usize::BITS as usize {
+    return Err("codeword dimension exceeds field 2-adicity".into());
+  }
   let cols = 1usize << lc;
   if op.u.len() != cols || op.t.len() != cols || op.columns.len() != QUERIES {
     return Err("opening shape".into());

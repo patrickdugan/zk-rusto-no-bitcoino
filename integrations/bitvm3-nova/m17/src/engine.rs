@@ -192,23 +192,39 @@ pub fn absorb_claim(acc: F, kind: u64, f: &[F; 6]) -> F {
 
 /// Checks one claim with Core's rules; returns the result bit the accumulator must carry.
 pub fn check_claim(c: &Claim, prog: &Program, ctx: &Ctx) -> Result<u64, &'static str> {
-  let script = |sid: u64| &prog.scripts[sid as usize];
+  let script = |sid: u64| {
+    usize::try_from(sid)
+      .ok()
+      .and_then(|idx| prog.scripts.get(idx))
+      .ok_or("INVALID_SCRIPT_ID")
+  };
   Ok(match c {
-    Claim::Hash { .. } | Claim::Bool { .. } | Claim::Size { .. } => 0,
+    Claim::Hash { op, .. } => {
+      if !(iop::RIPEMD160..=iop::HASH256).contains(op) {
+        return Err("INVALID_HASH_OP");
+      }
+      0
+    }
+    Claim::Bool { .. } | Claim::Size { .. } => 0,
     Claim::CheckSig { sig, key, sid, csp } => {
-      let (s, sv) = script(*sid);
-      sigcheck::checksig(sig, key, s, *csp as usize, *sv, ctx.flags, ctx.tx, ctx.n_in, ctx.amount)? as u64
+      let (s, sv) = script(*sid)?;
+      let csp = usize::try_from(*csp).map_err(|_| "INVALID_CODESEP")?;
+      sigcheck::checksig(sig, key, s, csp, *sv, ctx.flags, ctx.tx, ctx.n_in, ctx.amount)? as u64
     }
     Claim::Cms { keys, sigs, dummy, sid, csp } => {
-      let (s, sv) = script(*sid);
-      sigcheck::checkmultisig(keys, sigs, dummy, s, *csp as usize, *sv, ctx.flags, ctx.tx, ctx.n_in, ctx.amount)?
+      if keys.len() > 20 {
+        return Err("PUBKEY_COUNT");
+      }
+      let (s, sv) = script(*sid)?;
+      let csp = usize::try_from(*csp).map_err(|_| "INVALID_CODESEP")?;
+      sigcheck::checkmultisig(keys, sigs, dummy, s, csp, *sv, ctx.flags, ctx.tx, ctx.n_in, ctx.amount)?
         as u64
     }
     Claim::LockTime { op, operand } => {
-      if *op == iop::CLTV {
-        sigcheck::check_locktime(operand, ctx.flags, ctx.tx, ctx.n_in)?;
-      } else {
-        sigcheck::check_sequence(operand, ctx.flags, ctx.tx, ctx.n_in)?;
+      match *op {
+        iop::CLTV => sigcheck::check_locktime(operand, ctx.flags, ctx.tx, ctx.n_in)?,
+        iop::CSV => sigcheck::check_sequence(operand, ctx.flags, ctx.tx, ctx.n_in)?,
+        _ => return Err("INVALID_LOCKTIME_OP"),
       }
       0
     }

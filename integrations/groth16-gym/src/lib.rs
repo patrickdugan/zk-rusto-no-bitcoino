@@ -129,7 +129,8 @@ fn read_varint(
         0xff => 8,
         _ => 0,
     };
-    if *pos + 1 + n > b.len() {
+    let rem = b.len().checked_sub(*pos).ok_or("truncated varint")?;
+    if rem < 1 + n {
         return Err("truncated varint".into());
     }
     for i in 0..=n {
@@ -140,10 +141,32 @@ fn read_varint(
     } else {
         let mut le = [0u8; 8];
         le[..n].copy_from_slice(&b[*pos + 1..*pos + 1 + n]);
-        u64::from_le_bytes(le)
+        let val = u64::from_le_bytes(le);
+        let min_canon = match first {
+            0xfd => 0xfd,
+            0xfe => 0x1_0000,
+            0xff => 0x1_0000_0000,
+            _ => 0,
+        };
+        if val < min_canon {
+            return Err("non-canonical varint".into());
+        }
+        val
     };
+    if v > 0x0200_0000 {
+        return Err("varint exceeds maximum size".into());
+    }
     *pos += 1 + n;
     Ok(v)
+}
+
+fn advance_pos(pos: &mut usize, n: usize, len: usize) -> Result<(), String> {
+    let next = pos.checked_add(n).ok_or("transaction offset overflow")?;
+    if next > len {
+        return Err("truncated transaction".into());
+    }
+    *pos = next;
+    Ok(())
 }
 
 /// Parse a non-witness transaction and record its layout.
@@ -151,29 +174,42 @@ pub fn tx_shape(tx: &[u8], vout: u32) -> Result<TxShape, String> {
     if tx.len() == 64 {
         return Err("64-byte transactions are ambiguous with Merkle nodes".into());
     }
+    if tx.len() < 10 {
+        return Err("transaction too short".into());
+    }
     let mut structural = Vec::new();
     let mut pos = 4;
     let inputs = read_varint(tx, &mut pos, &mut structural)?;
     if inputs == 0 {
         return Err("witness serialization or no inputs; pass the stripped form".into());
     }
+    if inputs > ((tx.len() - pos) / 41) as u64 {
+        return Err("input count exceeds transaction length".into());
+    }
     for _ in 0..inputs {
-        pos += 36;
-        let n = read_varint(tx, &mut pos, &mut structural)? as usize;
-        pos += n + 4;
+        advance_pos(&mut pos, 36, tx.len())?;
+        let n = usize::try_from(read_varint(tx, &mut pos, &mut structural)?)
+            .map_err(|_| "script length overflow")?;
+        advance_pos(&mut pos, n, tx.len())?;
+        advance_pos(&mut pos, 4, tx.len())?;
     }
     let outputs = read_varint(tx, &mut pos, &mut structural)?;
+    if outputs == 0 || outputs > ((tx.len() - pos) / 9) as u64 {
+        return Err("output count invalid or exceeds transaction length".into());
+    }
     let mut found = None;
     for i in 0..outputs {
         let value_offset = pos;
-        pos += 8;
-        let n = read_varint(tx, &mut pos, &mut structural)? as usize;
+        advance_pos(&mut pos, 8, tx.len())?;
+        let n = usize::try_from(read_varint(tx, &mut pos, &mut structural)?)
+            .map_err(|_| "script length overflow")?;
+        let script_offset = pos;
+        advance_pos(&mut pos, n, tx.len())?;
         if i == u64::from(vout) {
-            found = Some((value_offset, pos, n));
+            found = Some((value_offset, script_offset, n));
         }
-        pos += n;
     }
-    pos += 4;
+    advance_pos(&mut pos, 4, tx.len())?;
     if pos != tx.len() {
         return Err("transaction length does not match its layout".into());
     }
@@ -226,11 +262,15 @@ impl ConstraintSynthesizer<Fr> for SpvCircuit {
         let script_in = input32(&cs, &self.public.script_sha256)?;
 
         let s = &self.shape;
-        assert_eq!(
-            self.tx.len(),
-            s.len,
-            "witness length differs from the shape"
-        );
+        if self.tx.len() != s.len
+            || s.value_offset.checked_add(8).map_or(true, |e| e > s.len)
+            || s.script_offset
+                .checked_add(s.script_len)
+                .map_or(true, |e| e > s.len)
+            || s.structural.iter().any(|(pos, _)| *pos >= s.len)
+        {
+            return Err(SynthesisError::Unsatisfiable);
+        }
         let tx = UInt8::new_witness_vec(cs.clone(), &self.tx)?;
         for (pos, byte) in &s.structural {
             tx[*pos].enforce_equal(&UInt8::constant(*byte))?;
@@ -310,7 +350,8 @@ impl ConstraintSynthesizer<Fr> for HeaderChainCircuit {
             enforce_le_bits(&bits_le(&hash)?, &target_bits)?;
             prev = Some(hash);
         }
-        enforce_packed(prev.as_ref().expect("at least one header"), &end_in)
+        let last = prev.as_ref().ok_or(SynthesisError::AssignmentMissing)?;
+        enforce_packed(last, &end_in)
     }
 }
 
@@ -321,8 +362,11 @@ pub fn merkle_branch(mb: &bitcoin::MerkleBlock) -> Result<(Bytes32, Vec<(Bytes32
     use bitcoin::hashes::Hash;
     let pmt = &mb.txn;
     let n = pmt.num_transactions();
-    let width = |h: u32| (n + (1 << h) - 1) >> h;
-    let mut height = 0;
+    if n == 0 {
+        return Err("MerkleBlock has zero transactions".into());
+    }
+    let width = |h: u32| (u64::from(n) + (1u64 << h) - 1) >> h;
+    let mut height = 0u32;
     while width(height) > 1 {
         height += 1;
     }
@@ -332,8 +376,8 @@ pub fn merkle_branch(mb: &bitcoin::MerkleBlock) -> Result<(Bytes32, Vec<(Bytes32
     type Found = Option<(Bytes32, Vec<(Bytes32, bool)>)>;
     fn walk(
         h: u32,
-        pos: u32,
-        width: &dyn Fn(u32) -> u32,
+        pos: u64,
+        width: &dyn Fn(u32) -> u64,
         bits: &[bool],
         hashes: &[Bytes32],
         bi: &mut usize,
@@ -349,7 +393,11 @@ pub fn merkle_branch(mb: &bitcoin::MerkleBlock) -> Result<(Bytes32, Vec<(Bytes32
         }
         let (l, lf) = walk(h - 1, pos * 2, width, bits, hashes, bi, hi)?;
         let (r, rf) = if pos * 2 + 1 < width(h - 1) {
-            walk(h - 1, pos * 2 + 1, width, bits, hashes, bi, hi)?
+            let right = walk(h - 1, pos * 2 + 1, width, bits, hashes, bi, hi)?;
+            if right.0 == l {
+                return Err("MerkleBlock contains duplicate sibling hash".into());
+            }
+            right
         } else {
             (l, None)
         };
@@ -369,6 +417,12 @@ pub fn merkle_branch(mb: &bitcoin::MerkleBlock) -> Result<(Bytes32, Vec<(Bytes32
         Ok((node, found))
     }
     let (root, found) = walk(height, 0, &width, bits, &hashes, &mut bi, &mut hi)?;
+    if hi != hashes.len() {
+        return Err("MerkleBlock has unconsumed hashes".into());
+    }
+    if bi.div_ceil(8) != bits.len().div_ceil(8) || bits[bi..].iter().any(|&b| b) {
+        return Err("MerkleBlock has trailing or non-zero flag bits".into());
+    }
     if root != mb.header.merkle_root.to_byte_array() {
         return Err("MerkleBlock does not reach its header's root".into());
     }
@@ -414,6 +468,13 @@ pub fn spv_from_hex(tx_hex: &str, merkleblock_hex: &str, vout: u32) -> Result<Sp
 
 /// "height hex" lines -> N consecutive headers ending at `end`, all in one epoch.
 pub fn chain_from_txt(txt: &str, end: u32, n: usize) -> Result<HeaderChainCircuit, String> {
+    if n == 0 {
+        return Err("chain length must be at least 1".into());
+    }
+    let n_u32 = u32::try_from(n).map_err(|_| "chain length overflow")?;
+    let start = end
+        .checked_sub(n_u32 - 1)
+        .ok_or("height range underflow")?;
     let mut map = std::collections::BTreeMap::new();
     for line in txt.lines().filter(|l| !l.trim().is_empty()) {
         let mut it = line.split_whitespace();
@@ -424,7 +485,6 @@ pub fn chain_from_txt(txt: &str, end: u32, n: usize) -> Result<HeaderChainCircui
             .map_err(|_| "header must be 80 bytes")?;
         map.insert(h, b);
     }
-    let start = end + 1 - n as u32;
     let headers: Vec<[u8; 80]> = (start..=end)
         .map(|h| map.get(&h).copied().ok_or(format!("header {h} missing")))
         .collect::<Result<_, _>>()?;
@@ -435,6 +495,9 @@ pub fn chain_from_txt(txt: &str, end: u32, n: usize) -> Result<HeaderChainCircui
     for (i, h) in headers.iter().enumerate() {
         if i > 0 && h[4..36] != sha256d(&headers[i - 1]) {
             return Err("headers do not link".into());
+        }
+        if u32::from_le_bytes(h[72..76].try_into().unwrap()) != nbits {
+            return Err("header nBits mismatch within epoch".into());
         }
     }
     Ok(HeaderChainCircuit {

@@ -3,7 +3,9 @@
 //! does not. (Full Groth16 prove/verify runs in the bench binary.)
 use ark_bn254::Fr;
 use ark_relations::r1cs::{ConstraintSynthesizer, ConstraintSystem};
-use groth16_gym::{chain_from_txt, sha256d, spv_from_hex, target_from_nbits, tx_shape, SpvCircuit};
+use groth16_gym::{
+    chain_from_txt, merkle_branch, sha256d, spv_from_hex, target_from_nbits, tx_shape, SpvCircuit,
+};
 
 const TX_HEX: &str = include_str!("../fixtures/fd2fdd44.tx.hex");
 const MB_HEX: &str = include_str!("../fixtures/fd2fdd44.merkleblock.hex");
@@ -119,5 +121,48 @@ fn header_chain_accepts_real_headers_and_rejects_tampering() {
     assert!(
         chain_from_txt(HEADERS, 959_620, 10).is_err(),
         "crosses an epoch"
+    );
+    assert!(chain_from_txt(HEADERS, 959_994, 0).is_err(), "zero length");
+    assert!(
+        chain_from_txt(HEADERS, 2, 10).is_err(),
+        "height underflow"
+    );
+}
+
+#[test]
+fn tx_shape_and_merkle_branch_reject_malformed_inputs_without_panic() {
+    // Huge varint / overflowed offset must return Err cleanly, not panic or spin.
+    let mut bad_tx = vec![1, 0, 0, 0, 0xff];
+    bad_tx.extend_from_slice(&u64::MAX.to_le_bytes());
+    assert!(tx_shape(&bad_tx, 0).is_err());
+
+    // Non-canonical CompactSize for input count (0xfd encoding 1) must be rejected.
+    let mut non_canon = vec![1, 0, 0, 0, 0xfd, 0x01, 0x00];
+    non_canon.extend_from_slice(&[0u8; 41]);
+    assert!(tx_shape(&non_canon, 0).is_err());
+
+    // Zero-transaction MerkleBlock must return Err cleanly.
+    let mut raw_mb = vec![0u8; 80]; // header
+    raw_mb.extend_from_slice(&0u32.to_le_bytes()); // num_transactions = 0
+    raw_mb.push(0); // 0 hashes
+    raw_mb.push(0); // 0 flag bytes
+    let mb: bitcoin::MerkleBlock = bitcoin::consensus::deserialize(&raw_mb).unwrap();
+    assert!(merkle_branch(&mb).is_err());
+
+    // CVE-2012-2459 duplicate right sibling hash in a 2-tx tree must be rejected.
+    let dup_leaf = [0x42u8; 32];
+    let root = sha256d(&[dup_leaf, dup_leaf].concat());
+    let mut dup_mb = vec![0u8; 80];
+    dup_mb[36..68].copy_from_slice(&root);
+    dup_mb.extend_from_slice(&2u32.to_le_bytes()); // 2 transactions (right sibling exists!)
+    dup_mb.push(2); // 2 hashes
+    dup_mb.extend_from_slice(&dup_leaf);
+    dup_mb.extend_from_slice(&dup_leaf);
+    dup_mb.push(1); // 1 flag byte
+    dup_mb.push(0b0000_0011); // root=1, left=1 (match), right=0 (leaf hash)
+    let mb_dup: bitcoin::MerkleBlock = bitcoin::consensus::deserialize(&dup_mb).unwrap();
+    assert!(
+        merkle_branch(&mb_dup).is_err(),
+        "duplicate sibling pair must be rejected"
     );
 }

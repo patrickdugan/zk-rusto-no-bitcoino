@@ -50,11 +50,12 @@ struct Rd<'a> {
 
 impl<'a> Rd<'a> {
   fn take(&mut self, n: usize) -> Result<&'a [u8], String> {
-    if self.p + n > self.b.len() {
+    if self.b.len() - self.p < n {
       return Err(format!("read past end at {} (+{n})", self.p));
     }
-    let s = &self.b[self.p..self.p + n];
-    self.p += n;
+    let end = self.p + n;
+    let s = &self.b[self.p..end];
+    self.p = end;
     Ok(s)
   }
   fn u32(&mut self) -> Result<u32, String> {
@@ -65,12 +66,37 @@ impl<'a> Rd<'a> {
   }
   fn varint(&mut self) -> Result<u64, String> {
     let t = self.take(1)?[0];
-    Ok(match t {
-      0xfd => u16::from_le_bytes(self.take(2)?.try_into().unwrap()) as u64,
-      0xfe => self.u32()? as u64,
-      0xff => self.u64()?,
+    let v = match t {
+      0xfd => {
+        let v = u16::from_le_bytes(self.take(2)?.try_into().unwrap()) as u64;
+        if v < 0xfd {
+          return Err("non-canonical varint".into());
+        }
+        v
+      }
+      0xfe => {
+        let v = self.u32()? as u64;
+        if v < 0x1_0000 {
+          return Err("non-canonical varint".into());
+        }
+        v
+      }
+      0xff => {
+        let v = self.u64()?;
+        if v < 0x1_0000_0000 {
+          return Err("non-canonical varint".into());
+        }
+        v
+      }
       n => n as u64,
-    })
+    };
+    if v > 0x0200_0000 {
+      return Err("varint exceeds maximum size".into());
+    }
+    Ok(v)
+  }
+  fn varlen(&mut self) -> Result<usize, String> {
+    usize::try_from(self.varint()?).map_err(|_| "length overflow".to_string())
   }
 }
 
@@ -81,29 +107,38 @@ fn parse_tx(r: &mut Rd) -> Result<Tx, String> {
     r.take(2)?;
   }
   let body = r.p;
-  let nin = r.varint()?;
-  let mut inputs = vec![];
+  let nin = r.varlen()?;
+  if nin > (r.b.len() - r.p) / 41 {
+    return Err("input count exceeds remaining transaction bytes".into());
+  }
+  let mut inputs = Vec::with_capacity(nin);
   for _ in 0..nin {
     let prev: [u8; 32] = r.take(32)?.try_into().unwrap();
     let vout = r.u32()?;
-    let sl = r.varint()? as usize;
+    let sl = r.varlen()?;
     r.take(sl)?;
     r.take(4)?;
     inputs.push(In { prev_txid: prev, vout });
   }
-  let nout = r.varint()?;
-  let mut outputs = vec![];
+  let nout = r.varlen()?;
+  if nout > (r.b.len() - r.p) / 9 {
+    return Err("output count exceeds remaining transaction bytes".into());
+  }
+  let mut outputs = Vec::with_capacity(nout);
   for _ in 0..nout {
     let value = r.u64()?;
-    let sl = r.varint()? as usize;
+    let sl = r.varlen()?;
     outputs.push(Out { value, script: r.take(sl)?.to_vec() });
   }
   let body_end = r.p;
   if segwit {
     for _ in 0..nin {
-      let items = r.varint()?;
+      let items = r.varlen()?;
+      if items > r.b.len() - r.p {
+        return Err("witness item count exceeds remaining transaction bytes".into());
+      }
       for _ in 0..items {
-        let l = r.varint()? as usize;
+        let l = r.varlen()?;
         r.take(l)?;
       }
     }
@@ -120,8 +155,14 @@ fn parse_tx(r: &mut Rd) -> Result<Tx, String> {
 pub fn parse_block(raw: &[u8]) -> Result<Block, String> {
   let mut r = Rd { b: raw, p: 0 };
   let header: [u8; 80] = r.take(80)?.try_into().unwrap();
-  let n = r.varint()?;
-  let mut txs = Vec::with_capacity(n as usize);
+  let n = r.varlen()?;
+  if n == 0 {
+    return Err("block has zero transactions".into());
+  }
+  if n > (raw.len() - r.p) / 10 {
+    return Err("transaction count exceeds block length".into());
+  }
+  let mut txs = Vec::with_capacity(n);
   for _ in 0..n {
     txs.push(parse_tx(&mut r)?);
   }
@@ -133,6 +174,9 @@ pub fn parse_block(raw: &[u8]) -> Result<Block, String> {
 
 /// Merkle root with odd-node duplication, and the number of SHA-256d merges.
 pub fn merkle_root(txids: &[[u8; 32]]) -> ([u8; 32], u64) {
+  if txids.is_empty() {
+    return ([0u8; 32], 0);
+  }
   let mut layer = txids.to_vec();
   let mut merges = 0;
   while layer.len() > 1 {
@@ -265,7 +309,11 @@ pub struct CreateProof {
 impl CreateProof {
   /// What the circuit enforces. Returns the new root.
   pub fn check(&self, root_before: &F) -> Result<F, MapError> {
-    if self.root_before != *root_before || !verify_nonmembership(root_before, &self.key, &self.low) {
+    if self.root_before != *root_before
+      || !verify_nonmembership(root_before, &self.key, &self.low)
+      || self.append.siblings.len() != D
+      || self.append.index >= (1u64 << D)
+    {
       return Err(MapError::BadProof);
     }
     let l = &self.low.leaf;
@@ -977,5 +1025,77 @@ mod tests {
     // A broken link is refused.
     let mut w2 = Window::new([6; 32], fu(DEFAULT_RS), true);
     assert!(w2.process_block(1, &b1).is_err());
+  }
+
+  #[test]
+  fn parse_block_rejects_empty_oversized_and_noncanonical_varints() {
+    // Zero-tx block must be rejected rather than panicking in merkle_root.
+    let mut zero_tx = vec![0u8; 80];
+    zero_tx.push(0);
+    assert!(parse_block(&zero_tx).is_err());
+    assert_eq!(merkle_root(&[]), ([0u8; 32], 0));
+
+    // Untrusted huge varint tx count must return Err without attempting OOM allocation.
+    let mut huge_cnt = vec![0u8; 80];
+    huge_cnt.push(0xff);
+    huge_cnt.extend_from_slice(&u64::MAX.to_le_bytes());
+    assert!(parse_block(&huge_cnt).is_err());
+
+    // Huge 32-bit varint tx count (<= MAX_SIZE but > block length) must also fail safely.
+    let mut big_cnt = vec![0u8; 80];
+    big_cnt.push(0xfe);
+    big_cnt.extend_from_slice(&0x0100_0000u32.to_le_bytes());
+    assert!(parse_block(&big_cnt).is_err());
+
+    // Non-canonical varint (0xfd encoding 1) must be rejected.
+    let mut non_canon = vec![0u8; 80];
+    non_canon.extend_from_slice(&[0xfd, 0x01, 0x00]);
+    assert!(parse_block(&non_canon).is_err());
+
+    // Rd::take must not overflow when n = usize::MAX.
+    let mut rd = Rd { b: &[1, 2, 3, 4], p: 2 };
+    assert!(rd.take(usize::MAX).is_err());
+  }
+
+  #[test]
+  fn create_proof_rejects_aliased_or_truncated_append_path() {
+    let mut m = UtxoMap::new();
+    let r0 = m.root();
+    let c = m.create(&txid(42), 0, 1234, &[0x51]).unwrap();
+    assert_eq!(c.check(&r0).unwrap(), m.root());
+
+    // Aliased append.index >= 2^D must fail even if low_updated.next_index is updated to match
+    // (root_of ignores high bits above D).
+    let mut aliased = CreateProof {
+      key: c.key,
+      low: c.low.clone(),
+      low_updated: c.low_updated.clone(),
+      new_leaf: c.new_leaf.clone(),
+      append: c.append.clone(),
+      root_before: c.root_before,
+      root_mid: c.root_mid,
+      root_after: c.root_after,
+    };
+    aliased.append.index += 1u64 << D;
+    aliased.low_updated.next_index = aliased.append.index;
+    aliased.root_mid = root_of(aliased.low_updated.hash(), &aliased.low.path);
+    aliased.append.siblings[0] = aliased.low_updated.hash();
+    assert_eq!(root_of(F::ZERO, &aliased.append), aliased.root_mid);
+    aliased.root_after = root_of(aliased.new_leaf.hash(), &aliased.append);
+    assert_eq!(aliased.check(&r0), Err(MapError::BadProof));
+
+    // Truncated append.siblings must also fail.
+    let mut truncated = CreateProof {
+      key: c.key,
+      low: c.low.clone(),
+      low_updated: c.low_updated.clone(),
+      new_leaf: c.new_leaf.clone(),
+      append: Path { index: c.append.index, siblings: vec![] },
+      root_before: c.root_before,
+      root_mid: c.root_mid,
+      root_after: c.root_after,
+    };
+    truncated.root_mid = F::ZERO;
+    assert_eq!(truncated.check(&r0), Err(MapError::BadProof));
   }
 }
