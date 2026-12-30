@@ -1,0 +1,167 @@
+{
+  "schema_version": "near-whir-01/mock-usdc-vault-receipt/v1",
+  "sandbox_runtime": "near-sandbox@0.3.5",
+  "mock_only": true,
+  "mainnet_ready": false,
+  "statement_scope": "slot01_linear_form_opening_v1_not_full_tl_consensus",
+  "full_tl_consensus_verified": false,
+  "vault_wasm": {
+    "bytes": 383732,
+    "kib": 374.74,
+    "sha256": "25ca3481d4903d0081691fa807fa51181a866e1e065f8e89414e143d3b421f22",
+    "memory_initial_pages": 17,
+    "memory_initial_kib": 1088,
+    "memory_max_pages": null,
+    "memory_max_kib": null,
+    "code_section_bytes": 336550,
+    "data_section_bytes": 43423
+  },
+  "vault_storage_bytes": {
+    "before_deploy": 182,
+    "after_deploy": 383914,
+    "final_storage_usage": 394394
+  },
+  "host_sha256_equivalence": {
+    "vectors_tested": 3,
+    "all_bit_exact": true,
+    "checks": [
+      {
+        "equal": true,
+        "payload_len": 0,
+        "host_sha256_hex": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "rust_sha256_hex": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "equal": true,
+        "payload_len": 3,
+        "host_sha256_hex": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "rust_sha256_hex": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+      },
+      {
+        "equal": true,
+        "payload_len": 80,
+        "host_sha256_hex": "2aa470f7dd5f56d57f051934e9190ca8fbf3d38d04160233dc635a05cd8c4daf",
+        "rust_sha256_hex": "2aa470f7dd5f56d57f051934e9190ca8fbf3d38d04160233dc635a05cd8c4daf"
+      }
+    ]
+  },
+  "ft_metadata": {
+    "spec": "ft-1.0.0",
+    "name": "Mock TradeLayer USDC (Sandbox Only)",
+    "symbol": "mUSDC",
+    "decimals": 6,
+    "mock_only": true,
+    "mainnet_ready": false,
+    "statement_scope": "slot01_linear_form_opening_v1_not_full_tl_consensus",
+    "full_tl_consensus_verified": false
+  },
+  "final_vault_stats": {
+    "asset_domain": "near-sandbox/mock-nep141-usdc/v1",
+    "btc_tip_hash_hex": "2b8434f54367a91c919bc90670b171c57453b9bcca45f1c28d0b8e715a5bd385",
+    "btc_tip_height": 108,
+    "escrow_balance": "999550000000",
+    "full_tl_consensus_verified": false,
+    "mainnet_ready": false,
+    "mock_only": true,
+    "rejected_callback_count": 1,
+    "released_count": 3,
+    "statement_scope": "slot01_linear_form_opening_v1_not_full_tl_consensus",
+    "storage_usage_bytes": 394394,
+    "total_supply": "1000000000000",
+    "whir_verifier_account": "verifier.sandbox"
+  },
+  "events": [
+    {
+      "test": "insufficient_btc_confirmations_rejected",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "receipt_tgas": 2.965,
+      "bob_balance": "0"
+    },
+    {
+      "test": "valid_standard_withdrawal_released",
+      "expected": "RELEASE",
+      "observed": "RELEASE",
+      "receipt_tgas": 62.624,
+      "total_tgas": 63.03,
+      "wall_ms": 480.44,
+      "recipient": "alice.sandbox",
+      "amount": "250000000",
+      "nullifier_hex": "fb4d0655bb96c0e98a1cca61f6532ef6946d0f5d60e32c3872ac28274cfadd55",
+      "proof_hash_hex": "9e6d9bdfcefc540e3cdc92efeca562eaed1027ffc369c877594dad0cdbb22ca3"
+    },
+    {
+      "test": "replay_same_nullifier_rejected_exactly_once",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "receipt_tgas": 2.121,
+      "alice_balance_unchanged": "250000000"
+    },
+    {
+      "test": "btc_64byte_stripped_tx_rejected",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "receipt_tgas": 2.609
+    },
+    {
+      "test": "tampered_withdrawal_recipient_rejected",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "receipt_tgas": 2.966
+    },
+    {
+      "test": "valid_zk_withdrawal_released",
+      "expected": "RELEASE",
+      "observed": "RELEASE",
+      "receipt_tgas": 260.578,
+      "total_tgas": 261.107,
+      "wall_ms": 484.8,
+      "recipient": "bob.sandbox",
+      "amount": "125000000",
+      "nullifier_hex": "552b4a2f0cd387d3a02dd4509eb6889349cf28d9ba26cc01ff287521fd477036",
+      "proof_hash_hex": "21e3ba4194462ef05be63844aeaba98a2e2bf08199e47c7238619e5e494307cd"
+    },
+    {
+      "test": "corrupted_whir_proof_cross_contract_rejected_no_release",
+      "expected": "REJECT_NO_RELEASE",
+      "observed": "REJECT_NO_RELEASE",
+      "reason": "standalone near_whir_verifier rejected proof",
+      "receipt_tgas": 50.008,
+      "carol_balance": "0"
+    },
+    {
+      "test": "heavier_btc_fork_reorg_orphaned_withdrawal_rejected",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "canonical_105a_before_reorg": true,
+      "canonical_105a_after_reorg": false,
+      "new_btc_tip_height": 108,
+      "new_btc_tip_hash_hex": "2b8434f54367a91c919bc90670b171c57453b9bcca45f1c28d0b8e715a5bd385",
+      "receipt_tgas": 3.189,
+      "carol_balance": "0"
+    },
+    {
+      "test": "post_reorg_canonical_withdrawal_released",
+      "expected": "RELEASE",
+      "observed": "RELEASE",
+      "btc_confirmations": 4,
+      "receipt_tgas": 64.568,
+      "total_tgas": 64.973,
+      "wall_ms": 482.84,
+      "recipient": "carol.sandbox",
+      "amount": "75000000"
+    },
+    {
+      "test": "mock_nep141_ft_transfer_conservation",
+      "expected": "CONSERVED",
+      "observed": "CONSERVED",
+      "final_balances": {
+        "vault": "999550000000",
+        "alice": "240000000",
+        "bob": "135000000",
+        "carol": "75000000"
+      },
+      "total_supply": "1000000000000"
+    }
+  ]
+}
