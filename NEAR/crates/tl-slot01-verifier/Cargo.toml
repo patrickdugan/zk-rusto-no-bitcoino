@@ -1,0 +1,17 @@
+[package]
+name = "tl-slot01-verifier"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Verifier-only TradeLayer Slot 0x01 Keccak-WHIR library, withdrawal statement ABI, and Bitcoin SPV light client core"
+
+[dependencies]
+ark-ff = { version = "0.6", default-features = false }
+ark-serialize = { version = "0.6", default-features = false }
+ciborium = "0.2"
+hex = "0.4"
+serde = { version = "1.0", features = ["derive"] }
+sha2 = { version = "0.10.9", default-features = false }
+thiserror = "2.0"
+whir-verifier-core = { path = "../whir-verifier-core" }

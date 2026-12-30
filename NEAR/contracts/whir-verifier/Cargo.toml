@@ -1,0 +1,29 @@
+[package]
+name = "near-whir-verifier"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT"
+description = "Standalone native transparent Keccak-WHIR verifier contract for TradeLayer Slot 0x01 on NEAR WASM"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[workspace]
+
+[dependencies]
+near-sdk = { version = "=5.17.2", features = ["legacy", "unstable"] }
+hex = "0.4"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tl-slot01-verifier = { path = "../../crates/tl-slot01-verifier" }
+whir-verifier-core = { path = "../../crates/whir-verifier-core" }
+
+[profile.release]
+codegen-units = 1
+opt-level = "z"
+lto = true
+debug = false
+panic = "abort"
+overflow-checks = true
+strip = true
