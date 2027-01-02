@@ -1,0 +1,365 @@
+{
+  "schema": "ZTB_W11_LIVE_STATE_PROOF_E2E_RECEIPT_V1",
+  "neard_version": "2.14.0",
+  "pinned_baselines": {
+    "tradelayer_rust_pr168_commit": "9d6ca37af2ab12f44e15e18c41ac2950634d12d6",
+    "zk_rusto_pr96_commit": "3c6898b73a398c19ef5556041b1fc6ec2badf957",
+    "whir_verifier_core_unchanged": true
+  },
+  "contracts": {
+    "near_tl_state_verifier": {
+      "byte_length": 458785,
+      "sha256": "620e2433b0412677c5536f89ede9a37a072e45d287a9e1bd427014dc3406b259",
+      "full_access_keys": 0,
+      "stats": {
+        "circuit_id": "TLSTATE_W11_K2_A4_P2_V1",
+        "policy_count": 2,
+        "verified_count": 6,
+        "storage_usage_bytes": 474441,
+        "statement_scope": "bounded_tl_state_transition_k2_a4_poseidon2_v1_not_full_tl_consensus",
+        "full_tl_consensus_verified": false
+      }
+    },
+    "ztb_escrow_vault": {
+      "byte_length": 94815,
+      "sha256": "52a09caebb982cc90005967041744e93ef6a4f7d3072c654bd79dc1ef1969830",
+      "zero_cargo_toml": true,
+      "zero_external_crates": true,
+      "func_exports": [
+        "anchor_state_transition_whir",
+        "anchor_tl_statement",
+        "anchor_whir_tl_statement",
+        "begin_payout",
+        "ft_on_transfer",
+        "get_candidate",
+        "get_exit",
+        "new",
+        "on_payout_complete",
+        "on_whir_anchor_verified",
+        "on_whir_state_verified",
+        "pause",
+        "reconcile_reserve",
+        "recover_payout_from_receipt",
+        "register_verified_exit",
+        "submit_btc_header",
+        "vault_state"
+      ],
+      "w9_no_admin_transfer_or_upgrade_verified": true,
+      "full_access_keys": 0
+    }
+  },
+  "gas_headroom_comparison": {
+    "w10_slot01_zk_total_tgas": 258.326,
+    "w10_slot01_zk_remaining_headroom_tgas": 41.674,
+    "w11_state_std_total_tgas": 54.04,
+    "w11_state_std_remaining_headroom_tgas": 245.96,
+    "w11_state_zk_total_tgas": 259.04,
+    "w11_state_zk_remaining_headroom_tgas": 40.96,
+    "w11_zk_headroom_delta_vs_w10_tgas": -0.714
+  },
+  "modes": {
+    "standard": {
+      "mode": "Standard",
+      "vk_hash_hex": "d4222fd9156bf8cbbeccb61ebd639c06b3e54caffcc7d9a4f5153d34593df7c4",
+      "vault_full_access_keys": 0,
+      "steps": {
+        "epoch1_1tx_deposit": {
+          "proof_bytes": 50837,
+          "prove_ms": 281.75,
+          "native_verify_ms": 2.53,
+          "python_oracle_verified": true,
+          "gas": {
+            "tx_overhead_tgas": 2.776502374405,
+            "vault_dispatch_tgas": 6.833730650835,
+            "whir_state_verifier_tgas": 43.439562571618,
+            "vault_callback_tgas": 3.978094835823,
+            "total_receipt_tgas": 54.251388058276,
+            "remaining_headroom_under_300_tgas": 245.748611941724
+          }
+        },
+        "epoch2_2tx_transfer_exit_at_btc_2016_retarget": {
+          "proof_bytes": 49909,
+          "prove_ms": 417.69,
+          "native_verify_ms": 3.89,
+          "btc_anchor_height": 2016,
+          "btc_retargeted_bits_hex": "0x2007f3ce",
+          "python_oracle_verified": true,
+          "gas": {
+            "tx_overhead_tgas": 2.732251886885,
+            "vault_dispatch_tgas": 6.791420317707,
+            "whir_state_verifier_tgas": 43.143637332165,
+            "vault_callback_tgas": 4.105215226548,
+            "total_receipt_tgas": 54.04027287642,
+            "remaining_headroom_under_300_tgas": 245.95972712358
+          }
+        },
+        "epoch3_smallest_1tx_exit": {
+          "proof_bytes": 50293,
+          "prove_ms": 255.2,
+          "native_verify_ms": 2.57,
+          "python_oracle_verified": true,
+          "gas": {
+            "tx_overhead_tgas": 2.750562433445,
+            "vault_dispatch_tgas": 6.816231004179,
+            "whir_state_verifier_tgas": 43.41236086713,
+            "vault_callback_tgas": 4.121188390644,
+            "total_receipt_tgas": 54.349780261953,
+            "remaining_headroom_under_300_tgas": 245.650219738047
+          }
+        }
+      },
+      "cross_chain_conservation": {
+        "deposited": 5000000,
+        "burned": 3000000,
+        "paid_on_near": 3000000,
+        "vault_usdc_remaining": 2000000,
+        "tradelayer_sum_balances": 2000000,
+        "conserved": true
+      },
+      "live_invalid_witnesses_rejected": 11,
+      "live_invalid_witness_details": [
+        {
+          "attack": "balance_underflow",
+          "rejected_on_live_near_wasm": true,
+          "error": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: W11 state verification failed: Gate Zeroch"
+        },
+        {
+          "attack": "unbacked_mint",
+          "rejected_on_live_near_wasm": true,
+          "error": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: W11 state verification failed: Gate Zeroch"
+        },
+        {
+          "attack": "forged_prev_root",
+          "rejected_on_live_near_wasm": true,
+          "error": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: W11 state verification failed: Gate Zeroch"
+        },
+        {
+          "attack": "forged_next_root",
+          "rejected_on_live_near_wasm": true,
+          "error": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: W11 state verification failed: Gate Zeroch"
+        },
+        {
+          "attack": "reordered_tx_order_root",
+          "rejected_on_live_near_wasm": true,
+          "error": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: W11 state verification failed: Gate Zeroch"
+        },
+        {
+          "attack": "forged_exit_amount",
+          "rejected_on_live_near_wasm": true,
+          "error": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: W11 state verification failed: Gate Zeroch"
+        },
+        {
+          "attack": "forged_exit_dest",
+          "rejected_on_live_near_wasm": true,
+          "error": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: W11 state verification failed: Gate Zeroch"
+        },
+        {
+          "attack": "forged_exit_id",
+          "rejected_on_live_near_wasm": true,
+          "error": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: W11 state verification failed: Gate Zeroch"
+        },
+        {
+          "attack": "forged_nullifier_root",
+          "rejected_on_live_near_wasm": true,
+          "error": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: W11 state verification failed: Gate Zeroch"
+        },
+        {
+          "attack": "non_canonical_noop",
+          "rejected_on_live_near_wasm": true,
+          "error": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: W11 state verification failed: Gate Zeroch"
+        },
+        {
+          "attack": "lied_whir_eval",
+          "rejected_on_live_near_wasm": true,
+          "error": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: W11 state verification failed: Gate Zeroch"
+        }
+      ],
+      "vault_forged_underflow_rejected_cleanly": true,
+      "bitflip_rejected": true
+    },
+    "zk": {
+      "mode": "ZeroKnowledge",
+      "vk_hash_hex": "4e1b0a757d3f4f51cac90c144eaedf375d35807c36d272b599b93010ccb1bca5",
+      "vault_full_access_keys": 0,
+      "steps": {
+        "epoch1_1tx_deposit": {
+          "proof_bytes": 112901,
+          "prove_ms": 203.12,
+          "native_verify_ms": 4.19,
+          "python_oracle_verified": true,
+          "gas": {
+            "tx_overhead_tgas": 5.735944462165,
+            "vault_dispatch_tgas": 10.449473545257,
+            "whir_state_verifier_tgas": 244.405927676004,
+            "vault_callback_tgas": 4.005952186494,
+            "total_receipt_tgas": 258.861353407755,
+            "remaining_headroom_under_300_tgas": 41.138646592245
+          }
+        },
+        "epoch2_2tx_transfer_exit_at_btc_2016_retarget": {
+          "proof_bytes": 112613,
+          "prove_ms": 196.68,
+          "native_verify_ms": 3.53,
+          "btc_anchor_height": 2016,
+          "btc_retargeted_bits_hex": "0x2007f3ce",
+          "python_oracle_verified": true,
+          "gas": {
+            "tx_overhead_tgas": 5.722211552245,
+            "vault_dispatch_tgas": 10.444404062049,
+            "whir_state_verifier_tgas": 244.457727680367,
+            "vault_callback_tgas": 4.137632577219,
+            "total_receipt_tgas": 259.039764319635,
+            "remaining_headroom_under_300_tgas": 40.960235680365
+          }
+        },
+        "epoch3_smallest_1tx_exit": {
+          "proof_bytes": 112293,
+          "prove_ms": 179.59,
+          "native_verify_ms": 3.56,
+          "python_oracle_verified": true,
+          "gas": {
+            "tx_overhead_tgas": 5.706952763445,
+            "vault_dispatch_tgas": 10.428249813609,
+            "whir_state_verifier_tgas": 244.166295253834,
+            "vault_callback_tgas": 4.151325741315,
+            "total_receipt_tgas": 258.745870808758,
+            "remaining_headroom_under_300_tgas": 41.254129191242
+          }
+        }
+      },
+      "cross_chain_conservation": {
+        "deposited": 5000000,
+        "burned": 3000000,
+        "paid_on_near": 3000000,
+        "vault_usdc_remaining": 2000000,
+        "tradelayer_sum_balances": 2000000,
+        "conserved": true
+      },
+      "live_invalid_witnesses_rejected": 11,
+      "live_invalid_witness_details": [
+        {
+          "attack": "balance_underflow",
+          "rejected_on_live_near_wasm": true,
+          "error": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: W11 state verification failed: Gate Zeroch"
+        },
+        {
+          "attack": "unbacked_mint",
+          "rejected_on_live_near_wasm": true,
+          "error": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: W11 state verification failed: Gate Zeroch"
+        },
+        {
+          "attack": "forged_prev_root",
+          "rejected_on_live_near_wasm": true,
+          "error": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: W11 state verification failed: Gate Zeroch"
+        },
+        {
+          "attack": "forged_next_root",
+          "rejected_on_live_near_wasm": true,
+          "error": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: W11 state verification failed: Gate Zeroch"
+        },
+        {
+          "attack": "reordered_tx_order_root",
+          "rejected_on_live_near_wasm": true,
+          "error": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: W11 state verification failed: Gate Zeroch"
+        },
+        {
+          "attack": "forged_exit_amount",
+          "rejected_on_live_near_wasm": true,
+          "error": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: W11 state verification failed: Gate Zeroch"
+        },
+        {
+          "attack": "forged_exit_dest",
+          "rejected_on_live_near_wasm": true,
+          "error": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: W11 state verification failed: Gate Zeroch"
+        },
+        {
+          "attack": "forged_exit_id",
+          "rejected_on_live_near_wasm": true,
+          "error": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: W11 state verification failed: Gate Zeroch"
+        },
+        {
+          "attack": "forged_nullifier_root",
+          "rejected_on_live_near_wasm": true,
+          "error": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: W11 state verification failed: Gate Zeroch"
+        },
+        {
+          "attack": "non_canonical_noop",
+          "rejected_on_live_near_wasm": true,
+          "error": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: W11 state verification failed: Gate Zeroch"
+        },
+        {
+          "attack": "lied_whir_eval",
+          "rejected_on_live_near_wasm": true,
+          "error": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: W11 state verification failed: Gate Zeroch"
+        }
+      ],
+      "vault_forged_underflow_rejected_cleanly": true,
+      "bitflip_rejected": true
+    }
+  },
+  "live_negative_controls": [
+    {
+      "check": "weakened_vk_pow_19",
+      "rejected": true,
+      "error": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: circuit policy rejected: invalid circuit policy: pow_bits must be >= 20\"}}}}"
+    },
+    {
+      "check": "divert_unproved_exit_dest",
+      "rejected": true,
+      "error": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: exit does not match W11 WHIR-proved burn authorization\"}}}}"
+    },
+    {
+      "check": "legacy_spv_bypass",
+      "rejected": true,
+      "error": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: whir verifier required: legacy SPV-only anchor disabled\"}}}}"
+    },
+    {
+      "check": "slot01_pilot_bypass",
+      "rejected": true,
+      "error": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: slot01 linear-form pilot disabled in W11 state-transition mode\"}}}}"
+    },
+    {
+      "check": "private_callback_spoof",
+      "rejected": true,
+      "error": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: on_whir_state_verified is a private callback\"}}}}"
+    },
+    {
+      "check": "anchor_replay",
+      "rejected": true,
+      "error": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: TL root CAS mismatch\"}}}}"
+    },
+    {
+      "check": "exit_id_replay",
+      "rejected": true,
+      "error": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: duplicate exit_id\"}}}}"
+    },
+    {
+      "check": "payout_replay",
+      "rejected": true,
+      "error": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: exit not pending\"}}}}"
+    },
+    {
+      "check": "stripped_64b_btc_tx",
+      "rejected": true,
+      "error": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: 64-byte stripped btc tx forbidden\"}}}}"
+    },
+    {
+      "check": "vault_end_to_end_forged_underflow_rejected_and_unlocked",
+      "rejected": true,
+      "reason": "w11_state_verifier_rejected"
+    },
+    {
+      "check": "1bit_proof_corruption",
+      "rejected": true,
+      "error": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: W11 state verification failed: unchanged w"
+    }
+  ],
+  "honest_authority_flags": {
+    "bounded_tl_state_transition_verified": true,
+    "btc_2016_retarget_and_mtp_verified": true,
+    "full_tl_consensus_verified": false,
+    "economic_authorized": false,
+    "production_ready": false,
+    "mainnet_ready": false
+  }
+}
