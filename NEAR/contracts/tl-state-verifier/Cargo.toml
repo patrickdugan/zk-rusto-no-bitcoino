@@ -1,0 +1,29 @@
+[package]
+name = "near-tl-state-verifier"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT"
+description = "ZTB-W11 standalone companion NEAR WASM verifier for bounded executable TradeLayer state-transition proofs over unchanged whir-verifier-core"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[workspace]
+
+[dependencies]
+near-sdk = { version = "=5.17.2", features = ["legacy", "unstable"] }
+hex = "0.4"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tl-state-whir = { path = "../../crates/tl-state-whir" }
+whir-verifier-core = { path = "../../crates/whir-verifier-core" }
+
+[profile.release]
+codegen-units = 1
+opt-level = "z"
+lto = true
+debug = false
+panic = "abort"
+overflow-checks = true
+strip = true

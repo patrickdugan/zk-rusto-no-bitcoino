@@ -1,0 +1,20 @@
+[package]
+name = "tl-state-prover"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "ZTB-W11 native prover + adversarial forged-witness prover for bounded TradeLayer state-transition proofs over worldfnd/whir"
+
+[dependencies]
+ark-ff = { version = "0.6", features = ["std"] }
+blake3 = "=1.8.3"
+ciborium = "0.2"
+clap = { version = "4.4", features = ["derive"] }
+hex = "0.4"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+tl-state-whir = { path = "../tl-state-whir" }
+whir = { git = "https://github.com/worldfnd/whir", rev = "933192ec2f24bff41a6fd7712e367e98137c324a" }
+whir-verifier-core = { path = "../whir-verifier-core" }

@@ -3,6 +3,8 @@ members = [
     "crates/whir-verifier-core",
     "crates/tl-slot01-verifier",
     "crates/near-fixture-gen",
+    "crates/tl-state-whir",
+    "crates/tl-state-prover",
 ]
 resolver = "2"
 
