@@ -1,0 +1,21 @@
+[package]
+name = "tl-usdc-prover"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT"
+description = "Off-chain transparent Spartan-over-Keccak-WHIR prover, independent replay verifier, and fixture generator for NEAR-WHIR-02 (TL-USDC-STF-V1)"
+
+[workspace]
+
+[dependencies]
+ark-ff = { version = "0.6", default-features = false }
+blake3 = "=1.8.3"
+ed25519-dalek = { version = "2.1", default-features = false }
+hex = "0.4"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tl-slot01-verifier = { path = "../tl-slot01-verifier" }
+tl-usdc-circuit = { path = "../tl-usdc-circuit" }
+whir = { git = "https://github.com/worldfnd/whir.git", rev = "933192ec2f24bff41a6fd7712e367e98137c324a" }
+whir-verifier-core = { path = "../whir-verifier-core" }

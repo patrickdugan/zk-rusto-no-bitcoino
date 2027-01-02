@@ -1,0 +1,17 @@
+[package]
+name = "tl-usdc-circuit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Bounded TradeLayer USDC state-transition machine, Poseidon-Goldilocks R1CS circuit, and transparent Spartan-over-Keccak-WHIR verifier (wasm32-clean)"
+
+[dependencies]
+ark-ff = { version = "0.6", default-features = false }
+ark-serialize = { version = "0.6", default-features = false }
+hex = "0.4"
+serde = { version = "1.0", features = ["derive"] }
+sha3 = { version = "0.10.8", default-features = false }
+thiserror = "2.0"
+tl-slot01-verifier = { path = "../tl-slot01-verifier" }
+whir-verifier-core = { path = "../whir-verifier-core" }
