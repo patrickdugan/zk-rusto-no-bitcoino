@@ -1,23 +1,32 @@
-//! `NEAR-WHIR-01` — Standalone Native Transparent Keccak-WHIR Verifier Contract on NEAR WASM.
+//! `NEAR-WHIR-01` & `NEAR-WHIR-02` — Standalone Native Transparent Keccak-WHIR Verifier
+//! Contract on NEAR WASM.
 //!
 //! Banked independently of any bridge vault or Bitcoin light client.
 //!
 //! # Properties
 //! - Zero Groth16, zero pairing-based commitments, zero trusted setup, zero committee attestation.
-//! - Exact transcript and serialization parity with `QproofVM SAD-04 @ 57277c39` and
-//!   `worldfnd/whir @ 933192ec` (`Keccak`, `Johnson`, `128-bit`, Goldilocks `Field64 -> Field64_3`,
+//! - Exact transcript and serialization parity with `worldfnd/whir @ 933192ec` (`Keccak`,
+//!   `Johnson`, `128-bit`, `pow_bits = 20`, `starting_rate = 4`, Goldilocks `Field64 -> Field64_3`,
 //!   `folds = [4, 4]`, `RateSchedule::Stepping`, both `Standard` and `ZeroKnowledge`).
-//! - Routes all Keccak-256 calls (WHIR Merkle leaf/node hashes, PoW hashes, Slot 0x01 `vk_hash`,
-//!   `linear_form_hash`, `payout_commitment`, `proof_hash`) through NEAR's native host precompile
+//! - Routes all Keccak-256 calls (WHIR Merkle leaf/node hashes, PoW hashes, statement hashes,
+//!   nullifiers, `proof_hash`) through NEAR's native host precompile
 //!   `near_sdk::env::keccak256_array` (bit-for-bit identical to `sha3::Keccak256`).
 //! - Keeps NIST `SHA3-512` / `SHA3-256` domain separation and `TurboShake128` Fiat-Shamir sponge
-//!   in exact pure Rust (`sha3` + `spongefish`), since they use different domain padding than
-//!   Keccak-256.
+//!   in exact pure Rust (`sha3` + `spongefish`).
 //!
-//! # Statement Boundary
-//! Verifies TradeLayer Slot 0x01 linear-form openings (`<w, f> = y` for pinned root `C(w)`,
-//! pinned linear form `f`, and predicate `P(y)`) with public inputs bound into the transcript.
-//! Does NOT by itself verify full TradeLayer consensus validity (separate increment).
+//! # Supported Verification Relations
+//! 1. **NEAR-WHIR-02 (`verify_transition_proof` / `verify_transition_proof_stateless`):**
+//!    Verifies a complete transparent **Spartan-over-Keccak-WHIR** proof (`TLW2`) for the bounded
+//!    TradeLayer USDC state transition circuit (`TL-USDC-STF-V1`, `4,024 / 4,096` R1CS constraints,
+//!    `4,011 / 4,096` private witness variables):
+//!    - Exact 256-bit Poseidon-Goldilocks `prev_state_root` and `next_state_root`,
+//!    - Exact USDC collateral conservation across available balances, locked margin, and escrow
+//!      with 48-bit no-wraparound range decompositions and minimum margin solvency,
+//!    - Strict global & per-account nonce increments,
+//!    - Depth-2 Poseidon Merkle inclusion authenticating `sender_ed25519_pubkey`,
+//!    - In-circuit Bitcoin confirmation depth bound (`btc_tip_height - btc_anchor_height + 1 >= min_confs`).
+//! 2. **NEAR-WHIR-01 (`register_policy` / `verify_proof` / `verify_proof_stateless`):**
+//!    Retained verbatim for backwards compatibility with TradeLayer Slot 0x01 linear-form proofs.
 
 #![forbid(unsafe_code)]
 
@@ -32,6 +41,11 @@ use tl_slot01_verifier::{
     decode_compact_linear_form, decode_compact_linear_form_compiled_only,
     hash_query_vector_with_keccak, verify_slot01_compiled_with_keccak, PolicyJson, PublicInputsJson,
     VerifiedSlot01Receipt,
+};
+use tl_usdc_circuit::{
+    derive_pinned_whir_config, verify_tl_usdc_transition_with_keccak, PoseidonParams,
+    TlUsdcTransitionStatement, VerifiedTlUsdcTransitionReceipt, R1CS_NUM_PRIV_VARS, R1CS_NUM_ROWS,
+    STATEMENT_KIND_TL_USDC_STF_V1, TL_USDC_STF_V1_CIRCUIT_DIGEST,
 };
 use whir_verifier_core::hash::native_keccak256;
 
@@ -75,6 +89,14 @@ pub struct VerifyProofArgs {
     pub override_compact_lf: Option<Vec<u8>>,
 }
 
+/// Borsh arguments for `NEAR-WHIR-02` bounded TradeLayer USDC state-transition verification.
+#[derive(BorshDeserialize, BorshSerialize)]
+#[borsh(crate = "near_sdk::borsh")]
+pub struct VerifyTransitionArgs {
+    pub statement_json: String,
+    pub proof_bytes: Vec<u8>,
+}
+
 #[derive(Serialize, Deserialize)]
 pub struct HostKeccakCheckResult {
     pub equal: bool,
@@ -94,6 +116,16 @@ pub struct RegisteredPolicySummary {
     pub linear_form_hash_hex: String,
     pub compact_lf_bytes_len: usize,
     pub derived_config_audit: whir_verifier_core::whir::params::DerivedConfigAudit,
+}
+
+#[derive(Serialize, Deserialize)]
+pub struct TlUsdcCircuitInfo {
+    pub statement_kind: String,
+    pub circuit_digest_hex: String,
+    pub r1cs_rows_padded: usize,
+    pub r1cs_priv_vars_padded: usize,
+    pub standard_audit: whir_verifier_core::whir::params::DerivedConfigAudit,
+    pub zk_audit: whir_verifier_core::whir::params::DerivedConfigAudit,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -144,6 +176,88 @@ impl NearWhirVerifier {
         })
         .unwrap()
     }
+
+    // -------------------------------------------------------------------------
+    // NEAR-WHIR-02: Bounded TradeLayer USDC State-Transition Verifier (TLW2)
+    // -------------------------------------------------------------------------
+
+    /// Exposes the pinned `TL-USDC-STF-V1` circuit digest and `wasm32` `DerivedConfigAudit`
+    /// snapshots for both Standard and ZeroKnowledge modes (proves `wasm32 == x86_64` parity).
+    pub fn get_tl_usdc_circuit_info(&self) -> String {
+        let std_cfg = derive_pinned_whir_config(false)
+            .unwrap_or_else(|e| env::panic_str(&format!("standard WHIR derive failed: {e}")));
+        let zk_cfg = derive_pinned_whir_config(true)
+            .unwrap_or_else(|e| env::panic_str(&format!("zk WHIR derive failed: {e}")));
+        serde_json::to_string(&TlUsdcCircuitInfo {
+            statement_kind: STATEMENT_KIND_TL_USDC_STF_V1.to_owned(),
+            circuit_digest_hex: hex::encode(TL_USDC_STF_V1_CIRCUIT_DIGEST),
+            r1cs_rows_padded: R1CS_NUM_ROWS,
+            r1cs_priv_vars_padded: R1CS_NUM_PRIV_VARS,
+            standard_audit: std_cfg.audit_snapshot(),
+            zk_audit: zk_cfg.audit_snapshot(),
+        })
+        .unwrap()
+    }
+
+    fn verify_transition_internal(
+        &self,
+        args: &VerifyTransitionArgs,
+    ) -> Result<VerifiedTlUsdcTransitionReceipt, String> {
+        let statement: TlUsdcTransitionStatement = serde_json::from_str(&args.statement_json)
+            .map_err(|e| format!("invalid statement_json: {e}"))?;
+        let params = PoseidonParams::precomputed();
+        verify_tl_usdc_transition_with_keccak(
+            &params,
+            &TL_USDC_STF_V1_CIRCUIT_DIGEST,
+            &statement,
+            &args.proof_bytes,
+            near_keccak256,
+        )
+        .map_err(|e| e.to_string())
+    }
+
+    /// Stateful single-call `TL-USDC-STF-V1` Spartan-over-Keccak-WHIR verification:
+    /// enforces `consumed_proofs` replay protection, verifies all 4,024 R1CS constraints via
+    /// streaming Spartan sumchecks + unmodified Keccak-WHIR opening, stores the verified receipt,
+    /// and returns canonical `VerifiedTlUsdcTransitionReceipt` JSON. Panics atomically on failure.
+    pub fn verify_transition_proof(
+        &mut self,
+        #[serializer(borsh)] args: VerifyTransitionArgs,
+    ) -> String {
+        let proof_hash = near_keccak256(&args.proof_bytes);
+        if self.consumed_proofs.contains(&proof_hash) {
+            env::panic_str(&format!(
+                "transition proof replay rejected: proof_hash {} already verified",
+                hex::encode(proof_hash)
+            ));
+        }
+        let receipt = self
+            .verify_transition_internal(&args)
+            .unwrap_or_else(|e| env::panic_str(&format!("TL-USDC-STF-V1 proof rejected: {e}")));
+
+        let receipt_json = serde_json::to_string(&receipt).unwrap();
+        self.consumed_proofs.insert(proof_hash);
+        self.verified_receipts
+            .insert(proof_hash, receipt_json.as_bytes().to_vec());
+        self.verified_count += 1;
+        receipt_json
+    }
+
+    /// Stateless transaction-callable `TL-USDC-STF-V1` verification (does NOT mutate
+    /// `consumed_proofs`) for repeatable parity verification and receipt-gas benchmarking.
+    pub fn verify_transition_proof_stateless(
+        &mut self,
+        #[serializer(borsh)] args: VerifyTransitionArgs,
+    ) -> String {
+        let receipt = self
+            .verify_transition_internal(&args)
+            .unwrap_or_else(|e| env::panic_str(&format!("TL-USDC-STF-V1 proof rejected: {e}")));
+        serde_json::to_string(&receipt).unwrap()
+    }
+
+    // -------------------------------------------------------------------------
+    // NEAR-WHIR-01: Slot 0x01 Linear-Form Verifier (Backwards Compatible)
+    // -------------------------------------------------------------------------
 
     /// Validates and pins a Slot 0x01 `PolicyJson` + compact binary linear form under its
     /// hardened `vk_hash`. Rejects weakened parameters (non-Keccak, non-Johnson, != 128 bits,
@@ -249,9 +363,6 @@ impl NearWhirVerifier {
         .map_err(|e| e.to_string())
     }
 
-    /// Stateful single-call verification: enforces replay protection (`consumed_proofs`),
-    /// verifies the complete Keccak-WHIR Slot 0x01 proof, records the verified receipt, and
-    /// returns canonical `VerifiedSlot01Receipt` JSON. Panics atomically on any failure.
     pub fn verify_proof(&mut self, #[serializer(borsh)] args: VerifyProofArgs) -> String {
         let proof_hash = near_keccak256(&args.proof_bytes);
         if self.consumed_proofs.contains(&proof_hash) {
@@ -273,9 +384,6 @@ impl NearWhirVerifier {
         receipt_json
     }
 
-    /// Stateless transaction-callable verification (does NOT record into `consumed_proofs`) for
-    /// repeatable parity testing and transaction-receipt gas scaling benchmarks up to the full
-    /// 300 TGas protocol gas cap.
     pub fn verify_proof_stateless(&mut self, #[serializer(borsh)] args: VerifyProofArgs) -> String {
         let receipt = self
             .verify_internal(&args)
@@ -305,7 +413,8 @@ impl NearWhirVerifier {
             policy_count: self.policy_count,
             verified_count: self.verified_count,
             storage_usage_bytes: env::storage_usage(),
-            statement_scope: "slot01_linear_form_opening_v1_not_full_tl_consensus".to_owned(),
+            statement_scope: "slot01_linear_form_v1_and_tl_usdc_state_transition_spartan_whir_v1"
+                .to_owned(),
         })
         .unwrap()
     }

@@ -2,6 +2,7 @@
 members = [
     "crates/whir-verifier-core",
     "crates/tl-slot01-verifier",
+    "crates/tl-usdc-circuit",
     "crates/near-fixture-gen",
 ]
 resolver = "2"
