@@ -17,6 +17,7 @@ hex = "0.4"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 tl-slot01-verifier = { path = "../../crates/tl-slot01-verifier" }
+tl-usdc-circuit = { path = "../../crates/tl-usdc-circuit" }
 whir-verifier-core = { path = "../../crates/whir-verifier-core" }
 
 [profile.release]

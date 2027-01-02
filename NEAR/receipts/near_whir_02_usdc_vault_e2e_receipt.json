@@ -1,0 +1,394 @@
+{
+  "schema_version": "near-whir-02/usdc-vault-e2e-receipt/v1",
+  "pinned_pr96_commit": "3c6898b73a398c19ef5556041b1fc6ec2badf957",
+  "worldfnd_whir_commit": "933192ec2f24bff41a6fd7712e367e98137c324a",
+  "statement_kind": "tl_usdc_state_transition_spartan_whir_v1",
+  "whir_security_params": {
+    "decoding_regime": "Johnson",
+    "field": "Goldilocks Field64 -> Field64_3",
+    "folds": [
+      4,
+      4
+    ],
+    "hash_primitive": "Keccak",
+    "pow_bits": 20,
+    "rate_schedule": "Stepping",
+    "security_bits": 128,
+    "starting_rate": 4,
+    "unchanged_from_near_whir_01": true,
+    "witness_size": 4096
+  },
+  "circuit_metrics": {
+    "accounts": 3,
+    "active_constraints": 4024,
+    "active_priv_vars": 4011,
+    "circuit_digest_hex": "c1dfea1fcd651b3c3c5c21a57178fe1b09be2b7f91544afc7a712601e0d9bb84",
+    "circuit_id": "TL-USDC-STF-V1",
+    "height_bits": 32,
+    "padded_priv_vars": 4096,
+    "padded_rows": 4096,
+    "poseidon": "Goldilocks t=12, rate=8, capacity=4 (256-bit), alpha=7, R_F=8, R_P=22, Cauchy MDS",
+    "range_bits": 48,
+    "total_nnz": 51540
+  },
+  "ft_metadata": {
+    "spec": "ft-1.0.0",
+    "name": "Mock TradeLayer USDC (Sandbox Only)",
+    "symbol": "mUSDC",
+    "decimals": 6,
+    "mock_only": true,
+    "mainnet_ready": false,
+    "statement_scope": "tl_usdc_state_transition_spartan_whir_v1",
+    "bounded_tl_usdc_stf_verified": true,
+    "full_l1_bitcoin_script_consensus_verified": false
+  },
+  "final_btc_tip": {
+    "network": "regtest",
+    "tip_hash_hex": "36e15675b0a62e74eb352420b0a3df8c6f97173fa527278f2350833ff4381b43",
+    "tip_height": 108,
+    "min_confirmations": 3,
+    "stored_headers": 12,
+    "mainchain_headers": 9
+  },
+  "final_vault_stats": {
+    "asset_domain": "near-sandbox/mock-nep141-usdc/v1",
+    "bounded_tl_usdc_stf_verified": true,
+    "btc_tip_hash_hex": "36e15675b0a62e74eb352420b0a3df8c6f97173fa527278f2350833ff4381b43",
+    "btc_tip_height": 108,
+    "current_tl_state_root_hex": "7d5bcd3fe396f39a9fc3ea23f64755500ec980eb5cad65f19e4112961c70e2cb",
+    "escrow_balance": "550000000",
+    "expected_total_collateral": 1000000000,
+    "full_l1_bitcoin_script_consensus_verified": false,
+    "mainnet_ready": false,
+    "mock_only": true,
+    "pending_transition": false,
+    "rejected_callback_count": 1,
+    "released_count": 3,
+    "statement_scope": "tl_usdc_state_transition_spartan_whir_v1",
+    "storage_usage_bytes": 381234,
+    "tl_property_id": 31,
+    "tl_state_nonce": 3,
+    "total_supply": "1000000000",
+    "whir_verifier_account": "vaultver.sandbox"
+  },
+  "chained_state_roots_verified": {
+    "S0_genesis": "35ca8d651a3c67cbdad6171a77d72f845289234cbf8614f9783014ba8d8ff350",
+    "S1_after_T1": "679ac710cde4111eb3584f9ee633b44d4dbdcd04cbf5881e0ae9fc0aa5b836ac",
+    "S2_after_T2": "3fd86d9fedce59bc287280e157ef0416729a78b67aabe042af8306bb2791db6f",
+    "S3_canonical_after_T4": "7d5bcd3fe396f39a9fc3ea23f64755500ec980eb5cad65f19e4112961c70e2cb",
+    "independent_replay_exact_match": true
+  },
+  "steps": [
+    {
+      "step": "V1_insufficient_btc_confirmations",
+      "expected": "rejected",
+      "actual": "rejected",
+      "receipt_tgas": 2.543,
+      "total_tgas": 4.967,
+      "wall_ms": 369.42,
+      "error_excerpt": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: statement claims btc_tip_height 103 ahead of canonical light client tip 102\"}}}}"
+    },
+    {
+      "step": "V2_skipped_state_root_continuity",
+      "expected": "rejected",
+      "actual": "rejected",
+      "receipt_tgas": 1.926,
+      "total_tgas": 4.373,
+      "wall_ms": 368.26,
+      "error_excerpt": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: prev_state_root mismatch: on-chain current=35ca8d651a3c67cbdad6171a77d72f845289234cbf8614f9783014ba8d8ff350, claimed=679ac"
+    },
+    {
+      "step": "V3_unauthorized_ed25519_signature",
+      "expected": "rejected",
+      "actual": "rejected",
+      "receipt_tgas": 2.339,
+      "total_tgas": 4.762,
+      "wall_ms": 370.08,
+      "error_excerpt": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: Ed25519 withdrawal authorization signature rejected by NEAR host env::ed25519_verify\"}}}}"
+    },
+    {
+      "step": "V4_64byte_stripped_btc_tx_rejected",
+      "expected": "rejected",
+      "actual": "rejected",
+      "receipt_tgas": 2.71,
+      "total_tgas": 5.127,
+      "wall_ms": 370.58,
+      "error_excerpt": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: Bitcoin SPV/finality rejected: Bitcoin confirmation or SPV check failed: 64-byte stripped transaction forbidden (Merkle in"
+    },
+    {
+      "step": "V5_valid_transition_1_std_s0_to_s1",
+      "mode": "Standard",
+      "expected": "released",
+      "actual": "released",
+      "receipt_tgas": 71.366,
+      "total_tgas": 73.789,
+      "pct_of_300tgas": 23.79,
+      "per_receipt_gas": [
+        {
+          "executor_id": "vault.sandbox",
+          "gas_burnt": "6470112952534",
+          "tgas": 6.47,
+          "status": "Success"
+        },
+        {
+          "executor_id": "vaultver.sandbox",
+          "gas_burnt": "61040866818919",
+          "tgas": 61.041,
+          "status": "Success"
+        },
+        {
+          "executor_id": "alice.sandbox",
+          "gas_burnt": "223182562500",
+          "tgas": 0.223,
+          "status": "Success"
+        },
+        {
+          "executor_id": "vault.sandbox",
+          "gas_burnt": "3408254318681",
+          "tgas": 3.408,
+          "status": "Success"
+        },
+        {
+          "executor_id": "alice.sandbox",
+          "gas_burnt": "223182562500",
+          "tgas": 0.223,
+          "status": "Success"
+        }
+      ],
+      "wall_ms": 620.08,
+      "outcome": {
+        "released": true,
+        "reason": "verified_tl_usdc_stf_ed25519_and_btc_spv_released",
+        "global_nullifier_hex": "ad3618cc6335267ab29b5d06ac077401255a6b41bd748af33e662c5d435225ee",
+        "prev_state_root_hex": "35ca8d651a3c67cbdad6171a77d72f845289234cbf8614f9783014ba8d8ff350",
+        "next_state_root_hex": "679ac710cde4111eb3584f9ee633b44d4dbdcd04cbf5881e0ae9fc0aa5b836ac",
+        "prev_nonce": 0,
+        "next_nonce": 1,
+        "total_collateral": 1000000000,
+        "recipient": "alice.sandbox",
+        "amount": "250000000",
+        "btc_block_hash_hex": "15b94bc6f72269909cb7c25ce8cb87c1416229039ea70d80117e14f27340ba56",
+        "btc_confirmations": 3,
+        "proof_mode": "Standard",
+        "proof_hash_hex": "b4c9756a55a8bf2b21ca5ea6785720d0874e07e684955466987977aa769d2c4d",
+        "statement_scope": "tl_usdc_state_transition_spartan_whir_v1",
+        "bounded_tl_usdc_stf_verified": true
+      },
+      "independent_replay_root_exact_match": true,
+      "nep141_event_logged": true
+    },
+    {
+      "step": "V6_replay_transition_1_rejected",
+      "expected": "rejected",
+      "actual": "rejected",
+      "receipt_tgas": 1.923,
+      "total_tgas": 4.347,
+      "wall_ms": 364.25,
+      "error_excerpt": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: prev_state_root mismatch: on-chain current=679ac710cde4111eb3584f9ee633b44d4dbdcd04cbf5881e0ae9fc0aa5b836ac, claimed=35ca8"
+    },
+    {
+      "step": "V7_corrupted_proof_cross_contract_rejected",
+      "expected": "callback_rejected_lock_cleared",
+      "actual": "callback_rejected_lock_cleared",
+      "receipt_tgas": 14.853,
+      "total_tgas": 17.3,
+      "per_receipt_gas": [
+        {
+          "executor_id": "vault.sandbox",
+          "gas_burnt": "6592499234753",
+          "tgas": 6.592,
+          "status": "Success"
+        },
+        {
+          "executor_id": "vaultver.sandbox",
+          "gas_burnt": "5697855980235",
+          "tgas": 5.698,
+          "status": "Failure"
+        },
+        {
+          "executor_id": "bob.sandbox",
+          "gas_burnt": "223182562500",
+          "tgas": 0.223,
+          "status": "Success"
+        },
+        {
+          "executor_id": "vault.sandbox",
+          "gas_burnt": "2116544430123",
+          "tgas": 2.117,
+          "status": "Success"
+        },
+        {
+          "executor_id": "bob.sandbox",
+          "gas_burnt": "223182562500",
+          "tgas": 0.223,
+          "status": "Success"
+        }
+      ],
+      "wall_ms": 624.94,
+      "outcome": {
+        "released": false,
+        "reason": "standalone near_whir_verifier rejected TL-USDC-STF-V1 proof",
+        "global_nullifier_hex": "279f5c0c9cca1556f8cf8bc74c8f0a992a5bc7decdd15e492752aecf3b738000",
+        "prev_state_root_hex": "679ac710cde4111eb3584f9ee633b44d4dbdcd04cbf5881e0ae9fc0aa5b836ac",
+        "next_state_root_hex": "3fd86d9fedce59bc287280e157ef0416729a78b67aabe042af8306bb2791db6f",
+        "prev_nonce": 1,
+        "next_nonce": 2,
+        "total_collateral": 1000000000,
+        "recipient": "bob.sandbox",
+        "amount": "125000000",
+        "btc_block_hash_hex": "3c43b7b3de7396431a3d37624caf1a71c3a7b5b80fc14526ce7c2045ca9438c8",
+        "btc_confirmations": 0,
+        "proof_mode": null,
+        "proof_hash_hex": null,
+        "statement_scope": "tl_usdc_state_transition_spartan_whir_v1",
+        "bounded_tl_usdc_stf_verified": false
+      }
+    },
+    {
+      "step": "V8_valid_transition_2_zk_s1_to_s2",
+      "mode": "ZeroKnowledge",
+      "expected": "released_if_under_300tgas",
+      "actual": "released",
+      "receipt_tgas": 173.691,
+      "total_tgas": 178.752,
+      "pct_of_300tgas": 57.9,
+      "per_receipt_gas": [
+        {
+          "executor_id": "vault.sandbox",
+          "gas_burnt": "9828224876909",
+          "tgas": 9.828,
+          "status": "Success"
+        },
+        {
+          "executor_id": "vaultver.sandbox",
+          "gas_burnt": "159894721834295",
+          "tgas": 159.895,
+          "status": "Success"
+        },
+        {
+          "executor_id": "bob.sandbox",
+          "gas_burnt": "223182562500",
+          "tgas": 0.223,
+          "status": "Success"
+        },
+        {
+          "executor_id": "vault.sandbox",
+          "gas_burnt": "3522027364451",
+          "tgas": 3.522,
+          "status": "Success"
+        },
+        {
+          "executor_id": "bob.sandbox",
+          "gas_burnt": "223182562500",
+          "tgas": 0.223,
+          "status": "Success"
+        }
+      ],
+      "wall_ms": 619.03,
+      "outcome": {
+        "released": true,
+        "reason": "verified_tl_usdc_stf_ed25519_and_btc_spv_released",
+        "global_nullifier_hex": "279f5c0c9cca1556f8cf8bc74c8f0a992a5bc7decdd15e492752aecf3b738000",
+        "prev_state_root_hex": "679ac710cde4111eb3584f9ee633b44d4dbdcd04cbf5881e0ae9fc0aa5b836ac",
+        "next_state_root_hex": "3fd86d9fedce59bc287280e157ef0416729a78b67aabe042af8306bb2791db6f",
+        "prev_nonce": 1,
+        "next_nonce": 2,
+        "total_collateral": 1000000000,
+        "recipient": "bob.sandbox",
+        "amount": "125000000",
+        "btc_block_hash_hex": "3c43b7b3de7396431a3d37624caf1a71c3a7b5b80fc14526ce7c2045ca9438c8",
+        "btc_confirmations": 3,
+        "proof_mode": "ZeroKnowledge",
+        "proof_hash_hex": "014a11d7aa249086623a0330d5a21caaaa2554cbd8585d26887c8db7eb6bb79e",
+        "statement_scope": "tl_usdc_state_transition_spartan_whir_v1",
+        "bounded_tl_usdc_stf_verified": true
+      },
+      "independent_replay_root_exact_match": true
+    },
+    {
+      "step": "V9_reorged_orphaned_transition_3_rejected",
+      "expected": "rejected",
+      "actual": "rejected",
+      "receipt_tgas": 3.295,
+      "total_tgas": 5.742,
+      "wall_ms": 372.11,
+      "error_excerpt": "{\"ActionError\":{\"index\":0,\"kind\":{\"FunctionCallError\":{\"ExecutionError\":\"Smart contract panicked: Bitcoin SPV/finality rejected: Bitcoin confirmation or SPV check failed: Bitcoin block is NOT on the canonical mainchain ("
+    },
+    {
+      "step": "V10_post_reorg_canonical_transition_4_std_s2_to_s3",
+      "mode": "Standard",
+      "expected": "released",
+      "actual": "released",
+      "receipt_tgas": 73.923,
+      "total_tgas": 76.383,
+      "pct_of_300tgas": 24.64,
+      "per_receipt_gas": [
+        {
+          "executor_id": "vault.sandbox",
+          "gas_burnt": "7451077232164",
+          "tgas": 7.451,
+          "status": "Success"
+        },
+        {
+          "executor_id": "vaultver.sandbox",
+          "gas_burnt": "61626966568869",
+          "tgas": 61.627,
+          "status": "Success"
+        },
+        {
+          "executor_id": "carol.sandbox",
+          "gas_burnt": "223182562500",
+          "tgas": 0.223,
+          "status": "Success"
+        },
+        {
+          "executor_id": "vault.sandbox",
+          "gas_burnt": "4398254732344",
+          "tgas": 4.398,
+          "status": "Success"
+        },
+        {
+          "executor_id": "carol.sandbox",
+          "gas_burnt": "223182562500",
+          "tgas": 0.223,
+          "status": "Success"
+        }
+      ],
+      "wall_ms": 617.95,
+      "outcome": {
+        "released": true,
+        "reason": "verified_tl_usdc_stf_ed25519_and_btc_spv_released",
+        "global_nullifier_hex": "88c9fdc7e984b40fcec34ccea564903b24810affa97a9e6881a9ff9c0efee97b",
+        "prev_state_root_hex": "3fd86d9fedce59bc287280e157ef0416729a78b67aabe042af8306bb2791db6f",
+        "next_state_root_hex": "7d5bcd3fe396f39a9fc3ea23f64755500ec980eb5cad65f19e4112961c70e2cb",
+        "prev_nonce": 2,
+        "next_nonce": 3,
+        "total_collateral": 1000000000,
+        "recipient": "carol.sandbox",
+        "amount": "75000000",
+        "btc_block_hash_hex": "15477bf5d5d641d11493f0ec818e3f19a676f2b0bf1531ad1d1d6308e9c9b347",
+        "btc_confirmations": 4,
+        "proof_mode": "Standard",
+        "proof_hash_hex": "ba6ef131cecdc19444e8457e5f638d3ff886cd0924984a1f16641b2e6aa62c15",
+        "statement_scope": "tl_usdc_state_transition_spartan_whir_v1",
+        "bounded_tl_usdc_stf_verified": true
+      },
+      "independent_replay_root_exact_match": true
+    },
+    {
+      "step": "V11_nep141_ft_transfer_and_supply_conservation",
+      "expected": "conserved",
+      "actual": "conserved",
+      "receipt_tgas": 2.71,
+      "total_tgas": 3.024,
+      "wall_ms": 366.48,
+      "final_balances": {
+        "alice.sandbox": "240000000",
+        "bob.sandbox": "135000000",
+        "carol.sandbox": "75000000",
+        "vault.sandbox": "550000000",
+        "ft_total_supply": "1000000000"
+      }
+    }
+  ]
+}
